@@ -4,12 +4,13 @@ Remember that all project types result in creating an Android *apk file* that is
 
 ##### Table of contents:
 1. [Usage](#usage)
-2. [base](#base)
-3. [simple](#simple)
-4. [integrated](#integrated)
-  1. [Google Play Games - special notes](#integrated_google_play_games)
-  2. [Plans: componentize more](#integrated_todo)
-5. [Customizing more](#more)
+2. [Project types](#project_types)
+  1. [base](#base)
+  2. [simple](#simple)
+  3. [integrated](#integrated)
+    1. [Google Play Games - special notes](#integrated_google_play_games)
+    2. [Plans: componentize more](#integrated_todo)
+3. [Customizing more](#more)
 
 <a name="usage"/>
 ## Usage
@@ -25,15 +26,18 @@ The allowed values of PROJECT-TYPE are:
 * simple
 * integrated
 
+<a name="project_types"/>
+## Project types
+
 <a name="base"/>
-## base
+### base
 
 Default Android project type, and recommended for the beginning. Things work out-of-the-box, but you get no extra integration with *Google Play Services*, *in-app purchases* or other external Android libraries. This is the simplest Android project with no Java code at all.
 
 Note: Possibly the default project type will change to "simple" in next releases.
 
 <a name="simple"/>
-## simple
+### simple
 
 Includes a basic minimalistic Java code. The advantages:
 
@@ -44,7 +48,7 @@ Includes a basic minimalistic Java code. The advantages:
 - It's also a good starting point for your own customization of an Android project. Use <tt>--verbose --leave-temp</tt> command-line options of the build tool to get a skeleton project, and use android_project element in CastleEngineManifest.xml (it's all explained in the [build tool docs](https://sourceforge.net/p/castle-engine/wiki/Build tool/)) to manage your own Android project.
 
 <a name="integrated"/>
-# integrated
+### integrated
 
 The "full" version of an Android project, which includes ready, tested integration with various external APIs:
 
@@ -57,7 +61,7 @@ The "full" version of an Android project, which includes ready, tested integrati
 Note that this integration needs to use some non-open-source libraries. Most of the libraries mentioned in the above list are not open-source, unfortunately. At least they are free to use in your Android applications.
 
 <a name="integrated_google_play_games"/>
-### Google Play Games - special notes
+#### Google Play Games - special notes
 
 *Google Play Games* integration is a part of *Google Play Services* library. See https://en.wikipedia.org/wiki/Google_Play_Services#Google_Play_Game_Services .
 
@@ -72,7 +76,7 @@ To use them, you must create a project in *"Game Services"* section of the *"Goo
 After this, you need to call from Pascal code <tt>GooglePlayGames.Initialize</tt> to connect to *Google Play Services* when you want (usually, at the beginning of your game: from <tt>TCastleApplication.OnInitializeJavaActivity</tt>).
 
 <a name="integrated_todo"/>
-### Plans: componentize more
+#### Plans: componentize more
 
 Right now, the Android Java bridge contains all these integrations compiled-in, just not initialized at the start. (You only initialize them from Pascal code.) In the future, we will make this more "componentized", you will be able to choose the particular integration components to be compiled-in. This in particular depends on YOUR contributions! If we will see many people wanting to contribute integration with library X or Y, we'll make a system to include such integrations more seamlessly into the build-tool! So please submit comments and code patches!:)
 
