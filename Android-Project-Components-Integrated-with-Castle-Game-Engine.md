@@ -79,7 +79,7 @@ In-App Purchases through Google Play, the most popular way to purchase stuff on 
 
 ### google_play_games
 
-Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use CastleGoogleGames unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards*.
+Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use CastleGooglePlayGames unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards*.
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>
