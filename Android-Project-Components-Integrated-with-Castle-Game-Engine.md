@@ -1,4 +1,4 @@
-When you use our build tool [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) to package your game for Android, you can choose an Android project type that will be created. This allows to easily add integration with various external libraries/services to your project!
+When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) to package your game for Android, you can choose an Android project type that will be created. This allows to easily add integration with various external libraries/services to your project!
 
 Remember that all project types result in creating an Android *apk file* that is *ready to use*. It can be installed on your phone directly (through USB, or by copying the apk file to your phone --- just click apk on the phone to install) or distributed through Google Play or other stores.
 
