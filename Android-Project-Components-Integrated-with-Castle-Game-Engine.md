@@ -96,11 +96,11 @@ Requires:
 </android>
 ~~~~
 
-  After this, you need to call from Pascal code <tt>GooglePlayGames.Initialize</tt> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <tt>TCastleApplication.OnInitializeJavaActivity</tt>).
+  After this, you need to call from Pascal code <code>GooglePlayGames.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
 
 ### sound
 
-Enable the sound component on Android. *There is no need to include this component explicitly*, it is automatically added if your game depends on a sound library. Which in turn is done by declaring <code><dependency name="Sound" /></code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs), but usually it's automatically used when the build tool notices a wav file inside your data.
+Enable the sound component on Android. *There is no need to include this component explicitly*, it is automatically added if your game depends on a sound library. Which in turn may be done by declaring <code>&lt;dependency name="Sound" /&gt;</code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs), but usually it's automatically detected when the build tool notices a sound file inside your data.
 
 ### startapp
 
@@ -108,22 +108,22 @@ Enable the [StartApp](http://startapp.com/) ads. Use CastleAds unit to control t
 
 ### vibrate
 
-Enable to vibrate the device. Use the <code>Vibrate</code> procedure from <code>CastleOpenDocument</code> unit to cause vibration from Object Pascal code.
+Allows to vibrate the device. Use the <code>Vibrate</code> procedure from <code>CastleOpenDocument</code> unit to cause vibration from Object Pascal code.
 
 ## Miscellaneous
 
-Merely declaring the "integrated" project type also includes:
+Merely declaring the project type as "integrated" also gives you:
 
-* using immersive mode (true full-screen) on newer Android devices,
+* immersive mode (true full-screen) on newer Android devices,
 * opening of URLs and sharing text and links. This is done using CastleOpenDocument unit in Pascal.
 
-## Want more components? It's easy to contribute!
+## It's easy to add more components!
 
-It's very easy to add your own Android components, if you need to integrate with some Android library not covered here. Simply create your component Java/manifest code inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/xxx/</code> . The files inside are copied to the final Android project, expanding macros. Most of the files are simply copied (but never overwriting), and some files are merged in a special way:
+It's very easy to add your own Android components, if you need to integrate with some Android library not covered above. Simply create your component Java+manifest code inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/xxx/</code> directory. The files there are copied to the final Android project, expanding macros inside. Most of the files are simply copied (but without overwriting), but some files are merged in a special way:
 
-* AndroidManifest.xml of each component is merged with the main AndroidManifest.xml in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
-* Android.mk and project.properties files are merged, by simply appending components to the main file.
-* Each component may also insert a snippet of Java code to the <code>MainActivity.java</code> file. This is merged by adding component code to the main Java file at /* ANDROID-COMPONENTS-INITIALIZATION */ place. This is typically used only to initialize component Java class, like
+* <code>AndroidManifest.xml</code> of each component is merged with the main AndroidManifest.xml in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
+* <code>Android.mk</code>, <code>project.properties</code> and <code>custom-proguard-project.txt</code> files are merged, by simply appending components to the main file.
+* Each component may also insert a snippet of Java code to the <code>MainActivity.java</code> file. This is typically used to initialize the component-specific Java class, like
 
   ~~~~
   components.add(new ComponentStartApp(this));
@@ -137,4 +137,4 @@ castle-engine package --os=android --cpu=arm --verbose --leave-temp
 
 This allows to inspect (in a temporary directory that is listed in the output) what the final, merged project looks like.
 
-To communicate with the components on Object Pascal side, use the <code>CastleMessaging</code> unit.
+To communicate with the components from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGooglePlayGames</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works!
