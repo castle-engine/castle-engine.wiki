@@ -1,80 +1,125 @@
-When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) to package your game for Android, you can choose an Android project type that will be created. This allows to easily add integration with various external libraries/services to your project!
-
-Remember that all project types result in creating an Android *apk file* that is *ready to use*. It can be installed on your phone directly (through USB, or by copying the apk file to your phone --- just click apk on the phone to install) or distributed through Google Play or other stores.
+When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) to package your game for Android, you can easily add extra *integration components*. They allow to comfortably access various Android libraries (from Google and other 3rd parties, like ad networks) from your Object Pascal game code.
 
 **Table of contents:**
 
-* [Usage](#usage)
-* [Project types](#project-types)
-  * [base](#base)
-  * [simple](#simple)
-  * [integrated](#integrated)
-    * [Google Play Games - special notes](#google-play-games---special-notes)
-    * [Plans: componentize more](#plans-componentize-more)
-* [Customizing more](#customizing-more)
+## Declare project as "integrated"
 
-## Usage
-
-You declare the project type inside the <tt>CastleEngineManifest.xml</tt> file, by adding this inside:
-
-~~~~
-<android project_type="PROJECT-TYPE" />
-~~~~
-
-The allowed values of PROJECT-TYPE are:
-* base
-* simple
-* integrated
-
-<a name="project_types"/>
-## Project types
-
-### base
-
-Default Android project type, and recommended for the beginning. Things work out-of-the-box, but you get no extra integration with *Google Play Services*, *in-app purchases* or other external Android libraries. This is the simplest Android project with no Java code at all.
-
-Note: Possibly the default project type will change to "simple" in next releases.
-
-### simple
-
-Includes a basic minimalistic Java code. The advantages:
-
-- It can load "openal" library (for sound and music) correctly. Be sure to use this project type (or "integrated", but *not* "base") if you want to play sound on Android.
-
-- It will work with Amazon AppStore. Otherwise, the automatic checker of Amazon AppStore rejects the apk without any Java code (this is a limitation of Amazon AppStore that may disappear some day, it doesn't seem like they did it deliberately).
-
-- It's also a good starting point for your own customization of an Android project. Use <tt>--verbose --leave-temp</tt> command-line options of the build tool to get a skeleton project, and use android_project element in CastleEngineManifest.xml (it's all explained in the [build tool docs](https://sourceforge.net/p/castle-engine/wiki/Build tool/)) to manage your own Android project.
-
-### integrated
-
-The "full" version of an Android project, which includes ready, tested integration with various external APIs:
-
-* *Google Play Game Services*. Use CastleGoogleGames unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards*... The feature overview is on https://developers.google.com/games/services/ .
-* *In-App Purchases* using Google Play. Use CastleInAppPurchases unit to control them from your Pascal code.
-* *Ads* using AdMob, Chartboost (http://chartboost.com/) and/or StartApp (http://startapp.com/). Use CastleAds unit to control them from your Pascal code.
-* *Analytics* using Google Analytics (https://www.google.com/analytics/) and/or Game Analytics (http://www.gameanalytics.com/). Use CastleAnalytics unit to control them from your Pascal code.
-* Smaller nice stuff: opening of URLs, sharing text and links, vibrating the device. This is accessed using CastleOpenDocument unit in Pascal.
-
-Note that this integration needs to use some non-open-source libraries. Most of the libraries mentioned in the above list are not open-source, unfortunately. At least they are free to use in your Android applications.
-
-#### Google Play Games - special notes
-
-*Google Play Games* integration is a part of *Google Play Services* library. See https://en.wikipedia.org/wiki/Google_Play_Services#Google_Play_Game_Services .
-
-To use them, you must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our <tt>CastleEngineManifest.xml</tt>, like this:
+You need to declare the project type as "integrated" to use any of the components mentioned on this page. Inside the <tt>CastleEngineManifest.xml</tt> file, add this:
 
 ~~~~
 <android project_type="integrated">
-  <google_play_services app_id="PASTE-APP-ID-HERE" />
+...
 </android>
 ~~~~
 
-After this, you need to call from Pascal code <tt>GooglePlayGames.Initialize</tt> to connect to *Google Play Services* when you want (usually, at the beginning of your game: from <tt>TCastleApplication.OnInitializeJavaActivity</tt>).
+Inside the <android> element you will usually add a <components> list, for example like this:
 
-#### Plans: componentize more
+~~~~
+<android project_type="integrated">
+  <components>
+    <component name="google_play_services" />
+    <component name="google_play_games">
+      <parameter key="app_id" value="XXXX" />
+    </component>
+    <component name="chartboost" />
+  </components>
+</android>
+~~~~
 
-Right now, the Android Java bridge contains all these integrations compiled-in, just not initialized at the start. (You only initialize them from Pascal code.) In the future, we will make this more "componentized", you will be able to choose the particular integration components to be compiled-in. This in particular depends on YOUR contributions! If we will see many people wanting to contribute integration with library X or Y, we'll make a system to include such integrations more seamlessly into the build-tool! So please submit comments and code patches!:)
+The allowed values of PROJECT-TYPE are:
+* base - No extra integration, the project does not have any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
+* integrated - We include extra Java integration code that allows to use Android project components that communicate with Object Pascal code. This opens the door for the components mentioned below.
 
-## Customizing more
+## Components
 
-Note that, regardless of PROJECT-TYPE, you can also specify the android_project location at root element of CastleEngineManifest.xml. This allows you to write custom manifest and/or Java code, it will be merged with built-in Android project template. You can use the build-tool "--leave-temp --verbose" command-line options to see the built-in Android skeleton (for your project type), which may be useful to start customizing.
+### google_play_services
+
+This component allows to include *Google Play Services* library into our Android projects. See https://en.wikipedia.org/wiki/Google_Play_Services . It doesn't provide anything immediately useful for you, but it's required by some other components, in particular by <code>admob</code>, <code>google_play_games</code>, <code>google_analytics</code>.
+
+### admob
+
+Enable the AdMob banner and interstitial advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anAdMob.
+
+Requires:
+* Using this component requires using also <code>google_play_services</code>
+
+### chartboost
+
+Enable the [Chartboost](http://chartboost.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anChartboost.
+
+### game_analytics
+
+Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
+
+### google_analytics
+
+Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
+
+Requires:
+* Using this component requires using also <code>google_play_services</code>
+
+### google_in_app_purchases
+
+In-App Purchases through Google Play, the most popular way to purchase stuff on Android. Use CastleInAppPurchases unit to control them from your Pascal code.
+
+### google_play_games
+
+Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use CastleGoogleGames unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards*.
+
+Requires:
+* Using this component requires using also <code>google_play_services</code>
+* To use this, you must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our <tt>CastleEngineManifest.xml</tt>, like this:
+
+  ~~~~
+<android project_type="integrated">
+  <components>
+    <component name="google_play_services" />
+    <component name="google_play_games">
+      <parameter key="app_id" value="PASTE-APP-ID-HERE" />
+    </component>
+  </components>
+</android>
+~~~~
+
+  After this, you need to call from Pascal code <tt>GooglePlayGames.Initialize</tt> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <tt>TCastleApplication.OnInitializeJavaActivity</tt>).
+
+### sound
+
+Enable the sound component on Android. *There is no need to include this component explicitly*, it is automatically added if your game depends on a sound library. Which in turn is done by declaring <code><dependency name="Sound" /></code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs), but usually it's automatically used when the build tool notices a wav file inside your data.
+
+### startapp
+
+Enable the [StartApp](http://startapp.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anStartApp.
+
+### vibrate
+
+Enable to vibrate the device. Use the <code>Vibrate</code> procedure from <code>CastleOpenDocument</code> unit to cause vibration from Object Pascal code.
+
+## Miscellaneous
+
+Merely declaring the "integrated" project type also includes:
+
+* using immersive mode (true full-screen) on newer Android devices,
+* opening of URLs and sharing text and links. This is done using CastleOpenDocument unit in Pascal.
+
+## Want more components? It's easy to contribute!
+
+It's very easy to add your own Android components, if you need to integrate with some Android library not covered here. Simply create your component Java/manifest code inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/xxx/</code> . The files inside are copied to the final Android project, expanding macros. Most of the files are simply copied (but never overwriting), and some files are merged in a special way:
+
+* AndroidManifest.xml of each component is merged with the main AndroidManifest.xml in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
+* Android.mk and project.properties files are merged, by simply appending components to the main file.
+* Each component may also insert a snippet of Java code to the <code>MainActivity.java</code> file. This is merged by adding component code to the main Java file at /* ANDROID-COMPONENTS-INITIALIZATION */ place. This is typically used only to initialize component Java class, like
+
+  ~~~~
+  components.add(new ComponentStartApp(this));
+  ~~~~
+
+When developing new components, it's a good idea to to package your games with <code>--verbose --leave-temp</code> command-line parameters, like
+
+~~~~
+castle-engine package --os=android --cpu=arm --verbose --leave-temp
+~~~~
+
+This allows to inspect (in a temporary directory that is listed in the output) what the final, merged project looks like.
+
+To communicate with the components on Object Pascal side, use the <code>CastleMessaging</code> unit.
