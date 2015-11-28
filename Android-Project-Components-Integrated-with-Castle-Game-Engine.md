@@ -2,6 +2,21 @@ When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build
 
 **Table of contents:**
 
+* [Declare project as "integrated"](#declare-project-as-integrated)
+* [Components](#components)
+  * [google_play_services](#google_play_services)
+  * [admob](#admob)
+  * [chartboost](#chartboost)
+  * [game_analytics](#game_analytics)
+  * [google_analytics](#google_analytics)
+  * [google_in_app_purchases](#google_in_app_purchases)
+  * [google_play_games](#google_play_games)
+  * [sound](#sound)
+  * [startapp](#startapp)
+  * [vibrate](#vibrate)
+* [Miscellaneous](#miscellaneous)
+* [Want more components? It's easy to contribute!](#want-more-components-its-easy-to-contribute)
+
 ## Declare project as "integrated"
 
 You need to declare the project type as "integrated" to use any of the components mentioned on this page. Inside the <tt>CastleEngineManifest.xml</tt> file, add this:
