@@ -62,15 +62,27 @@ Requires:
 Enable the AdMob banner and interstitial advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anAdMob.
 
 Requires:
-* Using this component requires using also <code>google_play_services</code>
+* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
 
 ### chartboost
 
 Enable the [Chartboost](http://chartboost.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anChartboost.
 
+Requires:
+* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
+* The core of this component is a closed-source library distributed by Chartboost. Download it from https://dashboard.chartboost.com/tools/sdk , unpack to some temporary location, and copy the <code>lib/chartboost.jar</code> file from the SDK to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/chartboost/libs/</code> directory.
+
 ### game_analytics
 
 Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
+
+* The core of this component is a closed-source library distributed by GameAnalytics. 
+  * You can download it from https://github.com/GameAnalytics/GA-SDK-ANDROID , and place the .jar and .so files in these locations under <code>castle_game_engine/tools/build-tool/data/android/integrated-components/game_analytics</code> :
+    * <code>.../game_analytics/libs/gameanalytics.jar</code>
+    * <code>.../game_analytics/jni/armeabi/libGameAnalytics.so</code>
+    * <code>.../game_analytics/jni/armeabi-v7a/libGameAnalytics.so</code>
+    * <code>.../game_analytics/jni/x86/libGameAnalytics.so</code>
+  * Or you execute use <code>.../game_analytics/setup_sdk.sh</code> script that will download them for you (using <code>wget</code> under the hood).
 
 ### google_analytics
 
@@ -89,7 +101,7 @@ Enable the [Google Play Games Services](https://developers.google.com/games/serv
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>
-* To use this, you must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our <tt>CastleEngineManifest.xml</tt>, like this:
+* You must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our <tt>CastleEngineManifest.xml</tt>, like this:
 
   ~~~~
 <android project_type="integrated">
@@ -111,6 +123,11 @@ Enable the sound component on Android. *There is no need to include this compone
 ### startapp
 
 Enable the [StartApp](http://startapp.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anStartApp.
+
+* The core of this component is a closed-source library distributed by StartApp.
+  * Download the SDK from http://s3.startapp.com.s3.amazonaws.com/Resource/SDK_TEMP/Android-InApp%20SDK-InApp-3.2.2.zip . The original page where this is linked in in your StartApp publisher panel ( https://portal.startapp.com/ ) in *Resource Center* section.
+  * Unzip the StartApp SDK to a temporary location.
+  * Copy the file <code>StartAppInApp-3.2.2.jar</code> from the SDK into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/startapp/libs/StartAppInApp-3.2.1.jar</code>.
 
 ### vibrate
 
