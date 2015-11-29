@@ -51,6 +51,12 @@ The allowed values of PROJECT-TYPE are:
 
 This component allows to include *Google Play Services* library into our Android projects. See https://en.wikipedia.org/wiki/Google_Play_Services . It doesn't provide anything immediately useful for you, but it's required by some other components, in particular by <code>admob</code>, <code>google_play_games</code>, <code>google_analytics</code>.
 
+Requires:
+* The core of this component is a closed-source library distributed by Google. You need to install it yourself, by 
+  * Using *Android SDK manager* ("android" tool) and adding *"Extras -> Google Play Services"*. 
+  * Then copy the <code>&lt;android-sdk&gt;/extras/google/google_play_services/libproject/google-play-services_lib/</code> directory to the build tool <code>castle_game_engine/tools/build-tool/data/android/integrated-components/google_play_services/</code>, such that you have <code>.../integrated-components/google_play_services/google-play-services_lib/</code> (see https://developers.google.com/android/guides/setup ). 
+  * Or simply run the <code>setup_sdk.sh</code> script in <code>.../integrated-components/google_play_services/</code>, it does the copying for you.
+
 ### admob
 
 Enable the AdMob banner and interstitial advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anAdMob.
