@@ -82,7 +82,7 @@ Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your app
     * <code>.../game_analytics/jni/armeabi/libGameAnalytics.so</code>
     * <code>.../game_analytics/jni/armeabi-v7a/libGameAnalytics.so</code>
     * <code>.../game_analytics/jni/x86/libGameAnalytics.so</code>
-  * Or you execute use <code>.../game_analytics/setup_sdk.sh</code> script that will download them for you (using <code>wget</code> under the hood).
+  * Or just runt the script <code>.../game_analytics/setup_sdk.sh</code> that will download the files for you (using <code>wget</code> under the hood), and place them in correct locations.
 
 ### google_analytics
 
