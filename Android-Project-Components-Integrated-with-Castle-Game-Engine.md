@@ -89,7 +89,7 @@ Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your app
 
 Enable the [Giftiz](http://www.giftiz.com/) integration. Your app notifies Giftiz when the user finished a mission inside your game, and Giftiz gives users gifts. See http://www.giftiz.com/ website for more details, and to contact them to get the necessary SDK.
 
-Use CastleGiftiz unit to easily control the integration from your Pascal code --- send the "mission complete" message to Giftiz, and display Giftiz button on top of your game UI.
+Use CastleGiftiz unit to easily control the integration from your Pascal code --- send the "mission complete" message to Giftiz (simply call <code>TGiftiz.MissionComplete;</code>), and display Giftiz button on top of your game UI (simply use <code>TGiftizButton</code> UI class).
 
 Requires:
 * The core of this component is a closed-source library distributed by Giftiz. 
