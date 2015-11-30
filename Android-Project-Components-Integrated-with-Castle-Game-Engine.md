@@ -8,6 +8,7 @@ When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build
   * [admob](#admob)
   * [chartboost](#chartboost)
   * [game_analytics](#game_analytics)
+  * [giftiz](#giftiz)
   * [google_analytics](#google_analytics)
   * [google_in_app_purchases](#google_in_app_purchases)
   * [google_play_games](#google_play_games)
@@ -83,6 +84,28 @@ Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your app
     * <code>.../game_analytics/jni/armeabi-v7a/libGameAnalytics.so</code>
     * <code>.../game_analytics/jni/x86/libGameAnalytics.so</code>
   * Or just runt the script <code>.../game_analytics/setup_sdk.sh</code> that will download the files for you (using <code>wget</code> under the hood), and place them in correct locations.
+
+### giftiz
+
+Enable the [Giftiz](http://www.giftiz.com/) integration. Your app notifies Giftiz when the user finished a mission inside your game, and Giftiz gives users gifts. See http://www.giftiz.com/ website for more details, and to contact them to get the necessary SDK.
+
+Use CastleGiftiz unit to easily control the integration from your Pascal code --- send the "mission complete" message to Giftiz, and display Giftiz button on top of your game UI.
+
+Requires:
+* The core of this component is a closed-source library distributed by Giftiz. 
+  * Unpack the Giftiz SDK, and simply copy the <code>GiftizSDKLibrary</code> directory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz</code>, such that you have <code>.../integrated-components/giftiz/GiftizSDKLibrary</code> .
+  * Also copy the button UI images: from <code>GiftizSDK_XXX/GiftizSDKExamplePartner_SelfManaged/res/drawable-xhdpi/</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. Our Pascal integration will automatically load and use them to display Giftiz button.
+* You need to specify Giftiz *partner id* for integration. This can be <code>TEST_PARTNER_KEY</code> at the beginning, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file, like this:
+
+  ~~~~
+<android project_type="integrated">
+  <components>
+    <component name="giftiz">
+      <parameter key="partner_key" value="TEST_PARTNER_KEY" />
+    </component>
+  </components>
+</android>
+~~~~
 
 ### google_analytics
 
