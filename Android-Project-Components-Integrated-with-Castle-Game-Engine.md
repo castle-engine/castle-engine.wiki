@@ -87,15 +87,15 @@ Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your app
 
 ### giftiz
 
-Enable the [Giftiz](http://www.giftiz.com/) integration. Your app notifies Giftiz when the user finished a mission inside your game, and Giftiz gives users gifts. See http://www.giftiz.com/ website for more details, and to contact them to get the necessary SDK.
+Enable the [Giftiz](http://www.giftiz.com/) integration. Your app notifies Giftiz when the user finished a mission inside your game, and Giftiz gives users (real!) gifts. See http://www.giftiz.com/ website for more information, and contact them to get the necessary SDK and partner id.
 
-Use CastleGiftiz unit to easily control the integration from your Pascal code --- send the "mission complete" message to Giftiz (simply call <code>TGiftiz.MissionComplete;</code>), and display Giftiz button on top of your game UI (simply use <code>TGiftizButton</code> UI class).
+Use <code>CastleGiftiz</code> unit to easily control the integration from your Pascal code. Send the "mission complete" message to Giftiz by calling <code>TGiftiz.MissionComplete;</code>. Display Giftiz button on top of your game UI using the <code>TGiftizButton</code> UI component.
 
 Requires:
-* The core of this component is a closed-source library distributed by Giftiz. 
-  * Unpack the Giftiz SDK, and simply copy the <code>GiftizSDKLibrary</code> directory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz</code>, such that you have <code>.../integrated-components/giftiz/GiftizSDKLibrary</code> .
-  * Also copy the button UI images: from <code>GiftizSDK_XXX/GiftizSDKExamplePartner_SelfManaged/res/drawable-xhdpi/</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. Our Pascal integration will automatically load and use them to display Giftiz button.
-* You need to specify Giftiz *partner id* for integration. This can be <code>TEST_PARTNER_KEY</code> at the beginning, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file, like this:
+* The core of this component is a closed-source library distributed by Giftiz in their SDK. 
+  * Unpack the Giftiz SDK, and copy the <code>GiftizSDKLibrary</code> directory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz</code>, such that you have <code>.../integrated-components/giftiz/GiftizSDKLibrary</code> .
+  * Copy the button UI images: from <code>GiftizSDK_XXX/GiftizSDKExamplePartner_SelfManaged/res/drawable-xhdpi/</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. Our Pascal integration will automatically load and use them to display Giftiz button.
+* You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file like this:
 
   ~~~~
 <android project_type="integrated">
