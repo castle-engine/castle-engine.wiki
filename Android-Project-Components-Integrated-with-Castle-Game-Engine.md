@@ -94,7 +94,7 @@ Use <code>CastleGiftiz</code> unit to easily control the integration from your P
 Requires:
 * The core of this component is a closed-source library distributed by Giftiz in their SDK. 
   * Unpack the Giftiz SDK, and copy the <code>GiftizSDKLibrary</code> directory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz</code>, such that you have <code>.../integrated-components/giftiz/GiftizSDKLibrary</code> .
-  * Copy the button UI images: from <code>GiftizSDK_XXX/GiftizSDKExamplePartner_SelfManaged/res/drawable-xhdpi/</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. Our Pascal integration will automatically load and use them to display Giftiz button.
+  * Copy the button UI images: from <code>GiftizSDK_1.5.0/Customize/Border_white</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. There's an alternative set of images in <code>Border_no</code>, and some customization of these images is allowed (see Giftiz SDK for details). Our Pascal integration will automatically load and use these images to display Giftiz button.
 * You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file like this:
 
   ~~~~
