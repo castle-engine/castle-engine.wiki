@@ -56,7 +56,7 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 ## Adjust environment after installing NDK
 
 * On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example .../android-ndk-XXX/toolchains/arm-linux-androideabi-4.6/prebuilt/linux-x86/bin . Where "arm-linux-androideabi-4.6" is the Android platform version, just choose latest "arm-linux-androideabi-XXX". And the "prebuilt/linux-x86" should correspond to your normal, desktop OS (you probably have only one subdirectory inside "prebuilt/" anyway), use "linux-x86" if you work on Linux 32-bit. 
-* Also on $PATH: add to the $PATH the main NDK directory, with "ndk-build" tool (this is expected by our [Build tool]).
+* Also on $PATH: add to the $PATH the main NDK directory, with "ndk-build" tool (this is expected by our [Build Tool](Build Tool)).
 
 ## Test NDK
 
@@ -128,13 +128,13 @@ You should have everything set up now. Let's try compiling and running our andro
 
 1. First compile and run a normal standalone version, in androiddemo_standalone.lpr . Just compile and run it as usual, using Lazarus or "androiddemo_standalone_compile.sh" script (which simply executes FPC from command-line with proper options).
 
-2. Then compile a standalone version using our [Build tool], by calling
+2. Then compile a standalone version using our [Build Tool](Build Tool), by calling
 
   ~~~~
 castle-engine compile
 ~~~~
 
-3. Now compile the Android application using our [Build tool], by caling
+3. Now compile the Android application using our [Build Tool](Build Tool), by caling
 
   ~~~~
 castle-engine compile --os=android --cpu=arm
