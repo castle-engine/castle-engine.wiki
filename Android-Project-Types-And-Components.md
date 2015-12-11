@@ -1,1 +1,0 @@
-This page has moved to [[Android Project Components Integrated with Castle Game Engine]] .
