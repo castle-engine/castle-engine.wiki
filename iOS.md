@@ -1,4 +1,13 @@
-[TOC]
+* [Supported iOS Devices](#supported-ios-devices)
+* [Overview and Examples](#overview-and-examples)
+* [Building the App](#building-the-app)
+  * [Tools](#tools)
+  * [Compiling Pascal Code](#compiling-pascal-code)
+  * [Creating the App](#creating-the-app)
+  * [User Interaction](#user-interaction)
+  * [Recapitulation](#recapitulation)
+* [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
+  * [Some limitations of the library approach](#some-limitations-of-the-library-approach)
 
 Supported iOS Devices
 =====================
