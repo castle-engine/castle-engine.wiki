@@ -1,6 +1,15 @@
 Castle Game Engine <http://castle-engine.sourceforge.net/> has an advanced support for Spine <http://esotericsoftware.com/> 2D animations.
 
-[TOC]
+* [Intro](#intro)
+* [How to use Spine animations in your own games](#how-to-use-spine-animations-in-your-own-games)
+  * [Example 2d_spine_game](#example-2d_spine_game)
+  * [Overview of Spine and 2D usage in the engine](#overview-of-spine-and-2d-usage-in-the-engine)
+* [Creating Spine models](#creating-spine-models)
+  * [Atlas](#atlas)
+* [Spine features support](#spine-features-support)
+  * [Notable features supported](#notable-features-supported)
+  * [Missing (contributions are welcome!)](#missing-contributions-are-welcome)
+
 
 Intro
 ====
@@ -26,7 +35,7 @@ How to use Spine animations in your own games
 Example 2d_spine_game
 ----
 
-First of all, see our simple 2D game example in castle_game_engine/examples/2d_spine_game/game.pas . The source code is really simple, we just load the game and let the character move. The main code is inside <tt>code/game.pas</tt> file ([view 2d_spine_game/game.pas directly here](http://svn.code.sf.net/p/castle-engine/code/trunk/castle_game_engine/examples/2d_spine_game/code/game.pas) ). The game can be compiled for standalone (Linux, Windows, Mac OS X, many others) as well as to Android.
+First of all, see our simple 2D game example in castle_game_engine/examples/2d_spine_game/game.pas . The source code is really simple, we just load the game and let the character move. The main code is inside <tt>code/game.pas</tt> file ([view 2d_spine_game/game.pas directly here](http://svn.code.sf.net/p/castle-engine/code/trunk/castle_game_engine/examples/2d_dragon_spine_android_game/code/game.pas) ). The game can be compiled for standalone (Linux, Windows, Mac OS X, many others) as well as to Android.
 
 Overview of Spine and 2D usage in the engine
 ----
