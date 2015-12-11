@@ -157,7 +157,7 @@ Use this instead of "compile" only if there's some good reason you don't want to
 CastleEngineManifest.xml file
 ====
 
-~~~~
+~~~~xml
 <?xml version="1.0" encoding="utf-8"?>
 <!-- name attribute is required, it determines the base name of the package.
      This is used for various purposes to identify 
