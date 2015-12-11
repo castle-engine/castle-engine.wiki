@@ -27,7 +27,7 @@ You can use view3dscene <http://castle-engine.sourceforge.net/view3dscene.php> t
 2. Just open a project exported from Spine (as a JSON file) using [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php) *File->Open*.
 3. To run an animation, use *Animations->Named Animations* menu item, and choose one of the animations. You may want to use first the *Force Looping* menu item, otherwise Spine animations don't loop by default.
 
-[![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=T-AuI4zgmT-YQ)
+[![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=AuI4zgmT-YQ)
 
 How to use Spine animations in your own games
 ====
