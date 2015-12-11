@@ -2,7 +2,7 @@ Castle Game Engine <http://castle-engine.sourceforge.net/> has an advanced suppo
 
 * [Intro](#intro)
 * [How to use Spine animations in your own games](#how-to-use-spine-animations-in-your-own-games)
-  * [Example 2d_spine_game](#example-2d_spine_game)
+  * [Example 2d_dragon_spine_android_game](#example-2d_dragon_spine_android_game)
   * [Overview of Spine and 2D usage in the engine](#overview-of-spine-and-2d-usage-in-the-engine)
 * [Creating Spine models](#creating-spine-models)
   * [Atlas](#atlas)
@@ -23,7 +23,7 @@ Spine is a great software to design 2D animations for games, using modern techni
 
 You can use view3dscene <http://castle-engine.sourceforge.net/view3dscene.php> to open Spine animations, so **try it now**!
 
-1. Our engine examples contain sample animations in castle_game_engine/examples/2d_spine_game/data/ . Try also example Spine projects (downloaded along with Spine installation). Of course, if you already use Spine, try it on your existing Spine projects too!
+1. Our engine examples contain sample animations in castle_game_engine/examples/2d_dragon_spine_android_game/data/ . Try also example Spine projects (downloaded along with Spine installation). Of course, if you already use Spine, try it on your existing Spine projects too!
 2. Just open a project exported from Spine (as a JSON file) using [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php) *File->Open*.
 3. To run an animation, use *Animations->Named Animations* menu item, and choose one of the animations. You may want to use first the *Force Looping* menu item, otherwise Spine animations don't loop by default.
 
@@ -32,10 +32,10 @@ You can use view3dscene <http://castle-engine.sourceforge.net/view3dscene.php> t
 How to use Spine animations in your own games
 ====
 
-Example 2d_spine_game
+Example 2d_dragon_spine_android_game
 ----
 
-First of all, see our simple 2D game example in castle_game_engine/examples/2d_spine_game/game.pas . The source code is really simple, we just load the game and let the character move. The main code is inside <tt>code/game.pas</tt> file ([view 2d_spine_game/game.pas directly here](http://svn.code.sf.net/p/castle-engine/code/trunk/castle_game_engine/examples/2d_dragon_spine_android_game/code/game.pas) ). The game can be compiled for standalone (Linux, Windows, Mac OS X, many others) as well as to Android.
+First of all, see our simple 2D game example in castle_game_engine/examples/2d_dragon_spine_android_game/game.pas . The source code is really simple, we just load the game and let the character move. The main code is inside <tt>code/game.pas</tt> file ([view 2d_dragon_spine_android_game/game.pas directly here](http://svn.code.sf.net/p/castle-engine/code/trunk/castle_game_engine/examples/2d_dragon_spine_android_game/code/game.pas) ). The game can be compiled for standalone (Linux, Windows, Mac OS X, many others) as well as to Android.
 
 Overview of Spine and 2D usage in the engine
 ----
@@ -46,7 +46,7 @@ To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneMa
 
 This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
 
-Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_spine_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
+Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
 
 To play a Spine animation, use TCastleScene.PlayAnimation. Use TCastleScene.Animations to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model (that appopriately names it's animations, more precisely: X3D TimeSensor nodes), not only Spine.
 
