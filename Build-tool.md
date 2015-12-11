@@ -1,6 +1,19 @@
 Together with the engine we include a tool "castle-engine" to help with building and packaging your programs for various platforms.
 
-[TOC]
+* [Short installation instructions](#short-installation-instructions)
+* [Quick usage](#quick-usage)
+* [Creating and using the manifest file for your projects](#creating-and-using-the-manifest-file-for-your-projects)
+* [Commands supported by the castle-engine tool](#commands-supported-by-the-castle-engine-tool)
+  * [create-manifest](#create-manifest)
+  * [compile](#compile)
+  * [package](#package)
+  * [install](#install)
+  * [run](#run)
+  * [package-source](#package-source)
+  * [clean](#clean)
+  * [simple-compile](#simple-compile)
+* [CastleEngineManifest.xml file](#castleenginemanifestxml-file)
+
 
 Short installation instructions
 ====
