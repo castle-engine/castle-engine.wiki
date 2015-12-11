@@ -1,0 +1,20 @@
+For your information, here are some features that did not make it into the Castle Game Engine for OpenGLES/Android/iOS. Besides things listed below, **everything else that works on desktops (Linux, Windows, MacOSX) should also work flawlessly on OpenGLES (Android, iOS)**! See e.g. http://castle-engine.sourceforge.net/engine.php#section_features for a list of engine features :)
+
+**Contributions to fix/implement missing features below are of course very welcome!** We tried to give below a detailed overview of what is needed for a particular feature, to make it easier to jump in and help :)
+
+OpenGLES renderer
+====
+
+1. (*Easier*) **Shadow maps**. OpenGLES does not have sampler2DShadow and shadow2D/shadow2DProj in GLSL and ARB_shadow. However, we can just use normal 2D depth textures for shadow maps, this works and GL_OES_depth_texture seems universally supported. We can already generate a depth/shadow texture using FBO (see e.g. demo_models/rendered_texture/rendered_texture.x3dv , showing that RenderedTexture with depth=TRUE works fine on OpenGLES). So fixing this is a matter of 1. fixing src/x3d/opengl/glsl/shadow_map_common.fs to realize shadow maps by normal texture sampling. See e.g. http://blog.shayanjaved.com/2011/05/20/android-opengl-es-2-0-shadow-mapping/ . 2. And PROJECTION texture generation mode needs to be fixed for OpenGLES, see src/x3d/opengl/glrenderer_meshrenderer.inc TODO.
+
+
+* (*Easier*) **Shadow volumes**. Initializing stencil buffer is not a problem on OpenGLES. We need to 1. fix TCastleScene.RenderSilhouetteShadowVolume to use VBOs and eventually 2. fix TGLRenderToTexture to honur PackedStencilDepth for OpenGLES (to be able to use FBO with stencil, for screen effects and cubemap mirrors).
+
+
+* (*Harder*) **Wireframe rendering**. Since glPolygonMode is not available at all on OpenGLES, we need to be able to generate wireframe geometry arrays on CPU, adding a "wireframe" option to CastleArraysGenerator that will generate a different (line) primitive for TGeometryArrays. Then the renderer can use such TGeometryArrays for OpenGLES.
+
+* (*Easier/Harder?*) **Bump mapping**. Impossible without per-pixel lighting (Phong shading)... Adding it is not really difficult, shader code is ready, should work just fine with OpenGLES. But whether the performance will be acceptable on OpenGLES remains unknown.
+
+* (*Easier/Harder?*) **Custom clip planes**. Not sure is this possible at all on OpenGLES, without discarding pixels in fragment shader --- which would be bad for performance (you would effectively render the whole, unclipped 3D object, and only clip it in the screen space in fragment shader). Again, implementing it *basically* is not hard. Whether it will have acceptable performance is unknown.
+
+* (*Easier*) **3D textures**. They are only part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested.
