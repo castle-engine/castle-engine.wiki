@@ -48,7 +48,7 @@ Main game unit, inside android_demo/game.pas, does not deal with any Android spe
 
 * For standalone (Linux, Windows, MacOSX...), you use androiddemo_standalone.lpr.  Again it uses our Game unit (the same one as for Android!), and starts a "normal" program. Underneath, it uses GTK/WinAPI/Xlib or other backend of the CastleWindow unit. You compile this as a normal FPC program (using the Lazarus, or the shell script), to binary/executable for your OS.
 
-The compilation process may be done manually, by calling FPC and then using Google Android SDK and NDK tools directly. However, we strongly advise using our [Build tool] to compile and package Android programs. The build tool makes the task much easier, hiding as much as possible Android specifics from you. With the build tool, you only need to create a tiny xxx_android.lpr file in your project (basically, you can copy it from any Android example in our engine), and the [Build tool] takes care to compile it correctly, and then to create an apk (Android package) from it.
+The compilation process may be done manually, by calling FPC and then using Google Android SDK and NDK tools directly. However, we strongly advise using our [Build Tool](Build Tool) to compile and package Android programs. The build tool makes the task much easier, hiding as much as possible Android specifics from you. With the build tool, you only need to create a tiny xxx_android.lpr file in your project (basically, you can copy it from any Android example in our engine), and the [Build Tool](Build Tool) takes care to compile it correctly, and then to create an apk (Android package) from it.
 
 # Installing Android tools
 
