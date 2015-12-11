@@ -1,6 +1,30 @@
 You can create games (and other applications) for Android using our Castle Game Engine.
 
-[TOC]
+* [Supported Android devices](#supported-android-devices)
+* [Overview and examples](#overview-and-examples)
+  * [Compiling](#compiling)
+* [Installing Android tools](#installing-android-tools)
+  * [Install Android SDK requirements](#install-android-sdk-requirements)
+  * [Install Android SDK](#install-android-sdk)
+  * [Adjust environment after installing SDK](#adjust-environment-after-installing-sdk)
+  * [Install Android NDK](#install-android-ndk)
+  * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
+  * [Test NDK](#test-ndk)
+  * [FPC for Android](#fpc-for-android)
+  * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
+* [Developing your Android applications](#developing-your-android-applications)
+  * [Loading and packaging game data](#loading-and-packaging-game-data)
+  * [Saving user preferences and savegames](#saving-user-preferences-and-savegames)
+  * [Signing a release apk](#signing-a-release-apk)
+  * [Logging](#logging)
+  * [Is it possible to test our games using Android emulator from SDK?](#is-it-possible-to-test-our-games-using-android-emulator-from-sdk)
+  * [Is it possible to test OpenGL ES rendering without Android?](#is-it-possible-to-test-opengl-es-rendering-without-android)
+  * [Debugging running application (on an Android device) using ndk-gdb](#debugging-running-application-on-an-android-device-using-ndk-gdb)
+  * [WideString manager](#widestring-manager)
+* [Internal information](#internal-information)
+  * [Alternative way to setup ndk-gdb manually](#alternative-way-to-setup-ndk-gdb-manually)
+  * [AndroidManifest.xml](#androidmanifestxml)
+  * [Notes about compiling with hard floats (-CfVFPV3)](#notes-about-compiling-with-hard-floats--cfvfpv3)
 
 # Supported Android devices
 
