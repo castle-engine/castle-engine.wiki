@@ -1,4 +1,4 @@
-Some Android information that is probably useless for 99% of developers. **This is useful only if you really, really want to compile an Android project without the help of our [Build tool](Build tool)**. In 99% of cases, you should use our [Build tool](Build tool) to compile and package your project on Android as easily as possible.
+**The information on this page is useful only if you really want to compile an Android project without the help of our [Build tool](Build tool)**. In 99% of cases, you should use our [Build tool](Build tool) to compile and package your project on Android as easily as possible.
 
 * [Alternative way to setup ndk-gdb manually](#alternative-way-to-setup-ndk-gdb-manually)
 * [AndroidManifest.xml](#androidmanifestxml)
