@@ -1,4 +1,4 @@
-Together with the engine we include a tool "castle-engine" to help with building and packaging your programs for various platforms.
+Together with the engine we include a tool "castle-engine" to help with building and packaging your programs for various platforms (standalone, mobile, web browser...).
 
 * [Short installation instructions](#short-installation-instructions)
 * [Quick usage](#quick-usage)
