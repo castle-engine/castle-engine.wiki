@@ -1,0 +1,146 @@
+Questions related to [Android](Android) development.
+
+* [What Android devices are supported](#what-android-devices-are-supported)
+* [Loading and packaging game data](#loading-and-packaging-game-data)
+* [Saving user preferences and savegames](#saving-user-preferences-and-savegames)
+* [Signing a release apk](#signing-a-release-apk)
+* [Logging](#logging)
+* [Is it possible to test our games using Android emulator from SDK?](#is-it-possible-to-test-our-games-using-android-emulator-from-sdk)
+* [Is it possible to test OpenGL ES rendering without Android?](#is-it-possible-to-test-opengl-es-rendering-without-android)
+* [Debugging running application (on an Android device) using ndk-gdb](#debugging-running-application-on-an-android-device-using-ndk-gdb)
+* [WideString manager](#widestring-manager)
+
+# What Android devices are supported
+
+Any Android >= 2.3 with OpenGL ES 2.0 is OK. This practically includes all existing Android devices. We have successfully tested our games on various Android versions, from 2.3.0 up to the latest Android 6.0. You can check whether your device supports OpenGLES 2.0 e.g. using this app: https://play.google.com/store/apps/details?id=nl.svdree.glesinfo .
+
+# Loading and packaging game data
+
+**Simple answer:**
+
+1. When developing a game, put all your game  data under the "data/" subdirectory. 
+2. Then load it wrapping in ApplicationData, for example use LoadImage(ApplicationData('gui/blabla.png')) to load an image stored under data/gui/blabla.png .
+
+The above approach makes your code 100% working on both Android and standalone platforms. Our [Build tool] will automatically package the "data/" subdirectory correctly.
+
+**Longer explanation about what happens under the hood:**
+
+From an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like 'file:///sdcard/my_texture.png'. However, it's not a proper way to distribute your game data. You should put your data inside Android project assets/ folder, and then the Android build tools will automatically pack them inside the application package (xxx.apk file), and then you can open them at runtime using URLs like 'assets:/my_texture.png'. This works for all our engine loading routines, so you can load textures, 3D data, just anything (you can use the Download function, see http://castle-engine.sourceforge.net/tutorial_network.php , to load your own data this way too). Usage of "assets:/" prefix to mark Android assets in URLs is consistent at least with Qt, see http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system .
+
+Our ApplicationData function on Android by default returns paths under assets:/, so we assume that you will put your game data there. Our build tool by default puts your entine "data/" subdirectory within Android "assets/". So it all matches, and by default stuff "just works":)
+
+# Saving user preferences and savegames
+
+Simply use the global UserConfig (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . This is the same mechanism as with standalone code.
+
+Just like with standalone code, you explicitly call "UserConfig.Load" and "UserConfig.Save" whenever you need. You will usually call "UserConfig.Load" in your Application.OnInitialize handler, to load user preferences at the beginning of your application. You will usually call "UserConfig.Save" when user confirms the preferences change --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, you application may be killed at any moment.
+
+**Miscellaneous knowledge:** You can find and use a special define in castlewindow_android.inc to handle (in native code) automatic saving/loading of UserConfig when Android kills our activity and then runs it again. This is *not* a mechanism for persistent user data.
+
+# Signing a release apk
+
+To create a "release" apk (one that you can distribute, e.g. through WWW or by uploading it to Google Play) you need to create your private key, and use it to sign your packages. See Android signing documentation http://developer.android.com/tools/publishing/app-signing.html for description how to create and manage your key store.
+
+Once you have your keys, you need to tell our [Build tool] to use them. You do this by creating <tt>AndroidAntProperties.txt</tt> file at the top of your project (along the <tt>CastleEngineManifest.xml</tt> file). Add there these lines:
+
+~~~~
+key.store=<path-to-your-keystore>
+key.alias=<key-alias-in-your-keystore>
+key.store.password=<my-password>
+key.alias.password=<my-password>
+~~~~
+
+This will allow you to create release apk files (our [Build tool] will automatically use it when making a "package" in "release" mode). If you don't use our [Build tool], place analogous options inside <tt>ant.properties</tt> file in your Android project directory (along the <tt>AndroidManifest.xml</tt>).
+
+## Logging
+
+Use our CastleLog unit (see http://castle-engine.sourceforge.net/tutorial_log.php). It uses standard Android features for logging.
+
+Our logs are visible as part of "logcat", visible using many tools, e.g. command-line "adb logcat". It's usually comfortable to filter by your program name, e.g. "adb logcat | grep androiddemo" (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name). You set the program name using OnGetApplicationName in Pascal.
+
+# Is it possible to test our games using Android emulator from SDK?
+
+Yes!
+
+With new versions of Android emulator it is possible to run OpenGL ES applications (see http://android-developers.blogspot.com/2012/04/faster-emulator-with-better-hardware.html , emulator can now handle apps using OpenGL ES 2.0 and hard floats). Although the applications run very slow in the emulator, but that's a general problem with Android emulator.
+
+Note: you will need to check "*Use Host GPU*" in emulator options. Otherwise the app will stop and in the log (Android logcat) you will see a message "*Emulator without GPU emulation detected*.".  Also, make sure your device is created with sufficient space (on *Internal storage* or *SD Card*).
+
+# Is it possible to test OpenGL ES rendering without Android?
+
+Absolutely.
+
+You can compile a standalone program, for your normal OS, using OpenGLES instead of traditional desktop OpenGL. It's a great way to test your application (and our OpenGLES renderer :) before actually compiling it for Android.
+
+Just define OpenGLES symbol (in castle_game_engine/src/castleconf.inc, or put -dOpenGLES on the command-line, or add it to your fpc.cfg file). Then recompile (the engine and your game) with FPC.
+
+Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](http://malideveloper.arm.com/develop-for-mali/tools/opengl-es-2-0-emulator/). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
+
+## Debugging running application (on an Android device) using ndk-gdb
+
+If you use our [Build tool] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
+
+1. Create a debug Android package with --verbose and --leave-temp options:
+
+  ~~~~
+castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+~~~~
+
+  Install the apk and run it using any way you like, for example by
+
+  ~~~~
+castle-engine install --os=android --cpu=arm
+castle-engine run --os=android --cpu=arm
+~~~~
+
+2. In the output of "castle-engine package ..." command, look for line like
+
+  ~~~~
+Created temporary dir for package: /tmp/castle-engine902711
+~~~~
+
+3. Run ndk-gdb by
+
+  ~~~~
+cd /tmp/castle-engine902711
+ndk-gdb
+~~~~
+
+  Then debug, using ndk-gdb console just like a usual GDB.
+
+  You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowResize defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
+
+  ~~~~
+(gdb) continue 
+Continuing.
+break ^C
+Program received signal SIGINT, Interrupt.
+0x400f5ae0 in epoll_wait ()
+   from ....examples/android/android_demo/android/obj/local/armeabi/libc.so
+(gdb) break fpc_raiseexception 
+Breakpoint 1 at 0x521945c0
+(gdb) break WINDOWRESIZE 
+Breakpoint 2 at 0x521a8420: file examples/android/android_demo/game.pas, line 228.
+(gdb) continue 
+Continuing.
+[New Thread 12903]
+[Switching to Thread 12903]
+
+Breakpoint 2, WINDOWRESIZE (CONTAINER=0x517e2894)
+    at examples/android/android_demo/game.pas:228
+228	  Image.AlignHorizontal(prLow, prLow, Margin);
+(gdb) print MARGIN 
+$1 = 10
+~~~~
+
+It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please fill this.
+
+# WideString manager
+
+Don't worry about it - WideString manager is automatically handled for you. This means that international strings just work.
+
+Note that WideString manager may not be installed when units "initialization" section is run. (This is a limitation of some Android versions.) But it will for sure be installed when Application.OnInitialize is called.
+
+**Background**: Having a WideString manager is important if you use WideStrings (e.g. with standard FPC units to handle XML, like DOM) with non-ASCII characters (e.g. regional characters specific to some language). Our engine uses UTF-8 for displaying strings with TCastleFont, and VRML/X3D use UTF-8 encoding by default. So we need to be able to convert between WideStrings and AnsiStrings with UTF-8. This is what the "WideString manager" is for.
+
+Our engine includes and correctly initializes manager from CastleAndroidCWString, which is a slightly modified version of FPC CWString for Android (to initialize with delay, required by some Android versions).
