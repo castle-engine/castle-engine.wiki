@@ -52,7 +52,7 @@ key.alias.password=<my-password>
 
 This will allow you to create release apk files (our [Build tool] will automatically use it when making a "package" in "release" mode). If you don't use our [Build tool], place analogous options inside <tt>ant.properties</tt> file in your Android project directory (along the <tt>AndroidManifest.xml</tt>).
 
-## Logging
+# Logging
 
 Use our CastleLog unit (see http://castle-engine.sourceforge.net/tutorial_log.php). It uses standard Android features for logging.
 
@@ -76,7 +76,7 @@ Just define OpenGLES symbol (in castle_game_engine/src/castleconf.inc, or put -d
 
 Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](http://malideveloper.arm.com/develop-for-mali/tools/opengl-es-2-0-emulator/). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
 
-## Debugging running application (on an Android device) using ndk-gdb
+# Debugging running application (on an Android device) using ndk-gdb
 
 If you use our [Build tool] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
 
