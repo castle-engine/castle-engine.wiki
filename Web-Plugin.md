@@ -1,6 +1,11 @@
 Create web browser plugin (NPAPI) to run your game inside a web browser. Besides making your game visually a part of a web page, it also allows to integrate with the webpage environment --- for example, with web a Facebook game canvas.
 
-[TOC]
+* [Test it NOW](#test-it-now)
+* [Supported browsers](#supported-browsers)
+* [FAQ](#faq)
+  * [What about WebGL?](#what-about-webgl)
+  * [Why choosing NPAPI technology?](#why-choosing-npapi-technology)
+  * [Do we install a single plugin, handling all games developed using CGE, or is every game a separate plugin?](#do-we-install-a-single-plugin-handling-all-games-developed-using-cge-or-is-every-game-a-separate-plugin)
 
 Test it NOW
 ====
