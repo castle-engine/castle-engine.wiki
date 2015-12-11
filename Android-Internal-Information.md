@@ -6,7 +6,7 @@ Some Android information that is probably useless for 99% of developers. **This 
 
 # Alternative way to setup ndk-gdb manually
 
-If you don't use our [Build tool] for compilation, instead creating Android project manually, then you need to follow more manual way to create a debuggable apk. 
+If you don't use our [Build tool](Build Tool) for compilation, instead creating Android project manually, then you need to follow more manual way to create a debuggable apk. 
 
 1. Compile your library with debug settings, to have debug information. If you use our castle-fpc.cfg to compile, this is as simple as changing -dRELEASE to -dDEBUG in your compilation script.
 2. In your android project directory, create jni/Android.mk file (creating also jni/ subdirectory). The NDK expects to find that file, to know the architecture for which you're compiling, and to create gdb stuff that will be necessary later.
@@ -29,7 +29,7 @@ include $(PREBUILT_SHARED_LIBRARY)
 
 # AndroidManifest.xml 
 
-**(If you use our [Build tool] for packaging, the AndroidManifest.xml is managed for you. You don't need to read this. :)**
+**(If you use our [Build Tool](Build Tool) for packaging, the AndroidManifest.xml is managed for you. You don't need to read this. :)**
 
 While FPC handles the compilation (your source code -> libxxx.so), the rest of the building process is handled using the normal Android SDK tools. This means that you still need an Android project directory, with "AndroidManifest.xml" file inside. You can can start your new project from scratch, or copy and adjust files from our android_demo. You need AndroidManifest.xml, res/values/strings.xml (of course remember to adjust it, you **have** to change the package URL to your own, and android.app.lib_name, and adjust title in res/values/strings.xml).
 
@@ -51,7 +51,7 @@ The NativeActivity also requires special declarations inside AndroidManifest.xml
 
 # Notes about compiling with hard floats (-CfVFPV3)
 
-**(If you use our [Build tool] for compilation, this option is automatically used. You don't need to read this. :)**
+**(If you use our [Build Tool](Build Tool) for compilation, this option is automatically used. You don't need to read this. :)**
 
 The compiler flag -CfVFPV3 is necessary to enable hardware floats, this way the engine works much faster. It is possible to compile and use our programs without -CfVFPV3 (in which case make sure you use FPC standard units also compiled without -CfVFPV3), things will work, they will just be much slower. E.g. on "Darkest Before the Dawn" ( http://castle-engine.sourceforge.net/darkest_before_dawn.php ) loading time drops from 6 (hard floats) to 36 (no hard floats), and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
 
