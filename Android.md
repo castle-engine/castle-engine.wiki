@@ -1,7 +1,6 @@
 You can create games (and other applications) for Android using our Castle Game Engine.
 
 * [Overview and examples](#overview-and-examples)
-  * [Compiling](#compiling)
 * [Installing Android tools](#installing-android-tools)
   * [Install Android SDK requirements](#install-android-sdk-requirements)
   * [Install Android SDK](#install-android-sdk)
