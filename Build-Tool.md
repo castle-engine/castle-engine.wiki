@@ -61,7 +61,9 @@ Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. You
 
 Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions --- for example, the data/ subdirectory is automatically included in the package (after filtering out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt>), and on Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in <tt>CastleEngineManifest.xml</tt>).
 
-Note: at its core, the [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of ObjectPascal units. You just use them in your programs, and compile/package the final program/library however you like. However, using the build script is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
+Note that the [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
+
+However, using the build script is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
 
 Main advantages of using the build tool:
 
@@ -82,7 +84,7 @@ compile
 
 Compile the project, with the syntax options and optimizations suggested for programs using our engine. Remember that this is not the only possible way to compile programs using our engine (for example, many people just compile using Lazarus, which is very fine if you simply create desktop games).
 
-Note that you can use --os and/or --cpu options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
+By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use --os and/or --cpu options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
 
 Use --mode=debug or --mode=release for a specific compilation mode. By default, it is "release".
 
