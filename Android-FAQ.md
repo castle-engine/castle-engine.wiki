@@ -135,6 +135,40 @@ $1 = 10
 
 It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please fill this.
 
+# Getting useful backtrace of a crash (on an Android device) using ndk-stack
+
+Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the temporary directory of resulting Android project:
+
+1. Create a debug Android package with --verbose and --leave-temp options:
+
+  ~~~~
+castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+~~~~
+
+  Install the apk and run it using any way you like, for example by
+
+  ~~~~
+castle-engine install --os=android --cpu=arm
+castle-engine run --os=android --cpu=arm
+~~~~
+
+2. In the output of "castle-engine package ..." command, look for line like
+
+  ~~~~
+Created temporary dir for package: /tmp/castle-engine902711
+~~~~
+
+3. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
+
+  ~~~~
+cd /tmp/castle-engine902711
+adb logcat | ndk-stack -sym ./obj/local/armeabi
+~~~~
+
+  This assumes that the Android tools, including Android NDK tools, are available on your environment variable $PATH. See http://developer.android.com/ndk/guides/ndk-stack.html for more information about the <code>ndk-stack</code>.
+
+Now when the application crashes, you will see a nice backtrace, with a filename and line number indicating where the crash occured.
+
 # WideString manager
 
 Don't worry about it - WideString manager is automatically handled for you. This means that international strings just work.
