@@ -20,7 +20,7 @@ Short installation instructions
 
 1. Download [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php)
 
-2. Compile castle-engine tool by executing the script <tt>castle_game_engine/tools/castle-engine_compile.sh</tt> inside (or by opening in Lazarus castle_game_engine/tools/castle-engine.lpi, this requires first opening in Lazarus packages in castle_game_engine/packages/). **Note: in engine SVN (future CGE release 5.3.0), it is inside castle_game_engine/tools/build-tool/ directory**
+2. Compile castle-engine tool by executing the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt> inside (or by opening in Lazarus castle_game_engine/tools/castle-engine.lpi, this requires first opening in Lazarus packages in castle_game_engine/packages/).
 
 3. Make <tt>castle-engine</tt> available on environment variable $PATH. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. Either extend your $PATH to include <tt>..../castle_game_engine/tools/</tt> directory, or move the <tt>castle-engine\[.exe\]</tt> to some directory that is already part of your $PATH.
 
