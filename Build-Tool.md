@@ -26,7 +26,7 @@ Short installation instructions
 
 To compile projects using our build tool, it must also be able to find the engine (either in source or compiled form):
 
-1. Define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> subdirectory (with engine sources). This way sources of our engine will be automatically recompiled (when necessary).
+1. Define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
 
 2. Or specify within your FPC configuration file (<tt>fpc.cfg</tt>) the directory where you store the compiled units of our engine (<tt>\*.ppu</tt>, <tt>\*.o</tt> files). Specify them in <tt>fpc.cfg</tt> using the <tt>-Fu</tt> option. This assumes that you compiled the engine earlier, e.g. using "make" in <tt>castle_game_engine</tt> (or because the compiled engine units are already installed by the Debian package).
 
