@@ -1,7 +1,7 @@
 Together with the engine we include a tool "castle-engine" to help with building and packaging your programs for various platforms (standalone, mobile, web browser...).
 
-* [Short installation instructions](#short-installation-instructions)
-* [Quick usage](#quick-usage)
+* [Quick installation instructions](#quick-installation-instructions)
+* [Quick usage instructions](#quick-usage-instructions)
 * [Creating and using the manifest file for your projects](#creating-and-using-the-manifest-file-for-your-projects)
 * [Commands supported by the castle-engine tool](#commands-supported-by-the-castle-engine-tool)
   * [create-manifest](#create-manifest)
@@ -15,22 +15,26 @@ Together with the engine we include a tool "castle-engine" to help with building
 * [CastleEngineManifest.xml file](#castleenginemanifestxml-file)
 
 
-Short installation instructions
+Quick installation instructions
 ====
 
-1. Download [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php)
+1. **Download** [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php)
 
-2. Compile castle-engine tool by executing the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt> inside (or by opening in Lazarus castle_game_engine/tools/castle-engine.lpi, this requires first opening in Lazarus packages in castle_game_engine/packages/).
+2. **Compile** castle-engine tool:
+  - By command-line: just execute the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt> 
+  - Alternatively, by Lazarus: 
+    1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" on package window
+    2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" (in "Run" menu).
 
-3. Make <tt>castle-engine</tt> available on environment variable $PATH. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. Either extend your $PATH to include <tt>..../castle_game_engine/tools/</tt> directory, or move the <tt>castle-engine\[.exe\]</tt> to some directory that is already part of your $PATH.
+3. **Make <tt>castle-engine</tt> binary available on environment variable $PATH**. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. Either extend your $PATH to include <tt>..../castle_game_engine/tools/</tt> directory, or move the <tt>castle-engine\[.exe\]</tt> to some directory that is already part of your $PATH.
 
-To compile projects using our build tool, it must also be able to find the engine (either in source or compiled form):
+4. To compile projects using the build tool, **it must also be able to find the engine (either in source or compiled form)**:
 
-1. Define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
+  - One option, advised, is to define an environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
 
-2. Or specify within your FPC configuration file (<tt>fpc.cfg</tt>) the directory where you store the compiled units of our engine (<tt>\*.ppu</tt>, <tt>\*.o</tt> files). Specify them in <tt>fpc.cfg</tt> using the <tt>-Fu</tt> option. This assumes that you compiled the engine earlier, e.g. using "make" in <tt>castle_game_engine</tt> (or because the compiled engine units are already installed by the Debian package).
+  - Alternative is to specify within your FPC configuration file (<tt>fpc.cfg</tt>, see [here if you don't know where to find it](http://www.freepascal.org/docs-html/user/usersu10.html)) the directory where you store the compiled units of our engine (<tt>\*.ppu</tt>, <tt>\*.o</tt> files). Specify them in <tt>fpc.cfg</tt> using the <tt>-Fu</tt> option. This assumes that you compiled the engine earlier, e.g. using "make" in <tt>castle_game_engine</tt> (or because the compiled engine units are already installed by the Debian package).
 
-Quick usage
+Quick usage instructions
 ====
 
 Enter the directory containing <tt>CastleEngineManifest.xml</tt> file. This is the main project directory.
