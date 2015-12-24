@@ -1,4 +1,4 @@
-When you use our [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) to package your game for Android, you can easily add extra *integration components*. They allow to comfortably access various Android libraries (from Google and other 3rd parties, like ad networks) from your Object Pascal game code.
+When you use our [[build tool|Build tool]] to package your game for Android, you can easily add extra *integration components*. They allow to comfortably access various Android services (from Google and other 3rd parties, like ad networks) from your Object Pascal game code using the [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php).
 
 **Table of contents:**
 
