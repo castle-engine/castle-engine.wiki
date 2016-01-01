@@ -22,7 +22,7 @@ Any Android >= 2.3 with OpenGL ES 2.0 is OK. This practically includes all exist
 1. When developing a game, put all your game  data under the "data/" subdirectory. 
 2. Then load it wrapping in ApplicationData, for example use LoadImage(ApplicationData('gui/blabla.png')) to load an image stored under data/gui/blabla.png .
 
-The above approach makes your code 100% working on both Android and standalone platforms. Our [Build tool] will automatically package the "data/" subdirectory correctly.
+The above approach makes your code 100% working on both Android and standalone platforms. Our [[build tool|Build tool]] will automatically package the "data/" subdirectory correctly.
 
 **Longer explanation about what happens under the hood:**
 
