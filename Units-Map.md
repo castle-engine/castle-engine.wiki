@@ -2,6 +2,25 @@
 
 One of the ways how we keep the engine architecture maintainable is to limit the dependencies between unit groups. For example, the 3D or UI stuff depends on images, but not the other way around. We list the dependencies below. **Yes, they are automatically checked** and followed (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
 
+Table of Contents
+=================
+
+* [Unit groups](#unit-groups)
+  * [base](#base)
+  * [net](#net)
+  * [audio](#audio)
+  * [images](#images)
+  * [fonts](#fonts)
+  * [ui](#ui)
+  * [services](#services)
+  * [3d](#3d)
+  * [castlescript](#castlescript)
+  * [x3d](#x3d)
+  * [game](#game)
+  * [window](#window)
+  * [components](#components)
+* [OpenGL units](#opengl-units)
+
 # Unit groups
 
 ## base
