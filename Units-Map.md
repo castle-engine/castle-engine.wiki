@@ -54,7 +54,7 @@ Integration with environment (operating system). Opening a document, making a mo
 
 ## castlescript
 
-Parsing and executing expressions and programs in the  [[http://castle-engine.sourceforge.net/castle_script.php|CastleScript language]].
+Parsing and executing expressions and programs in the  [[CastleScript language|http://castle-engine.sourceforge.net/castle_script.php]].
 
 *Depends on*: everything above.
 
