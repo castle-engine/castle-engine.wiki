@@ -146,6 +146,14 @@ castle-engine install --os=android --cpu=arm
 castle-engine run --os=android --cpu=arm
 ~~~~
 
+You can specify parameters to pass to the application after the special "--" parameter. For example,
+
+~~~~
+castle-engine run -- --debug-log
+~~~~
+
+This will run your application with command-line parameters <code>--debug-log</code>. In your application, you can read them with the help of CastleParameters unit. The parameters are only supported by the command-line applications, they are ignored in other environments (e.g. there's no way to pass them to an Android application).
+
 package-source
 ----
 
