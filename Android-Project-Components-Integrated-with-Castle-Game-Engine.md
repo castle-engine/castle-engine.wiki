@@ -83,13 +83,10 @@ Requires:
 
 Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
 
+* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
 * The core of this component is a closed-source library distributed by GameAnalytics. 
-  * You can download it from https://github.com/GameAnalytics/GA-SDK-ANDROID , and place the .jar and .so files in these locations under <code>castle_game_engine/tools/build-tool/data/android/integrated-components/game_analytics</code> :
-    * <code>.../game_analytics/libs/gameanalytics.jar</code>
-    * <code>.../game_analytics/jni/armeabi/libGameAnalytics.so</code>
-    * <code>.../game_analytics/jni/armeabi-v7a/libGameAnalytics.so</code>
-    * <code>.../game_analytics/jni/x86/libGameAnalytics.so</code>
-  * Or just runt the script <code>.../game_analytics/setup_sdk.sh</code> that will download the files for you (using <code>wget</code> under the hood), and place them in correct locations.
+  * Download it from https://github.com/GameAnalytics/GA-SDK-ANDROID , place the .jar inside <code>castle_game_engine/tools/build-tool/data/android/integrated-components/game_analytics/libs/</code>.
+  * Or just runt the script <code>.../game_analytics/setup_sdk.sh</code> that will download the files for you (using <code>wget</code> under the hood).
 
 ### giftiz
 
