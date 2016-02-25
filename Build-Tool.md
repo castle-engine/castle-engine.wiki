@@ -118,6 +118,10 @@ Use --cpu and --os options to specify target operating system/processor (by defa
 
 Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
 
+You can use --mode=xxx option when packaging, just like when compiling. Use --mode=debug or --mode=release for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
+
+In some cases, the --mode also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidAntProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
+
 install
 ----
 
