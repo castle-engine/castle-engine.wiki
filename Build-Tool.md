@@ -357,8 +357,8 @@ CastleEngineManifest.xml file
     <include path="documentation/*" recursive="True" />
     <include path="README.txt" />
     <include path="COPYING.GPL2.txt" />
-    <exclude mask="*.xcf" />
-    <exclude mask="data/internal/*" />
+    <exclude path="*.xcf" />
+    <exclude path="data/internal/*" />
   <package>
 </project>
 ~~~~
