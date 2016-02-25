@@ -12,6 +12,8 @@ Together with the engine we include a tool "castle-engine" to help with building
   * [package-source](#package-source)
   * [clean](#clean)
   * [simple-compile](#simple-compile)
+  * [auto-compress-textures](#auto-compress-textures)
+  * [auto-compress-clean](#auto-compress-clean)
 * [CastleEngineManifest.xml file](#castleenginemanifestxml-file)
 
 
@@ -175,6 +177,20 @@ Compile the Object Pascal file (unit/program/library) given as a parameter. This
 
 Use this instead of "compile" only if there's some good reason you don't want to use CastleEngineManifest.xml to manage your project.
 
+
+auto-compress-textures
+----
+
+Create GPU-compressed versions of textures, for the textures mentioned in <auto_compressed_textures> inside the file data/material_properties.xml. Such GPU-compressed textures can then be automatically used in your application, see http://castle-engine.sourceforge.net/creating_data_material_properties.php .
+
+If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-compress-clean" first.
+
+
+auto-compress-clean
+----
+
+Clear "auto_compressed" subdirectories. They should contain only the output created by "auto-compress-textures" target. In the future, it is possible that more things will be placed there (for example, modern GPUs allow mesh data compression).
+ 
 
 CastleEngineManifest.xml file
 ====
