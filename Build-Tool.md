@@ -185,7 +185,7 @@ Use this instead of "compile" only if there's some good reason you don't want to
 auto-compress-textures
 ----
 
-Create GPU-compressed versions of textures, for the textures mentioned in &lt;auto_compressed_textures&gt; inside the file data/material_properties.xml. Such GPU-compressed textures can then be automatically used in your application. See http://castle-engine.sourceforge.net/creating_data_material_properties.php for instructions how to use it and example data/material_properties.xml.
+Create GPU-compressed versions of textures, for the textures mentioned in &lt;auto_compressed_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed textures can then be automatically used in your application. See http://castle-engine.sourceforge.net/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
 
 If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-compress-clean" first.
 
