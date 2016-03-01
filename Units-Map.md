@@ -23,79 +23,85 @@ Table of Contents
 
 # Unit groups
 
-## base
+## In castle_base package
+
+### base
 
 Basic utilities and classes. Stuff for dealing with vectors, colors, XML, strings, Unicode, logging, rectangles...
 
 *Depends on*: net.
 
-## net
+### net
 
 Downloading from the network, and processing of URLs. See [[tutorial about network and downloading|http://castle-engine.sourceforge.net/tutorial_network.php]].
 
 *Depends on*: base, images. (We would like to get rid of the dependency on <code>images</code> here, it's a little dirty.)
 
-## audio
+### audio
 
 Sound files loading, sound playback (including 3D sound) using OpenAL, processing of sound files. See [[tutorial about sound|http://castle-engine.sourceforge.net/tutorial_sound.php]].
 
 *Depends on*: base, net.
 
-## images
+### images
 
 Images, textures, videos — loading, saving, displaying, processing in many ways.
 
 *Depends on*: everything above except audio.
 
-## fonts
+### fonts
 
 Loading font data from files using FreeType, rendering text, converting font data to be embeddable as Pascal units.
 
 *Depends on*: everything above except audio.
 
-## ui
+### ui
 
 2D user interface of the engine. TUIControl class with descendants, like buttons, panels, on-screen menus... Also keyboard, mouse and other input handling.
 
 *Depends on*: everything above.
 
-## services
+### services
 
 Integration with environment (operating system). Opening a document, making a mobile payment, sending analytics data...
 
 *Depends on*: everything above.
 
-## 3d
+### 3d
 
 3D basic stuff (not yet related to X3D nodes). Includes basic T3D class, quaternions, axis-aligned bounding box types...
 
 *Depends on*: everything above.
 
-## castlescript
+### castlescript
 
 Parsing and executing expressions and programs in the  [[CastleScript language|http://castle-engine.sourceforge.net/castle_script.php]].
 
 *Depends on*: everything above.
 
-## x3d
+### x3d
 
 VRML / X3D scene graph rendering, reading, writing and processing. Reading many 2D and 3D formats to X3D scene graph. This is the core of our engine rendering. Scene manager on top of 3D scenes, with special features for X3D scenes.
 
 *Depends on*: everything above.
 
-## game
+### game
 
 High level units implementing game mechanics common for games — creatures, items, player, levels.
 
 *Depends on*: everything above.
 
-## window
+## In castle_window package
+
+### window
 
 TCastleWindow, easy window with an OpenGL context.
 
 *Depends on*: game, that is: everything above.
 
-## components
+## In castle_components package
+
+### components
 
 TCastleControl, a Lazarus component to render with our engine.
 
