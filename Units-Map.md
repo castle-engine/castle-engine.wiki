@@ -23,7 +23,7 @@ Table of Contents
 
 # Unit groups
 
-## In castle_base package
+## Unit groups in castle_base package
 
 ### base
 
@@ -91,7 +91,7 @@ High level units implementing game mechanics common for games — creatures, ite
 
 *Depends on*: everything above.
 
-## In castle_window package
+## Unit groups in castle_window package
 
 ### window
 
@@ -99,7 +99,7 @@ TCastleWindow, easy window with an OpenGL context.
 
 *Depends on*: game, that is: everything above.
 
-## In castle_components package
+## Unit groups in castle_components package
 
 ### components
 
