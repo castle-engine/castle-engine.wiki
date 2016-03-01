@@ -6,7 +6,7 @@ Table of Contents
 =================
 
 * [Unit groups](#unit-groups)
-  * [Unit groups in castle_base package](#unit-groups-in-castle_base-package)
+  * [castle_base package](#castle_base-package)
     * [base](#base)
     * [net](#net)
     * [audio](#audio)
@@ -18,15 +18,15 @@ Table of Contents
     * [castlescript](#castlescript)
     * [x3d](#x3d)
     * [game](#game)
-  * [Unit groups in castle_window package](#unit-groups-in-castle_window-package)
+  * [castle_window package](#castle_window-package)
     * [window](#window)
-  * [Unit groups in castle_components package](#unit-groups-in-castle_components-package)
+  * [castle_components package](#castle_components-package)
     * [components](#components)
 * [OpenGL units](#opengl-units)
 
 # Unit groups
 
-## Unit groups in castle_base package
+## castle_base package
 
 ### base
 
@@ -94,7 +94,7 @@ High level units implementing game mechanics common for games — creatures, ite
 
 *Depends on*: everything above.
 
-## Unit groups in castle_window package
+## castle_window package
 
 ### window
 
@@ -102,7 +102,7 @@ TCastleWindow, easy window with an OpenGL context.
 
 *Depends on*: game, that is: everything above.
 
-## Unit groups in castle_components package
+## castle_components package
 
 ### components
 
