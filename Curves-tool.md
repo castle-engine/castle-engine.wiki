@@ -1,6 +1,6 @@
 The engine contains a simple tool to design curves (piecewise cubic Bezier curves). It is located in <code>castle-engine/tools/castle-curves</code> engine directory. The created curves can be saved into a simple XML format and loaded into your own Castle Game Engine programs and used for any purpose (for example as a track along which something moves).
 
-Usage
+Creating and editing curves
 ===
 
 For many operations, see the program's menu. Use mouse to create and edit curve points:
@@ -32,17 +32,18 @@ point on that curve.
 You can use it to load your designed curves into your
 Castle Game Engine programs, see below.
 
-<h2 id="section_depends">Requirements</h2>
+Requirements
+===
 
-<?php echo depends_ul( array(
-  DEPENDS_OPENGL,
-  DEPENDS_LIBPNG_AND_ZLIB,
-  DEPENDS_UNIX_CASTLE_WINDOW_GTK_2,
-  DEPENDS_MACOSX) );
-?>
+It's a GUI program, so it requires common libraries necessary by our engine:
 
+* libpng, zlib (to read PNG background)
+* Linux: GtkGLExt
+* Mac OS X requirements are listed here: http://castle-engine.sourceforge.net/macosx_requirements.php
 
-Using in your own programs
+You can download Windows DLLs from the engine page: http://castle-engine.sourceforge.net/engine.php
+
+Using curves in your own programs
 ===
 
 Use TControlPointsCurveList.LoadFromFile to open an XML file with a list of curves. Then use your curves for whatever purpose you like. For example like this:
