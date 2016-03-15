@@ -1,0 +1,68 @@
+The engine contains a simple tool to design curves (piecewise cubic Bezier curves). It is located in <code>castle-engine/tools/castle-curves</code> engine directory. The created curves can be saved into a simple XML format and loaded into your own Castle Game Engine programs and used for any purpose (for example as a track along which something moves).
+
+Usage
+===
+
+For many operations, see the program's menu. Use mouse to create and edit curve points:
+
+<dl>
+  <dt><i>Ctrl + Left mouse button click</i>,<br>
+      or <i>Middle mouse button click</i>,<br>
+      or <i>Left mouse click when nothing is selected</i>
+  <dd><b>Add new</b> curve point. If some curve and point were selected,
+    the new point is added to the selected curve after the selected point.
+    Otherwise, a new new curve with one point is created.
+    So if you want to start creating 2nd curve, just deselect all
+    (key <b>N</b>) and press left mouse button.
+
+  <dt><i>Right mouse click</i>
+  <dd><b>Select</b> control point (and it's curve).
+
+  <dt><i>Dragging with left mouse button pressed</i>
+  <dd><b>Move</b> selected point.
+    Hold <i>Shift</i> key to move whole selected curve.
+</dl>
+
+<!--
+<p>For a whole lifetime, you can have one selected curve and one selected
+point on that curve.
+-->
+
+<p><i>Save</i> and <i>open</i> menu commands store curves list in a simple XML file.
+You can use it to load your designed curves into your
+Castle Game Engine programs, see below.
+
+<h2 id="section_depends">Requirements</h2>
+
+<?php echo depends_ul( array(
+  DEPENDS_OPENGL,
+  DEPENDS_LIBPNG_AND_ZLIB,
+  DEPENDS_UNIX_CASTLE_WINDOW_GTK_2,
+  DEPENDS_MACOSX) );
+?>
+
+
+Using in your own programs
+===
+
+Use TControlPointsCurveList.LoadFromFile to open an XML file with a list of curves. Then use your curves for whatever purpose you like. For example like this:
+
+```pascal
+uses SysUtils, CastleVectors, CastleFilesUtils, CastleCurves;
+var
+  Curves: TControlPointsCurveList;
+  Curve0: TPiecewiseCubicBezier;
+begin
+  Curves := TControlPointsCurveList.Create(true { free objects });
+  try
+    Curves.LoadFromFile(ApplicationData('my_curves.xml'));
+    // assume that the file contains at least 1 curve,
+    // and it's a TPiecewiseCubicBezier curve.
+    Curve0 := Curves[0] as TPiecewiseCubicBezier;
+    // write some beginning curve points
+    Writeln(VectorToNiceStr(Curve0.Point(0.0)));
+    Writeln(VectorToNiceStr(Curve0.Point(0.1)));
+    Writeln(VectorToNiceStr(Curve0.Point(0.2)));
+  finally FreeAndNil(Curves) end;
+end.
+```
