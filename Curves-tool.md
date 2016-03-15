@@ -3,7 +3,7 @@ The engine contains a simple tool to design curves (piecewise cubic Bezier curve
 Creating and editing curves
 ===
 
-For many operations, see the program's menu. Use mouse to create and edit curve points:
+For many commands and their key shortcuts, see the program's menu. Use mouse to create and edit curve points:
 
 <dl>
   <dt><i>Ctrl + Left mouse button click</i>,<br>
@@ -22,6 +22,8 @@ For many operations, see the program's menu. Use mouse to create and edit curve 
   <dd><b>Move</b> selected point.
     Hold <i>Shift</i> key to move whole selected curve.
 </dl>
+
+Use keys + and - to smoothly zoom in/out.
 
 <!--
 <p>For a whole lifetime, you can have one selected curve and one selected
