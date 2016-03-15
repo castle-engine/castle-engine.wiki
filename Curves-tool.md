@@ -7,8 +7,8 @@ For many operations, see the program's menu. Use mouse to create and edit curve 
 
 <dl>
   <dt><i>Ctrl + Left mouse button click</i>,<br>
-      or <i>Middle mouse button click</i>,<br>
-      or <i>Left mouse click when nothing is selected</i>
+      or <i>Left mouse click when nothing is selected</i>,<br>
+      or <i>Left mouse click without dragging</i>
   <dd><b>Add new</b> curve point. If some curve and point were selected,
     the new point is added to the selected curve after the selected point.
     Otherwise, a new new curve with one point is created.
