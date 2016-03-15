@@ -46,7 +46,12 @@ You can download Windows DLLs from the engine page: http://castle-engine.sourcef
 Using curves in your own programs
 ===
 
-Use TControlPointsCurveList.LoadFromFile to open an XML file with a list of curves. Then use your curves for whatever purpose you like. For example like this:
+* Use <code>TCurveList.LoadFromFile</code> to open an XML file with a list of curves. 
+* Or use <code>TCurve.LoadFromFile</code> to easily load the fist curve from given XML file. 
+* Then use your curves for whatever purpose you like, first of all use the <code>TCurve.Point(T)</code> method.
+* In general, valid range for T should be obtained from <code>TCurve.TBegin</code>, <code>TCurve.TEnd</code> properties, but in case of castle-curves tool, you know that valid range for T is always just [0..1].
+
+See the example below:
 
 ```pascal
 uses SysUtils, CastleVectors, CastleFilesUtils, CastleCurves;
