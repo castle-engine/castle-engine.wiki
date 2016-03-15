@@ -6,24 +6,25 @@ Creating and editing curves
 For many commands and their key shortcuts, see the program's menu. Use mouse to create and edit curve points:
 
 <dl>
-  <dt><i>Ctrl + Left mouse button click</i>,<br>
-      or <i>Left mouse click when nothing is selected</i>,<br>
-      or <i>Left mouse click without dragging</i>
+  <dt>Right mouse button click</dt>
   <dd><b>Add new</b> curve point. If some curve and point were selected,
-    the new point is added to the selected curve after the selected point.
+    the new point is added to the selected curve <i>after the selected point</i>.
     Otherwise, a new new curve with one point is created.
     So if you want to start creating 2nd curve, just deselect all
-    (key <b>N</b>) and press left mouse button.
+    (key <b>N</b>) and press right mouse button.
 
-  <dt><i>Right mouse click</i>
+  <dt>Left mouse button click</dt>
   <dd><b>Select</b> control point (and it's curve).
 
-  <dt><i>Dragging with left mouse button pressed</i>
+  <dt>Dragging with left mouse button</dt>
   <dd><b>Move</b> selected point.
     Hold <i>Shift</i> key to move whole selected curve.
+    The smallest drags are ignored at the begging, so we avoid accidental drags when selecting, don't worry:)
 </dl>
 
-Use keys + and - to smoothly zoom in/out.
+Use keys + and - to smoothly zoom in/out. Use Home to reset zoom to zero.
+
+Hint: use a reference image (menu <i>Background-&gt;Load</i>) to fit your curve nicely to your use. By default we show a simple image with a helpful grid.
 
 <!--
 <p>For a whole lifetime, you can have one selected curve and one selected
