@@ -372,5 +372,16 @@ CastleEngineManifest.xml file
     <exclude path="*.xcf" />
     <exclude path="data/internal/*" />
   <package>
+
+  <!-- Optionally, specify additional source code locations.
+    These are used to search for units and include files by FPC (-Fi, -Fu options).
+    By default, all of the source code is assumed to be placed in the same directory
+    as main program file (indicated by standalone_source or android_source attributes). -->
+  <compiler_options>
+    <search_paths>
+      <path value="code/subdirectory/"/>
+      <path value="code/another_subdirectory/"/>
+    </search_paths>
+  </compiler_options>
 </project>
 ~~~~
