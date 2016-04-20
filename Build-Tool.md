@@ -47,25 +47,23 @@ Quick installation instructions
 Quick usage instructions
 ====
 
-Enter the directory containing <tt>CastleEngineManifest.xml</tt> file. This is the main project directory.
+Open a terminal (command-line), and enter the directory containing <tt>CastleEngineManifest.xml</tt> file. This is the main project directory.
 
-From this directory, run a command-line command:
+Run this command to compile the project (for the current operating system and processor):
 
 ~~~~
 castle-engine compile
 ~~~~
 
-to compile the project (for current operating system and processor).
-
-Run
+Run this to compile and also package (again, for the current operating system and processor):
 
 ~~~~
 castle-engine package
 ~~~~
 
-to compile and also package (again, for current operating system and processor).
+By default we compile in release mode. Use option <code>--mode=debug</code> to compile a debug version (slower, but more friendly for various debuggers).
 
-By default things are compiled in release mode, use <code>--mode=debug</code> to compile a debug version (slower, but more friendly for various debuggers). Read on for more options and commands, like "install" and "run" :)
+That's it, you can now use our "build tool" to easily compile and package your games for various platforms:) Read on to learn about more useful commands of the build tool.
 
 
 Creating and using the manifest file for your projects
@@ -83,9 +81,9 @@ Special file/directory names:
 
  * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](http://castle-engine.sourceforge.net/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-compress-textures</tt> will use it to know which textures should be compressed for GPU. At runtime, load this file to MaterialProperties.URL to actually use the compressed versions.
 
-Note that the [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
+Note that *using the build tool is optional*. The [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
 
-However, using the build script is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
+However, using the build tool is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
 
 Main advantages of using the build tool:
 
