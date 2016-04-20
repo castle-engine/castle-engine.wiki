@@ -65,7 +65,7 @@ castle-engine package
 
 to compile and also package (again, for current operating system and processor).
 
-By default things are compiled in release mode, use --mode=debug to compile a debug version (slower, but more friendly for various debuggers). Read on for more options and commands, like "install" and "run" :)
+By default things are compiled in release mode, use <code>--mode=debug</code> to compile a debug version (slower, but more friendly for various debuggers). Read on for more options and commands, like "install" and "run" :)
 
 
 Creating and using the manifest file for your projects
@@ -106,11 +106,11 @@ compile
 
 Compile the project, with the syntax options and optimizations suggested for programs using our engine. Remember that this is not the only possible way to compile programs using our engine (for example, many people just compile using Lazarus, which is very fine if you simply create desktop games).
 
-By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use --os and/or --cpu options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
+By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use <code>--os</code> and/or <code>--cpu</code> options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
 
-Use --mode=debug or --mode=release for a specific compilation mode. By default, it is "release".
+Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
-Use --plugin to compile a web browser plugin.
+Use <code>--plugin</code> to compile a web browser plugin.
 
 In all cases, your programs will be compiled with the same FPC options as engine units, which means that we suggest ObjFpc syntax mode, and we turn the same optimizations as for the engine core.
 
@@ -119,16 +119,16 @@ package
 
 Do "clean", then "compile" (unless --assume-compiled present), then create an installable package with your application.
 
-Use --cpu and --os options to specify target operating system/processor (by default, we package for current standalone platform).
+Use <code>--cpu</code> and <code>--os</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
 * For the standalone platforms, right now we package to a simple zip / tar.gz archive containing the executable, libraries and data.
-* For the Android (when --os=android --cpu=arm), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
+* For the Android (when <code>--os=android --cpu=arm</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
 
 Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
 
-You can use --mode=xxx option when packaging, just like when compiling. Use --mode=debug or --mode=release for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
+You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
 
-In some cases, the --mode also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidAntProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
+In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidAntProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
 
 install
 ----
