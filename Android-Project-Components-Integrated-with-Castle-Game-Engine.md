@@ -58,11 +58,15 @@ This component allows to include *Google Play Services* library into our Android
 
 Requires:
 * The core of this component is a closed-source library distributed by Google. You need to install it yourself, by 
-  * Using *Android SDK manager* ("android" tool) and adding *"Extras -> Google Play Services"*.
-  * Also, if you have the new SDK, add *"Extras -> Android Support Library"* like above.
-  * Then copy the <code>&lt;android-sdk&gt;/extras/google/google_play_services/libproject/google-play-services_lib/</code> directory to the build tool <code>castle_game_engine/tools/build-tool/data/android/integrated-components/google_play_services/</code>, such that you have <code>.../integrated-components/google_play_services/google-play-services_lib/</code> (see https://developers.google.com/android/guides/setup ). 
-  * Also, if you have the new SDK, copy <code>&lt;android-sdk&gt;/sdk/extras/android/support/v13/android-support-v13.jar</code> to <code>.../integrated-components/google_play_services/libs/</code>. Failure to do this will result in crashes like *java.lang.NoClassDefFoundError: Failed resolution of: Landroid/support/v4/util/ArrayMap* when trying to use some Google classes, for example Google Games API. See [here](like https://github.com/SempaiGames/extension-googleplaygames/issues/17) or [here](http://stackoverflow.com/questions/16621476/package-android-support-v4-util-does-not-exist).
-  * Instead of the last two steps, you can simply run the <code>setup_sdk.sh</code> script in <code>.../integrated-components/google_play_services/</code>, it does the copying for you.
+  1. Using *Android SDK manager* ("android" tool) and adding *"Extras -> Google Play Services"*.
+    * If you have a newer Android SDK, select the checkbox "Obsolete" ad install *"Extras -> Google Play Services for Froyo (Obsolete)"* (you can install both if in doubt).
+  2. Also, if you have a newer Android SDK, install *"Extras -> Android Support Library"*.
+    * If you don't see it, then select the checkbox "Obsolete" ad install *"Extras -> Android Support Library (Obsolete)"* install.
+    * **Google is crazy and breaks compatibility all the time for this procedure, even Google's own documentation is not up-to-date with the changes usually.** Don't worry about using "obsolete" stuff -- we're working on changing these dependencies, and in the meantime rest assured that almost everyone developing for Android right now is using these "obsolete" libraries too. If something doesn't work, google (this is not related to *Castle Game Engine* at all, and you'll get plenty of help from everyone working on Android) or ask on our [forum](https://sourceforge.net/p/castle-engine/discussion/) . 
+  3. Then copy the <code>&lt;android-sdk&gt;/extras/google/google_play_services/libproject/google-play-services_lib/</code> directory to the build tool <code>castle_game_engine/tools/build-tool/data/android/integrated-components/google_play_services/</code>, such that you have <code>.../integrated-components/google_play_services/google-play-services_lib/</code> (see https://developers.google.com/android/guides/setup ). 
+    * With newer SDK, look inside <code>&lt;android-sdk&gt;/extras/google/google_play_services_froyo/libproject/google-play-services_lib/</code> instead.
+  4. Also, if you have the new SDK, copy <code>&lt;android-sdk&gt;/sdk/extras/android/support/v13/android-support-v13.jar</code> to <code>.../integrated-components/google_play_services/libs/</code>. Failure to do this will result in crashes like *java.lang.NoClassDefFoundError: Failed resolution of: Landroid/support/v4/util/ArrayMap* when trying to use some Google classes, for example Google Games API. See [here](like https://github.com/SempaiGames/extension-googleplaygames/issues/17) or [here](http://stackoverflow.com/questions/16621476/package-android-support-v4-util-does-not-exist).
+  5. Instead of the last two steps, you can simply run the <code>setup_sdk.sh</code> script in <code>.../integrated-components/google_play_services/</code>, it does the copying for you.
 
 ### admob
 
