@@ -302,11 +302,11 @@ CastleEngineManifest.xml file
   <!-- Optional extra Android information.
     See https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine
 
-    Target attribute is optional, it sets the Android SDK target platform like android-19.
+    sdk_target attribute is optional, it sets the Android SDK target platform like android-19.
     You must have this version of Android API installed in the Android SDK.
     This is *not* the minimum (or the maximum) Android version you support.
   -->
-  <android project_type="integrated" target="android-19">
+  <android project_type="integrated" sdk_target="android-19">
     <google_play_services app_id="123456" />
   </android>
 
