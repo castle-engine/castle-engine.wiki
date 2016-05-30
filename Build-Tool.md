@@ -374,7 +374,7 @@ CastleEngineManifest.xml file
     <include path="COPYING.GPL2.txt" />
     <exclude path="*.xcf" />
     <exclude path="data/internal/*" />
-  <package>
+  </package>
 
   <!-- Optionally, specify additional source code locations.
     These are used to search for units and include files 
