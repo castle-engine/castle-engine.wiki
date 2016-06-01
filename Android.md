@@ -152,6 +152,8 @@ castle-engine package --os=android --cpu=arm
 
 5. You can install and run the apk if your Android phone is connected to your computer (through USB cable).
 
+  Make sure that the "*USB Debugging*" is turned on in the "*Development Settings*" on your Android phone or tablet. The official information how to do it from Google is on https://developer.android.com/studio/run/device.html (ignore mentions of <code>build.gradle</code> there, we don't use it). In case of trouble, search google about it, some devices have special ways to enable it. Keep trying until <code>"adb devices"</code> shows your device --- it is necessary to make further commands work.
+
   ~~~~
 adb devices # should show your device in response
 castle-engine install --os=android --cpu=arm
