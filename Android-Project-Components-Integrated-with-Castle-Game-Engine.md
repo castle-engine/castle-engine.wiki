@@ -18,6 +18,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [heyzap](#heyzap)
   * [sound](#sound)
   * [startapp](#startapp)
+  * [ogg_vorbis](#ogg_vorbis)
   * [vibrate](#vibrate)
 * [Miscellaneous](#miscellaneous)
 * [Want more components? It's easy to contribute!](#want-more-components-its-easy-to-contribute)
@@ -174,6 +175,16 @@ Enable the [StartApp](http://startapp.com/) ads. Use CastleAds unit to control t
   * Download the SDK from http://s3.startapp.com.s3.amazonaws.com/Resource/SDK_TEMP/Android-InApp%20SDK-InApp-3.2.2.zip . The original page where this is linked in in your StartApp publisher panel ( https://portal.startapp.com/ ) in *Resource Center* section.
   * Unzip the StartApp SDK to a temporary location.
   * Copy the file <code>StartAppInApp-3.2.2.jar</code> from the SDK into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/startapp/libs/StartAppInApp-3.2.1.jar</code>.
+
+### ogg_vorbis
+
+Enable the OggVorbis sound format on Android.
+
+*There is no need to include this component explicitly*, it is automatically added if your game depends on "OggVorbis". Which in turn is automatically detected when the build tool notices an <code>.ogg</code> file inside your data, although it can also be explicitly requested by declaring <code>&lt;dependency name="OggVorbis" /&gt;</code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs).
+
+In effect, loading OggVorbis sound files in your Android games *just works* -- you only need to make sure your project type is set to "integrated".
+
+We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . If need be, you can compile *Tremolo* in low-precision mode to get even more efficiency (decoding will be faster, less CPU hungry, but also quality will be worse).
 
 ### vibrate
 
