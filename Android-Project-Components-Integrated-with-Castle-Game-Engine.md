@@ -184,7 +184,7 @@ Enable the OggVorbis sound format on Android.
 
 In effect, loading OggVorbis sound files in your Android games *just works* -- you only need to make sure your project type is set to "integrated".
 
-We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . If need be, you can compile *Tremolo* in low-precision mode to get even more efficiency (decoding will be faster, less CPU hungry, but also quality will be worse).
+We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . You can compile *Tremolo* in low-precision mode (`libtremolo-low-precision.so`) to get more efficiency (decoding will be faster, less CPU hungry), although then the quality is quite horrible in my tests.
 
 ### vibrate
 
