@@ -186,6 +186,8 @@ In effect, loading OggVorbis sound files in your Android games *just works* -- y
 
 We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . You can compile *Tremolo* in low-precision mode (`libtremolo-low-precision.so`) to get more efficiency (decoding will be faster, less CPU hungry), although then the quality is quite horrible in my tests.
 
+Note that on Android, the sound engine (with OpenAL underneath) has to be paused / resumed when user switches between applications. If you play some music, and you want resuming to start it again --- you need to register you callback on SoundEngine.OnOpenClose to handle this situation. If you play music using TMusicPlayer, this is taken care of automatically.
+
 ### vibrate
 
 Allows to vibrate the device. Use the <code>Vibrate</code> procedure from <code>CastleOpenDocument</code> unit to cause vibration from Object Pascal code.
