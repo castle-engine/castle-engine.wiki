@@ -109,6 +109,8 @@ ndk-gdb
 
   Then debug, using ndk-gdb console just like a usual GDB.
 
+  Note: recent ndk-gdb versions have a bug and refuse to work, failing with "ERROR: Package xxx is not debuggable" even when you definitely compiled the application with <tt>--mode=debug</tt>. The bug is known and it has various workarounds. For me, hacking the <tt>ndk-gdb</tt> script, as described at the end of this post: http://stackoverflow.com/questions/32437554/ndk-gdb-cannot-find-gdb-setup-but-it-is-there-under-x86/36196597#36196597 worked like a charm.
+
   You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowResize defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
 
   ~~~~
