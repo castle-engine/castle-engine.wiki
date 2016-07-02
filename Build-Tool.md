@@ -12,8 +12,8 @@ Together with the engine we include a tool "castle-engine" to help with building
   * [package-source](#package-source)
   * [clean](#clean)
   * [simple-compile](#simple-compile)
-  * [auto-compress-textures](#auto-compress-textures)
-  * [auto-compress-clean](#auto-compress-clean)
+  * [auto-generate-textures](#auto-generate-textures)
+  * [auto-generate-clean](#auto-generate-clean)
 * [CastleEngineManifest.xml file](#castleenginemanifestxml-file)
 
 
@@ -79,7 +79,7 @@ Special file/directory names:
 
   We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in <tt>CastleEngineManifest.xml</tt>) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
- * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](http://castle-engine.sourceforge.net/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-compress-textures</tt> will use it to know which textures should be compressed for GPU. At runtime, load this file to MaterialProperties.URL to actually use the compressed versions.
+ * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](http://castle-engine.sourceforge.net/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
 Note that *using the build tool is optional*. The [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
 
@@ -188,19 +188,19 @@ Compile the Object Pascal file (unit/program/library) given as a parameter. This
 Use this instead of "compile" only if there's some good reason you don't want to use CastleEngineManifest.xml to manage your project.
 
 
-auto-compress-textures
+auto-generate-textures
 ----
 
-Create GPU-compressed versions of textures, for the textures mentioned in &lt;auto_compressed_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed textures can then be automatically used in your application. See http://castle-engine.sourceforge.net/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
+Create GPU-compressed versions of textures, and downscaled textures, for the textures mentioned in &lt;auto_generated_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed and downscaled textures can then be automatically used in your application. See http://castle-engine.sourceforge.net/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
 
-If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-compress-clean" first.
+If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-generate-clean" first.
 
 
-auto-compress-clean
+auto-generate-clean
 ----
 
-Clear "auto_compressed" subdirectories. They should contain only the output created by "auto-compress-textures" target. In the future, it is possible that more things will be placed there (for example, modern GPUs allow mesh data compression).
- 
+Clear "auto_generated" subdirectories. They should contain only the output created by "auto-generate-textures" target. In the future, it is possible that more things will be placed there (for example, modern GPUs allow mesh data compression).
+
 
 CastleEngineManifest.xml file
 ====
