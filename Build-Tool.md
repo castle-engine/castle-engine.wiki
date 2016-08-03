@@ -300,17 +300,25 @@ CastleEngineManifest.xml file
   </icons>
 
   <!-- Optional extra Android information.
-    See https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine
+    See https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine 
+    for a description of project_type, and what components are available.
 
-    sdk_target attribute is optional, it sets the Android SDK target platform like android-19.
-    You must have this version of Android API installed in the Android SDK.
-    This is *not* the minimum (or the maximum) Android version you support.
+    - sdk_target sets the Android SDK target platform (default "android-19").
+      You must have this version of Android API installed in the Android SDK.
+      This is *not* the minimum (or the maximum) Android version you support.
 
-    min_sdk_version and target_sdk_version set the appropriate values in the Android application.
-    min_sdk_version will actually limit where the application is available in the Google Play store,
-    and must be >= 9 (default).
-    target_sdk_version decides which Java APIs you can use, and must be >= 18 (default).
-    Currently, target_sdk_version >= 22 has problems because of FPC bugs, so don't set it too high.
+    - min_sdk_version is the minimum supported Android version.
+      It is a hard limit on where the application is installable,
+      it also limits for which devices it appears in the Google Play store.
+      Default is "9", you can only increase it.
+
+    - target_sdk_version decides which Java APIs you can use.
+      Default is "18", you can only increase it.
+      Currently, target_sdk_version > 22 (Android 6.x) has problems because 
+      of missing FPC features (see http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html)
+      so don't increase it too high.
+      Note that your applications will work on Android >= 6.x without problems,
+      they just will not use some new Android 6.x features related to permissions.
   -->
   <android project_type="integrated" sdk_target="android-19">
     <google_play_services app_id="123456" />
