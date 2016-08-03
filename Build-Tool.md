@@ -305,6 +305,12 @@ CastleEngineManifest.xml file
     sdk_target attribute is optional, it sets the Android SDK target platform like android-19.
     You must have this version of Android API installed in the Android SDK.
     This is *not* the minimum (or the maximum) Android version you support.
+
+    min_sdk_version and target_sdk_version set the appropriate values in the Android application.
+    min_sdk_version will actually limit where the application is available in the Google Play store,
+    and must be >= 9 (default).
+    target_sdk_version decides which Java APIs you can use, and must be >= 18 (default).
+    Currently, target_sdk_version >= 22 has problems because of FPC bugs, so don't set it too high.
   -->
   <android project_type="integrated" sdk_target="android-19">
     <google_play_services app_id="123456" />
