@@ -1,4 +1,4 @@
-For your information, here are some features that did not make it into the Castle Game Engine for OpenGLES/Android/iOS. Besides things listed below, **everything else that works on desktops (Linux, Windows, MacOSX) should also work flawlessly on OpenGLES (Android, iOS)**! See e.g. http://castle-engine.sourceforge.net/engine.php#section_features for a list of engine features :)
+For your information, here are some features that did not make it into the Castle Game Engine for OpenGLES/Android/iOS. Besides things listed below, **everything else that works on desktops (Linux, Windows, MacOSX) should also work flawlessly on OpenGLES (Android, iOS)**! See e.g. http://castle-engine.sourceforge.net/features.php for a list of engine features :)
 
 **Contributions to fix/implement missing features below are of course very welcome!** We tried to give below a detailed overview of what is needed for a particular feature, to make it easier to jump in and help :)
 
