@@ -219,4 +219,4 @@ castle-engine package --os=android --cpu=arm --verbose --leave-temp
 
 This allows to inspect (in a temporary directory that is listed in the output) what the final, merged project looks like.
 
-To communicate with the components from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGooglePlayGames</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works!
+To communicate with the components from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGooglePlayGames</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works! A detailed explanation is also available in this forum post: https://sourceforge.net/p/castle-engine/discussion/general/thread/2f5db061/#8c9b .
