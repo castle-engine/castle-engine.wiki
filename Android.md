@@ -30,18 +30,20 @@ To be able to develop Android application, you need some tools from Google, and 
 
 Install Java stuff required by Android SDK to work:
 
-* Install Java JDK (Java Development Kit). E.g. on Debian you can install openjdk-7-jdk.
+* Install Java JDK (Java Development Kit). 
+    * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best Java SDK. Or install directly a package like <code>openjdk-X-jdk</code>.
+    * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java SDK download" if this link doesn't work:)
 * Install "ant" (a build tool commonly used in Java world). 
-    * On Debian, just install "ant" package. 
+    * On Debian or Ubuntu, just install <code>ant</code> package. 
     * On Windows, install from the official page http://ant.apache.org/bindownload.cgi , unpack the downloaded binary archive to anywhere you like, and make sure to add ...\apache-ant-XXX\bin to your $PATH environment variable.
 
 ## Install Android SDK
 
 Install Android SDK from http://developer.android.com/sdk/index.html .
 
-You can choose the version with or without Android Studio, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
+You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
 
-* Once you have the Android SDK, you still need to install particular SDK components. Install at least the "android-19" target (that is correct, we choose a rather new target, because we generally choose the latest target available for NDK + SDK for which we're ready; the *minimal* Android version is still low, it is API 2.2 (version 8)).
+* Once you have the Android SDK, you still need to install particular SDK components. Install at least the "android-19" target. Do not be worried by the fact that this "target" corresponds to the Android 4.4, as it does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android API 2.2 (version 8).
 
 ## Adjust environment after installing SDK
 
