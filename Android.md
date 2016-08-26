@@ -57,8 +57,8 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 ## Adjust environment after installing NDK
 
-* On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example .../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin . Where "arm-linux-androideabi-4.9" is the Android platform version, just choose latest "arm-linux-androideabi-XXX". And the "prebuilt/linux-x86_64" should correspond to your normal, desktop OS (you probably have only one subdirectory inside "prebuilt/" anyway), use "linux-x86_64" if you work on Linux 64-bit. 
-* Also on $PATH: add to the $PATH the main NDK directory, with "ndk-build" tool (this is expected by our [Build Tool](Build Tool)).
+* On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
+* Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [Build Tool](Build Tool)).
 
 ## Test NDK
 
