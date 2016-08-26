@@ -43,7 +43,7 @@ Install Android SDK from http://developer.android.com/sdk/index.html .
 
 You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
 
-* Once you have the Android SDK, you still need to install particular SDK components. Install at least the "android-19" target. Do not be worried by the fact that this "target" corresponds to the Android 4.4, as it does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android API 2.2 (version 8).
+* Once you have the Android SDK, you still need to install particular SDK components. Install at least the "android-19" target. Do not be worried by the fact that this "target" corresponds to the Android 4.4, as it does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
 
 ## Adjust environment after installing SDK
 
