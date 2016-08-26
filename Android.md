@@ -57,26 +57,52 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 ## Adjust environment after installing NDK
 
+* Set $ANDROID_NDK_HOME environment variable, to indicate the directory of NDK.
 * On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [Build Tool](Build Tool)).
 
-## Test NDK
+## Test Android SDK + NDK before going further!
 
-It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the NDK --- before you start playing with Android from ObjectPascal. This allows to make that you configured everything correctly.
+It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the Android NDK. This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android.
 
-For example compile and install (on Android device, typically connected through USB) the "hello-gl2" demo from NDK. You can do it like this from the command-line:
+**Please do not skip this step. There are often some small problems, especially if you have never used Android SDK or NDK before. Detecting these problems here (not later), and fixing them, will save you a lot headaches.**
 
+For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
+
+* Download it from GitHub, like this:
 ~~~~
-cd ndk/samples/hello-gl2/
-android update project -p . --target android-19
-ndk-build # should create library and friends in libs/armeabi/libhello-jni.so
-ant debug
-adb install bin/GL2JNIActivity-debug.apk # use -r to reinstall even if already installed
-
-# And then run GL2JNI on your device.
-# I recommend trying also the sample ndk/samples/native-activity .
-# This tests NativeActivity, that we use in our engine to integrate with Android.
+git clone https://github.com/googlesamples/android-ndk android-ndk-samples
 ~~~~
+* Install Android *SDK Platform* required by hello-gl2 sample. 
+    * Look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file at the line like <code>compileSdkVersion = 23</code>. This means that you need to install Android *SDK Platform* in version 23 (not earlier, not later). 
+    * You can do it using the Android SDK tool (just run <code>android</code> from the command-line).
+* Install *Android SDK Build-tools* required by the hello-gl2 sample. 
+    * Look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file at the line like <code>buildToolsVersion = 23.0.2</code>. 
+    * Install this exact version (23.0.2 in the example above) of the *Android SDK Build-tools*, using the Android SDK tool.
+* Compile the example code by this command-line:
+~~~~
+cd android-ndk-samples/hello-gl2/
+
+# On Windows platforms, type this command:
+gradlew.bat assembleDebug
+# On Mac OS and Linux platforms, type these commands:
+chmod +x gradlew
+./gradlew assembleDebug
+# See https://developer.android.com/studio/build/building-cmdline.html )
+
+# This should create a file app/build/outputs/apk/app-debug.apk
+
+adb devices # check your device is connected, enable "USB debugging" and authorize it if needed
+adb install app/build/outputs/apk/app-debug.apk # use -r to reinstall even if already installed
+~~~~
+
+And then run GL2JNI on your device.
+
+I recommend trying also the sample ndk/samples/native-activity . This tests NativeActivity, that we use in our engine to integrate with Android.
+
+Common problems:
+* Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must be have the exact required versions (not earlier, not later).
+* In case of errors about <code>libz.so.1</code> (resulting in later errors about *Exception in thread "png-cruncher...*) on Linux 64-bit, see here: http://stackoverflow.com/questions/29241640/error-unable-to-run-mksdcard-sdk-tool . Install additional libraries as needed.
 
 ## FPC for Android
 
