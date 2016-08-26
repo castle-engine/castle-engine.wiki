@@ -65,12 +65,13 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the Android NDK. This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android.
 
-**Please do not skip this step. It is easy to make a mistake in the installation procedure above (very possible if you have never used Android SDK or NDK before). Sometimes, there's also a real bug/problem in the Android SDK/NDK (google usually has the solution). Detecting (and fixing) these problems here (not later) will save you a lot headaches!**
+**Please do not skip this step.** It is easy to make a mistake in the installation procedure above (very possible if you have never used Android SDK or NDK before). Sometimes, there's also a real bug / problem in the Android SDK or NDK (google usually has the solution). **Detecting (and fixing) these problems here (not later) will save you a lot headaches!**
 
 For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
 
 * Download it from GitHub, like this:
-~~~~
+
+  ~~~~
 git clone https://github.com/googlesamples/android-ndk android-ndk-samples
 ~~~~
 * Install Android *SDK Platform* required by hello-gl2 sample. 
@@ -80,25 +81,26 @@ git clone https://github.com/googlesamples/android-ndk android-ndk-samples
     * Look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file at the line like <code>buildToolsVersion = 23.0.2</code>. 
     * Install this exact version (23.0.2 in the example above) of the *Android SDK Build-tools*, using the Android SDK tool.
 * Compile the example code by this command-line:
-~~~~
+
+  ~~~~
 cd android-ndk-samples/hello-gl2/
 
 # On Windows platforms, type this command:
 gradlew.bat assembleDebug
+
 # On Mac OS and Linux platforms, type these commands:
 chmod +x gradlew
 ./gradlew assembleDebug
-# See https://developer.android.com/studio/build/building-cmdline.html )
 
+# See https://developer.android.com/studio/build/building-cmdline.html .
+# The first run will take a long time, as gradle downloads it's components.
 # This should create a file app/build/outputs/apk/app-debug.apk
 
 adb devices # check your device is connected, enable "USB debugging" and authorize it if needed
 adb install app/build/outputs/apk/app-debug.apk # use -r to reinstall even if already installed
 ~~~~
 
-And then run GL2JNI on your device.
-
-I recommend trying also the sample ndk/samples/native-activity . This tests NativeActivity, that we use in our engine to integrate with Android.
+And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in en Android emulator.
 
 Common problems:
 * Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must be have the exact required versions (not earlier, not later).
