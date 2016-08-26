@@ -7,7 +7,7 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Adjust environment after installing SDK](#adjust-environment-after-installing-sdk)
   * [Install Android NDK](#install-android-ndk)
   * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
-  * [Test NDK](#test-ndk)
+  * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
 * [Android FAQ](Android FAQ)
