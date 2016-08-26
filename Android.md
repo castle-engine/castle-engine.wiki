@@ -65,7 +65,7 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the Android NDK. This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android.
 
-**Please do not skip this step. There are often some small problems, especially if you have never used Android SDK or NDK before. Detecting these problems here (not later), and fixing them, will save you a lot headaches.**
+**Please do not skip this step. It is easy to make a mistake in the installation procedure above (very possible if you have never used Android SDK or NDK before). Sometimes, there's also a real bug/problem in the Android SDK/NDK (google usually has the solution). Detecting (and fixing) these problems here (not later) will save you a lot headaches!**
 
 For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
 
