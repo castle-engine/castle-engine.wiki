@@ -96,8 +96,12 @@ chmod +x gradlew
 # The first run will take a long time, as gradle downloads it's components.
 # This should create a file app/build/outputs/apk/app-debug.apk
 
-adb devices # check your device is connected, enable "USB debugging" and authorize it if needed
-adb install app/build/outputs/apk/app-debug.apk # use -r to reinstall even if already installed
+# Check that your device is connected, enable "USB debugging" and authorize it if needed
+adb devices 
+# Install the application (use -r to reinstall)
+adb install app/build/outputs/apk/app-debug.apk
+# Or install using gradle:
+./gradlew installDebug
 ~~~~
 
 And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in en Android emulator.
