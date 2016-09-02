@@ -36,6 +36,8 @@ Install Java stuff required by Android SDK to work:
 * Install "ant" (a build tool commonly used in Java world). 
     * On Debian or Ubuntu, just install <code>ant</code> package. 
     * On Windows, install from the official page http://ant.apache.org/bindownload.cgi , unpack the downloaded binary archive to anywhere you like, and make sure to add ...\apache-ant-XXX\bin to your $PATH environment variable.
+* Optionally, install "gradle". If you don't install it manually, it be downloaded and automatically setup at the first build.
+    * On Debian or Ubuntu, just install <code>gradle</code> package.
 
 ## Install Android SDK
 
