@@ -55,42 +55,36 @@ The allowed values of PROJECT-TYPE are:
 
 ### google_play_services
 
-This component allows to include *Google Play Services* library into our Android projects. See https://en.wikipedia.org/wiki/Google_Play_Services . It doesn't provide anything immediately useful for you, but it's required by some other components, in particular by <code>admob</code>, <code>google_play_games</code>, <code>google_analytics</code>.
+This component includes the [Google Play Services](https://en.wikipedia.org/wiki/Google_Play_Services) library into your Android projects. It doesn't provide anything immediately useful, but it's required by some other components, like <code>google_play_games</code>, <code>google_analytics</code>, <code>admob</code>, <code>heyzap</code>.
 
-Requires:
-* The core of this component is a closed-source library distributed by Google. You need to install it yourself, by 
-  1. Using *Android SDK manager* ("android" tool) and adding *"Extras -> Google Play Services"*.
-    * **Beware that the version 30 of the Google Play Services has a known problem.** This sucks a lot, and it's useless for us (and other game engines, see e.g. http://stackoverflow.com/questions/23392115/missing-google-play-services-lib-under-sdk-extras-google-google-play-services , http://answers.unity3d.com/questions/1190674/missing-libraries-in-google-play-services-revision.html , https://code.google.com/p/android/issues/detail?id=210642 ). As a temporary workaround, you need to get an older version of the library from somewhere, e.g. get the https://dl-ssl.google.com/android/repository/google_play_services_8298000_r28.zip and unpack such that you have <code>&lt;android-sdk&gt;/extras/google/google_play_services</code> dir.
-  2. Also, if you have a newer Android SDK, install *"Extras -> Android Support Library"*.
-    * If you don't see it, then select the checkbox "Obsolete" ad install *"Extras -> Android Support Library (Obsolete)"* install.
-    * **Google is crazy and breaks compatibility all the time for this procedure, even Google's own documentation is not up-to-date with the changes usually.** Don't worry about using "obsolete" stuff -- we're working on changing these dependencies, and in the meantime rest assured that almost everyone developing for Android right now is using these "obsolete" libraries too. If something doesn't work, google (this is not related to *Castle Game Engine* at all, and you'll get plenty of help from everyone working on Android) or ask on our [forum](https://sourceforge.net/p/castle-engine/discussion/) . 
-  3. Then copy the <code>&lt;android-sdk&gt;/extras/google/google_play_services/libproject/google-play-services_lib/</code> directory to the build tool <code>castle_game_engine/tools/build-tool/data/android/integrated-components/google_play_services/</code>, such that you have <code>.../integrated-components/google_play_services/google-play-services_lib/</code> (see https://developers.google.com/android/guides/setup ). 
-  4. Also, if you have the new SDK, copy <code>&lt;android-sdk&gt;/sdk/extras/android/support/v13/android-support-v13.jar</code> to <code>.../integrated-components/google_play_services/libs/</code>. Failure to do this will result in crashes like *java.lang.NoClassDefFoundError: Failed resolution of: Landroid/support/v4/util/ArrayMap* when trying to use some Google classes, for example Google Games API. See [here](like https://github.com/SempaiGames/extension-googleplaygames/issues/17) or [here](http://stackoverflow.com/questions/16621476/package-android-support-v4-util-does-not-exist).
-  5. Instead of the last two steps, you can simply run the <code>setup_sdk.sh</code> script in <code>.../integrated-components/google_play_services/</code>, it does the copying for you.
+The necessary files from Google will be automatically downloaded, along with all their dependencies, using the *Gradle* build system, at the first build. You only have to declare using the component by
+
+~~~~
+<component name="google_play_services" />
+~~~~
 
 ### admob
 
 Enable the AdMob banner and interstitial advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anAdMob.
 
 Requires:
-* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
+* Using this component requires using also <code>google_play_services</code>.
 
 ### chartboost
 
 Enable the [Chartboost](http://chartboost.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anChartboost.
 
 Requires:
-* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
-* The core of this component is a closed-source library distributed by Chartboost. Download it from https://dashboard.chartboost.com/tools/sdk , unpack to some temporary location, and copy the <code>lib/chartboost.jar</code> file from the SDK to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/chartboost/libs/</code> directory.
+* Using this component requires using also <code>google_play_services</code>.
+* The core of this component is a closed-source library distributed by Chartboost. Download it from https://dashboard.chartboost.com/tools/sdk , unpack to some temporary location, and copy the <code>lib/chartboost.jar</code> file from the SDK to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/chartboost/app/libs/</code> directory.
 
 ### game_analytics
 
 Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
 
-* Using this component requires using also <code>google_play_services</code>. See their "requirements" for instructions.
-* The core of this component is a closed-source library distributed by GameAnalytics. 
-  * Download it from https://github.com/GameAnalytics/GA-SDK-ANDROID , place the .jar inside <code>castle_game_engine/tools/build-tool/data/android/integrated-components/game_analytics/libs/</code>.
-  * Or just runt the script <code>.../game_analytics/setup_sdk.sh</code> that will download the files for you (using <code>wget</code> under the hood).
+* Using this component requires using also using the <code>google_play_services</code> component.
+* The core of this component is a closed-source library distributed by GameAnalytics. It will be automatically downloaded using the *Gradle* build system on the first build, so you don't have to do anything.
+* Increase the <code>min_sdk_version</code> version number (specified at the <code>&lt;android&gt;</code> element) to version 10 or higher.
 
 ### giftiz
 
@@ -100,7 +94,9 @@ Use <code>CastleGiftiz</code> unit to easily control the integration from your P
 
 Requires:
 * The core of this component is a closed-source library distributed by Giftiz in their SDK. 
-  * Unpack the Giftiz SDK, and copy the <code>GiftizSDKLibrary</code> directory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz</code>, such that you have <code>.../integrated-components/giftiz/GiftizSDKLibrary</code> .
+  * Unpack the Giftiz SDK to a temporary directory.
+  * Copy the <code>GiftizSDKLibrary/libs</code> subdirectory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz/app/libs</code>.
+  * Copy the <code>GiftizSDKLibrary/res</code> subdirectory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz/app/src/main/res</code>. Double-check the path: the <code>res</code> goes inside the <code>app/src/main/</code>, while the <code>libs</code> are in higher-level <code>app</code> folder.
   * Copy the button UI images: from <code>GiftizSDK_1.5.0/Customize/Border_white</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. There's an alternative set of images in <code>Border_no</code>, and some customization of these images is allowed (see Giftiz SDK for details). Our Pascal integration will automatically load and use these images to display Giftiz button.
 * You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file like this:
 
@@ -119,7 +115,7 @@ Requires:
 Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
 
 Requires:
-* Using this component requires using also <code>google_play_services</code>
+* Using this component requires using also the <code>google_play_services</code> component.
 
 ### google_in_app_purchases
 
