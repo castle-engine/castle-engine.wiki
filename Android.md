@@ -121,8 +121,14 @@ Common problems:
 
 You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (usually ARM)*".
 
-We require using FPC 3.0.0 or later (you can use the bleeding-edge FPC version from SVN). *Do not use FPC 2.6.x* --- it has some problems on Android.
+* We **strongly advice using FPC >= 3.1.1** for Android compilation. Only these FPC versions can compile libraries targeting latest Android APIs. *More details*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23. See 
+    * http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html , 
+    * http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 ,
+    * http://wiki.freepascal.org/Android .
+* If you really, really need, **you can also use the stable FPC 3.0.0**, but be sure to change the <code>compile_sdk_version</code>, <code>build_tools_version</code> in <code>CastleEngineManifest.xml</code> to indicate older SDK versions (<= 22). Some [components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine), like Helpshift, may not be available then.
+* **You cannot use older FPC, like 2.6.x**. Although late FPC 2.6 has some Android support already, it has some incompatible definitions.
 
+To compile latest FPC 3.1.1 for Android:
 * Make sure you have installed the latest stable FPC version (3.0.0 at the time of this writing), it is required to compile (bootstrap) new FPC version.
 * Get and compile FPC from SVN.
 
