@@ -2,11 +2,12 @@ You can create games (and other applications) for Android using our Castle Game 
 
 * [Overview and examples](#overview-and-examples)
 * [Installing Android tools](#installing-android-tools)
-  * [Install Android SDK requirements](#install-android-sdk-requirements)
+  * [Install Java](#install-java)
   * [Install Android SDK](#install-android-sdk)
   * [Adjust environment after installing SDK](#adjust-environment-after-installing-sdk)
   * [Install Android NDK](#install-android-ndk)
   * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
+  * [Install Android SDK components](#install-android-sdk-components)
   * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
@@ -26,16 +27,14 @@ Use the [Build Tool](Build Tool) to easily compile these programs for Android (o
 
 To be able to develop Android application, you need some tools from Google, and you need FPC that can compile code to an Android.
 
-## Install Android SDK requirements
+## Install Java
 
-Install Java stuff required by Android SDK to work:
+Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*. 
 
-* Install Java JDK (Java Development Kit). 
-    * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best Java SDK. Or install directly a package like <code>openjdk-X-jdk</code>.
-    * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java SDK download" if this link doesn't work:)
-* Install "ant" (a build tool commonly used in Java world). 
-    * On Debian or Ubuntu, just install <code>ant</code> package. 
-    * On Windows, install from the official page http://ant.apache.org/bindownload.cgi , unpack the downloaded binary archive to anywhere you like, and make sure to add ...\apache-ant-XXX\bin to your $PATH environment variable.
+* On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best Java SDK. Or install directly a package like <code>openjdk-X-jdk</code>.
+* On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java SDK download" if this link doesn't work:)
+
+Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary.
 
 ## Install Android SDK
 
@@ -61,6 +60,16 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 * On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [Build Tool](Build Tool)).
 
+## Install Android SDK components
+
+Run the Android SDK tool. It's a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. You will need to install some components:
+
+* From the *"Tools"* section, install the *"Android SDK Build-tools"* version 23.0.2. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
+* From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents.
+* From the section *"Extras"* (usually at the bottom of the list), install *"Android Support Repository"* and *"Google Repository"*.
+
+If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [Build Tool](Build Tool). But it's probably easiest if you use their default versions at the beginning.
+
 ## Test Android SDK + NDK before going further!
 
 It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the Android NDK. This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android.
@@ -74,12 +83,10 @@ For example compile and install (on an Android device, typically connected throu
   ~~~~
 git clone https://github.com/googlesamples/android-ndk android-ndk-samples
 ~~~~
-* Install Android *SDK Platform* required by hello-gl2 sample. 
-    * Look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file at the line like <code>compileSdkVersion = 23</code>. This means that you need to install Android *SDK Platform* in version 23 (not earlier, not later). 
-    * You can do it using the Android SDK tool (just run <code>android</code> from the command-line).
-* Install *Android SDK Build-tools* required by the hello-gl2 sample. 
-    * Look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file at the line like <code>buildToolsVersion = 23.0.2</code>. 
-    * Install this exact version (23.0.2 in the example above) of the *Android SDK Build-tools*, using the Android SDK tool.
+* Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file:
+    * Line like <code>compileSdkVersion = 23</code> means that you need to install Android *"SDK Platform"* in version 23 (not earlier, not later). 
+    * Line like <code>buildToolsVersion = 23.0.2</code> means that you need the version 23.0.2 of the *"Android SDK Build-tools"*.
+    * Install them using the Android SDK tool, if needed, just like described above in the *"Install Android SDK components"* section.
 * Compile the example code by this command-line:
 
   ~~~~
