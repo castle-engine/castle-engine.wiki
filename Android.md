@@ -5,9 +5,9 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Install Java](#install-java)
   * [Install Android SDK](#install-android-sdk)
   * [Adjust environment after installing SDK](#adjust-environment-after-installing-sdk)
+  * [Install Android SDK components](#install-android-sdk-components)
   * [Install Android NDK](#install-android-ndk)
   * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
-  * [Install Android SDK components](#install-android-sdk-components)
   * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
@@ -42,13 +42,21 @@ Install Android SDK from http://developer.android.com/sdk/index.html .
 
 You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
 
-* Once you have the Android SDK, you still need to install particular SDK components. Install at least the "android-19" target. Do not be worried by the fact that this "target" corresponds to the Android 4.4, as it does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
-
 ## Adjust environment after installing SDK
 
 * On $PATH: put .../sdk/tools/ and .../sdk/platform-tools/
 * You can (but may not have to, depends on your system and configuration) also set $JAVA_HOME environment variable, to point to your newly installed JDK.
 * You can (but may not have to) set $ANDROID_HOME environment variable, to point to your .../sdk/ dir.
+
+## Install Android SDK components
+
+Run the Android SDK tool. It's a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. You will need to install some components:
+
+* From the *"Tools"* section, install the *"Android SDK Build-tools"* version 23.0.2. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
+* From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents. Note that this does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
+* From the section *"Extras"* (usually at the bottom of the list), install *"Android Support Repository"* and *"Google Repository"*.
+
+If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [Build Tool](Build Tool). But it's probably easiest if you use their default versions at the beginning.
 
 ## Install Android NDK
 
@@ -59,16 +67,6 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 * Set $ANDROID_NDK_HOME environment variable, to indicate the directory of NDK.
 * On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [Build Tool](Build Tool)).
-
-## Install Android SDK components
-
-Run the Android SDK tool. It's a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. You will need to install some components:
-
-* From the *"Tools"* section, install the *"Android SDK Build-tools"* version 23.0.2. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
-* From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents.
-* From the section *"Extras"* (usually at the bottom of the list), install *"Android Support Repository"* and *"Google Repository"*.
-
-If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [Build Tool](Build Tool). But it's probably easiest if you use their default versions at the beginning.
 
 ## Test Android SDK + NDK before going further!
 
