@@ -50,7 +50,9 @@ You can choose the version with or without *Android Studio*, it doesn't matter f
 
 ## Install Android SDK components
 
-Run the Android SDK tool. It's a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. You will need to install some components:
+Run the Android SDK tool. It's a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. On Windows, you can also run it by executing *SDK Manager.exe* from the main SDK directory.
+
+You will need to install some components:
 
 * From the *"Tools"* section, install the *"Android SDK Build-tools"* version 23.0.2. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
 * From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents. Note that this does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
