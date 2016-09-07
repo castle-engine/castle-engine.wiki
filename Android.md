@@ -121,6 +121,7 @@ Common problems:
     * rename clang_32.exe -> clang.exe
     * rename clang++.exe -> clang++_64.exe (or just remove it)
     * copy clang.exe -> clang++.exe (yes, just copy to a new name, this is the same executable).
+* The error *Could not find tools.jar* usually means you did not set JAVA_HOME correctly (to point to JDK).
 
 ## FPC for Android
 
