@@ -116,7 +116,11 @@ And then run the resulting application (it is called "GL2JNI") on your device. I
 Common problems:
 * Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must be have the exact required versions (not earlier, not later).
 * In case of errors about <code>libz.so.1</code> (resulting in later errors about *Exception in thread "png-cruncher...*) on Linux 64-bit, see here: http://stackoverflow.com/questions/29241640/error-unable-to-run-mksdcard-sdk-tool . Install additional libraries as needed.
-* The Android NDK for 32-bit Windows has a known error in version r12b, see https://github.com/android-ndk/ndk/issues/139 . It will prevent compiling the NDK samples (not related to CGE...). The default "clang" binary is 64-bit. An easy fix is to go to "ndk\toolchains\llvm\prebuilt\windows\bin" directory and rename clang.exe -> clang_64.exe and then clang_32.exe -> clang.exe. This should be fixed in next NDK release.
+* The Android NDK for 32-bit Windows has a known error in version r12b, see https://github.com/android-ndk/ndk/issues/139 . The clang binaries are for 64-bit architecture. It will prevent compiling the NDK samples (not related to CGE...). This should be fixed in next NDK release. An easy fix for now is to go to "ndk\toolchains\llvm\prebuilt\windows\bin" directory and:
+    * rename clang.exe -> clang_64.exe (or just remove it)
+    * rename clang_32.exe -> clang.exe
+    * rename clang++.exe -> clang++_64.exe (or just remove it)
+    * copy clang.exe -> clang++.exe (yes, just copy to a new name, this is the same executable).
 
 ## FPC for Android
 
