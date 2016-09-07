@@ -156,6 +156,11 @@ make clean all install INSTALL_PREFIX=$HOME/installed/fpc/android
 cd $HOME/installed/fpc/android/bin
 ln -s ../lib/fpc/3.1.1/ppcrossarm .
 ln -s ../lib/fpc/3.1.1/ppc386 .
+
+# On Windows, it is useful to copy some helper binaries from the last stable FPC release (3.0.0).
+# These include:
+# - windres
+# - gcc, cpp
 ~~~~
 
 * See http://wiki.freepascal.org/Android for links to more info.
