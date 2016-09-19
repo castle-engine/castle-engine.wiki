@@ -2,6 +2,10 @@ The <code>CastleEngineManifest.xml</code> file is used by the [Build Tool](Build
 
 When you create a new project, you can generate a new manifest file by running <code>castle-engine create-manifest</code>. Or just manually create a new <code>CastleEngineManifest.xml</code> file, using the samples on this page. It's a trivial XML file, just edit it using your favorite text editor:)
 
+* [Simplest example](#simplest-example)
+* [Example of a larger manifest file (including the Android-specific information)](#example-of-a-larger-manifest-file-including-the-android-specific-information)
+* [Complete example, with comments](#complete-example-with-comments)
+
 Simplest example
 ===
 
