@@ -70,7 +70,7 @@ Creating and using the manifest file for your projects
 
 Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. See the [CastleEngineManifest.xml examples](CastleEngineManifest.xml examples) wiki page for samples and documentation. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
 
-Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [CastleEngineManifest.xml examples](CastleEngineManifest.xml examples)). On Android the required Java wrappers and libraries are automatically used.
+Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)). On Android the required Java wrappers and libraries are automatically used.
 
 Special file/directory names:
 
@@ -96,7 +96,7 @@ Commands supported by the castle-engine tool
 create-manifest
 ----
 
-Create <tt>CastleEngineManifest.xml</tt> file if it does not exist yet, guessing the project name based on directory name. You can use this <tt>CastleEngineManifest.xml</tt> as a starting point.
+Create [CastleEngineManifest.xml](CastleEngineManifest.xml examples) file if it does not exist yet, guessing the project name based on directory name. You can use this <tt>CastleEngineManifest.xml</tt> as a starting point.
 
 compile
 ----
@@ -170,7 +170,7 @@ package-source
 
 Package source code, which means just to package whole project directory (cleaned up first).
 
-It creates xxx-VERSION-src.tar.gz archive, with VERSION obtained following the &lt;version&gt; element in the manifest.
+It creates xxx-VERSION-src.tar.gz archive, with VERSION obtained following the &lt;version&gt; element in the [CastleEngineManifest.xml](CastleEngineManifest.xml examples).
 
 
 clean
@@ -182,9 +182,9 @@ Clean compilation and packaging temporary stuff. This does *not* remove final pa
 simple-compile
 ----
 
-Compile the Object Pascal file (unit/program/library) given as a parameter. This does not handle the Castle Game Engine projects defined by CastleEngineManifest.xml files. It merely calls "fpc" with proper command-line options for units/programs/libraries using our engine.
+Compile the Object Pascal file (unit/program/library) given as a parameter. This does not search for the Castle Game Engine project's manifest in the <code>CastleEngineManifest.xml</code> file. It merely calls "fpc" with proper command-line options for units/programs/libraries using our engine.
 
-Use this instead of "compile" only if there's some good reason you don't want to use CastleEngineManifest.xml to manage your project.
+Use this instead of "compile" only if there's some good reason you don't want to use <code>CastleEngineManifest.xml</code> to manage your project.
 
 
 auto-generate-textures
