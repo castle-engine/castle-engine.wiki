@@ -14,7 +14,6 @@ Together with the engine we include a tool "castle-engine" to help with building
   * [simple-compile](#simple-compile)
   * [auto-generate-textures](#auto-generate-textures)
   * [auto-generate-clean](#auto-generate-clean)
-* [CastleEngineManifest.xml file](#castleenginemanifestxml-file)
 
 
 Quick installation instructions
@@ -69,15 +68,15 @@ That's it, you can now use our "build tool" to easily compile and package your g
 Creating and using the manifest file for your projects
 ====
 
-Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. You can use the sample below as a reference/example. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
+Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. See the [CastleEngineManifest.xml examples](CastleEngineManifest.xml examples) wiki page for samples and documentation. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
 
-Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in <tt>CastleEngineManifest.xml</tt>). On Android the required Java wrappers and libraries are automatically used.
+Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [CastleEngineManifest.xml examples](CastleEngineManifest.xml examples)). On Android the required Java wrappers and libraries are automatically used.
 
 Special file/directory names:
 
  * The <code>data</code> subdirectory of the project, if found, is used for game data. It is automatically included in the game package for all platforms. It is accessible at runtime using <code>ApplicationData('xxx.png')</code> function, it returns URL pointing to the <code>xxx.png</code> file within data.
 
-  We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in <tt>CastleEngineManifest.xml</tt>) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
+  We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
  * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](http://castle-engine.sourceforge.net/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
@@ -200,206 +199,3 @@ auto-generate-clean
 ----
 
 Clear "auto_generated" subdirectories. They should contain only the output created by "auto-generate-textures" target. In the future, it is possible that more things will be placed there (for example, modern GPUs allow mesh data compression).
-
-
-CastleEngineManifest.xml file
-====
-
-~~~~xml
-<?xml version="1.0" encoding="utf-8"?>
-
-<!-- The "name" attribute below is required, it is the name of your game.
-     It determines the names of various output files/packages of your game.
-     It should not contain spaces or non-ASCII characters.
-     It's best to also specify it as OnGetApplicationName inside your code
-     (see examples).
-
-     The "caption" (optional, by default equal to name) is the
-     user-visible game title. Here you can use spaces,
-     any special characters and so on.
-
-     The "qualified_name" is optional (by default equal to "unknown." +<name>).
-     It uniquely identifies your game for some purposes (right now: for Android
-     application store, like Google Play store).
-     Convention is to base this on the website address of your project.
-     For example, for game hosted on
-     http://castle-engine.sourceforge.net/castle.php ,
-     a sensible qualified name would be "net.sourceforge.castleengine.castle".
-     Note that this is just a convention, the only important fact is to make
-     this string really unique.
-     Note that some special characters (like dash) should be avoided, to make
-     parts of it suitable as Java identifiers. Don't worry, you will get an error
-     in case your name is invalid.
-     This is right now used only for Android packaging.
-
-     The "executable_name" attribute is optional (by default just equal
-     to "name"), it determines what binary to put into package
-     for standalone platforms. Extension, like ".exe" on Windows,
-     will be appended automatically, so don't put it here.
-
-     The "standalone_source" and "android_source" are optional,
-     indicating the main file for standalone/Android targets.
-
-     The "screen_orientation" nay be "any" (default), "landscape", "portrait".
-     It determines desired screen orientation on devices that support it,
-     e.g. on Android.
-
-     The "author" is the author and/or company name, used wherever possible
-     in the information recorded in the final package.
-
-     The "android_project" is an optional subdirectory holding the customized
-     Android project files.
-     - It's used as a base of the Android project.
-       The Android package will be created inside.
-     - Usually it's better to customize your Android project using the
-       https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine ,
-       but sometimes this is useful too.
-     - Existing files will not be overwritten.
-       Note that "clean" command will not clean this project in this case.
-       It's your responsibility to clean it when/how you need.
-     - Note that you can use Eclipse (or Android Studio) to edit 
-       the package code, just like a regular Android Java project.
--->
-
-<project name="my_game"
-  caption="My Game Title"
-  qualified_name="net.domain.my.my_game"
-  executable_name="my_game"
-  standalone_source="code/my_game.lpr"
-  android_source="code/my_game_android.lpr"
-  android_project="android_application/"
-  screen_orientation="any"
-  author="My Name">
-
-  <!-- Optional program's version.
-
-       value can be any string representing your version.
-       We advise, but not require, to use MAJOR.MINOR.RELEASE format for 
-       version numbers, with all components being simple integer numbers.
-       But this is not required in any way.
-
-       code (optional, default 1) is a positive integer number specifying 
-       the version as a single number that *always grows*. This may be used 
-       by some platforms (like Android) to compare your applications versions 
-       (the string version in "value" attribute is then used only to display 
-       to user; internally, the numeric "code" determines the order).
-  -->
-  <version value="1.0.0" code="1" />
-
-  <!-- Optional icon in various formats.
-       Each platform will use the most suitable icon format and size.
-       For now, Windows will use the .ico version,
-       and Android will use any version readable by our engine (like .png or .jpg).
-       We take care to use the best icon format in the best possible way,
-       resizing it with good quality if necessary, and so on.
-  -->
-  <icons>
-    <icon path="icon.svg" />
-    <icon path="icon.png" />
-    <icon path="icon.ico" />
-  </icons>
-
-  <!-- Optional extra Android information.
-    See https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine 
-    for a description of project_type, and what components are available.
-
-    - sdk_target sets the Android SDK target platform (default "android-19").
-      You must have this version of Android API installed in the Android SDK.
-      This is *not* the minimum (or the maximum) Android version you support.
-
-    - min_sdk_version is the minimum supported Android version.
-      It is a hard limit on where the application is installable,
-      it also limits for which devices it appears in the Google Play store.
-      Default is "9", you can only increase it.
-
-    - target_sdk_version decides which Java APIs you can use.
-      Default is "18", you can only increase it.
-      Currently, target_sdk_version > 22 (Android 6.x) has problems because 
-      of missing FPC features (see http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html)
-      so don't increase it too high.
-      Note that your applications will work on Android >= 6.x without problems,
-      they just will not use some new Android 6.x features related to permissions.
-  -->
-  <android project_type="integrated" sdk_target="android-19">
-    <google_play_services app_id="123456" />
-  </android>
-
-  <!-- Dependencies is an optional list of project external requirements.
-
-       Right now, this is simply used to automatically package appropriate
-       .dll files with project's Windows build. Make sure that environment
-       variable $CASTLE_ENGINE_PATH is defined and points to a directory that
-       contains external_libraries subdirectory, you can get it from
-       http://svn.code.sf.net/p/castle-engine/code/trunk/external_libraries/
-
-       As an example, below we list all possible dependency names.
-
-       Note that some dependencies are also automatically detected when we find
-       a data/ subdirectory with some specific files (for example, .png file
-       will automatically cause "Png" dependency).
-       So often you don't need to worry about specifying dependencies explicitly.
-
-       Note that dependencies of dependencies (e.g. "Png" requires "Zlib")
-       are automatically handled, don't worry about them.
-  -->
-  <dependencies>
-    <dependency name="Freetype" /> <!-- freetype library, to read font files like .ttf -->
-    <dependency name="Zlib" /> <!-- zlib, to read .gz files -->
-    <dependency name="Png" /> <!-- libpng, to read .png files -->
-    <dependency name="Sound" /> <!-- sound library (OpenAL) -->
-    <dependency name="OggVorbis" /> <!-- vorbisfile and related libraries
-                                         to read OggVorbis compressed audio -->
-  </dependencies>
-
-  <!-- An optional list of what to include in the package.
-       By default, we include the data/ subdirectory, excluding some files known
-       to be useful only for development, currently: *.xcf (GIMP), *.blend* (Blender),
-       *~ (backup files from various applications).
-
-       You can list additional files/directories to include or exclude.
-
-       <include> adds given files to the package.
-       It is treated like a subdirectory (relative to project directory)
-       followed by a mask (with wildcards * and ?).
-       We include the files matching the mask within the given subdirectory,
-       possibly recursive (if recursive="True").
-
-       <exclude> excludes files whose whole path
-       (relative to project directory) matches given mask.
-       You can use wildcards * and ?, where * matches any number of any characters,
-       including slash (directory separator).
-       For example, use "*.xcf" to exclude all GIMP xcf files.
-       Use "data/internal/*" to exclude all files inside data/internal/ subdirectory.
-       Use "data/internal/*.xcf" to exclude all GIMP files
-       inside data/internal/ subdirectory.
-
-       The order of including and excluding: first we include everything specified,
-       then we remove excluded stuff.
-
-       Below are just some examples of including and excluding.
-
-       Note that the packaging script automatically takes care to include
-       proper executable, dll files and such, appropriate for OS/CPU.
-       So don't worry about them.
-  -->
-  <package>
-    <include path="documentation/*" recursive="True" />
-    <include path="README.txt" />
-    <include path="COPYING.GPL2.txt" />
-    <exclude path="*.xcf" />
-    <exclude path="data/internal/*" />
-  </package>
-
-  <!-- Optionally, specify additional source code locations.
-    These are used to search for units and include files 
-    by FPC (-Fi, -Fu options). By default, all of the source code 
-    is assumed to be placed in the same directory as main program file 
-    (indicated by standalone_source or android_source attributes). -->
-  <compiler_options>
-    <search_paths>
-      <path value="code/subdirectory/"/>
-      <path value="code/another_subdirectory/"/>
-    </search_paths>
-  </compiler_options>
-</project>
-~~~~
