@@ -20,19 +20,19 @@ Any Android >= 2.3 with OpenGL ES 2.0 is OK. This practically includes all exist
 **Simple answer:**
 
 1. When developing a game, put all your game  data under the "data/" subdirectory. 
-2. Then load it wrapping in ApplicationData, for example use LoadImage(ApplicationData('gui/blabla.png')) to load an image stored under data/gui/blabla.png .
+2. Then load it wrapping in `ApplicationData`, for example use `LoadImage(ApplicationData('gui/blabla.png'))` to load an image stored under `data/gui/blabla.png`.
 
-The above approach makes your code 100% working on both Android and standalone platforms. Our [[build tool|Build tool]] will automatically package the "data/" subdirectory correctly.
+The above approach makes your code 100% working on both Android and standalone platforms. Our [[build tool|Build tool]] will automatically package the `data/` subdirectory correctly.
 
 **Longer explanation about what happens under the hood:**
 
-From an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like 'file:///sdcard/my_texture.png'. However, it's not a proper way to distribute your game data. You should put your data inside Android project assets/ folder, and then the Android build tools will automatically pack them inside the application package (xxx.apk file), and then you can open them at runtime using URLs like 'assets:/my_texture.png'. This works for all our engine loading routines, so you can load textures, 3D data, just anything (you can use the Download function, see http://castle-engine.sourceforge.net/tutorial_network.php , to load your own data this way too). Usage of "assets:/" prefix to mark Android assets in URLs is consistent at least with Qt, see http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system .
+From an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like `file:///sdcard/my_texture.png`. However, it's not a proper way to distribute your game data. You should put your data inside Android project `assets/` folder (this is done automatically for you), and then the Android build tools will automatically pack them inside the application package (xxx.apk file), and then you can open them at runtime using URLs like `assets:/my_texture.png`. This works for all our engine loading routines, so you can load textures, 3D data, just anything (you can use the `Download` function, see http://castle-engine.sourceforge.net/tutorial_network.php , to load your own data this way too). Usage of `assets:/` prefix to mark Android assets in URLs is consistent at least with Qt, see http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system .
 
-Our ApplicationData function on Android by default returns paths under assets:/, so we assume that you will put your game data there. Our build tool by default puts your entine "data/" subdirectory within Android "assets/". So it all matches, and by default stuff "just works":)
+Our `ApplicationData` function on Android by default returns paths under `assets:/`, so we assume that you will put your game data there. Our build tool by default puts your entine "data/" subdirectory within Android "assets/". So it all matches, and by default stuff "just works":)
 
 # Saving user preferences and savegames
 
-Simply use the global UserConfig (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . This is the same mechanism as with standalone code.
+Simply use the global `UserConfig` (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . The same mechanism works for saving preferences with standalone (desktop) applications.
 
 Just like with standalone code, you explicitly call "UserConfig.Load" and "UserConfig.Save" whenever you need. You will usually call "UserConfig.Load" in your Application.OnInitialize handler, to load user preferences at the beginning of your application. You will usually call "UserConfig.Save" when user confirms the preferences change --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, you application may be killed at any moment.
 
@@ -42,7 +42,7 @@ Just like with standalone code, you explicitly call "UserConfig.Load" and "UserC
 
 To create a "release" apk (one that you can distribute, e.g. through WWW or by uploading it to Google Play) you need to create your private key, and use it to sign your packages. See Android signing documentation http://developer.android.com/tools/publishing/app-signing.html for description how to create and manage your key store.
 
-Once you have your keys, you need to tell our [Build tool] to use them. You do this by creating <tt>AndroidAntProperties.txt</tt> file at the top of your project (along the <tt>CastleEngineManifest.xml</tt> file). Add there these lines:
+Once you have your keys, you need to tell our [[build tool|Build tool]] to use them. You do this by creating <tt>AndroidSigningProperties.txt</tt> file at the top of your project (along the <tt>CastleEngineManifest.xml</tt> file). Add there these lines:
 
 ~~~~
 key.store=<path-to-your-keystore>
@@ -51,7 +51,7 @@ key.store.password=<my-password>
 key.alias.password=<my-password>
 ~~~~
 
-This will allow you to create release apk files (our [Build tool] will automatically use it when making a "package" in "release" mode). If you don't use our [Build tool], place analogous options inside <tt>ant.properties</tt> file in your Android project directory (along the <tt>AndroidManifest.xml</tt>).
+This will allow you to create release apk files (our [[build tool|Build tool]] will automatically use it when making a "package" in "release" mode). If you don't use our [[build tool|Build tool]], place analogous options inside <tt>ant.properties</tt> file in your Android project directory (along the <tt>AndroidManifest.xml</tt>).
 
 # Logging
 
@@ -79,7 +79,7 @@ Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, i
 
 # Debugging running application (on an Android device) using ndk-gdb
 
-If you use our [Build tool] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
+If you use our [[build tool|Build tool]] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
 
 1. Create a debug Android package with --verbose and --leave-temp options:
 
