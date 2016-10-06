@@ -47,9 +47,9 @@ Inside the <android> element you will usually add a <components> list, for examp
 </android>
 ~~~~
 
-The allowed values of PROJECT-TYPE are:
-* base - No extra integration, the project does not have any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
-* integrated - We include extra Java integration code that allows to use Android project components that communicate with Object Pascal code. This opens the door for the components mentioned below.
+The allowed values of `project_type` are:
+* `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
+* `integrated`: We include extra Java integration code that allows to use Android project components that communicate with Object Pascal code. This opens the door for the components mentioned below.
 
 ## Components
 
@@ -65,14 +65,14 @@ The necessary files from Google will be automatically downloaded, along with all
 
 ### admob
 
-Enable the AdMob banner and interstitial advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anAdMob.
+This component enables the AdMob banner and interstitial advertisements. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anAdMob`.
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>.
 
 ### chartboost
 
-Enable the [Chartboost](http://chartboost.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anChartboost.
+Enable the [Chartboost](http://chartboost.com/) ads. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anChartboost`.
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>.
@@ -144,7 +144,8 @@ Requires:
 
 ### heyzap
 
-Enable the Heyzap https://www.heyzap.com/ advertisements. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anHeyzap.
+Enable the Heyzap https://www.heyzap.com/ advertisements. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anHeyzap`.
+
 
 Requires:
 * The core of this component is a closed-source library distributed in Heyzap SDK.
@@ -165,7 +166,7 @@ Enable the sound component on Android. *There is no need to include this compone
 
 ### startapp
 
-Enable the [StartApp](http://startapp.com/) ads. Use CastleAds unit to control them from your Pascal code, with AdNetwork = anStartApp.
+Enable the [StartApp](http://startapp.com/) ads. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anStartApp`.
 
 * The core of this component is a closed-source library distributed by StartApp.
   * Download the SDK from http://s3.startapp.com.s3.amazonaws.com/Resource/SDK_TEMP/Android-InApp%20SDK-InApp-3.2.2.zip . The original page where this is linked in in your StartApp publisher panel ( https://portal.startapp.com/ ) in *Resource Center* section.
