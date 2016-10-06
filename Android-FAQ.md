@@ -10,6 +10,7 @@ Questions related to [Android](Android) development.
 * [Debugging running application (on an Android device) using ndk-gdb](#debugging-running-application-on-an-android-device-using-ndk-gdb)
 * [Getting useful backtrace of a crash (on an Android device) using ndk-stack](#getting-useful-backtrace-of-a-crash-on-an-android-device-using-ndk-stack)
 * [WideString manager](#widestring-manager)
+* [Notes about compiling with hard floats (-CfVFPV3)](#notes-about-compiling-with-hard-floats--cfvfpv3)
 
 # What Android devices are supported
 
@@ -181,3 +182,23 @@ Note that WideString manager may not be installed when units "initialization" se
 **Background**: Having a WideString manager is important if you use WideStrings (e.g. with standard FPC units to handle XML, like DOM) with non-ASCII characters (e.g. regional characters specific to some language). Our engine uses UTF-8 for displaying strings with TCastleFont, and VRML/X3D use UTF-8 encoding by default. So we need to be able to convert between WideStrings and AnsiStrings with UTF-8. This is what the "WideString manager" is for.
 
 Our engine includes and correctly initializes manager from CastleAndroidCWString, which is a slightly modified version of FPC CWString for Android (to initialize with delay, required by some Android versions).
+
+# Notes about compiling with hard floats (-CfVFPV3)
+
+The compiler flag -CfVFPV3 is necessary to enable hardware floats, this way the engine works much faster. Our [build Tool](Build Tool) automatically uses it when compiling your project. You should also have FPC standard units compiled with this option (following our [Android](Android) wiki page).
+
+It is possible to compile and use our engine without -CfVFPV3 (in which case make sure you use FPC standard units also compiled without -CfVFPV3), things will work, they will just be much slower. E.g. in [Darkest Before the Dawn](http://castle-engine.sourceforge.net/darkest_before_dawn.php) loading time drops from 6 (hard floats) to 36 (no hard floats) seconds, and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
+
+To summarize: you don't *have* to, but we really strongly advice using hard floats (-CfVFPV3). Be sure to compile both FPC standard units and engine units with -CfVFPV3 turned on.
+
+Note that **every unit has to be compiled with -CfVFPV3** (hard floats). It is especially important to remember it when compiling packages from Lazarus, since they also depend on standard Lazarus "fcllaz" package, which does not by default get compiled with -CfVFPV3.
+
+It's then easiest to just add
+
+~~~~
+#ifdef ANDROID
+-CfVFPV3
+#endif
+~~~~
+
+to your fpc.cfg. This will automatically make everything compiled for Android (from Lazarus or from command-line) use -CfVFPV3. Otherwise, you will have to modify packages like "fcllaz" to add -CfVFPV3 to compilation options on Android.
