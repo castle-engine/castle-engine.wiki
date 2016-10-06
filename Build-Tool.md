@@ -125,7 +125,7 @@ Note that the "packing" sometimes requires that the build tool can find it's <tt
 
 You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
 
-In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidAntProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
+In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidSigningProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
 
 install
 ----
