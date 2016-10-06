@@ -176,12 +176,16 @@ The `<android>` element provides various extra Android-specific information.
 ~~~~xml
 ...
   <dependencies>
-    <dependency name="Freetype" /> <!-- freetype library, to read font files like .ttf -->
-    <dependency name="Zlib" /> <!-- zlib, to read .gz files -->
-    <dependency name="Png" /> <!-- libpng, to read .png files -->
-    <dependency name="Sound" /> <!-- sound library (OpenAL) -->
-    <dependency name="OggVorbis" /> <!-- vorbisfile and related libraries
-                                         to read OggVorbis compressed audio -->
+    <!-- read font files like .ttf -->
+    <dependency name="Freetype" />
+    <!-- read .gz files -->
+    <dependency name="Zlib" />
+    <!-- read .png files --> 
+    <dependency name="Png" /> 
+    <!-- play sound -->
+    <dependency name="Sound" /> 
+    <!-- read .ogg (OggVorbis) compressed audio files -->
+    <dependency name="OggVorbis" />
   </dependencies>
 ...
 ~~~~
