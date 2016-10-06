@@ -4,7 +4,7 @@ When you create a new project, you can generate a new manifest file by running <
 
 * [Simplest example](#simplest-example)
 * [Example of a larger manifest file (including the Android-specific information)](#example-of-a-larger-manifest-file-including-the-android-specific-information)
-* [Complete example, with comments](#complete-example-with-comments)
+* [Complete documented example](#complete-documented-example)
 
 Simplest example
 ===
@@ -94,67 +94,13 @@ Below is a sample project manifest with more information:
 </project>
 ~~~~
 
-Complete example, with comments
+Complete documented example
 ===
 
 Finally, this is the example of a most complete manifest file, with detailed documentation for every attribute:
 
 ~~~~xml
 <?xml version="1.0" encoding="utf-8"?>
-
-<!-- The "name" attribute below is required, it is the name of your game.
-     It determines the names of various output files/packages of your game.
-     It should not contain spaces or non-ASCII characters.
-     It's best to also specify it as OnGetApplicationName inside your code
-     (see examples).
-
-     The "caption" (optional, by default equal to name) is the
-     user-visible game title. Here you can use spaces,
-     any special characters and so on.
-
-     The "qualified_name" is optional (by default equal to "unknown." +<name>).
-     It uniquely identifies your game for some purposes (right now: for Android
-     application store, like Google Play store).
-     Convention is to base this on the website address of your project.
-     For example, for game hosted on
-     http://castle-engine.sourceforge.net/castle.php ,
-     a sensible qualified name would be "net.sourceforge.castleengine.castle".
-     Note that this is just a convention, the only important fact is to make
-     this string really unique.
-     Note that some special characters (like dash) should be avoided, to make
-     parts of it suitable as Java identifiers. Don't worry, you will get an error
-     in case your name is invalid.
-     This is right now used only for Android packaging.
-
-     The "executable_name" attribute is optional (by default just equal
-     to "name"), it determines what binary to put into package
-     for standalone platforms. Extension, like ".exe" on Windows,
-     will be appended automatically, so don't put it here.
-
-     The "standalone_source" and "android_source" are optional,
-     indicating the main file for standalone/Android targets.
-
-     The "screen_orientation" nay be "any" (default), "landscape", "portrait".
-     It determines desired screen orientation on devices that support it,
-     e.g. on Android.
-
-     The "author" is the author and/or company name, used wherever possible
-     in the information recorded in the final package.
-
-     The "android_project" is an optional subdirectory holding the customized
-     Android project files.
-     - It's used as a base of the Android project.
-       The Android package will be created inside.
-     - Usually it's better to customize your Android project using the
-       https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine ,
-       but sometimes this is useful too.
-     - Existing files will not be overwritten.
-       Note that "clean" command will not clean this project in this case.
-       It's your responsibility to clean it when/how you need.
-     - Note that you can use Eclipse (or Android Studio) to edit 
-       the package code, just like a regular Android Java project.
--->
-
 <project name="my_game"
   caption="My Game Title"
   qualified_name="net.domain.my.my_game"
@@ -164,78 +110,71 @@ Finally, this is the example of a most complete manifest file, with detailed doc
   android_project="android_application/"
   screen_orientation="any"
   author="My Name">
+...
+~~~~
 
-  <!-- Optional program's version.
+The `<project>` attributes:
 
-       value can be any string representing your version.
-       We advise, but not require, to use MAJOR.MINOR.RELEASE format for 
-       version numbers, with all components being simple integer numbers.
-       But this is not required in any way.
+* `name`: Required name of your game. It determines the names of various output files/packages of your game. It should not contain spaces or non-ASCII characters. It's best to also specify it as OnGetApplicationName inside your code.
+* `caption`: User-visible game title. Optional (by default equal to `name`). Here you can use spaces, any special characters and so on.
+* `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for games hosted on http://castle-engine.sourceforge.net/castle.php , a sensible qualified name would be "net.sourceforge.castleengine.castle".
+    Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
+* `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
+* `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional (if you omit this, you can't compile for standalone platforms).
+* `android_source`: Main file for the Android target. Optional (if you omit this, you can't compile for Android).
+* `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
+* `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 
-       code (optional, default 1) is a positive integer number specifying 
-       the version as a single number that *always grows*. This may be used 
-       by some platforms (like Android) to compare your applications versions 
-       (the string version in "value" attribute is then used only to display 
-       to user; internally, the numeric "code" determines the order).
-  -->
+~~~~xml
+...
   <version value="1.0.0" code="1" />
+...
+~~~~
 
-  <!-- Optional icon in various formats.
-       Each platform will use the most suitable icon format and size.
-       For now, Windows will use the .ico version,
-       and Android will use any version readable by our engine (like .png or .jpg).
-       We take care to use the best icon format in the best possible way,
-       resizing it with good quality if necessary, and so on.
-  -->
+The `<version>` element declares program version. It is used when packaging for some formats (Android package, Windows executable information). Attributes:
+
+* `value`: User-visible version name. Any string representing your version. We advise, but do not require, to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
+* `code`: Optional (by default 1) version number. This must be a positive integer number specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
+
+~~~~xml
+...
   <icons>
     <icon path="icon.svg" />
     <icon path="icon.png" />
     <icon path="icon.ico" />
   </icons>
+...
+~~~~
 
-  <!-- Optional extra Android information.
-    See https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine 
-    for a description of project_type, and what components are available.
+You can provide an optional icon of your application, in various formats, by listing them inside `<icons>` element. Each platform will use the most suitable icon format and size.
 
-    - sdk_target sets the Android SDK target platform (default "android-19").
-      You must have this version of Android API installed in the Android SDK.
-      This is *not* the minimum (or the maximum) Android version you support.
+For now, Windows will use the .ico version, and Android will use any version readable by our engine (like .png or .jpg). We take care to use the best icon format in the best possible way, resizing it (with good quality algorithm) if necessary.
 
-    - min_sdk_version is the minimum supported Android version.
-      It is a hard limit on where the application is installable,
-      it also limits for which devices it appears in the Google Play store.
-      Default is "9", you can only increase it.
-
-    - target_sdk_version decides which Java APIs you can use.
-      Default is "18", you can only increase it.
-      Currently, target_sdk_version > 22 (Android 6.x) has problems because 
-      of missing FPC features (see http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html)
-      so don't increase it too high.
-      Note that your applications will work on Android >= 6.x without problems,
-      they just will not use some new Android 6.x features related to permissions.
-  -->
-  <android project_type="integrated" sdk_target="android-19">
+~~~~xml
+...
+  <android 
+    project_type="integrated" 
+    compile_sdk_version="23"
+    build_tools_version="23.0.2"
+    min_sdk_version="9"
+    target_sdk_version="18"
+  >
     <google_play_services app_id="123456" />
   </android>
+...
+~~~~
 
-  <!-- Dependencies is an optional list of project external requirements.
+The `<android>` element provides various extra Android-specific information.
 
-       Right now, this is simply used to automatically package appropriate
-       .dll files with project's Windows build. Make sure that environment
-       variable $CASTLE_ENGINE_PATH is defined and points to a directory that
-       contains external_libraries subdirectory, you can get it from
-       http://svn.code.sf.net/p/castle-engine/code/trunk/external_libraries/
+* See [[Android components|https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what components are available.
+* `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 23 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 23)"_ section in your Android SDK. Note that does *not* dictate the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
+* `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK).
+* `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
+* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android component|https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
+    Note that with earlier FPC versions, you cannot increase target_sdk_version above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...` This is fixed is latest FPC 3.1.1, that supports -fPIC on Android.
 
-       As an example, below we list all possible dependency names.
-
-       Note that some dependencies are also automatically detected when we find
-       a data/ subdirectory with some specific files (for example, .png file
-       will automatically cause "Png" dependency).
-       So often you don't need to worry about specifying dependencies explicitly.
-
-       Note that dependencies of dependencies (e.g. "Png" requires "Zlib")
-       are automatically handled, don't worry about them.
-  -->
+~~~~xml
+...
   <dependencies>
     <dependency name="Freetype" /> <!-- freetype library, to read font files like .ttf -->
     <dependency name="Zlib" /> <!-- zlib, to read .gz files -->
@@ -244,38 +183,18 @@ Finally, this is the example of a most complete manifest file, with detailed doc
     <dependency name="OggVorbis" /> <!-- vorbisfile and related libraries
                                          to read OggVorbis compressed audio -->
   </dependencies>
+...
+~~~~
 
-  <!-- An optional list of what to include in the package.
-       By default, we include the data/ subdirectory, excluding some files known
-       to be useful only for development, currently: *.xcf (GIMP), *.blend* (Blender),
-       *~ (backup files from various applications).
+The `<dependencies>` element allows to explicitly declare dependencies on various libraries. These dependencies are applied on all platforms. On some platforms (for now: Windows, Android) the necessary libraries are automatically bundled with your binary when packaging.
 
-       You can list additional files/directories to include or exclude.
+(Note for Android: It is necessary to use `project_type="integrated"` to have some of the dependencies applied -- like `Sound` and `OggVorbis`.)
 
-       <include> adds given files to the package.
-       It is treated like a subdirectory (relative to project directory)
-       followed by a mask (with wildcards * and ?).
-       We include the files matching the mask within the given subdirectory,
-       possibly recursive (if recursive="True").
+Note that it's often not necessary to specify these dependencies. The build tool automatically adds the dependencies when it detects a particular file format in your game `data`. For example, if you have a file `music.ogg`, we will automatically add the `OggVorbis` and `Sound` dependencies.
 
-       <exclude> excludes files whose whole path
-       (relative to project directory) matches given mask.
-       You can use wildcards * and ?, where * matches any number of any characters,
-       including slash (directory separator).
-       For example, use "*.xcf" to exclude all GIMP xcf files.
-       Use "data/internal/*" to exclude all files inside data/internal/ subdirectory.
-       Use "data/internal/*.xcf" to exclude all GIMP files
-       inside data/internal/ subdirectory.
 
-       The order of including and excluding: first we include everything specified,
-       then we remove excluded stuff.
-
-       Below are just some examples of including and excluding.
-
-       Note that the packaging script automatically takes care to include
-       proper executable, dll files and such, appropriate for OS/CPU.
-       So don't worry about them.
-  -->
+~~~~xml
+...
   <package>
     <include path="documentation/*" recursive="True" />
     <include path="README.txt" />
@@ -283,17 +202,41 @@ Finally, this is the example of a most complete manifest file, with detailed doc
     <exclude path="*.xcf" />
     <exclude path="data/internal/*" />
   </package>
+...
+~~~
 
-  <!-- Optionally, specify additional source code locations.
-    These are used to search for units and include files 
-    by FPC (-Fi, -Fu options). By default, all of the source code 
-    is assumed to be placed in the same directory as main program file 
-    (indicated by standalone_source or android_source attributes). -->
+The `<package>` element allows to fine-tune what files to include in the final package.
+
+By default, the build tool includes the `data/` subdirectory. It excludes some files known to be useful only for development, currently: `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications).
+
+The `<package>` element allows to list additional files/directories to include or exclude.
+
+* `<include>`: Add given files to the package. The `path` is treated like a subdirectory (relative to project directory) followed by a mask (with wildcards * and ?). We include the files matching the mask within the given subdirectory, possibly recursive (if `recursive="True"`).
+* `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). For example:
+  * Use "*.xcf" to exclude all GIMP xcf files.
+  * Use "data/internal/*" to exclude all files inside data/internal/ subdirectory.
+  * Use "data/internal/*.xcf" to exclude all GIMP files inside data/internal/ subdirectory.
+
+The order of including and excluding: first we include everything specified, then we remove excluded stuff.
+
+Above are just some examples of including and excluding.
+
+~~~~xml
+...
   <compiler_options>
     <search_paths>
       <path value="code/subdirectory/"/>
       <path value="code/another_subdirectory/"/>
     </search_paths>
   </compiler_options>
+...
+~~~~
+
+The `<compiler_options>` specifies additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or `android_source` attributes).
+
+~~~~xml
+...
 </project>
 ~~~~
+
+End of the manifest file:)
