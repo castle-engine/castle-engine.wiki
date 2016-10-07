@@ -16,6 +16,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [google_analytics](#google_analytics)
   * [google_in_app_purchases](#google_in_app_purchases)
   * [google_play_games](#google_play_games)
+  * [helpshift](#helpshift)
   * [heyzap](#heyzap)
   * [sound](#sound)
   * [startapp](#startapp)
@@ -170,9 +171,27 @@ Requires:
 
   After this, you need to call from Pascal code <code>GooglePlayGames.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
 
+### helpshift
+
+Enable the [Helpshift](https://www.helpshift.com/), a mobile-friendly support system (submitting issues, chat with support, FAQ). Use the trivial [THelpshift](http://castle-engine.sourceforge.net/apidoc/html/CastleHelpshift.THelpshift.html) class from the [CastleHelpshift](http://castle-engine.sourceforge.net/apidoc/html/CastleHelpshift.html) unit to show the Helpshift activities from your application.
+
+Requires:
+* Create an account on http://helpshift.com/ , to get the necessary keys for your project. Use them when declaring the component parameters in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]:
+
+  ~~~~xml
+  <component name="helpshift">
+    <parameter key="api_key" value="xxx" />
+    <parameter key="domain" value="xxx.helpshift.com" />
+    <parameter key="app_id" value="xxx_platform_xxx" />
+  </component>
+  ~~~~
+
+* The Helpshift library is automatically downloaded at the first build using *Gradle*, so you don't have to do anything yourself.
+* Make sure you compile with Android SDK platform 23 or higher (already the default now) and have `min_sdk_version` >= 14 in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. See the https://developers.helpshift.com/android/getting-started/ . This page also says you need the `target_sdk_version` >= 23, but I found that older versions work too.
+
 ### heyzap
 
-Enable the Heyzap https://www.heyzap.com/ advertisements. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anHeyzap`.
+Enable the [Heyzap advertisements](https://www.heyzap.com/). Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anHeyzap`.
 
 Requires:
 * The core of this component is a closed-source library distributed in Heyzap SDK.
