@@ -11,6 +11,7 @@ Questions related to [Android](Android) development.
 * [Getting useful backtrace of a crash (on an Android device) using ndk-stack](#getting-useful-backtrace-of-a-crash-on-an-android-device-using-ndk-stack)
 * [WideString manager](#widestring-manager)
 * [Notes about compiling with hard floats (-CfVFPV3)](#notes-about-compiling-with-hard-floats--cfvfpv3)
+* [How to speedup Gradle building](#how-to-speedup-gradle-building)
 
 # What Android devices are supported
 
@@ -204,3 +205,9 @@ It's then easiest to just add
 ~~~~
 
 to your fpc.cfg. This will automatically make everything compiled for Android (from Lazarus or from command-line) use -CfVFPV3. Otherwise, you will have to modify packages like "fcllaz" to add -CfVFPV3 to compilation options on Android.
+
+# How to speedup Gradle building
+
+1. Consider enabling the _Gradle deamon_ following https://docs.gradle.org/2.14.1/userguide/gradle_daemon.html . This makes much faster builds.
+
+2. You can also put `org.gradle.jvmargs=-Xmx2048M` in your `~/.gradle/gradle.properties`. (We don't do it in every project, because it may unfortunately fail to work on some Windows machines, even when they have a lot of RAM...)
