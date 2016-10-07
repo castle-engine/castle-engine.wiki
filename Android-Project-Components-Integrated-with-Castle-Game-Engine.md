@@ -80,17 +80,17 @@ Requires:
 
 ### game_analytics
 
-Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
+Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code.
 
 * Using this component requires using also using the <code>google_play_services</code> component.
 * The core of this component is a closed-source library distributed by GameAnalytics. It will be automatically downloaded using the *Gradle* build system on the first build, so you don't have to do anything.
-* Increase the <code>min_sdk_version</code> version number (specified at the <code>&lt;android&gt;</code> element) to version 10 or higher.
+* This component requires that you increase the <code>min_sdk_version</code> to 10 or higher in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file. The <code>min_sdk_version</code> is specified at the <code>&lt;android&gt;</code> element.
 
 ### giftiz
 
 Enable the [Giftiz](http://www.giftiz.com/) integration. Your app notifies Giftiz when the user finished a mission inside your game, and Giftiz gives users (real!) gifts. See http://www.giftiz.com/ website for more information, and contact them to get the necessary SDK and partner id.
 
-Use <code>CastleGiftiz</code> unit to easily control the integration from your Pascal code. Send the "mission complete" message to Giftiz by calling <code>TGiftiz.MissionComplete;</code>. Display Giftiz button on top of your game UI using the <code>TGiftizButton</code> UI component.
+Use [TGiftiz](http://castle-engine.sourceforge.net/apidoc/html/CastleGiftiz.TGiftiz.html) class from the [CastleGiftiz](http://castle-engine.sourceforge.net/apidoc/html/CastleGiftiz.html) unit to control the integration from your Pascal code. Send the "mission complete" message to Giftiz by calling <code>TGiftiz.MissionComplete;</code>. Display Giftiz button on top of your game UI using the <code>TGiftizButton</code> UI component.
 
 Requires:
 * The core of this component is a closed-source library distributed by Giftiz in their SDK. 
@@ -112,18 +112,18 @@ Requires:
 
 ### google_analytics
 
-Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use CastleAnalytics unit to control them from your Pascal code.
+Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code.
 
 Requires:
 * Using this component requires using also the <code>google_play_services</code> component.
 
 ### google_in_app_purchases
 
-In-App Purchases through Google Play, the most popular way to purchase stuff on Android. Use CastleInAppPurchases unit to control them from your Pascal code.
+This component enables the _In-App Purchases_ through _Google Play_. The is the most popular way to purchase stuff on Android. Use [TInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.TInAppPurchases.html) class from the [CastleInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.html) unit to handle the purchases from your Pascal code.
 
 ### google_play_games
 
-Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use CastleGooglePlayGames unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
+Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use the [TGooglePlayGames](http://castle-engine.sourceforge.net/apidoc/html/CastleGooglePlayGames.TGooglePlayGames.html) class from the [CastleGooglePlayGames](http://castle-engine.sourceforge.net/apidoc/html/CastleGooglePlayGames.html) unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>
