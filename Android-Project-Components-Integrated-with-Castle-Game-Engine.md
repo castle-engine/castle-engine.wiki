@@ -174,17 +174,30 @@ Requires:
 
 Enable the Heyzap https://www.heyzap.com/ advertisements. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anHeyzap`.
 
-
 Requires:
 * The core of this component is a closed-source library distributed in Heyzap SDK.
   * Download the SDK from https://developers.heyzap.com/docs/android_sdk_setup_and_requirements (select in *Step 1* whether you want to use beta or not, and then in *Step 2. Download the SDK* click on SDK link).
   * Unzip the SDK to a temporary location.
-  * Copy the jar file from SDK <code>android-sdk/heyzap-ads-sdk.jar</code> into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/heyzap/libs/heyzap-ads-sdk.jar</code>.
+  * Copy the jar file from SDK <code>android-sdk/heyzap-ads-sdk.jar</code> into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/heyzap/app/libs/heyzap-ads-sdk.jar</code>.
 
 *Optional notes to use Heyzap mediation:* You can use Heyzap integration (SDK) to get ads from *many* ad networks --- not only from Heyzap own network, but also from AdMob, Chartboost and many more. To do this, you will need to setup the integration in your Heyzap dashboard. Also you will need to follow the instructions on https://developers.heyzap.com/docs/android_sdk_setup_and_requirements to add additional networks SDKs. Select the additional networks on that page, and follow the instructions:
-  * Usually, Heyzap docs will instruct you to download some additional SDK with a .jar file. Do as it says, and unpack the .jar file into the <code>..../integrated-components/heyzap/libs/</code> directory, alongside the Heyzap jar.
-  * Make the necessary modifications in the <code>..../integrated-components/heyzap/AndroidManifest.xml</code>. Make sure it contains only (and exactly!) the activities/permissions that Heyzap docs show you.
-  * *Note for AdMob*: Using AdMob requires that you also use "google_play_services" component. No extra SDK or jar is necessary, just follow the instructions at [google_play_services](#google_play_services) to add it to your project.
+
+  * Usually, Heyzap docs will instruct you to download some additional SDK. Do as it says, and place the `.jar` and `.aar` files into the <code>..../integrated-components/heyzap/app/libs/</code> directory, alongside the Heyzap jar.
+  * For every `.aar` file that you have added, add appropriate &lt;dependency&gt; line to the <code>..../integrated-components/heyzap/app/build.gradle</code> file. Like this:
+
+    ~~~~xml
+    <dependency>compile(name:'AudienceNetwork', ext:'aar')</dependency>
+    <dependency>compile(name:'unity-ads', ext:'aar')</dependency>
+    ~~~~
+
+  * Make the necessary modifications in the <code>..../integrated-components/heyzap/app/src/main/AndroidManifest.xml</code>. Make sure it contains only (and exactly!) the activities/permissions that Heyzap docs show you.
+  * *Note for AdMob*: Using AdMob requires that you also use `"google_play_services"` component. And you should add to the <code>..../integrated-components/heyzap/app/build.gradle</code> file these lines:
+
+    ~~~~xml
+    <dependency>compile 'com.google.android.gms:play-services-ads:9.4.0'</dependency>
+    <dependency>compile 'com.google.android.gms:play-services-location:9.4.0'</dependency>
+    ~~~~
+  * *Note*: that some ads SDK may require increasing the `min_sdk_version` in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. You will get a clear error message when building APK in case this is necessary. Currently, _Facebook Ads (Facebook Audience Network)_ requires min SDK >= 11.
   * *Note*: when you use Heyzap to integrate with some 3rd-party ad network (for example with Chartboost), then you *should not* add a component in `CastleEngineManifest.xml` to also directly interact with this network (in this example "chartboost"). That is: *include **only** the heyzap component in CastleEngineManifest.xml*. Otherwise the SDK underneath (like chartboost) will be initialized and handled by two code paths (one directly in our Java code, and one inside Heyzap jar), which can lead to various troubles.
   * To test your integration, call <code>TAds.StartTestActivity(anHeyzap)</code> in your Pascal code. This will show a special activity where you can test whether the connection with your 3rd-party networks works OK. Optional, but highly suggested!
 
