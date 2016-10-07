@@ -98,7 +98,7 @@ Requires:
   * Copy the <code>GiftizSDKLibrary/libs</code> subdirectory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz/app/libs</code>.
   * Copy the <code>GiftizSDKLibrary/res</code> subdirectory to the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/giftiz/app/src/main/res</code>. Double-check the path: the <code>res</code> goes inside the <code>app/src/main/</code>, while the <code>libs</code> are in higher-level <code>app</code> folder.
   * Copy the button UI images: from <code>GiftizSDK_1.5.0/Customize/Border_white</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. There's an alternative set of images in <code>Border_no</code>, and some customization of these images is allowed (see Giftiz SDK for details). Our Pascal integration will automatically load and use these images to display Giftiz button.
-* You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your <code>CastleEngineManifesf.xml</code> file like this:
+* You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file like this:
 
   ~~~~
 <android project_type="integrated">
@@ -127,7 +127,7 @@ Enable the [Google Play Games Services](https://developers.google.com/games/serv
 
 Requires:
 * Using this component requires using also <code>google_play_services</code>
-* You must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our <tt>CastleEngineManifest.xml</tt>, like this:
+* You must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]], like this:
 
   ~~~~
 <android project_type="integrated">
@@ -157,51 +157,53 @@ Requires:
   * Usually, Heyzap docs will instruct you to download some additional SDK with a .jar file. Do as it says, and unpack the .jar file into the <code>..../integrated-components/heyzap/libs/</code> directory, alongside the Heyzap jar.
   * Make the necessary modifications in the <code>..../integrated-components/heyzap/AndroidManifest.xml</code>. Make sure it contains only (and exactly!) the activities/permissions that Heyzap docs show you.
   * *Note for AdMob*: Using AdMob requires that you also use "google_play_services" component. No extra SDK or jar is necessary, just follow the instructions at [google_play_services](#google_play_services) to add it to your project.
-  * *Note*: when you use Heyzap to integrate with some 3rd-party ad network (for example with Chartboost), then you *should not* add a component in CastleEngineManifest.xml to also directly interact with this network (in this example "chartboost"). That is: *include **only** the heyzap component in CastleEngineManifest.xml*. Otherwise the SDK underneath (like chartboost) will be initialized and handled by two code paths (one directly in our Java code, and one inside Heyzap jar), which can lead to various troubles.
+  * *Note*: when you use Heyzap to integrate with some 3rd-party ad network (for example with Chartboost), then you *should not* add a component in `CastleEngineManifest.xml` to also directly interact with this network (in this example "chartboost"). That is: *include **only** the heyzap component in CastleEngineManifest.xml*. Otherwise the SDK underneath (like chartboost) will be initialized and handled by two code paths (one directly in our Java code, and one inside Heyzap jar), which can lead to various troubles.
   * To test your integration, call <code>TAds.StartTestActivity(anHeyzap)</code> in your Pascal code. This will show a special activity where you can test whether the connection with your 3rd-party networks works OK. Optional, but highly suggested!
 
 ### sound
 
-Enable the sound component on Android. *There is no need to include this component explicitly*, it is automatically added if your game depends on a sound library. Which in turn may be done by declaring <code>&lt;dependency name="Sound" /&gt;</code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs), but usually it's automatically detected when the build tool notices a sound file inside your data.
+Enable the sound component on Android. *There is no need to include this component explicitly*, it is automatically added if your game depends on a sound library. Which in turn may be done by declaring <code>&lt;dependency name="Sound" /&gt;</code> in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]], but usually it's automatically detected when the build tool notices a sound file inside your data.
 
 ### startapp
 
 Enable the [StartApp](http://startapp.com/) ads. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anStartApp`.
 
 * The core of this component is a closed-source library distributed by StartApp.
-  * Download the SDK from http://s3.startapp.com.s3.amazonaws.com/Resource/SDK_TEMP/Android-InApp%20SDK-InApp-3.2.2.zip . The original page where this is linked in in your StartApp publisher panel ( https://portal.startapp.com/ ) in *Resource Center* section.
+  * Download the SDK from http://s3.startapp.com.s3.amazonaws.com/Resource/SDK_TEMP/Android-InApp%20SDK-InApp-3.2.2.zip . The original page where this is linked is in your [StartApp publisher panel](https://portal.startapp.com/) in the _Resource Center_ section.
   * Unzip the StartApp SDK to a temporary location.
-  * Copy the file <code>StartAppInApp-3.2.2.jar</code> from the SDK into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/startapp/libs/StartAppInApp-3.2.1.jar</code>.
+  * Copy the file <code>StartAppInApp-3.2.2.jar</code> from the SDK into <code>castle_game_engine/tools/build-tool/data/android/integrated-components/startapp/app/libs/</code>.
 
 ### ogg_vorbis
 
-Enable the OggVorbis sound format on Android.
+Enable the _OggVorbis_ sound format on Android.
 
-*There is no need to include this component explicitly*, it is automatically added if your game depends on "OggVorbis". Which in turn is automatically detected when the build tool notices an <code>.ogg</code> file inside your data, although it can also be explicitly requested by declaring <code>&lt;dependency name="OggVorbis" /&gt;</code> in <code>CastleEngineManifest.xml</code> (see [build tool](https://sourceforge.net/p/castle-engine/wiki/Build tool/) docs).
+*There is no need to include this component explicitly*, it is automatically added if your game depends on "OggVorbis". Which in turn is automatically detected when the build tool notices an <code>.ogg</code> file inside your data, although it can also be explicitly requested by declaring <code>&lt;dependency name="OggVorbis" /&gt;</code> in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
-In effect, loading OggVorbis sound files in your Android games *just works* -- you only need to make sure your project type is set to "integrated".
+In effect, loading OggVorbis sound files in your Android games *just works* -- you only need to make sure your Android `project_type` is set to `"integrated"`.
 
 We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . You can compile *Tremolo* in low-precision mode (`libtremolo-low-precision.so`) to get more efficiency (decoding will be faster, less CPU hungry), although then the quality is quite horrible in my tests.
 
-Note that on Android, the sound engine (with OpenAL underneath) has to be paused / resumed when user switches between applications. If you play some music, and you want resuming to start it again --- you need to register you callback on SoundEngine.OnOpenClose to handle this situation. If you play music using TMusicPlayer, this is taken care of automatically.
+Note that on Android, the sound engine (with OpenAL underneath) has to be paused / resumed when user switches between applications. If you play some music, and you want resuming to start it again --- you need to register you callback on `SoundEngine.OnOpenClose` to handle this situation. If you play music using `TMusicPlayer`, this is taken care of automatically.
 
 ### vibrate
 
-Allows to vibrate the device. Use the <code>Vibrate</code> procedure from <code>CastleOpenDocument</code> unit to cause vibration from Object Pascal code.
+Allows to vibrate the device. Use the [Vibrate](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#Vibrate) procedure from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit to cause vibration from Object Pascal code.
 
 ## Miscellaneous
 
 Merely declaring the project type as "integrated" also gives you:
 
-* immersive mode (true full-screen) on newer Android devices,
-* opening of URLs and sharing text and links. This is done using CastleOpenDocument unit in Pascal.
+* _Immersive mode_ on newer Android devices. This is a "true" full-screen mode for games on Android, where the back/home buttons are usually hidden.
+* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
+* You can share text and links with other applications. Use [ShareText](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#ShareText) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
+* You can send Android standard on-screen notification ("toast") using [OnScreenNotification](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OnScreenNotification) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
 
 ## It's easy to add more components!
 
-It's very easy to add your own Android components, if you need to integrate with some Android library not covered above. Simply create your component Java+manifest code inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/xxx/</code> directory. The files there are copied to the final Android project, expanding macros inside. Most of the files are simply copied (but without overwriting), but some files are merged in a special way:
+It's very easy to add your own Android components, if you need to integrate with some Android library not covered above. Simply create your component inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-components/xxx/</code> directory. The files there are copied to the final Android project, expanding macros inside. Most of the files are simply copied (but without overwriting), but some files are merged in a special way:
 
-* <code>AndroidManifest.xml</code> of each component is merged with the main AndroidManifest.xml in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
-* <code>Android.mk</code>, <code>project.properties</code> and <code>custom-proguard-project.txt</code> files are merged, by simply appending components to the main file.
+* <code>AndroidManifest.xml</code> of each component is merged with the main `AndroidManifest.xml` in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
+* <code>build.gradle</code> files inside the components have a special XML syntax. See the example components like `helpshift`. They are merged into the final (non-XML) <code>build.gradle</code> file in a smart way.
 * Each component may also insert a snippet of Java code to the <code>MainActivity.java</code> file. This is typically used to initialize the component-specific Java class, like
 
   ~~~~
