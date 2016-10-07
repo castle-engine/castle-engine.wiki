@@ -6,6 +6,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 **Table of contents:**
 
 * [Declare project as "integrated"](#declare-project-as-integrated)
+* [Immediate benefits of the "integrated" project type](immediate-benefits-of-the-integrated-project-type)
 * [Components](#components)
   * [google_play_services](#google_play_services)
   * [admob](#admob)
@@ -20,7 +21,6 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [startapp](#startapp)
   * [ogg_vorbis](#ogg_vorbis)
   * [vibrate](#vibrate)
-* [Miscellaneous](#miscellaneous)
 * [Want more components? It's easy to contribute!](#want-more-components-its-easy-to-contribute)
 
 ## Declare project as "integrated"
@@ -50,6 +50,16 @@ Inside the <android> element you will usually add a <components> list, for examp
 The allowed values of `project_type` are:
 * `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
 * `integrated`: We include extra Java integration code that allows to use Android project components that communicate with Object Pascal code. This opens the door for the components mentioned below.
+
+## Immediate benefits of the "integrated" project type
+
+Merely declaring the project type as "integrated" (even without any extra components) immediately gives you:
+
+* _Immersive mode_ on newer Android devices. This is a "true" full-screen mode for games on Android, where the back/home buttons are usually hidden.
+* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
+* You can share text and links with other applications. Use [ShareText](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#ShareText) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
+* You can send Android standard on-screen notification ("toast") using [OnScreenNotification](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OnScreenNotification) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
+* Some components (like `sound` and `ogg_vorbis`) will be added automatically to your project if the sound files are detected in your game data. So merely declaring your project type as "integrated" makes sound work on Android.
 
 ## Components
 
@@ -188,15 +198,6 @@ Note that on Android, the sound engine (with OpenAL underneath) has to be paused
 ### vibrate
 
 Allows to vibrate the device. Use the [Vibrate](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#Vibrate) procedure from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit to cause vibration from Object Pascal code.
-
-## Miscellaneous
-
-Merely declaring the project type as "integrated" also gives you:
-
-* _Immersive mode_ on newer Android devices. This is a "true" full-screen mode for games on Android, where the back/home buttons are usually hidden.
-* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
-* You can share text and links with other applications. Use [ShareText](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#ShareText) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
-* You can send Android standard on-screen notification ("toast") using [OnScreenNotification](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OnScreenNotification) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
 
 ## It's easy to add more components!
 
