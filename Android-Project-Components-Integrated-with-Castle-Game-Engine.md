@@ -126,6 +126,25 @@ Enable the [Google Analytics](https://www.google.com/analytics/) analytics of yo
 
 Requires:
 * Using this component requires using also the <code>google_play_services</code> component.
+* Recent _Google Analytics_ require you to use a special `google-services.json` file in your project. 
+  * On [this page](https://developers.google.com/analytics/devguides/collection/android/v4/) click _"Get a 
+Configuration File"_
+  * On a form that appears, add _"Analytics"_ service to your application, selecting proper _Google Analytics_ account parameters.
+  * Download `google-services.json` from the form above.
+  * Place the contents of this `google-services.json` file inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] as the parameter of the `google_analytics`, like this:
+
+    ~~~~xml
+    ...
+    <component name="google_analytics">
+      <parameter key="game_services_json">
+{
+  "project_info": 
+  ......
+  "configuration_version": "1"
+}
+      </parameter>
+    </component>
+    ~~~~
 
 ### google_in_app_purchases
 
