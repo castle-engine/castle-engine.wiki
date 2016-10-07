@@ -27,7 +27,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 
 You need to declare the project type as "integrated" to use any of the components mentioned on this page. Inside the <tt>CastleEngineManifest.xml</tt> file, add this:
 
-~~~~
+~~~~xml
 <android project_type="integrated">
 ...
 </android>
@@ -35,7 +35,7 @@ You need to declare the project type as "integrated" to use any of the component
 
 Inside the <android> element you will usually add a <components> list, for example like this:
 
-~~~~
+~~~~xml
 <android project_type="integrated">
   <components>
     <component name="google_play_services" />
@@ -69,7 +69,7 @@ This component includes the [Google Play Services](https://en.wikipedia.org/wiki
 
 The necessary files from Google will be automatically downloaded, along with all their dependencies, using the *Gradle* build system, at the first build. You only have to declare using the component by
 
-~~~~
+~~~~xml
 <component name="google_play_services" />
 ~~~~
 
@@ -110,15 +110,15 @@ Requires:
   * Copy the button UI images: from <code>GiftizSDK_1.5.0/Customize/Border_white</code> copy the png files to your game's <code>data/giftiz/</code> subdirectory. There's an alternative set of images in <code>Border_no</code>, and some customization of these images is allowed (see Giftiz SDK for details). Our Pascal integration will automatically load and use these images to display Giftiz button.
 * You need to specify Giftiz *partner id* for integration. Initially this is <code>TEST_PARTNER_KEY</code>, and if you're accepted --- Giftiz will send you your real partner id. You declare it in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file like this:
 
+  ~~~~xml
+  <android project_type="integrated">
+    <components>
+      <component name="giftiz">
+        <parameter key="partner_key" value="TEST_PARTNER_KEY" />
+      </component>
+    </components>
+  </android>
   ~~~~
-<android project_type="integrated">
-  <components>
-    <component name="giftiz">
-      <parameter key="partner_key" value="TEST_PARTNER_KEY" />
-    </component>
-  </components>
-</android>
-~~~~
 
 ### google_analytics
 
@@ -134,14 +134,13 @@ Configuration File"_
   * Place the contents of this `google-services.json` file inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] as the parameter of the `google_analytics`, like this:
 
     ~~~~xml
-    ...
     <component name="google_analytics">
       <parameter key="game_services_json">
-{
-  "project_info": 
-  ......
-  "configuration_version": "1"
-}
+    {
+      "project_info": 
+      ......
+      "configuration_version": "1"
+    }
       </parameter>
     </component>
     ~~~~
@@ -158,16 +157,16 @@ Requires:
 * Using this component requires using also <code>google_play_services</code>
 * You must create a project in *"Game Services"* section of the *"Google Developer Console"*. This will give you a special "app_id" for your project. In order for the integration to work, you need to specify this app_id in our [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]], like this:
 
+  ~~~~xml
+  <android project_type="integrated">
+    <components>
+      <component name="google_play_services" />
+      <component name="google_play_games">
+        <parameter key="app_id" value="PASTE-APP-ID-HERE" />
+      </component>
+    </components>
+  </android>
   ~~~~
-<android project_type="integrated">
-  <components>
-    <component name="google_play_services" />
-    <component name="google_play_games">
-      <parameter key="app_id" value="PASTE-APP-ID-HERE" />
-    </component>
-  </components>
-</android>
-~~~~
 
   After this, you need to call from Pascal code <code>GooglePlayGames.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
 
