@@ -27,17 +27,19 @@ The above approach makes your code 100% working on both Android and standalone p
 
 **Longer explanation about what happens under the hood:**
 
-From an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like `file:///sdcard/my_texture.png`. However, it's not a proper way to distribute your game data. You should put your data inside Android project `assets/` folder (this is done automatically for you), and then the Android build tools will automatically pack them inside the application package (xxx.apk file), and then you can open them at runtime using URLs like `assets:/my_texture.png`. This works for all our engine loading routines, so you can load textures, 3D data, just anything (you can use the `Download` function, see http://castle-engine.sourceforge.net/tutorial_network.php , to load your own data this way too). Usage of `assets:/` prefix to mark Android assets in URLs is consistent at least with Qt, see http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system .
+In an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like `file:///sdcard/my_texture.png`. However, it's not a proper way to distribute your game read-only data. The game data should be placed as the "assets" inside the apk file, and opened using special Android functions. We support it seamlessly in the Castle Game Engine:
 
-Our `ApplicationData` function on Android by default returns paths under `assets:/`, so we assume that you will put your game data there. Our build tool by default puts your entine "data/" subdirectory within Android "assets/". So it all matches, and by default stuff "just works":)
+* Our build tool automatically packs files inside the `data/` subdirectory as Android "assets".
+* Our file-reading routines (the `Download` function, and [everything opening files/URLs built on top of it](http://castle-engine.sourceforge.net/tutorial_network.php)) support a special protocol `assets:/` to access Android assets. So you can open URL like `assets:/my_texture.png`. Usage of `assets:/` protocol in URL to mark Android assets is [consistent at least with Qt](http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system).
+* Finally, the `ApplicationData` function returns a path under `assets:/` on Android.
+
+In effect, when you use the build tool and the `ApplicationData` on Android, you seamlessly read data from your apk "assets".
 
 # Saving user preferences and savegames
 
 Simply use the global `UserConfig` (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . The same mechanism works for saving preferences with standalone (desktop) applications.
 
-Just like with standalone code, you explicitly call "UserConfig.Load" and "UserConfig.Save" whenever you need. You will usually call "UserConfig.Load" in your Application.OnInitialize handler, to load user preferences at the beginning of your application. You will usually call "UserConfig.Save" when user confirms the preferences change --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, you application may be killed at any moment.
-
-**Miscellaneous knowledge:** You can find and use a special define in castlewindow_android.inc to handle (in native code) automatic saving/loading of UserConfig when Android kills our activity and then runs it again. This is *not* a mechanism for persistent user data.
+Just like with standalone code, you have to explicitly call `UserConfig.Load` and `UserConfig.Save` when necessary. You will usually call `UserConfig.Load` in your `Application.OnInitialize` handler, to load user preferences at the beginning of your application. You will usually call `UserConfig.Save` when user confirms the preferences change --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, you application may be killed at any moment.
 
 # Signing a release apk
 
@@ -52,17 +54,17 @@ key.store.password=<my-password>
 key.alias.password=<my-password>
 ~~~~
 
-This will allow you to create release apk files (our [[build tool|Build tool]] will automatically use it when making a "package" in "release" mode). If you don't use our [[build tool|Build tool]], place analogous options inside <tt>ant.properties</tt> file in your Android project directory (along the <tt>AndroidManifest.xml</tt>).
+This will allow you to create release apk files (our [[build tool|Build tool]] will automatically use it when making a "package" in "release" mode).
 
 # Logging
 
-Use our CastleLog unit (see http://castle-engine.sourceforge.net/tutorial_log.php). It uses standard Android features for logging.
+Use our `CastleLog` unit (see http://castle-engine.sourceforge.net/tutorial_log.php). Be sure to call `InitializeLog` as early as possible but after setting the `OnGetApplicationName`. Later use `WritelnLog` or `WritelnWarning` from your code. This is shown in http://castle-engine.sourceforge.net/tutorial_mobile.php example, and in engine examples like `examples/portable_game_skeleton/game.pas`.
 
-Our logs are visible as part of "logcat", visible using many tools, e.g. command-line "adb logcat". It's usually comfortable to filter by your program name, e.g. "adb logcat | grep androiddemo" (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name). You set the program name using OnGetApplicationName in Pascal.
+On Android, these logs are send to the standard Android logging API. The logs are visible as part of "logcat", visible using many tools, e.g. command-line "adb logcat". It's usually comfortable to filter by your program name, e.g. "adb logcat | grep androiddemo" (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name).
 
 # Is it possible to test our games using Android emulator from SDK?
 
-Yes!
+Yes! (But it will be really slow...)
 
 With new versions of Android emulator it is possible to run OpenGL ES applications (see http://android-developers.blogspot.com/2012/04/faster-emulator-with-better-hardware.html , emulator can now handle apps using OpenGL ES 2.0 and hard floats). Although the applications run very slow in the emulator, but that's a general problem with Android emulator.
 
@@ -70,13 +72,13 @@ Note: you will need to check "*Use Host GPU*" in emulator options. Otherwise the
 
 # Is it possible to test OpenGL ES rendering without Android?
 
-Absolutely.
+Sure! You can compile a standalone program, for your normal OS, using OpenGLES instead of traditional desktop OpenGL. It's a great way to test your application (and our OpenGLES renderer :) before actually compiling it for Android.
 
-You can compile a standalone program, for your normal OS, using OpenGLES instead of traditional desktop OpenGL. It's a great way to test your application (and our OpenGLES renderer :) before actually compiling it for Android.
+Just define `OpenGLES` symbol in `src/castleconf.inc` inside the engine, or add -dOpenGLES to your `fpc.cfg` file. Then recompile (the engine and your game).
 
-Just define OpenGLES symbol (in castle_game_engine/src/castleconf.inc, or put -dOpenGLES on the command-line, or add it to your fpc.cfg file). Then recompile (the engine and your game) with FPC.
-
-Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](http://malideveloper.arm.com/develop-for-mali/tools/opengl-es-2-0-emulator/). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
+Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. 
+* On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). 
+* On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](http://malideveloper.arm.com/develop-for-mali/tools/opengl-es-2-0-emulator/). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
 
 # Debugging running application (on an Android device) using ndk-gdb
 
@@ -175,7 +177,7 @@ Now when the application crashes, you will see a nice backtrace, with a filename
 
 # WideString manager
 
-Don't worry about it - WideString manager is automatically handled for you. This means that international strings just work.
+In short, don't worry about it: WideString manager is automatically handled for you. This means that strings with international characters _just work_.
 
 Note that WideString manager may not be installed when units "initialization" section is run. (This is a limitation of some Android versions.) But it will for sure be installed when Application.OnInitialize is called.
 
