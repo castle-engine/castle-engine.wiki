@@ -123,7 +123,7 @@ Continuing.
 break ^C
 Program received signal SIGINT, Interrupt.
 0x400f5ae0 in epoll_wait ()
-   from ....examples/android/android_demo/android/obj/local/armeabi/libc.so
+   from ....examples/android/android_demo/android/obj/local/armeabi-v7a/libc.so
 (gdb) break fpc_raiseexception 
 Breakpoint 1 at 0x521945c0
 (gdb) break WINDOWRESIZE 
@@ -169,7 +169,7 @@ Created temporary dir for package: /tmp/castle-engine902711
 
   ~~~~
 cd /tmp/castle-engine902711
-adb logcat | ndk-stack -sym ./obj/local/armeabi
+adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
 ~~~~
 
   This assumes that the Android tools, including Android NDK tools, are available on your environment variable $PATH. See http://developer.android.com/ndk/guides/ndk-stack.html for more information about the <code>ndk-stack</code>.
