@@ -66,7 +66,7 @@ Loading font data from files using FreeType, rendering text, converting font dat
 
 ### services
 
-Integration with environment (operating system). Opening a document, making a mobile payment, sending analytics data... Note that the base unit `CastleMessaging`, important for Android services, is inside the `base` group (since nearly everything else can use it, e.g. sound engine also uses it).
+Integration with environment (operating system). Opening a document, making a mobile payment, sending analytics data... Note that the unit `CastleMessaging`, important for Android services, is inside the `base` group, not here (since nearly everything else can use it, e.g. sound engine needs to use it).
 
 *Depends on*: everything above.
 
