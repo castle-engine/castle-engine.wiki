@@ -107,40 +107,34 @@ Created temporary dir for package: /tmp/castle-engine902711
 3. Run ndk-gdb by
 
   ~~~~
-cd /tmp/castle-engine902711
+cd /tmp/castle-engine902711/app/src/main/
 ndk-gdb
 ~~~~
 
   Then debug, using ndk-gdb console just like a usual GDB.
 
-  Note: recent ndk-gdb versions have a bug and refuse to work, failing with "ERROR: Package xxx is not debuggable" even when you definitely compiled the application with <tt>--mode=debug</tt>. The bug is known and it has various workarounds. For me, hacking the <tt>ndk-gdb</tt> script, as described at the end of this post: http://stackoverflow.com/questions/32437554/ndk-gdb-cannot-find-gdb-setup-but-it-is-there-under-x86/36196597#36196597 worked like a charm.
-
-  You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowResize defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
+  You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowRender defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
 
   ~~~~
-(gdb) continue 
-Continuing.
-break ^C
-Program received signal SIGINT, Interrupt.
-0x400f5ae0 in epoll_wait ()
-   from ....examples/android/android_demo/android/obj/local/armeabi-v7a/libc.so
 (gdb) break fpc_raiseexception 
-Breakpoint 1 at 0x521945c0
-(gdb) break WINDOWRESIZE 
-Breakpoint 2 at 0x521a8420: file examples/android/android_demo/game.pas, line 228.
+Breakpoint 1 at 0xa1d29bdc
+(gdb) break WINDOWRENDER 
+Breakpoint 2 at 0xa1d39e58: file game.pas, line 328.
 (gdb) continue 
 Continuing.
-[New Thread 12903]
-[Switching to Thread 12903]
+[Switching to Thread 4909.4926]
 
-Breakpoint 2, WINDOWRESIZE (CONTAINER=0x517e2894)
-    at examples/android/android_demo/game.pas:228
-228	  Image.AlignHorizontal(prLow, prLow, Margin);
-(gdb) print MARGIN 
-$1 = 10
+Thread 10 "ine.androiddemo" hit Breakpoint 2, WINDOWRENDER (CONTAINER=0xb3992a60) at game.pas:328
+328	begin
+(gdb) print YELLOW 
+$1 = {1, 1, 0, 1}
+(gdb) delete breakpoints 
+Delete all breakpoints? (y or n) y
+(gdb) continue 
+Continuing.
 ~~~~
 
-It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please fill this.
+It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please improve this wiki page!
 
 # Getting useful backtrace of a crash (on an Android device) using ndk-stack
 
@@ -168,7 +162,7 @@ Created temporary dir for package: /tmp/castle-engine902711
 3. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
   ~~~~
-cd /tmp/castle-engine902711
+cd /tmp/castle-engine902711/app/src/main
 adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
 ~~~~
 
