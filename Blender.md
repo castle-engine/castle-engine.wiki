@@ -10,6 +10,10 @@ A collection of hints about using the Blender X3D exporter. They apply to the st
 
 <!--  Internally, they will be split into multiple X3D Shapes (since X3D does not allow to use multiple materials on the same mesh, for speed). But this is completely invisible for you. -->
 
+* **Assign some material to your meshes, or they will be unlit**. In Blender render, the lack of material means that an object has a default grayish material. But in X3D, the lack of material means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). To work around this, just create a new material on your object, never leave it without any materials.
+
+  When creating a material, consider also changing the diffuse color to white, as the default is grayish (0.8,0.8,0.8). Consider also darkening the specular color, as the default Blender specular is very bright, which results in a plastic/polished/artificial look, which is often *not* what you want.
+
 * Make sure to **select <tt>Path Mode</tt> as <tt>Relative</tt>**. Otherwise, the default texture URL will be an absolute filename to the texture on your system, which will not work on other people's computers.
 
 * Latest exporter **honours the <tt>Backface culling</tt> setting in Blender**. It makes the back faces invisible. If it's not OK, try flipping the normals (*"Recalculate Normals"*, Ctrl + N, Ctrl + Shift + N), or turning the "backface culling" off. You can find the appropriate checkbox *"Backface Culling"* at the material settings once you change the Blender UI mode (at the header, default is *"Blender Render"*) to *"Blender Game"*.
