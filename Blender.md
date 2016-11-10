@@ -1,6 +1,6 @@
 # Exporting from Blender to X3D
 
-A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/).
+A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from http://castle-engine.sourceforge.net/blender.php .
 
 * It **does not support animations**. To export animations from Blender that can work in [Castle Game Engine](http://castle-engine.sourceforge.net/) and [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php), use our [Blender KAnim exporter](http://castle-engine.sourceforge.net/blender.php) instead. The KAnim exporter internally exports to a series of X3D files, so the rest of this page still matters to you anyway:)
 
@@ -22,8 +22,12 @@ A collection of hints about using the Blender X3D exporter. They apply to the st
 
 * **"Vertex painting" is not supported**.
 
-* **Points and spot lights are exported OK. Directional light ("sun") is incorrect.** You should edit the X3D and add the <tt>global="TRUE"</tt> at <tt>DirectionalLight</tt> definition (or fix the X3D exporter...).
+* **Points and spot lights are exported OK. Directional light ("sun") is incorrect in official exporter version.** Use our exporter version from http://castle-engine.sourceforge.net/blender.php to have <tt>DirectionalLight</tt> working OK.
 
 * **Camera is exported, but it's gravity up vector will be messed up**. It is exported is such way that the gravity up vector (which is also used as the main rotation axis in some camera modes) will be set to whatever is the camera's current up vector (instead of being controlled independently from camera up). In view3dscene, use the *"Navigation -> Walk mode settings -> Change gravity up..."* to fix it (input <tt>0 1 0</tt> if +Y vector is your up).
 
 * **Modifiers are exported OK**. So you don't need to *"Apply"* modifiers like *Mirror* or *Subdivision Surface* before exporting.
+
+* **Other small improvements of our exporter version from http://castle-engine.sourceforge.net/blender.php**:
+  * Exports *Clamp X / Y* texture settings. Useful when you don't want your texture to "repeat".
+  * Exports "Shadeless" material (only emit color) in a way that activates an optimized "shadeless" rendering path in *Castle Game Engine*.
