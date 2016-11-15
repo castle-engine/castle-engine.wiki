@@ -12,6 +12,8 @@ A collection of hints about using the Blender X3D exporter. They apply to the st
 
 * **Assign some material to your meshes, or they will be unlit**. In Blender render, the lack of material means that an object has a default grayish material. But in X3D, the lack of material means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). To work around this, just create a new material on your object, never leave it without any materials.
 
+  To easily assign a material to all the selected objects, use in Blender <i>Ctrl + L</i> and choose <i>Materials</i>.
+
   When creating a material, consider also changing the diffuse color to white, as the default is grayish (0.8,0.8,0.8). Consider also darkening the specular color, as the default Blender specular is very bright, which results in a plastic/polished/artificial look, which is often *not* what you want.
 
 * Make sure to **select <tt>Path Mode</tt> as <tt>Relative</tt>**. Otherwise, the default texture URL will be an absolute filename to the texture on your system, which will not work on other people's computers.
