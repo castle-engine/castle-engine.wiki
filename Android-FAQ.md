@@ -40,7 +40,7 @@ In effect, when you use the build tool and the `ApplicationData` on Android, you
 
 Simply use the global `UserConfig` (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . The same mechanism works for saving preferences with standalone (desktop) applications.
 
-Just like with standalone code, you have to explicitly call `UserConfig.Load` and `UserConfig.Save` when necessary. You will usually call `UserConfig.Load` in your `Application.OnInitialize` handler, to load user preferences at the beginning of your application. You will usually call `UserConfig.Save` when user confirms the preferences change --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, you application may be killed at any moment.
+Just like with standalone code, you have to explicitly call `UserConfig.Load` and `UserConfig.Save` when necessary. You will usually call `UserConfig.Load` in your `Application.OnInitialize` handler, to load user preferences at the beginning of your application. You will usually call `UserConfig.Save` when user confirms the preferences change, or simply immediately --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, your application may be killed at any moment.
 
 # Signing a release apk
 
