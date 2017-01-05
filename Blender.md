@@ -6,15 +6,23 @@ A collection of hints about using the Blender X3D exporter. They apply to the st
 
 * To successfully **export the UV textures**, you should either select the *"Face Textures"* option at the material, or add the appropriate texture (with *Image or Movie* type, and with correct *UV* chosen) to the material. The second option is a little more work (you will need to create multiple materials if you use multiple textures on the same mesh), but it's also better (different material settings for each texture allow additional tweaking, e.g. multiplying it with color). 
 
-* The latest versions **support  multiple materials (and so, also textures) on the same mesh**.
+* **Materials notes**:
 
-<!--  Internally, they will be split into multiple X3D Shapes (since X3D does not allow to use multiple materials on the same mesh, for speed). But this is completely invisible for you. -->
+  * The exporter **support  multiple materials (and so, also textures) on the same mesh**. Internally, such Blender objects will be split into multiple X3D Shapes (since X3D does not allow to use multiple materials on the same mesh, for speed). But this detail is usually not important for you.
 
-* **Assign some material to your meshes, or they will be unlit**. In Blender render, the lack of material means that an object has a default grayish material. But in X3D, the lack of material means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). To work around this, just create a new material on your object, never leave it without any materials.
+  * **Assign some material to your meshes, or they will be unlit**. In Blender render, the lack of material means that an object has a default grayish material. But in X3D, the lack of material means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). To work around this, just create a new material on your object, never leave it without any materials.
 
-  To easily assign a material to all the selected objects, use in Blender <i>Ctrl + L</i> and choose <i>Materials</i>.
+    To easily assign a material to all the selected objects, use in Blender <i>Ctrl + L</i> and choose <i>Materials</i>.
 
-  When creating a material, consider also changing the diffuse color to white, as the default is grayish (0.8,0.8,0.8). Consider also darkening the specular color, as the default Blender specular is very bright, which results in a plastic/polished/artificial look, which is often *not* what you want.
+    When creating a material, consider also changing the diffuse color to white, as the default is grayish (0.8,0.8,0.8). Consider also darkening the specular color, as the default Blender specular is very bright, which results in a plastic/polished/artificial look, which is often *not* what you want.
+
+  * The **material transparency (in resulting X3D file) is calculated as 1.0 - material alpha (in Blender model)**. That is, for X3D exporter, the *"alpha"* means *"how much is this material opaque"*. `Alpha = 0` means that the material is fully transparent, `alpha = 1` means that it is opaque. It will be multiplied with the *texture alpha* when rendering with blending. This is probably what you expect -- this is consistent with how X3D, and most 3D software treats the term "alpha".
+
+    However, note that the Blender's treatment of the "alpha" is more convoluted and a little counter-intuitive. In particular, **if you set `alpha = 1`, you will not see the texture alpha channel correctly in the Blender 3D view ("Texture" mode), and there seems to be no solution for this**. Just rest assured that the exported X3D will show the texture alpha correctly (which you can verify, by exporting and opening it e.g. with view3dscene).
+
+    The Blender's internal renderer, and the OpenGL rendering, seem to calculate the "opaqueness" by this equation: `opaqueness =  (1-texture_alpha) * material_alpha + texture_alpha * dvar`. (See also Michalis' Blender lecture on http://michalis.ii.uni.wroc.pl/~michalis/teaching/blender/ ). So when `dvar = 1` (default) and `material_alpha = 1` (opaque), you have `opaqueness = 1`, so it's always opaque, regardless of the `texture_alpha`. You need to set `material_alpha = 0` and `dvar = 1` to see the texture alpha channel in Blender... Which is very counter-intuitive, and the Blender's own X3D exporter has a different understanding how the "alpha" works.
+
+<!-- mentioned later:  * If you use our custom X3D exporter, **the Shadeless checkbox at material is supported perfectly**. It is exported to what we call a *purely emissive material*, which is never lit, and it has an optimized rendering throughout the Castle Game Engine. -->
 
 * Make sure to **select <tt>Path Mode</tt> as <tt>Relative</tt>**. Otherwise, the default texture URL will be an absolute filename to the texture on your system, which will not work on other people's computers.
 
