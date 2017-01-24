@@ -1,4 +1,8 @@
-Create web browser plugin (NPAPI) to run your game inside a web browser. Besides making your game visually a part of a web page, it also allows to integrate with the webpage environment --- for example, with web a Facebook game canvas.
+You can create web browser plugin (NPAPI) to run your game inside a web browser. Besides making your game visually a part of the web page, it also allows to integrate with the webpage environment --- for example, your game can communicate with Facebook, when being run inside a Facebook game canvas.
+
+**Note that the NPAPI support is removed, or planned to be removed soon, from all the major browsers**: Google Chrome, Firefox, even Internet Explorer. So, unfortunately, you should not depend on this technology for new projects. We're all waiting impatiently for JS or WebAssembly compilation from FPC (maybe through LLVM) to port our engine to HTML5 and WebGL:)
+
+If you'd like to try the web plugin (NPAPI) support in our engine anyway, go ahead:
 
 * [Test it NOW](#test-it-now)
 * [Supported browsers](#supported-browsers)
@@ -55,13 +59,9 @@ More in-depth analysis:
   * for sure it would be secure, 
   * but when only one browser (Chrome) is devoted to it, it's not really a long-term solution.
 
-2. **Another alternative is to compile to JS (like asm.js), and use WebGL** for rendering. See the above question "*What about WebGL*" --- it short, we want it, but it waits for FPC LLVM generator. It's clearly the way of the future (although I would dream that JavaScript gets replaced with some more sensible "browser assembler" language). Even if there's still some work to be done on the browser side to make asm.js really performing nicely (and reliably) for large codebases.
+2. **Another alternative is to compile to JS (like asm.js), and use WebGL** for rendering. See the above question "*What about WebGL*" --- it short, we want it, but it waits for FPC LLVM generator. It's clearly the way of the future. Even if there's still some work to be done on the browser side to make asm.js really performing nicely (and reliably) for large codebases. I dream that JavaScript gets replaced with some sensible "browser assembler" language at some point, and it seems that WebAssembly may achieve exactly this.
 
   So, WebGL is not possible for now, it would loose some performance, but it is a way of the future --- something I will keep my eye on.
-
-3. On another note, **it seems like NPAPI isn't going to die so easily**. Browser vendors see NPAPI as a relict, as of course it's not a secure technology --- the assumption is that user trusts a plugin, since it's just a DLL/SO native code, just like an EXE file. But many technologies still depend on NPAPI, e.g. Unity WebPlayer is widely used for Facebook Canvas web games. See also notes like this: http://www.firebreath.org/display/documentation/FireBreath+2.0%3A+Browser+Plugins+in+a+post-NPAPI+world .
-
-  Our NPAPI plugin can be easily integrated with Facebook Canvas too:)
 
 Do we install a single plugin, handling all games developed using CGE, or is every game a separate plugin?
 ----
