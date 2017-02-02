@@ -22,7 +22,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [startapp](#startapp)
   * [ogg_vorbis](#ogg_vorbis)
   * [vibrate](#vibrate)
-* [Want more components? It's easy to contribute!](#want-more-components-its-easy-to-contribute)
+* [It's easy to add more components!](#its-easy-to-add-more-components)
 
 ## Declare project as "integrated"
 
