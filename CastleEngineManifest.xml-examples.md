@@ -1,6 +1,6 @@
 The <code>CastleEngineManifest.xml</code> file is used by the [Build Tool](Build Tool) to know how to build and package your games (or any other projects using the *Castle Game Engine*). It should be present at the top-level directory of your project.
 
-When you create a new project, you can generate a new manifest file by running <code>castle-engine create-manifest</code>. Or just manually create a new <code>CastleEngineManifest.xml</code> file, using the samples on this page. It's a trivial XML file, just edit it using your favorite text editor:)
+When you create a new project, you can generate a new manifest file by running <code>castle-engine create-manifest</code>. Or just manually create a new <code>CastleEngineManifest.xml</code> file, using the samples on this page. It's a trivial XML file, just edit it using your favorite text editor.
 
 * [Simplest example](#simplest-example)
 * [Example of a larger manifest file (including the Android-specific information)](#example-of-a-larger-manifest-file-including-the-android-specific-information)
@@ -44,7 +44,7 @@ begin
 end.
 ~~~~
 
-Congratulations, you have created a game:) Now you can compile the project by running this on the command-line:
+Congratulations, you have created a game! Now you can compile the project by running this on the command-line:
 
 ~~~~
 castle-engine compile
@@ -56,7 +56,7 @@ Then you can run it by simply executing the file <code>my-cool-game.exe</code> o
 castle-engine run
 ~~~~
 
-You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [Build Tool](Build Tool) documentation:) To learn how to write games, follow our [Castle Game Engine tutorial](http://castle-engine.sourceforge.net/tutorial_intro.php).
+You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [Build Tool](Build Tool) documentation! To learn how to write games, follow our [Castle Game Engine tutorial](http://castle-engine.sourceforge.net/tutorial_intro.php).
 
 Example of a larger manifest file (including the Android-specific information)
 ===
@@ -243,4 +243,4 @@ The `<compiler_options>` specifies additional source code locations. These are u
 </project>
 ~~~~
 
-End of the manifest file:)
+End of the manifest file.
