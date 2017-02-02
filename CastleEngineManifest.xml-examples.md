@@ -56,7 +56,7 @@ Then you can run it by simply executing the file <code>my-cool-game.exe</code> o
 castle-engine run
 ~~~~
 
-You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [Build Tool](Build Tool) documentation! To learn how to write games, follow our [Castle Game Engine tutorial](http://castle-engine.sourceforge.net/tutorial_intro.php).
+You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [Build Tool](Build Tool) documentation! To learn how to write games, follow our [Castle Game Engine manul](http://castle-engine.sourceforge.net/manual_intro.php).
 
 Example of a larger manifest file (including the Android-specific information)
 ===
