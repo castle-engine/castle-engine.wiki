@@ -10,8 +10,13 @@ OpenGLES renderer
 
 * (*Easier*) **Shadow volumes**. Initializing stencil buffer is not a problem on OpenGLES. We need to 1. fix TCastleScene.RenderSilhouetteShadowVolume to use VBOs and eventually 2. fix TGLRenderToTexture to honur PackedStencilDepth for OpenGLES (to be able to use FBO with stencil, for screen effects and cubemap mirrors).
 
+* (*Medium*) **Wireframe rendering**. Since glPolygonMode is not available at all on OpenGLES, we need to be able to generate wireframe geometry arrays on CPU, adding a "wireframe" option to CastleArraysGenerator that will generate a different (line) primitive for TGeometryArrays. Then the renderer can use such TGeometryArrays for OpenGLES.
 
-* (*Harder*) **Wireframe rendering**. Since glPolygonMode is not available at all on OpenGLES, we need to be able to generate wireframe geometry arrays on CPU, adding a "wireframe" option to CastleArraysGenerator that will generate a different (line) primitive for TGeometryArrays. Then the renderer can use such TGeometryArrays for OpenGLES.
+  This is started now, by having <code>Shape.shading = "WIREFRAME"</code> option, see http://michalis.ii.uni.wroc.pl/cge-www-preview/x3d_extensions.php#section_ext_shading . We need to 
+  * make it available for *all* geometry shapes
+  * make this feature more flexible, so that the renderer can switch between wireframe/non-wireframe rendering without any cost.
+  * And then we can implement Attribute.WireframeEffect on OpenGLES correctly,
+  * and allow to set Wireframe on specific viewports (so that some viewports may view wireframe, independent of others) on OpenGLES.
 
 * (*Easier/Harder?*) **Bump mapping**. Impossible without per-pixel lighting (Phong shading)... Adding it is not really difficult, shader code is ready, should work just fine with OpenGLES. But whether the performance will be acceptable on OpenGLES remains unknown.
 
