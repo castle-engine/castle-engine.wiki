@@ -207,7 +207,7 @@ Note that it's often not necessary to specify these dependencies. The build tool
     <exclude path="data/internal/*" />
   </package>
 ...
-~~~
+~~~~
 
 The `<package>` element allows to fine-tune what files to include in the final package.
 
