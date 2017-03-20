@@ -23,7 +23,7 @@ The engine sources include many examples, and many of them are cross-platform an
 * examples/2d_dragon_spine_android_game/ - shows 2D animation and Google Play Games integration on Android,
 * http://castle-engine.sourceforge.net/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
 
-Use the [Build Tool](Build Tool) to easily compile these programs for Android (or other platforms --- they all can be compiled as standalone games too!). But first be sure to install the Android tools described below. They will be called by the [Build Tool](Build Tool) under the hood.
+Use the [[Build Tool|Build Tool]] to easily compile these programs for Android (or other platforms --- they all can be compiled as standalone games too!). But first be sure to install the Android tools described below. They will be called by the [[Build Tool|Build Tool]] under the hood.
 
 # Installing Android tools
 
@@ -60,7 +60,7 @@ You will need to install some components:
 * From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents. Note that this does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
 * From the section *"Extras"* (usually at the bottom of the list), install *"Android Support Repository"* and *"Google Repository"*.
 
-If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [Build Tool](Build Tool). But it's probably easiest if you use their default versions at the beginning.
+If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [[Build Tool|Build Tool]]. But it's probably easiest if you use their default versions at the beginning.
 
 ## Install Android NDK
 
@@ -70,7 +70,7 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 * Set $ANDROID_NDK_HOME environment variable, to indicate the directory of NDK.
 * On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
-* Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [Build Tool](Build Tool)).
+* Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [[Build Tool|Build Tool]]).
 
 ## Test Android SDK + NDK before going further!
 
@@ -186,13 +186,13 @@ You should have everything set up now. Let's try compiling and running our andro
 
 1. First compile and run a normal standalone version, in androiddemo_standalone.lpr . Just compile and run it as usual, using Lazarus or "androiddemo_standalone_compile.sh" script (which simply executes FPC from command-line with proper options).
 
-2. Then compile a standalone version using our [Build Tool](Build Tool), by calling
+2. Then compile a standalone version using our [[Build Tool|Build Tool]], by calling
 
     ~~~~
     castle-engine compile
     ~~~~
 
-3. Now compile the Android application using our [Build Tool](Build Tool), by caling
+3. Now compile the Android application using our [[Build Tool|Build Tool]], by caling
 
     ~~~~
     castle-engine compile --os=android --cpu=arm
