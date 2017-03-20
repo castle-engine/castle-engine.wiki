@@ -11,7 +11,7 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
-* [Android FAQ](Android FAQ)
+* [[Android FAQ|Android FAQ]]
 
 # Overview and examples
 
@@ -81,37 +81,36 @@ It is a good idea at this point to test compiling (and deploying to your actual 
 For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
 
 * Download it from GitHub, like this:
-
-  ~~~~
-git clone https://github.com/googlesamples/android-ndk android-ndk-samples
-~~~~
+    ~~~~
+    git clone https://github.com/googlesamples/android-ndk android-ndk-samples
+    ~~~~
 * Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file:
     * Line like <code>compileSdkVersion = 23</code> means that you need to install Android *"SDK Platform"* in version 23 (not earlier, not later). 
     * Line like <code>buildToolsVersion = 23.0.2</code> means that you need the version 23.0.2 of the *"Android SDK Build-tools"*.
     * Install them using the Android SDK tool, if needed, just like described above in the *"Install Android SDK components"* section.
 * Compile the example code by this command-line:
 
-  ~~~~
-cd android-ndk-samples/hello-gl2/
+    ~~~~
+    cd android-ndk-samples/hello-gl2/
 
-# On Windows platforms, type this command:
-gradlew.bat assembleDebug
+    # On Windows platforms, type this command:
+    gradlew.bat assembleDebug
 
-# On Mac OS and Linux platforms, type these commands:
-chmod +x gradlew
-./gradlew assembleDebug
+    # On Mac OS and Linux platforms, type these commands:
+    chmod +x gradlew
+    ./gradlew assembleDebug
 
-# See https://developer.android.com/studio/build/building-cmdline.html .
-# The first run will take a long time, as gradle downloads it's components.
-# This should create a file app/build/outputs/apk/app-debug.apk
+    # See https://developer.android.com/studio/build/building-cmdline.html .
+    # The first run will take a long time, as gradle downloads it's components.
+    # This should create a file app/build/outputs/apk/app-debug.apk
 
-# Check that your device is connected, enable "USB debugging" and authorize it if needed
-adb devices 
-# Install the application (use -r to reinstall)
-adb install app/build/outputs/apk/app-debug.apk
-# Or install using gradle:
-./gradlew installDebug
-~~~~
+    # Check that your device is connected, enable "USB debugging" and authorize it if needed
+    adb devices 
+    # Install the application (use -r to reinstall)
+    adb install app/build/outputs/apk/app-debug.apk
+    # Or install using gradle:
+    ./gradlew installDebug
+    ~~~~
 
 And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in the Android emulator.
 
@@ -189,36 +188,34 @@ You should have everything set up now. Let's try compiling and running our andro
 
 2. Then compile a standalone version using our [Build Tool](Build Tool), by calling
 
-  ~~~~
-castle-engine compile
-~~~~
+    ~~~~
+    castle-engine compile
+    ~~~~
 
 3. Now compile the Android application using our [Build Tool](Build Tool), by caling
 
-  ~~~~
-castle-engine compile --os=android --cpu=arm
-~~~~
+    ~~~~
+    castle-engine compile --os=android --cpu=arm
+    ~~~~
 
-  This should create "libandroiddemo.so" file, using FPC for Android and Android NDK tools.
+    This should create "libandroiddemo.so" file, using FPC for Android and Android NDK tools.
 
 4. If all is well, go one step further, create an Android package using
-
-  ~~~~
-castle-engine package --os=android --cpu=arm
-~~~~
-
-  This recompiles a release version and creates a ready xxx.apk file that you can install on your Android device.
+    ~~~~
+    castle-engine package --os=android --cpu=arm
+    ~~~~
+    This recompiles a release version and creates a ready xxx.apk file that you can install on your Android device.
 
 5. You can install and run the apk if your Android phone is connected to your computer (through USB cable).
 
-  Make sure that the "*USB Debugging*" is turned on in the "*Development Settings*" on your Android phone or tablet. The official information how to do it from Google is on https://developer.android.com/studio/run/device.html (ignore mentions of <code>build.gradle</code> there, the build tool hides it from you). In case of trouble, search google about it, some devices have special ways to enable it. Keep trying until <code>"adb devices"</code> shows your device --- it is necessary to make further commands work.
+    Make sure that the "*USB Debugging*" is turned on in the "*Development Settings*" on your Android phone or tablet. The official information how to do it from Google is on https://developer.android.com/studio/run/device.html (ignore mentions of <code>build.gradle</code> there, the build tool hides it from you). In case of trouble, search google about it, some devices have special ways to enable it. Keep trying until <code>"adb devices"</code> shows your device --- it is necessary to make further commands work.
 
-  ~~~~
-adb devices # should show your device in response
-castle-engine install --os=android --cpu=arm
-castle-engine run --os=android --cpu=arm
-~~~~
+    ~~~~
+    adb devices # should show your device in response
+    castle-engine install --os=android --cpu=arm
+    castle-engine run --os=android --cpu=arm
+    ~~~~
 
-  These commands install and run the application using Android SDK tools underneath. They show the log of your running application, which is very useful for testing.
+    These commands install and run the application using Android SDK tools underneath. They show the log of your running application, which is very useful for testing.
 
-  At this point, you have a ready apk file, which you can upload / install / run just like any other application, using any Android tool. You can also upload it to Google Play and release your game! Go for it!:)
+At this point, you have a ready apk file, which you can upload / install / run just like any other application, using any Android tool. You can also upload it to Google Play and release your game! Go for it!:)
