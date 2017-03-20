@@ -19,7 +19,7 @@ Together with the engine we include a tool "castle-engine" to help with building
 Quick installation instructions
 ====
 
-1. **Download** [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php)
+1. **Download** [Castle Game Engine](https://castle-engine.sourceforge.io/)
 
 2. **Compile** castle-engine tool:
     - By command-line: just execute the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt> 
@@ -68,7 +68,7 @@ That's it, you can now use our "build tool" to easily compile and package your g
 Creating and using the manifest file for your projects
 ====
 
-Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. See the [CastleEngineManifest.xml examples](CastleEngineManifest.xml examples) wiki page for samples and documentation. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
+Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. See the [[CastleEngineManifest.xml examples|CastleEngineManifest.xml examples]] wiki page for samples and documentation. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
 
 Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)). On Android the required Java wrappers and libraries are automatically used.
 
@@ -78,9 +78,9 @@ Special file/directory names:
 
   We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
- * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](http://castle-engine.sourceforge.net/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
+ * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](https://castle-engine.sourceforge.io/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
-Note that *using the build tool is optional*. The [Castle Game Engine](http://castle-engine.sourceforge.net/engine.php) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
+Note that *using the build tool is optional*. The [Castle Game Engine](https://castle-engine.sourceforge.io/) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
 
 However, using the build tool is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
 
@@ -190,7 +190,7 @@ Use this instead of "compile" only if there's some good reason you don't want to
 auto-generate-textures
 ----
 
-Create GPU-compressed versions of textures, and downscaled textures, for the textures mentioned in &lt;auto_generated_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed and downscaled textures can then be automatically used in your application. See http://castle-engine.sourceforge.net/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
+Create GPU-compressed versions of textures, and downscaled textures, for the textures mentioned in &lt;auto_generated_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed and downscaled textures can then be automatically used in your application. See https://castle-engine.sourceforge.io/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
 
 If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-generate-clean" first.
 
