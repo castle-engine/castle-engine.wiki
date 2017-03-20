@@ -87,52 +87,52 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
 
 1. Create a debug Android package with --verbose and --leave-temp options:
 
-  ~~~~
-castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
-~~~~
+    ~~~~
+    castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+    ~~~~
 
-  Install the apk and run it using any way you like, for example by
+    Install the apk and run it using any way you like, for example by
 
-  ~~~~
-castle-engine install --os=android --cpu=arm
-castle-engine run --os=android --cpu=arm
-~~~~
+    ~~~~
+    castle-engine install --os=android --cpu=arm
+    castle-engine run --os=android --cpu=arm
+    ~~~~
 
 2. In the output of "castle-engine package ..." command, look for line like
 
-  ~~~~
-Created temporary dir for package: /tmp/castle-engine902711
-~~~~
+    ~~~~
+    Created temporary dir for package: /tmp/castle-engine902711
+    ~~~~
 
 3. Run ndk-gdb by
 
-  ~~~~
-cd /tmp/castle-engine902711/app/src/main/
-ndk-gdb
-~~~~
+    ~~~~
+    cd /tmp/castle-engine902711/app/src/main/
+    ndk-gdb
+    ~~~~
 
-  Then debug, using ndk-gdb console just like a usual GDB.
+    Then debug, using ndk-gdb console just like a usual GDB.
 
-  You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowRender defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
+    You can set breakpoints (and the tab key will auto-complete symbols, including Pascal symbols (uppercased)). Below is a sample ndk-gdb session. As you can see, breakpoints on Pascal symbols work (like internal fpc_raiseexception, or function WindowRender defined in game.pas). Line numbers, printing values of variables, and everything else works fine as well :)
 
-  ~~~~
-(gdb) break fpc_raiseexception 
-Breakpoint 1 at 0xa1d29bdc
-(gdb) break WINDOWRENDER 
-Breakpoint 2 at 0xa1d39e58: file game.pas, line 328.
-(gdb) continue 
-Continuing.
-[Switching to Thread 4909.4926]
+    ~~~~
+    (gdb) break fpc_raiseexception 
+    Breakpoint 1 at 0xa1d29bdc
+    (gdb) break WINDOWRENDER 
+    Breakpoint 2 at 0xa1d39e58: file game.pas, line 328.
+    (gdb) continue 
+    Continuing.
+    [Switching to Thread 4909.4926]
 
-Thread 10 "ine.androiddemo" hit Breakpoint 2, WINDOWRENDER (CONTAINER=0xb3992a60) at game.pas:328
-328	begin
-(gdb) print YELLOW 
-$1 = {1, 1, 0, 1}
-(gdb) delete breakpoints 
-Delete all breakpoints? (y or n) y
-(gdb) continue 
-Continuing.
-~~~~
+    Thread 10 "ine.androiddemo" hit Breakpoint 2, WINDOWRENDER (CONTAINER=0xb3992a60) at game.pas:328
+    328	begin
+    (gdb) print YELLOW 
+    $1 = {1, 1, 0, 1}
+    (gdb) delete breakpoints 
+    Delete all breakpoints? (y or n) y
+    (gdb) continue 
+    Continuing.
+    ~~~~
 
 It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please improve this wiki page!
 
@@ -142,31 +142,31 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
 
 1. Create a debug Android package with --verbose and --leave-temp options:
 
-  ~~~~
-castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
-~~~~
+    ~~~~
+    castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+    ~~~~
 
-  Install the apk and run it using any way you like, for example by
+    Install the apk and run it using any way you like, for example by
 
-  ~~~~
-castle-engine install --os=android --cpu=arm
-castle-engine run --os=android --cpu=arm
-~~~~
+    ~~~~
+    castle-engine install --os=android --cpu=arm
+    castle-engine run --os=android --cpu=arm
+    ~~~~
 
 2. In the output of "castle-engine package ..." command, look for line like
 
-  ~~~~
-Created temporary dir for package: /tmp/castle-engine902711
-~~~~
+    ~~~~
+    Created temporary dir for package: /tmp/castle-engine902711
+    ~~~~
 
 3. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
-  ~~~~
-cd /tmp/castle-engine902711/app/src/main
-adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
-~~~~
+    ~~~~
+    cd /tmp/castle-engine902711/app/src/main
+    adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
+    ~~~~
 
-  This assumes that the Android tools, including Android NDK tools, are available on your environment variable $PATH. See http://developer.android.com/ndk/guides/ndk-stack.html for more information about the <code>ndk-stack</code>.
+    This assumes that the Android tools, including Android NDK tools, are available on your environment variable $PATH. See http://developer.android.com/ndk/guides/ndk-stack.html for more information about the <code>ndk-stack</code>.
 
 Now when the application crashes, you will see a nice backtrace, with a filename and line number indicating where the crash occured.
 
