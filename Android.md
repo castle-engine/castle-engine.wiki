@@ -115,7 +115,7 @@ For example compile and install (on an Android device, typically connected throu
 And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in the Android emulator.
 
 Common problems:
-* Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must be have the exact required versions (not earlier, not later).
+* Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must have the exact required versions (not earlier, not later).
 * In case of errors about <code>libz.so.1</code> (resulting in later errors about *Exception in thread "png-cruncher...*) on Linux 64-bit, see here: http://stackoverflow.com/questions/29241640/error-unable-to-run-mksdcard-sdk-tool . Install additional libraries as needed.
 * The Android NDK for 32-bit Windows has a known error in version r12b, see https://github.com/android-ndk/ndk/issues/139 . The clang binaries are for 64-bit architecture. It will prevent compiling the NDK samples (not related to CGE...). This should be fixed in next NDK release. An easy fix for now is to go to "ndk\toolchains\llvm\prebuilt\windows\bin" directory and:
     * rename clang.exe -> clang_64.exe (or just remove it)
@@ -135,7 +135,7 @@ You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/)
 * **You cannot use older FPC, like 2.6.x**. Although late FPC 2.6 has some Android support already, it has some incompatible definitions.
 
 To compile latest FPC 3.1.1 for Android:
-* Make sure you have installed the latest stable FPC version (3.0.0 at the time of this writing), it is required to compile (bootstrap) new FPC version.
+* Make sure you have installed the latest stable FPC version (3.0.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
 * Get and compile FPC from SVN.
 
 Here'a an example how to do it from the command-line.
@@ -157,7 +157,7 @@ cd $HOME/installed/fpc/android/bin
 ln -s ../lib/fpc/3.1.1/ppcrossarm .
 ln -s ../lib/fpc/3.1.1/ppc386 .
 
-# On Windows, it is useful to copy some helper binaries from the last stable FPC release (3.0.0).
+# On Windows, it is useful to copy some helper binaries from the last stable FPC release.
 # These include:
 # - windres
 # - gcc, cpp
