@@ -74,7 +74,7 @@ To describe the process when using the library interface:
 Debugging the Pascal Code without iOS
 =====================================
 
-Same info as for [Android development] applies here too as the Pascal code is platform independent.
+Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Android|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#testing-mobile-opengl-es-rendering-without-an-android]] apply here too, as the Pascal code is platform independent.
 
 Some limitations of the library approach
 ----------------------------------------
