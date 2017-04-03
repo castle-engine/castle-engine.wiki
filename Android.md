@@ -128,7 +128,7 @@ Common problems:
 
 You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (usually ARM)*".
 
-* We **advice using FPC >= 3.1.1** for Android compilation. Only these FPC versions can compile libraries targeting latest Android APIs. *More details*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23. See 
+* We **advice using FPC >= 3.0.2** for Android compilation. So, right now you can use FPC trunk (3.1.1) or the latest stable FPC (3.0.2). Only these FPC versions can compile libraries targeting latest Android APIs. *More details*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23. See 
     * http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html , 
     * http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 ,
     * http://wiki.freepascal.org/Android .
@@ -164,6 +164,7 @@ ln -s ../lib/fpc/3.1.1/ppc386 .
 ~~~~
 
 * See http://wiki.freepascal.org/Android for links to more info.
+* In the same way, you could compile FPC 3.0.2 cross-compiler for Android (start with FPC 3.0.0, previous stable version, to "bootstrap" the 3.0.2 compiler).
 
 Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-html/user/usersu10.html if you're unsure where's your configuration file; you can create a new one using "fpcmkcfg" program). This way FPC will find the correct NDK tools to link your programs:
 
