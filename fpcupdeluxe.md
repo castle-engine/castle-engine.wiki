@@ -1,5 +1,16 @@
 *fpcupdeluxe* is a powerful GUI program that installs [FPC](http://freepascal.org/) and [Lazarus](https://www.lazarus-ide.org/).
 
+  * [Features](#features)
+  * [Usage instructions](#usage-instructions)
+  * [Running FPC / Lazarus](#running-fpc--lazarus)
+  * [Putting FPC on $PATH](#putting-fpc-on-path)
+  * [Installing Castle Game Engine using fpcupdeluxe](#installing-castle-game-engine-using-fpcupdeluxe)
+  * [Cross-compilation to Android](#cross-compilation-to-android)
+  * [More information about fpcupdeluxe](#more-information-about-fpcupdeluxe)
+  * [Troubleshooting](#troubleshooting)
+
+# Features
+
 - Easy installation of various common FPC versions (stable, trunk, [NewPascal](http://newpascal.org/)...) and Lazarus.
 - With cross-compilers (e.g. to compile from desktop to [[Android|Android]] or [[iOS|iOS]]).
 - With various 3rd-party open-source libraries.
