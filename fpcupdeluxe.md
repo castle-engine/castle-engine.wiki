@@ -79,7 +79,7 @@ The engine code is inside `<fpcupdeluxe>/ccr/castle_game_engine/` . In particula
 
 - The API documentation is not present in the `doc/reference/` , because we don't keep the generated docs inside the repository. That's usually not a problem, as you can [browse the Castle Game Engine API docs online](https://castle-engine.sourceforge.io/apidoc/html/). You can also get [[pasdoc|http://pasdoc.sourceforge.net/]] and generate them yourself by `make html` in `doc/pasdoc`.
 
-# Cross-compilation
+# Cross-compilation to Android
 
 *fpcupdeluxe* can setup a cross-compiler for you, to compile to a different OS/CPU than the one you're currently using.
 
