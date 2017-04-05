@@ -11,7 +11,7 @@
 
 # Features
 
-- Easy installation of various common FPC versions (stable, trunk, [NewPascal](http://newpascal.org/)...) and Lazarus.
+- *fpcupdeluxe* easily installs various versions of FPC (stable, trunk, [NewPascal](http://newpascal.org/)...) and Lazarus.
 - With cross-compilers (e.g. to compile from desktop to [[Android|Android]] or [[iOS|iOS]]).
 - With various 3rd-party open-source libraries.
 - The installed FPC/Lazarus environment is separated. This means that you can have several environments (e.g. one for FPC trunk, one for FPC stable).
@@ -32,6 +32,7 @@ That's it!
 
 After installation with default paths:
 
+- To run Lazarus, use the shortcut *Lazarus_fpcupdeluxe* created on your desktop.
 - Your FPC is inside:
   - `$HOME/fpcupdeluxe/fpc/` on Unix.
   - `C:\fpcupdeluxe\fpc\` on Windows.
@@ -41,7 +42,6 @@ After installation with default paths:
 - Your FPC configuration (for various purposes, some day you may want to edit/add something there) is inside:
   - `$HOME/fpcupdeluxe/fpc/bin/<os-cpu>/fpc.cfg` on Unix.
   - `C:\fpcupdeluxe\fpc\bin\<os-cpu>\fpc.cfg` on Windows.
-- To run Lazarus, use a shortcut *Lazarus_fpcupdeluxe* created on your desktop.
 
 # Putting FPC on $PATH
 
