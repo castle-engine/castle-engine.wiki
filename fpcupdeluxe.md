@@ -82,7 +82,7 @@ For the sake of the [[Castle Game Engine build tool|Build-Tool]], we need the `f
 
 *fpcupdeluxe* can also install various 3rd party libraries, including CGE.
 
-It takes CGE sources from SVN trunk (which equals GitHub master, which equals *unstable* bleeding-edge version), and installs the CGE packages in Lazarus. This allows to use CGE packages (and, through them, `CastleXxx` units) in your own programs immediately.
+It takes CGE sources from SVN trunk (which equals GitHub master, which equals *unstable* bleeding-edge version), and installs the CGE packages in Lazarus. This allows to use CGE packages (and, through them, `CastleXxx` units) in your own programs immediately. (I submitted a pull request https://github.com/newpascal/fpcupdeluxe/pull/11 to get our code straight from GitHub.)
 
 The engine code is inside `<fpcupdeluxe>/ccr/castle_game_engine/` . In particular, the numerous engine examples are inside the `examples/` subdirectory there. The tools are in the `tools/` subdirectory.
 
@@ -100,7 +100,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 - First, follow https://github.com/castle-engine/castle-engine/wiki/Android to install Android SDK, NDK and test them.
 
-- For now, you will need to get fpcupdeluxe from Michalis fork: https://github.com/castle-engine/fpcupdeluxe . Compile it with existing FPC/Lazarus. The need for this will disappear once pull request TODO will be integrated in released fpcupdeluxe:)
+- For now, you will need to get fpcupdeluxe from Michalis fork: https://github.com/castle-engine/fpcupdeluxe . Compile it with existing FPC/Lazarus. The need for this will disappear once pull request https://github.com/newpascal/fpcupdeluxe/pull/10 will be integrated in released fpcupdeluxe:)
 
 - Get the "cross binutils" and Android libraries:
     1. You can just let fpcupdeluxe download them by itself on the first run.
@@ -129,4 +129,4 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - When switching between different versions (e.g. FPC stable vs FPC trunk vs NewPascal...), you get an error *"repository URL in local directory and remote repository don't match"*. To solve, just remove the `<fpcupdeluxe>/fpcsrc/` and `<fpcupdeluxe>/lazarus/` directories and rerun. Or choose a different directory, to have various FPC/Lazarus versions installed in parallel.
 
-- If you get something from a GIT repository (e.g. CGE after TODO is applied), you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
+- If you get something from a GIT repository (e.g. CGE after https://github.com/newpascal/fpcupdeluxe/pull/11 is applied), you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
