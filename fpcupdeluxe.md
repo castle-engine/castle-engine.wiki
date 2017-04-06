@@ -119,6 +119,8 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - It works with FPC trunk as well as stable (tested with FPC 3.0.2, should also work with 3.0.0). You should use FPC >= 3.0.2 (because it gives Android PIC support, which allows using platform >= 23, which is in turn necessary by some [CGE Android components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine).
 
+- To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]] patch.
+
 # More information about fpcupdeluxe
 
 * http://wiki.lazarus.freepascal.org/fpcupdeluxe
