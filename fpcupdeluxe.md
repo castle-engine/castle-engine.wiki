@@ -17,7 +17,7 @@
 - The installed FPC/Lazarus environment is separated. This means that you can have several environments (e.g. one for FPC trunk, one for FPC stable).
 - Underneath, most of the stuff is usually downloaded from sources (SVN or GIT) and compiled on your system, but it's completely automated. You just point to what you want, click "install", and enjoy a working FPC/Lazarus installation after a short time:)
 
-Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castle Game Engine* in any way. You can install FPC/Lazarus in any way you like for the *Castle Game Engine* to work. But it's really a great tool to manage your FPC/Lazarus installation, and after playing around with it a bit I (Michalis) grew to respect it a lot:)
+Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castle Game Engine* in any way. You can install FPC/Lazarus in any way you like for the *Castle Game Engine* to work. But it's really a great tool to manage your FPC/Lazarus installation, and after playing around with it a bit I (Michalis) grew to respect it a lot.
 
 # Usage instructions
 
@@ -49,7 +49,7 @@ To use command-line FPC:
 
 - On Windows, it's inside `C:\fpcupdeluxe\fpc\bin\<os-cpu>\fpc.exe` . Where `<os-cpu>` is e.g. `i386-win32` for 32-bit compiler (often used even on 64-bit Windows).
 
-    If you want to have this FPC present on your `$PATH`, just add `C:\fpcupdeluxe\fpc\bin\<os-cpu>\` to your `$PATH`.  (Google *"how to modify path in windows"* if you don't know what `$PATH` is :)
+    If you want to have this FPC present on your `$PATH`, just add `C:\fpcupdeluxe\fpc\bin\<os-cpu>\` to your `$PATH`.  (Google *"how to modify path in windows"* if you don't know what is "`$PATH`".)
 
 - On Unix, to run the compiler from the command-line, use the script `$HOME/fpcupdeluxe/fpc/bin/xxx/fpc.sh` .
 
@@ -100,7 +100,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 - First, follow https://github.com/castle-engine/castle-engine/wiki/Android to install Android SDK, NDK and test them.
 
-- For now, you will need to get fpcupdeluxe from Michalis fork: https://github.com/castle-engine/fpcupdeluxe . Compile it with existing FPC/Lazarus. The need for this will disappear once pull request https://github.com/newpascal/fpcupdeluxe/pull/10 will be integrated in released fpcupdeluxe:)
+- For now, you will need to get fpcupdeluxe from Michalis fork: https://github.com/castle-engine/fpcupdeluxe . Compile it with existing FPC/Lazarus. The need for this will disappear once pull request https://github.com/newpascal/fpcupdeluxe/pull/10 will be integrated in released fpcupdeluxe.
 
 - Get the "cross binutils" and Android libraries:
     1. You can just let fpcupdeluxe download them by itself on the first run.
