@@ -59,7 +59,7 @@ Run the Android _SDK Manager_, and install some components:
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
     * On the *"SDK Tools"* tab (2nd tab), select the *"Android SDK Build-tools"*.
     * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
-    * Click _OK_, choose _Accept_ at license question.
+    * Click _OK_, choose _Accept_ at the license question.
 
 * In <b>older Android SDK</b>, it was a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. On Windows, you can also run it by executing *SDK Manager.exe* from the main SDK directory.
 
