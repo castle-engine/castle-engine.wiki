@@ -36,19 +36,23 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best Java SDK. Or install directly a package like <code>openjdk-X-jdk</code>.
 * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java SDK download" if this link doesn't work:)
 
-Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary.
+<!-- Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary. -->
 
 ## Install Android SDK
 
-Install Android SDK from http://developer.android.com/sdk/index.html .
+Download and install Android SDK from http://developer.android.com/sdk/index.html .
 
+<!--
 You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
+-->
 
 ## Adjust environment after installing SDK
 
-* On $PATH: put .../sdk/tools/ and .../sdk/platform-tools/
-* You can (but may not have to, depends on your system and configuration) also set $JAVA_HOME environment variable, to point to your newly installed JDK.
-* You can (but may not have to) set $ANDROID_HOME environment variable, to point to your .../sdk/ dir.
+* Set `$ANDROID_HOME` environment variable, to point to your Android SDK directory. This is recognized by both our build tool, and some Android tools.
+* Consider adding to `$PATH` the `<android-sdk>/platform-tools/` directory. In Castle Game Engine > 6.0.2, this is not necessary (engine doesn't need it), but still advised: it allows you to call `adb` on the command-line easily, which is often useful.
+* Set `$JAVA_HOME` environment variable, to point to your newly installed *Java Development Kit (JDK)*. This is required by some Android tools. On some systems / versions it seems not necessary.
+
+If you don't know what an *"environment variable"* is, google *"how to set environment variable in windows/linux/..."* :) Remember to reopen the relevant application (e.g. close and reopen the terminal) to see the newly set environment variables.
 
 ## Install Android SDK components
 
@@ -77,9 +81,9 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 ## Adjust environment after installing NDK
 
-* Set $ANDROID_NDK_HOME environment variable, to indicate the directory of NDK.
-* On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
-* Also on $PATH: add to the $PATH the main NDK directory, with "<code>ndk-build</code>" tool (this is expected by our [[Build Tool|Build Tool]]).
+* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK.
+* (*Not necessary if you  will use [[fpcupdeluxe|fpcupdeluxe]] to get cross-compiler using a friendly GUI*) On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
+* Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
 
 ## Test Android SDK + NDK before going further!
 
