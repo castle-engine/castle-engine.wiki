@@ -1,7 +1,7 @@
 *fpcupdeluxe* is a powerful GUI program that installs [FPC](http://freepascal.org/) and [Lazarus](https://www.lazarus-ide.org/).
 
-<a href="https://castle-engine.sourceforge.io/wp/wp-content/uploads/2017/04/fpcupdeluxe_cge-200x118.png">
-<img align="right" src="https://castle-engine.sourceforge.io/wp/wp-content/uploads/2017/04/fpcupdeluxe_cge-600x300.png" alt="fpcupdeluxe GUI" width="300"></a>
+<a href="https://castle-engine.sourceforge.io/wp/wp-content/uploads/2017/04/fpcupdeluxe_cge.png">
+<img align="right" src="https://castle-engine.sourceforge.io/wp/wp-content/uploads/2017/04/fpcupdeluxe_cge-200x118.png" alt="fpcupdeluxe GUI"></a>
 
   * [Features](#features)
   * [Usage instructions](#usage-instructions)
