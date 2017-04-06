@@ -141,7 +141,7 @@ You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/)
     * http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html , 
     * http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 ,
     * http://wiki.freepascal.org/Android .
-* To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]] patch.
+* To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line patch|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]].
 * **You cannot use older FPC, like 2.6.x**. Although late FPC 2.6 has some Android support already, it has some incompatible definitions.
 
 To compile latest FPC 3.1.1 for Android:
