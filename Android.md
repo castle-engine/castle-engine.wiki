@@ -56,6 +56,7 @@ Run the Android _SDK Manager_, and install some components:
 
 * In <b>newer Android SDK (at least 2.3.1)</b> the _SDK Manager_ is a part of the _Android Studio_. Run _Android Studio_, if you see a wizard prompting you to create new project -- cancel it, then choose _Configure -&gt; SDK Manager_.
 
+    * Make sure that it knows the correct path to the Android SDK. You may need to _Edit_ the SDK location if you installed to a non-standard path.
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
     * On the *"SDK Tools"* tab (2nd tab), select the *"Android SDK Build-tools"*.
     * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
