@@ -58,12 +58,18 @@ If you don't know what an *"environment variable"* is, google *"how to set envir
 
 Run the Android _SDK Manager_, and install some components:
 
-* In <b>newer Android SDK (at least 2.3.1)</b> the _SDK Manager_ is a part of the _Android Studio_. Run _Android Studio_, if you see a wizard prompting you to create new project -- cancel it, then choose _Configure -&gt; SDK Manager_.
+* In <b>newer Android SDK (at least 2.3.1)</b> the _SDK Manager_ is a part of the _Android Studio_. 
+    * Run _Android Studio_, if you see a wizard prompting you to create new project -- cancel it, then choose _Configure -&gt; SDK Manager_.
 
+        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_1.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_1.png" alt="Android SDK Manager 1"></a>
     * Make sure that it knows the correct path to the Android SDK. You may need to _Edit_ the SDK location if you installed to a non-standard path.
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
+
+        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
     * On the *"SDK Tools"* tab (2nd tab), select the *"Android SDK Build-tools"*.
     * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
+
+        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
     * Click _OK_, choose _Accept_ at the license question.
 
 * In <b>older Android SDK</b>, it was a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. On Windows, you can also run it by executing *SDK Manager.exe* from the main SDK directory.
