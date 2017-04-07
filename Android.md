@@ -33,8 +33,8 @@ To be able to develop Android application, you need some tools from Google, and 
 
 Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*. 
 
-* On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best Java SDK. Or install directly a package like <code>openjdk-X-jdk</code>.
-* On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java SDK download" if this link doesn't work:)
+* On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best *Java Development Kit* version. Or install directly a package like <code>openjdk-X-jdk</code>.
+* On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java JDK download" if this link doesn't work:) You usually want to install the latest version, like * Java SE Development Kit 8uXXX*. By default, it will be installed in `C:\Program Files\Java\jdk1.8.0_XXX`.
 
 <!-- Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary. -->
 
