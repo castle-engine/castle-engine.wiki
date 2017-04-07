@@ -35,7 +35,7 @@ That's it!
 
 After installation with default paths:
 
-- To run Lazarus, use the shortcut *Lazarus_fpcupdeluxe* created on your desktop.
+- To run Lazarus, use the shortcut *Lazarus_fpcupdeluxe* created on your desktop. Or the `Lazarus_fpcupdeluxe` shell script (you can move it from `$HOME` anywhere).
 - Your FPC is inside:
   - `$HOME/fpcupdeluxe/fpc/` on Unix.
   - `C:\fpcupdeluxe\fpc\` on Windows.
