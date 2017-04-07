@@ -66,10 +66,13 @@ Run the Android _SDK Manager_, and install some components:
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
 
         <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
-    * On the *"SDK Tools"* tab (2nd tab), select the *"Android SDK Build-tools"*.
-    * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
+    * On the *"SDK Tools"* tab (2nd tab), select the _"Android SDK Build-tools"_ version 23.0.2. Check _"Show Package Details"_ at the bottom to be able to select the exact _"Android SDK Build-tools"_ version. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
 
         <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
+    * Also on the *"SDK Tools"* tab (2nd tab), select "NDK".
+    * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
+
+        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_4.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_4.png" alt="Android SDK Manager 4"></a>
     * Click _OK_, choose _Accept_ at the license question.
 
 * In <b>older Android SDK</b>, it was a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. On Windows, you can also run it by executing *SDK Manager.exe* from the main SDK directory.
@@ -83,7 +86,9 @@ If you know what you're doing, you can actually use other versions of SDK compon
 
 ## Install Android NDK
 
-Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
+Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html . 
+
+(Skip this step if you have already installed NDK using the *SDK Manager* described above. The NDK in this case is ready, in `<android-sdk>/ndk-bundle` directory.)
 
 ## Adjust environment after installing NDK
 
