@@ -136,4 +136,4 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - If you get something from a GIT repository (e.g. CGE after https://github.com/newpascal/fpcupdeluxe/pull/11 is applied), you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
 
-- If you experience crashes (SIGSEGV, acess violation), try to uncheck the *Verbose* screenshot. The component used to display the terminal output is sometimes unstable with a huge amount of colored text it gets when *Verbose*  is *On*.
+- If you experience crashes (SIGSEGV, acess violation), try to uncheck the *Verbose* option. The component used to display the terminal output is sometimes unstable (esp. with a huge amount of colored text it gets when *Verbose*  is *On*).
