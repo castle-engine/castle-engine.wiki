@@ -50,7 +50,7 @@ You can choose the version with or without *Android Studio*, it doesn't matter f
 
 * Set `$ANDROID_HOME` environment variable, to point to your Android SDK directory. This is recognized by both our build tool, and some Android tools.
 * Consider adding to `$PATH` the `<android-sdk>/platform-tools/` directory. In Castle Game Engine > 6.0.2, this is not necessary (engine doesn't need it), but still advised: it allows you to call `adb` on the command-line easily, which is often useful.
-* Set `$JAVA_HOME` environment variable, to point to your newly installed *Java Development Kit (JDK)*. This is required by some Android tools. On some systems / versions it seems not necessary.
+* Set `$JAVA_HOME` environment variable, to point to your newly installed *Java Development Kit (JDK)*. This is required by the Android build tools.
 
 If you don't know what an *"environment variable"* is, google *"how to set environment variable in windows/linux/..."* :) Remember to reopen the relevant application (e.g. close and reopen the terminal) to see the newly set environment variables.
 
