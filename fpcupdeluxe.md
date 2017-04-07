@@ -135,3 +135,5 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 - When switching between different versions (e.g. FPC stable vs FPC trunk vs NewPascal...), you get an error *"repository URL in local directory and remote repository don't match"*. To solve, just remove the `<fpcupdeluxe>/fpcsrc/` and `<fpcupdeluxe>/lazarus/` directories and rerun. Or choose a different directory, to have various FPC/Lazarus versions installed in parallel.
 
 - If you get something from a GIT repository (e.g. CGE after https://github.com/newpascal/fpcupdeluxe/pull/11 is applied), you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
+
+- If you experience crashes (SIGSEGV, acess violation), try to uncheck the *Verbose* screenshot. The component used to display the terminal output is sometimes unstable with a huge amount of colored text it gets when *Verbose*  is *On*.
