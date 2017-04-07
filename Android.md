@@ -92,7 +92,7 @@ Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html .
 
 ## Adjust environment after installing NDK
 
-* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK.
+* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. (This is no longer necessary for engine > 6.0.2, if your NDK is inside `<android-sdk>/ndk-bundle`.)
 * (*Not necessary if you  will use [[fpcupdeluxe|fpcupdeluxe]] to get cross-compiler using a friendly GUI*) On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
 
