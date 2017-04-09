@@ -22,9 +22,9 @@ At the moment, the only possible way to use the engine is to work with it using 
 So this implies you have two possibilities on iOS at the moment:
 
 1. **Use the engine as VRML/X3D file viewer.** Just compile the library, add it to your project and call generic functions to load the file, manipulate with viewpoints, navigation modes, etc.
-+  **Create your own library.** Same way as the library interface has been made, you can make your own. Of course this way is not very convenient, and will be replaced with [Planned: build tool] that will enable to use the same source code for all platforms.
++  **Create your own library.** Same way as the library interface has been made, you can make your own. Of course this way is not very convenient, and we plan to replace it with the [[build tool|build tool]] that will enable to use the same source code for all platforms.
 
-We have one working example app built upon our standard library interface. It is simple VRML/X3D viewer, and is located at castle_game_engine/examples/library/ios_tester.
+We have one working example app built upon our standard library interface. It is simple VRML/X3D viewer, and is located at `castle_game_engine/examples/library/ios_tester`.
 
 
 Building the App
@@ -33,7 +33,7 @@ Building the App
 Tools
 -----
 
-You will need any Mac computer with Xcode installed (available in Mac App Store, free). To compile the engine, you need to download and install FPC (Free Pascal Compiler, http://freepascal.org/) version 2.6.2 for OSX or later. There is some info about it on [Lazarus wiki page](http://wiki.freepascal.org/iPhone/iPod_development). Anyway, you don't need to install any special Xcode template or Objective-Pascal extension to work with the engine.
+You will need any Mac computer with Xcode installed (available in Mac App Store, free). To compile the engine, you need to download and install FPC (Free Pascal Compiler, http://freepascal.org/) version 2.6.4 for OSX or later. There is some info about it on [Lazarus wiki page](http://wiki.freepascal.org/iPhone/iPod_development). Anyway, you don't need to install any special Xcode template or Objective-Pascal extension to work with the engine.
 
 Compiling Pascal Code
 ---------------------
@@ -64,11 +64,11 @@ Recapitulation
 To describe the process when using the library interface:
 
 1. Compile the library using castle_game_engine/src/library/compile-iOS.sh
-+  Add cge_library.a and castleengine.h to your Xcode project
-+  Prepare GLKViewController and init the OpenGL ES context
-+  Init the engine (CGE_Open, CGE_SetUserInterface, CGE_Resize, CGE_Close)
-+  Connect GLKViewController update and draw to CGE_Update and CGE_Render
-+  Process touch gestures
+1.  Add cge_library.a and castleengine.h to your Xcode project
+1.  Prepare GLKViewController and init the OpenGL ES context
+1.  Init the engine (CGE_Open, CGE_SetUserInterface, CGE_Resize, CGE_Close)
+1.   Connect GLKViewController update and draw to CGE_Update and CGE_Render
+1.  Process touch gestures
 
 
 Debugging the Pascal Code without iOS
