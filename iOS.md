@@ -33,7 +33,7 @@ Building the App
 Tools
 -----
 
-You will need any Mac computer with Xcode installed (available in Mac App Store, free). To compile the engine, you need to download and install FPC (Free Pascal Compiler, http://freepascal.org/) version 2.6.4 for OSX or later. There is some info about it on [Lazarus wiki page](http://wiki.freepascal.org/iPhone/iPod_development). Anyway, you don't need to install any special Xcode template or Objective-Pascal extension to work with the engine.
+You will need any Mac computer with Xcode installed (available in Mac App Store, free). To compile the engine, you need to download and install FPC (Free Pascal Compiler, http://freepascal.org/) version 2.6.2 for OSX or later ([[which equals any supported FPC by the engine now|https://castle-engine.sourceforge.io/fpc_and_lazarus.php]]). There is some info about it on [Lazarus wiki page](http://wiki.freepascal.org/iPhone/iPod_development). Anyway, you don't need to install any special Xcode template or Objective-Pascal extension to work with the engine.
 
 Compiling Pascal Code
 ---------------------
@@ -67,7 +67,7 @@ To describe the process when using the library interface:
 1.  Add cge_library.a and castleengine.h to your Xcode project
 1.  Prepare GLKViewController and init the OpenGL ES context
 1.  Init the engine (CGE_Open, CGE_SetUserInterface, CGE_Resize, CGE_Close)
-1.   Connect GLKViewController update and draw to CGE_Update and CGE_Render
+1.  Connect GLKViewController update and draw to CGE_Update and CGE_Render
 1.  Process touch gestures
 
 
