@@ -38,7 +38,7 @@ You will need any Mac computer with Xcode installed (available in Mac App Store,
 Compiling Pascal Code
 ---------------------
 
-There is a script provided for the library (see castle_game_engine/src/library/compile-iOS.sh). It assumes FPC has been installed to default location (/usr/local/lib/fpc). The sript automatically creates the static library with code both for armv7 and iPhoneSim.
+There is a script provided for the library (see castle_game_engine/src/library/compile-iOS.sh). It assumes FPC has been installed as is available on `$PATH`, so calling simply `fpc` in the terminal should work. The script automatically creates the static library with code both for armv7 and iPhoneSim.
 
 _Please note you need to manually uncomment debug or release compile flags inside._
 
