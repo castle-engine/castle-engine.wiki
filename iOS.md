@@ -7,7 +7,7 @@
   * [User Interaction](#user-interaction)
   * [Recapitulation](#recapitulation)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
-  * [Some limitations of the library approach](#some-limitations-of-the-library-approach)
+* [Some limitations of the library approach](#some-limitations-of-the-library-approach)
 
 Supported iOS Devices
 =====================
@@ -71,13 +71,11 @@ To describe the process when using the library interface:
 1.  Process touch gestures
 
 
-Debugging the Pascal Code without iOS
-=====================================
+# Debugging the Pascal Code without iOS
 
 Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Android|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#testing-mobile-opengl-es-rendering-without-an-android]] apply here too, as the Pascal code is platform independent.
 
-Some limitations of the library approach
-----------------------------------------
+# Some limitations of the library approach
 
 The Pascal library can only *react* to some events of the main program, and cannot *cause* some actions.
 
