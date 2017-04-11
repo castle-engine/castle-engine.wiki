@@ -71,10 +71,10 @@ Before attempting the compilation of a full program, we advise testing that your
 *First, test that you can compile for the necessary CPUs*. The cross-compiler for each CPU is actually a different FPC executable, so the lines below will make an error immediately if you cannot cross-compile to the given CPU. The desired result is that they should answer _No source file name in command line_.
 
 ~~~~
-fpc -Pi386    # maybe add -V3.0.3
-fpc -Px86_64  # maybe add -V3.0.3
-fpc -Parm
-fpc -Paarch64
+fpc -Pi386    -l # maybe add -V3.0.3
+fpc -Px86_64  -l # maybe add -V3.0.3
+fpc -Parm     -l 
+fpc -Paarch64 -l 
 ~~~~
 
 Note: Add `-V3.0.3` to the lines marked above, if you use the official "FPC for iOS" installed from `fpc-3.0.3.intel-macosx.cross.ios.dmg` file. See the `Getting Started - iOS.rtf` file inside for explanation.
