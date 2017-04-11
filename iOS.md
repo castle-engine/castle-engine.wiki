@@ -96,6 +96,8 @@ fpc -Parm     -Tdarwin    -WP5.1 -Cfvfpv3 -Cparmv7 -XR${DEVICE_SDK} test_compila
 fpc -Paarch64 -Tdarwin    -WP5.1                   -XR${DEVICE_SDK} test_compilation.lpr
 ~~~~
 
+Every `fpc` invocation should create `libtest_compilation.dylib`.
+
 The reasons behind some of these compiler options:
 - We test by compiling a library, not a program. Compiling a program fails at linking:
     - iphonesim/i386 error: Undefined symbols for architecture i386: "___keymgr_dwarf2_register_sections", referenced from:
