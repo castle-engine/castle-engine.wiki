@@ -2,6 +2,9 @@
 
 A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from https://castle-engine.sourceforge.io/creating_data_blender.php .
 
+Table of Contents
+=================
+
 * [General notes](#general-notes)
 * [Materials](#materials)
 * [Textures](#textures)
