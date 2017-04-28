@@ -2,6 +2,12 @@
 
 A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from https://castle-engine.sourceforge.io/creating_data_blender.php .
 
+* [General notes](#general-notes)
+* [Materials](#materials)
+* [Textures](#textures)
+* [Extra material textures (normal maps, specular maps) with CommonSurfaceShader](#extra-material-textures-normal-maps-specular-maps-with-commonsurfaceshader)
+
+
 ## General notes
 
 * It **does not support animations**. To export animations from Blender that can work in [Castle Game Engine](https://castle-engine.sourceforge.io/) and [view3dscene](https://castle-engine.sourceforge.io/view3dscene.php), use our [Blender castle-anim-frames exporter](https://castle-engine.sourceforge.io/creating_data_blender.php) instead. The Castle-anim-frames exporter internally exports to a series of X3D files, so the rest of this page still matters to you anyway:)
