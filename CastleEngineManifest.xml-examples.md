@@ -19,11 +19,13 @@ This is the simplest example manifest:
 
 The <code>standalone_source</code> value must point to an existing source file to compile the project for desktop platforms (Windows, Linux, MacOSX...). An example is below.
 
-When compiling, the resulting executable file name is derived from the project <code>name</code> (in this case: <code>my-cool-game</code>). So it's <code>my-cool-game.exe</code> on Windows and just <code>my-cool-game</code> on Unix.
+When compiling, the resulting executable file name is derived from the project <code>name</code> (in this case: <code>my-cool-game</code>). So it's <code>my-cool-game.exe</code> on Windows and just <code>my-cool-game</code> on Unix. 
 
 The project name is also used for other things:
  * When packaging the project (by the <code>castle-engine package</code>), the archive names are derived from it. For example, packaging the project for Linux (64-bit architecture, x86_64) will result in <code>my-cool-game-linux-x86_64.tar.gz</code> filename.
  * In some cases we assume that the <code>ApplicationName</code> function (from the standard FPC <code>SysUtils</code> unit) returns the same project name at runtime. It's never strictly necessary, but it is helpful e.g. for Android logging (where we need to filter the logs by project name). Therefore, it's advised to assign in your source code the <code>OnGetApplicationName</code> callback, and make sure it returns the same thing as project name. See the example below, and the FPC documentation about [ApplicationName](http://www.freepascal.org/docs-html/rtl/sysutils/applicationname.html) and [OnGetApplicationName](http://www.freepascal.org/docs-html/rtl/sysutils/ongetapplicationname.html) .
+
+To be on the safe side, the build tool requires that the project name is limited to ASCII letters, numbers, underscores and hyphens. No spaces, no dots, no other special characters are allowed.
 
 For example, place these contents in the <code>my_cool_game.lpr</code> file:
 
