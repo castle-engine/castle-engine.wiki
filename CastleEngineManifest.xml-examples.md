@@ -69,7 +69,7 @@ Example information that can be expressed in the manifest file:
  * version number (on some platforms, the version numbers are not only displayed; they are also used to signal possible upgrades to user; in particular, on Android platform, the version numeric "code" should always be increasing),
  * author,
  * screen orientation (for mobile devices; by default, all orientations are OK, and they can change at runtime),
- * additional Android components (to integrate 3rd party services into your game, like Google Play Games; see [Android Project Components Integrated with Castle Game Engine](Android Project Components Integrated with Castle Game Engine) for more information).
+ * additional Android components (to integrate 3rd party services into your game, like Google Play Games; see [[Android Project Components Integrated with Castle Game Engine|Android Project Components Integrated with Castle Game Engine]] for more information).
 
 Below is a sample project manifest with more information:
 
