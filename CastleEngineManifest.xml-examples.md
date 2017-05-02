@@ -1,4 +1,4 @@
-The <code>CastleEngineManifest.xml</code> file is used by the [Build Tool](Build Tool) to know how to build and package your games (or any other projects using the *Castle Game Engine*). It should be present at the top-level directory of your project.
+The <code>CastleEngineManifest.xml</code> file is used by the [[Build Tool|Build Tool]] to know how to build and package your games (or any other projects using the *Castle Game Engine*). It should be present at the top-level directory of your project.
 
 When you create a new project, you can generate a new manifest file by running <code>castle-engine create-manifest</code>. Or just manually create a new <code>CastleEngineManifest.xml</code> file, using the samples on this page. It's a trivial XML file, just edit it using your favorite text editor.
 
@@ -56,7 +56,7 @@ Then you can run it by simply executing the file <code>my-cool-game.exe</code> o
 castle-engine run
 ~~~~
 
-You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [Build Tool](Build Tool) documentation! To learn how to write games, follow our [Castle Game Engine manual](http://castle-engine.sourceforge.net/tutorial_intro.php).
+You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [[Build Tool|Build Tool]] documentation! To learn how to write games, follow our [Castle Game Engine manual](http://castle-engine.sourceforge.net/tutorial_intro.php).
 
 Example of a larger manifest file (including the Android-specific information)
 ===
@@ -166,11 +166,11 @@ For now, Windows will use the .ico version, and Android will use any version rea
 
 The `<android>` element provides various extra Android-specific information.
 
-* See [[Android components|https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what components are available.
+* See [[Android components|Android-Project-Components-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what components are available.
 * `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 23 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 23)"_ section in your Android SDK. Note that does *not* dictate the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
 * `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK).
 * `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
-* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android component|https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
+* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android component|Android-Project-Components-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
     Note that with earlier FPC versions, you cannot increase target_sdk_version above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...` This is fixed is latest FPC 3.1.1, that supports -fPIC on Android.
 
 ~~~~xml
