@@ -23,7 +23,7 @@ There are two ways to use the engine on iOS:
 
 1. Use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
 
-    Various engine examples demonstate this approach. Try e.g. `examples/2d_dragon_spine_android_game/` or `examples/2d_standard_ui/zombie_fighter/` .
+    Various engine examples demonstate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
     *Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
 
@@ -121,10 +121,10 @@ This is in contrast to the Android emulator.
 1. Make sure the [[build tool|build tool]] is available on $PATH, so you can call `castle-engine` in the terminal.
 2. Run in terminal:
     ~~~~
-    cd <castle-engine>/examples/2d_dragon_spine_android_game/
+    cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine package --target=ios
     ~~~~
-3. Run *XCode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_android_game/castle-engine-output/ios/xcode_project/`. 
+3. Run *XCode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
 4. Run the project from XCode (*Command + R*), to see your game working in an *iPhone simulator*.
 
     Hint for using the simulator: you will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
