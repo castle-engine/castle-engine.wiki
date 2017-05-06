@@ -21,15 +21,15 @@ The engine should work with all devices running iOS 4.2 or newer. It was success
 Overview and Examples
 =====================
 
-At the moment, the only possible way to use the engine is to work with it using the library interface (see castle_game_engine/src/library). The engine is compiled to static library (.a) and this file is added to the Xcode project.
+There are two ways to use the engine on iOS:
 
-So this implies you have two possibilities on iOS at the moment:
+1. Use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
 
-1. **Use the engine as VRML/X3D file viewer.** Just compile the library, add it to your project and call generic functions to load the file, manipulate with viewpoints, navigation modes, etc.
-+  **Create your own library.** Same way as the library interface has been made, you can make your own. Of course this way is not very convenient, and we plan to replace it with the [[build tool|build tool]] that will enable to use the same source code for all platforms.
+    Various engine examples demonstate this approach. Try e.g. `examples/2d_dragon_spine_android_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
-We have one working example app built upon our standard library interface. It is simple VRML/X3D viewer, and is located at `castle_game_engine/examples/library/ios_tester`.
+2. Another way is to use the library from `src/library`. This can be compiled to a static library (.a) and this file can be added to your custom Xcode project. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
 
+    An example application using this approach is located in `examples/library/ios_tester`.
 
 Building the App
 ================
@@ -116,9 +116,22 @@ This should help you understand why we did some things above, e.g. why do we hav
 
 This is in contrast to the Android emulator.
 
-## Compile the iOS example in the Castle Game Engine
+## Using the build tool
 
-Now you can compile the engine library `cge_library.a` by:
+1. Make sure the [[build tool|build tool]] is available on $PATH, so you can call `castle-engine` in the terminal.
+2. Run in terminal:
+    ~~~~
+    cd <castle-engine>/examples/2d_dragon_spine_android_game/
+    castle-engine package --target=ios
+    ~~~~
+3. Run *XCode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_android_game/castle-engine-output/ios/xcode_project/`. 
+4. Run the project from XCode (*Command + R*), to see your game working in an *iPhone simulator*.
+
+    Hint for using the simulator: you will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
+
+## Alternative: Using the library in src/library/
+
+Compile the engine library `cge_library.a` by:
 
 ~~~~
 cd castle_game_engine/src/library/
@@ -129,12 +142,9 @@ The `compile-iOS.sh` assumes FPC has been installed as is available on `$PATH`, 
 
 And now you can open an example XCode project in `castle_game_engine/examples/library/ios_tester/`, run it (*Command + R*), and see that it works in the simulator!
 
-Hint for using the simulator: you will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
+_Note: you can uncomment debug or release compile flags inside `compile-iOS.sh`._
 
-_Note: you can uncomment debug or release compile flags inside._
-
-Creating your own applications
-----------------
+**To create your own applications**:
 
 Unlike Android version of your app, the engine relies on OpenGL ES context prepared by iOS SDK in Xcode. So for this, just create a new Xcode iOS project. The easiest way to work with OpenGL ES on iOS is to use GLKViewController and GLKView.
 
@@ -144,13 +154,11 @@ Please refer to ios_tester project in castle_game_engine/examples/library.
 
 All resources needed by your app have to be added to the Xcode project as in any other iOS app. Xcode will automatically copy them to the compiled bundle.
 
-User Interaction
-----------------
+**User Interaction**
 
 To enable user interaction to the engine, there is only one possibility at the moment: simulate mouse events. Add tap, pan and/or pinch gesture recognizers to the GLKView, and pass the events to the engine. Please refer to the example ios_tester project again. As a downside of this approach, there is no multi-touch support possible. We plan to support and process multi-touch gestures automatically in the engine in the future.
 
-Recapitulation
---------------
+**Recapitulation**
 
 To describe the process when using the library interface:
 
