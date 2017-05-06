@@ -3,7 +3,7 @@ The <code>CastleEngineManifest.xml</code> file is used by the [[Build Tool|Build
 When you create a new project, you can generate a new manifest file by running <code>castle-engine create-manifest</code>. Or just manually create a new <code>CastleEngineManifest.xml</code> file, using the samples on this page. It's a trivial XML file, just edit it using your favorite text editor.
 
 * [Simplest example](#simplest-example)
-* [Example of a larger manifest file (including the Android-specific information)](#example-of-a-larger-manifest-file-including-the-android-specific-information)
+* [Example of a larger manifest file (portable to Android and iOS too)](#example-of-a-larger-manifest-file-portable-to-android-and-ios-too)
 * [Complete documented example](#complete-documented-example)
 
 Simplest example
@@ -60,7 +60,7 @@ castle-engine run
 
 You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [[Build Tool|Build Tool]] documentation! To learn how to write games, follow our [Castle Game Engine manual](http://castle-engine.sourceforge.net/tutorial_intro.php).
 
-Example of a larger manifest file (including the Android-specific information)
+Example of a larger manifest file (portable to Android and iOS too)
 ===
 
 Sooner or later, you may want to add more information about your project. It is used when packaging your project in various formats. Note that everything has sensible default values anyway.
@@ -79,7 +79,7 @@ Below is a sample project manifest with more information:
 <?xml version="1.0" encoding="utf-8"?>
 <project name="my-cool-game"
   standalone_source="my_cool_game_standalone.lpr"
-  android_source="my_cool_game_android.lpr"
+  game_units="MyGameMainUnit"
   caption="My Cool Game"
   author="My Cool Game Company"
   qualified_name="org.mycoolcompany.my.cool.game"
@@ -96,6 +96,27 @@ Below is a sample project manifest with more information:
 </project>
 ~~~~
 
+game_units attribute
+===
+
+The `game_units` attribute, which you can use on `<project>` element, deserves a special explanation:
+
+This attribute lists the units that have to be compiled with the game. They will be used by the main library file, created automatically before compilation if you don't provide `android_source` or `ios_source` (this auto-generation will be extended to other platforms too). <b>This is the best attribute to use when making a game portable to both standalone and mobile</b>, as it allows you to avoid writing *any* Android or iOS specific code.
+
+Typically you will only list here one unit, the *main game unit*, that *usually* uses (directly or indirectly) all the other units from your game. But you can list on <code>game_units</code> a number of units, separated by commas.
+
+The engine assumes that you will use the <code>"initialization"</code> section of one of your units to create an instance of the class `TCastleWindowCustom`, and you will set it as `Application.MainWindow` value (where `Application` is defind by the engine `CastleWindow` unit). See the example code in the [examples/portable_game_skeleton/game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/portable_game_skeleton/game.pas).
+
+Note: make sure that the compiler can find the units mentioned in game_units (just like every other unit necessary). For example, you can add these lines to add `code/` subdirectory to your unit search path:
+
+~~~~
+  <compiler_options>
+    <search_paths>
+      <path value="code/" />
+    </search_paths>
+  </compiler_options>
+~~~~
+
 Complete documented example
 ===
 
@@ -109,6 +130,9 @@ Finally, this is the example of a most complete manifest file, with detailed doc
   executable_name="my_game"
   standalone_source="code/my_game.lpr"
   android_source="code/my_game_android.lpr"
+  ios_source="code/my_game_ios.lpr"
+  plugin_source="code/my_game_plugin.lpr"
+  game_units="MyMainGameUnit, MyOtherGameUnit"
   android_project="android_application/"
   screen_orientation="any"
   author="My Name">
@@ -123,9 +147,10 @@ The `<project>` attributes:
     Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
 * `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional (if you omit this, you can't compile for standalone platforms).
-* `android_source`: Main file for the Android target. Optional (if you omit this, you can't compile for Android).
+* `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using them is discouraged: it's better to specify only `game_units` in case of Android and iOS, and let then engine auto-generate the appropriate main file for you. The `--plugin` is a deprecated NPAPI plugin.
 * `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
+* `game_units`: List of game units. To be included in the auto-generated library for Android or iOS. See the section above for more information.
 
 ~~~~xml
 ...
