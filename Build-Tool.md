@@ -76,7 +76,7 @@ Special file/directory names:
 
  * The <code>data</code> subdirectory of the project, if found, is used for game data. It is automatically included in the game package for all platforms. It is accessible at runtime using <code>ApplicationData('xxx.png')</code> function, it returns URL pointing to the <code>xxx.png</code> file within data.
 
-  We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
+    We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
  * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](https://castle-engine.sourceforge.io/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
@@ -86,8 +86,8 @@ However, using the build tool is nice to automate some tasks. For example, in ca
 
 Main advantages of using the build tool:
 
-* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call "castle-engine package --os=android --cpu=arm". It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb".
-* It can trivially easy package your game for iOS. Just call "castle-engine package --target=ios", and then open the created project in XCode (to run it in simulator, publish...).
+* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>"castle-engine package --os=android --cpu=arm"</code>. It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb".
+* It can trivially easy package your game for iOS. Just call <code>"castle-engine package --target=ios"</code>, and then open the created project in XCode (to run it in simulator, publish...).
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
 
