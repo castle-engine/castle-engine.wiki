@@ -100,6 +100,8 @@ Below is a sample project manifest with more information:
 game_units attribute
 ===
 
+*Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
+
 The `game_units` attribute, which you can use on `<project>` element, deserves a special explanation:
 
 This attribute lists the units that have to be compiled with the game. They will be used by the main library file, created automatically before compilation if you don't provide `android_source` or `ios_source` (this auto-generation will be extended to other platforms too). <b>This is the best attribute to use when making a game portable to both standalone and mobile</b>, as it allows you to avoid writing *any* Android or iOS specific code.
