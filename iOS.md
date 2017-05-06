@@ -14,7 +14,7 @@
 Supported iOS Devices
 =====================
 
-The engine should work with all devices running iOS 4.2 or newer. It was successfully tested with iOS 5.1 and iOS 7. The engine runs flawlessly on iPhone Simulator as well.
+The engine should work with all devices running iOS 4.2 or newer. It was successfully tested with iOS 5.1, iOS 7, and the most recent iOS 10. The engine runs flawlessly on iPhone Simulator as well.
 
 Overview and Examples
 =====================
