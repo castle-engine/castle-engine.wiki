@@ -4,6 +4,7 @@ When you create a new project, you can generate a new manifest file by running <
 
 * [Simplest example](#simplest-example)
 * [Example of a larger manifest file (portable to Android and iOS too)](#example-of-a-larger-manifest-file-portable-to-android-and-ios-too)
+* [game_units attribute](#game_units-attribute)
 * [Complete documented example](#complete-documented-example)
 
 Simplest example
