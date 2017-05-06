@@ -87,6 +87,7 @@ However, using the build tool is nice to automate some tasks. For example, in ca
 Main advantages of using the build tool:
 
 * It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call "castle-engine package --os=android --cpu=arm". It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb".
+* It can trivially easy package your game for iOS. Just call "castle-engine package --target=ios", and then open the created project in XCode (to run it in simulator, publish...).
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
 
@@ -105,6 +106,8 @@ Compile the project, with the syntax options and optimizations suggested for pro
 
 By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use <code>--os</code> and/or <code>--cpu</code> options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
 
+Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use <code>--target</code>. A <i>target</i> is a collection of OS and CPU combinations that typically are distributed together. Right now, the only available target is <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>. The default target is <code>custom</code>, which means that we look at <code>--os</code> and/or <code>--cpu</code> options.
+
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
 Use <code>--plugin</code> to compile a web browser plugin.
@@ -116,10 +119,11 @@ package
 
 Do "clean", then "compile" (unless --assume-compiled present), then create an installable package with your application.
 
-Use <code>--cpu</code> and <code>--os</code> options to specify target operating system/processor (by default, we package for current standalone platform).
+Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
 * For the standalone platforms, right now we package to a simple zip / tar.gz archive containing the executable, libraries and data.
 * For the Android (when <code>--os=android --cpu=arm</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
+* For iOS (when <code>--target=ios</code>), we create an XCode project, that you can run and publish using XCode.
 
 Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
 
@@ -132,7 +136,7 @@ install
 
 Install the application created by previous "package" call.
 
-Use --cpu and --os options to specify target operating system/processor (by default, we install for current standalone platform).
+Use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor (by default, we install for current standalone platform).
 
 * This is useful when OS is "android", it installs and runs the apk package created by previous "package" call for Android. Useful for quick testing of your app on a device connected through USB. Note: it's best to first test do you see your device using SDK tools, for example execute <tt>adb devices</tt> and see is your device listed.
 
@@ -143,7 +147,7 @@ run
 
 Run the application.
 
-As usual, use --cpu and --os options to specify target operating system/processor (by default, we run the normal (exe) application on a current standalone platform).
+As usual, use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor (by default, we run the normal (exe) application on a current standalone platform).
 
 On some platforms, it requires packaging and installing the application first. This applies to Android: we install and run on a device connected through USB. Use the "package" and "install" commands before this.
 
