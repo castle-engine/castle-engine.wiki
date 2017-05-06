@@ -70,13 +70,13 @@ Creating and using the manifest file for your projects
 
 Create a <tt>CastleEngineManifest.xml</tt> file in your project's directory. See the [[CastleEngineManifest.xml examples|CastleEngineManifest.xml examples]] wiki page for samples and documentation. You can create an trivial starting <tt>CastleEngineManifest.xml</tt> file by executing <tt>castle-engine create-manifest</tt>. The **manifest file describes your project's name, source code**, what files to include in the package and such.
 
-Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)). On Android the required Java wrappers and libraries are automatically used.
+Then you **call <tt>castle-engine</tt> from within your project's directory** (or any subdirectory, we automatically look for <tt>CastleEngineManifest.xml</tt> in parent directories) **to quickly compile, package and clean the project**. See the description of command-line parameters to <tt>castle-engine</tt> below. The tool is integrated with our engine, so it can automatically compile the code correctly, and package it following our usual conventions. The data for the game is automatically packaged. On Windows the required DLL files are automatically included (see also the description of &lt;dependencies&gt; in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]). On Android the required Java wrappers and libraries are automatically used.
 
 Special file/directory names:
 
  * The <code>data</code> subdirectory of the project, if found, is used for game data. It is automatically included in the game package for all platforms. It is accessible at runtime using <code>ApplicationData('xxx.png')</code> function, it returns URL pointing to the <code>xxx.png</code> file within data.
 
-    We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [CastleEngineManifest.xml](CastleEngineManifest.xml examples)) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
+    We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
  * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](https://castle-engine.sourceforge.io/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
@@ -97,7 +97,7 @@ Commands supported by the castle-engine tool
 create-manifest
 ----
 
-Create [CastleEngineManifest.xml](CastleEngineManifest.xml examples) file if it does not exist yet, guessing the project name based on directory name. You can use this <tt>CastleEngineManifest.xml</tt> as a starting point.
+Create [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file if it does not exist yet, guessing the project name based on directory name. You can use this <tt>CastleEngineManifest.xml</tt> as a starting point.
 
 compile
 ----
@@ -176,7 +176,7 @@ package-source
 
 Package source code, which means just to package whole project directory (cleaned up first).
 
-It creates xxx-VERSION-src.tar.gz archive, with VERSION obtained following the &lt;version&gt; element in the [CastleEngineManifest.xml](CastleEngineManifest.xml examples).
+It creates xxx-VERSION-src.tar.gz archive, with VERSION obtained following the &lt;version&gt; element in the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
 
 clean
