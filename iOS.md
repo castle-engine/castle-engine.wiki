@@ -25,6 +25,8 @@ There are two ways to use the engine on iOS:
 
     Various engine examples demonstate this approach. Try e.g. `examples/2d_dragon_spine_android_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
+    *Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
+
 2. Another way is to use the library from `src/library`. This can be compiled to a static library (.a) and this file can be added to your custom Xcode project. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
 
     An example application using this approach is located in `examples/library/ios_tester`.
