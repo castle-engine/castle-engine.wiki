@@ -134,11 +134,11 @@ This is in contrast to the Android emulator.
 Compile the engine library `cge_library.a` by:
 
 ~~~~
-cd castle_game_engine/src/library/
+cd <castle-engine>/src/library/
 ./compile-iOS.sh
 ~~~~
 
-The `compile-iOS.sh` assumes FPC has been installed as is available on `$PATH`, so calling simply `fpc` in the terminal should work. The script automatically creates the static library with code both for a real device and iPhoneSimulator.
+The script automatically compiles a static library that works with both a real device and the iPhoneSimulator.
 
 And now you can open an example XCode project in `castle_game_engine/examples/library/ios_tester/`, run it (*Command + R*), and see that it works in the simulator!
 
