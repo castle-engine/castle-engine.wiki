@@ -159,7 +159,9 @@ You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/)
 * To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line patch|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]].
 * **You cannot use older FPC, like 2.6.x**. Although late FPC 2.6 has some Android support already, it has some incompatible definitions.
 
-To compile latest FPC 3.1.1 for Android:
+**The easiest option right not to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.2 or 3.1.1 (trunk) for Android.**
+
+As an alternative, below we describe how to manually compile latest FPC 3.1.1 for Android:
 * Make sure you have installed the latest stable FPC version (3.0.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
 * Get and compile FPC from SVN.
 
