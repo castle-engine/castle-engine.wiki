@@ -98,16 +98,23 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
     castle-engine run --os=android --cpu=arm
     ~~~~
 
+    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. Don't use `--verbose --leave-temp`.**
+
 2. In the output of "castle-engine package ..." command, look for line like
 
     ~~~~
     Created temporary dir for package: /tmp/castle-engine902711
     ~~~~
 
+    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. The directory you're looking for is always `castle-engine-output/android/project` inside your CGE project.**
+
 3. Run ndk-gdb by
 
     ~~~~
     cd /tmp/castle-engine902711/app/src/main/
+    # or, in Castle Game Engine >= 6.2.0:
+    # cd <my-project-directory>/castle-engine-output/android/project/
+
     ndk-gdb
     ~~~~
 
@@ -153,16 +160,23 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
     castle-engine run --os=android --cpu=arm
     ~~~~
 
+    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. Don't use `--verbose --leave-temp`.**
+
 2. In the output of "castle-engine package ..." command, look for line like
 
     ~~~~
     Created temporary dir for package: /tmp/castle-engine902711
     ~~~~
 
+    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. The directory you're looking for is always `castle-engine-output/android/project` inside your CGE project.**
+
 3. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
     ~~~~
     cd /tmp/castle-engine902711/app/src/main
+    # or, in Castle Game Engine >= 6.2.0:
+    # cd <my-project-directory>/castle-engine-output/android/project/
+
     adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
     ~~~~
 
