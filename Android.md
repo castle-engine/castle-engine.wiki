@@ -214,7 +214,7 @@ You should have everything set up now. Let's try compiling and running our andro
 
 1. First compile and run a normal standalone version, in androiddemo_standalone.lpr . Just compile and run it as usual, using Lazarus or "androiddemo_standalone_compile.sh" script (which simply executes FPC from command-line with proper options).
 
-    *In CGE >= 6.2.0 (available right now only from GitHub), the <code>examples/android/androiddemo</code> was renamed to <code>examples/mobile/simple_3d_demo</code>. Everything described here works, just enter a different directory. When CGE 6.2.0 will be released, we will update this documentation.*
+    *In CGE >= 6.2.0 (soon to be released), the <code>examples/android/androiddemo</code> was renamed to <code>examples/mobile/simple_3d_demo</code>. Everything described here works, just enter a different directory. When CGE 6.2.0 will be released, we will update this documentation.*
 
 2. Then compile a standalone version using our [[Build Tool|Build Tool]], by calling
 
