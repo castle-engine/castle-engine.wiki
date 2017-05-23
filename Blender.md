@@ -35,7 +35,9 @@ Table of Contents
 
 * The exporter **supports  multiple materials (and so, also textures) on the same mesh**. Internally, such Blender objects will be split into multiple X3D Shapes (since X3D does not allow to use multiple materials on the same mesh, for speed). But this detail is usually not important for you.
 
-* **Assign some material to your meshes, or they will be unlit**. In Blender render, the lack of material means that an object has a default grayish material. But in X3D, the lack of material means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). To work around this, just create a new material on your object, never leave it without any materials.
+* **Assign some material to your meshes, or they will be unlit**. In Blender render, "no material" means that an object has a default grayish material. But in X3D, "no material" means that an object is *unlit* (not affected by the usual light calculation; "shadeless" in Blender terms). This is actually a useful optimization in X3D in some cases, since unlit geometry can be rendered much faster.
+
+    If you want your shape to be affected by lighting, just create a new material on your object, do not leave it without any materials.
 
     To easily assign a material to all the selected objects, use in Blender <i>Ctrl + L</i> and choose <i>Materials</i>.
 
@@ -53,7 +55,9 @@ Table of Contents
 
 * To successfully **export the UV textures**, you should either select the *"Face Textures"* option at the material, or add the appropriate texture (with *Image or Movie* type, and with correct *UV* chosen) to the material. The second option is a little more work (you will need to create multiple materials if you use multiple textures on the same mesh), but it's also better (different material settings for each texture allow additional tweaking, e.g. multiplying it with color). 
 
-* Make sure to **select <tt>Path Mode</tt> as <tt>Relative</tt>**. Otherwise, the default texture URL will be an absolute filename to the texture on your system, which will not work on other people's computers.
+* I advice to **set <tt>Path Mode</tt> as <tt>Relative</tt>** at the export dialog. The default state <tt>Path Mode = AUTO</tt> means that Blender tries to guess whether a relative or an absolute filename is best, and also records a couple of alternatives as URLs. Instead I advice to always use (only) relative paths, as then 
+    1. your models work on other people's systems, 
+    2. your models don't contain absolute paths specific to your system (which is often surprising, and causes unnecessary differences in the version control systems).
 
 ## Extra material textures (normal maps, specular maps) with CommonSurfaceShader
 
