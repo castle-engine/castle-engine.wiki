@@ -213,4 +213,4 @@ Generate _standalone (desktop) program code_ in the file `xxx_standalone.lpr`. I
 
 You can use this program code to compile the project using any tool you want, not necessarily our build tool. E.g. maybe you like using `fpmake`. You can also customize this project file, and then use it as a `standalone_source` in the `CastleEngineManifest.xml`.
 
-Also generates _Lazarus project information_ in the file `xxx_standalone.lpi`. Together with `xxx_standalone.lpr`, this allows you to open this project in [Lazarus](http://www.lazarus-ide.org/) to edit, compile, debug and run it from Lazarus.
+Also generates _Lazarus project information_ in the file `xxx_standalone.lpi`. Together with `xxx_standalone.lpr`, this allows you to open this project in [Lazarus](http://www.lazarus-ide.org/) to edit, compile, debug and run it from Lazarus. You can also compile it using `lazbuild`.
