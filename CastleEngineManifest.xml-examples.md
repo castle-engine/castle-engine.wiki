@@ -105,7 +105,7 @@ game_units attribute
 The `game_units` attribute, which you can use on `<project>` element, deserves a special explanation:
 
 This attribute lists the units that have to be compiled with the game. They will be used by the *main program or library file*, which is created automatically before every compilation if you don't set appropriate `xxx_source` attribute for your platform. So if you don't set `android_source` or `ios_source` or (TODO) `standalone_source` or (TODO) `plugin_source`, but request compilation to a given platform, we will automatically generate a program/library as necessary.
-# The `game_units` are also used by the `generate-program` command. 
+<!-- The `game_units` are also used by the `generate-program` command.  -->
 
 <b>This is the best attribute to use when making a game portable to both standalone and mobile</b>, as it allows you to avoid writing *any* Android or iOS specific code.
 
