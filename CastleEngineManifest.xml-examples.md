@@ -18,7 +18,7 @@ This is the simplest example manifest:
 </project>
 ~~~~
 
-The <code>standalone_source</code> value must point to an existing source file to compile the project for desktop platforms (Windows, Linux, MacOSX...). An example is below.
+The <code>standalone_source</code> value must point to an existing source file to compile the project for desktop platforms (Windows, Linux, MacOSX...). An example is below. Alternatively, you can specify a list of `game_units` (see the documentation of [game_units attribute](#game_units-attribute)), in which case the <code>standalone_source</code> is not necessary (the build tool can internally auto-generate a suitable program file for compilation).
 
 When compiling, the resulting executable file name is derived from the project <code>name</code> (in this case: <code>my-cool-game</code>). So it's <code>my-cool-game.exe</code> on Windows and just <code>my-cool-game</code> on Unix. 
 
@@ -152,11 +152,11 @@ The `<project>` attributes:
 * `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for games hosted on http://castle-engine.sourceforge.net/castle.php , a sensible qualified name would be "net.sourceforge.castleengine.castle".
     Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
-* `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional (if you omit this, you can't compile for standalone platforms).
-* `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using them is discouraged: it's better to specify only `game_units` in case of Android and iOS, and let then engine auto-generate the appropriate main file for you. The `--plugin` is a deprecated NPAPI plugin.
+* `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional. You need to provide this, or the `game_units`, to compile for standalone platforms.
+* `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using them is discouraged: it's better to specify only `game_units`, and let then engine auto-generate the appropriate main file for you.
 * `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
-* `game_units`: List of game units. To be included in the auto-generated library for Android or iOS. See the section above for more information.
+* `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 
 ~~~~xml
 ...
@@ -269,7 +269,7 @@ Above are just some examples of including and excluding.
 ...
 ~~~~
 
-The `<compiler_options>` specifies additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or `android_source` attributes).
+The `<compiler_options>` specifies additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or other `xxx_source` attribute, or just in the main project directory if you don't specify the `xxx_source` attribute for your platform).
 
 ~~~~xml
 ...
