@@ -124,7 +124,7 @@ This is in contrast to the Android emulator.
     cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine package --target=ios
     ~~~~
-    Note that if you run this many times, you will notice that the `package` command by default recompiles everything each time, to make sure it's compiled fresh for a release. To make it quicker when developing, use this instead:
+    Note that the `package` command by default recompiles everything every time, to make sure everything is recompiled for a release. When developing, it's often useful to make this process quicker, using these commands:
     ~~~~
     cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine compile --target=ios # recompile only what changed
