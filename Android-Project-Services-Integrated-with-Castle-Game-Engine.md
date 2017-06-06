@@ -48,6 +48,8 @@ Inside the <android> element you will usually add a <services> list, for example
 </android>
 ~~~~
 
+*Compatibility*: Use the `<components>` and `<component>` names instead of `<services>` and `<service>` in Castle Game Engine < 6.2.0.
+
 The allowed values of `project_type` are:
 * `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
 * `integrated`: We include extra Java integration code that allows to use Android project services that communicate with Object Pascal code. This opens the door for the services mentioned below.
