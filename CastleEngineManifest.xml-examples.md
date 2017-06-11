@@ -185,6 +185,22 @@ For now, Windows will use the .ico version, and Android will use any version rea
 
 ~~~~xml
 ...
+  <launch_images>
+    <image path="launch-image-640x1136.png" /> <!-- Will be used on iPhone (Portrait) -->
+    <image path="launch-image-1536x2048.png" /> <!-- Will be used on iPad (Portrait) -->
+    <image path="launch-image-2048x1536.png" /> <!-- Will be used on iPad (Landscape) -->
+  </launch_images>
+...
+~~~~
+
+Some platforms enable to show a launch image (aka "splash screen") when the application starts. This is shown before the actual application has a chance to draw *anything*. To enable you to customize this, we will use the images defined as `<launch_images>`. As the platform (like iOS) may require a couple of image sizes, with various aspect ratios, we will scan the list of your `<launch_images>` and choose the one with closest aspect ratio (_width / height_ proportion), and use it (eventually resizing if needed). Only if you don't define any `<launch_images>`, we will use a default one.
+
+_Right now, this is only used for iOS applications_. The suggested sizes, and their usage, is shown in the example above. Note that there's no _iPhone Landscape_ launch image (for some reason, Apple doesn't want it).
+
+Note: if you want to adjust the loading image displayed by your application (this feature is used on all platforms), then you're not interested in this setting. Instead, adjust the `tiLoading` image in the `Theme` defined by `CastleControls` units. [Adjusting the theme images is documented in the manual](https://castle-engine.sourceforge.io/manual_2d_user_interface.php#section_theme).
+
+~~~~xml
+...
   <android 
     project_type="integrated" 
     compile_sdk_version="23"
