@@ -15,13 +15,13 @@ You can create games (and other applications) for Android using our Castle Game 
 
 # Overview and examples
 
-The description how to create a cross-platform project, that can work on Android (and other platforms) is in the manual: http://castle-engine.sourceforge.net/tutorial_mobile.php . This page describes tools you need to install to make the building for Android work.
+The description how to create a cross-platform project, that can work on Android (and other platforms) is in the manual: https://castle-engine.sourceforge.io/manual_mobile.php . This page describes tools you need to install to make the building for Android work.
 
 The engine sources include many examples, and many of them are cross-platform and can be tested on Android. In particular, check out:
 
 * examples/android/android_demo/ - shows 3D world and navigation and graphic effects on Android,
 * examples/2d_dragon_spine_android_game/ - shows 2D animation and Google Play Games integration on Android,
-* http://castle-engine.sourceforge.net/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
+* https://castle-engine.sourceforge.io/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
 
 Use the [[Build Tool|Build Tool]] to easily compile these programs for Android (or other platforms --- they all can be compiled as standalone games too!). But first be sure to install the Android tools described below. They will be called by the [[Build Tool|Build Tool]] under the hood.
 
