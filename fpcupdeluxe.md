@@ -117,9 +117,7 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - The fpcupdeluxe by default uses "hard floats" when compiling Android cross-compiler [[and this is very good (it makes the engine fast)|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#notes-about-compiling-with-hard-floats--cfvfpv3]].
 
-- It works with FPC trunk as well as stable (tested with FPC 3.0.2, should also work with 3.0.0). You should use FPC >= 3.0.2 (because it gives Android PIC support, which allows using platform >= 23, which is in turn necessary by some [CGE Android components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine).
-
-- To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line patch|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]].
+- It works with FPC trunk as well as stable (tested with FPC 3.0.2, should also work with 3.0.0). You should use FPC >= 3.0.2 (because it gives Android PIC support, which allows using platform >= 23, which is in turn necessary by some [CGE Android components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine) ).
 
 # More information about fpcupdeluxe
 
@@ -136,4 +134,4 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - If you get something from a GIT repository, you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
 
-- If you experience crashes (SIGSEGV, acess violation), try to uncheck the *Verbose* option. The component used to display the terminal output is sometimes unstable (esp. with a huge amount of colored text it gets when *Verbose*  is *On*).
+- If you experience crashes (SIGSEGV, "access violation"), try to uncheck the *Verbose* option. The component used to display the terminal output is sometimes unstable (esp. with a huge amount of colored text it gets when *Verbose*  is *On*).
