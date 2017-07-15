@@ -20,7 +20,7 @@ This is the simplest example manifest:
 
 The <code>standalone_source</code> value must point to an existing source file to compile the project for desktop platforms (Windows, Linux, MacOSX...). An example is below. Alternatively, you can specify a list of `game_units` (see the documentation of [game_units attribute](#game_units-attribute)), in which case the <code>standalone_source</code> is not necessary (the build tool can internally auto-generate a suitable program file for compilation).
 
-When compiling, the resulting executable file name is derived from the project <code>name</code> (in this case: <code>my-cool-game</code>). So it's <code>my-cool-game.exe</code> on Windows and just <code>my-cool-game</code> on Unix. 
+When compiling, the resulting executable file name is derived from the project <code>name</code> (in this case: <code>my-cool-game</code>). So it's <code>my-cool-game.exe</code> on Windows and just <code>my-cool-game</code> on Unix.
 
 The project name is also used for other things:
  * When packaging the project (by the <code>castle-engine package</code>), the archive names are derived from it. For example, packaging the project for Linux (64-bit architecture, x86_64) will result in <code>my-cool-game-linux-x86_64.tar.gz</code> filename.
@@ -72,7 +72,7 @@ Example information that can be expressed in the manifest file:
  * version number (on some platforms, the version numbers are not only displayed; they are also used to signal possible upgrades to user; in particular, on Android platform, the version numeric "code" should always be increasing),
  * author,
  * screen orientation (for mobile devices; by default, all orientations are OK, and they can change at runtime),
- * additional Android components (to integrate 3rd party services into your game, like Google Play Games; see [[Android Project Components Integrated with Castle Game Engine|Android Project Components Integrated with Castle Game Engine]] for more information).
+ * additional Android services (to integrate 3rd party services into your game, like Google Play Games; see [[Android Project Services Integrated with Castle Game Engine|Android Project Services Integrated with Castle Game Engine]] for more information).
 
 Below is a sample project manifest with more information:
 
@@ -90,17 +90,15 @@ Below is a sample project manifest with more information:
     <icon path="icon.png" />
   </icons>
   <android project_type="integrated">
-    <components>
-      <component name="vibrate" />
-    </components>
+    <services>
+      <service name="vibrate" />
+    </services>
   </android>
 </project>
 ~~~~
 
 game_units attribute
 ===
-
-*Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
 
 The `game_units` attribute, which you can use on `<project>` element, deserves a special explanation:
 
@@ -201,8 +199,8 @@ Note: if you want to adjust the loading image displayed by your application (thi
 
 ~~~~xml
 ...
-  <android 
-    project_type="integrated" 
+  <android
+    project_type="integrated"
     compile_sdk_version="23"
     build_tools_version="23.0.2"
     min_sdk_version="9"
@@ -215,11 +213,11 @@ Note: if you want to adjust the loading image displayed by your application (thi
 
 The `<android>` element provides various extra Android-specific information.
 
-* See [[Android components|Android-Project-Components-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what components are available.
+* See [[Android services|Android-Project-Services-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what services are available.
 * `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 23 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 23)"_ section in your Android SDK. Note that does *not* dictate the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
 * `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK).
 * `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
-* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android component|Android-Project-Components-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
+* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android service|Android-Project-Services-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
     Note that with earlier FPC versions, you cannot increase target_sdk_version above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...` This is fixed is latest FPC 3.1.1, that supports -fPIC on Android.
 
 ~~~~xml
@@ -229,10 +227,10 @@ The `<android>` element provides various extra Android-specific information.
     <dependency name="Freetype" />
     <!-- read .gz files -->
     <dependency name="Zlib" />
-    <!-- read .png files --> 
-    <dependency name="Png" /> 
+    <!-- read .png files -->
+    <dependency name="Png" />
     <!-- play sound -->
-    <dependency name="Sound" /> 
+    <dependency name="Sound" />
     <!-- read .ogg (OggVorbis) compressed audio files -->
     <dependency name="OggVorbis" />
   </dependencies>
