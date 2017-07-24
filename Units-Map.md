@@ -1,6 +1,8 @@
 *Castle Game Engine* includes a *lot* of units. They are divided into a couple of groups, which you can see as subdirectories in the engine <code>src</code> subdirectory: <code>3d</code>, <code>audio</code> and so on. The groups are shortly described below.
 
-One of the ways how we keep the engine architecture maintainable is to limit the dependencies between unit groups. For example, the 3D or UI stuff depends on images, but not the other way around. We list the dependencies below. **Yes, they are automatically checked** and followed (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
+One of the ways how we keep the engine architecture maintainable is to strictly limit the dependencies between unit groups. For example, the 3D or UI stuff depends on images, but the units in the `images` group cannot depend on units in the `3d` or `ui` groups. A strict dependency tree allows to easily debug some hard problems (when you want to strip the used units, to get to the "bottom of the problem").
+
+We list the dependencies below. **Yes, they are automatically checked** so they are really always followed (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
 
 Table of Contents
 =================
