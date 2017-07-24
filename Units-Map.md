@@ -38,13 +38,13 @@ Basic utilities and classes. Stuff for dealing with vectors, colors, strings, Un
 
 Files and XML utilities. Also downloading from the network, and processing of URLs. See [[tutorial about network and downloading|http://castle-engine.sourceforge.net/tutorial_network.php]].
 
-*Depends on*: base, images. (We would like to get rid of the dependency on <code>images</code> here, it's a little dirty.)
+*Depends on*: everything above (that is, units in "base" group).
 
 ### audio
 
 Sound files loading, sound playback (including 3D sound) using OpenAL, processing of sound files. See [[tutorial about sound|http://castle-engine.sourceforge.net/tutorial_sound.php]].
 
-*Depends on*: base, files.
+*Depends on*: everything above (that is, units in "base" and "files" groups).
 
 ### images
 
