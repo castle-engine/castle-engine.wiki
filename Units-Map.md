@@ -8,7 +8,7 @@ Table of Contents
 * [Unit groups](#unit-groups)
   * [castle_base package](#castle_base-package)
     * [base](#base)
-    * [net](#net)
+    * [files](#files)
     * [audio](#audio)
     * [images](#images)
     * [fonts](#fonts)
@@ -30,13 +30,13 @@ Table of Contents
 
 ### base
 
-Basic utilities and classes. Stuff for dealing with vectors, colors, XML, strings, Unicode, logging, rectangles...
+Basic utilities and classes. Stuff for dealing with vectors, colors, strings, Unicode, logging, rectangles...
 
-*Depends on*: net.
+*Depends on*: nothing else.
 
-### net
+### files
 
-Downloading from the network, and processing of URLs. See [[tutorial about network and downloading|http://castle-engine.sourceforge.net/tutorial_network.php]].
+Files and XML utilities. Also downloading from the network, and processing of URLs. See [[tutorial about network and downloading|http://castle-engine.sourceforge.net/tutorial_network.php]].
 
 *Depends on*: base, images. (We would like to get rid of the dependency on <code>images</code> here, it's a little dirty.)
 
@@ -44,7 +44,7 @@ Downloading from the network, and processing of URLs. See [[tutorial about netwo
 
 Sound files loading, sound playback (including 3D sound) using OpenAL, processing of sound files. See [[tutorial about sound|http://castle-engine.sourceforge.net/tutorial_sound.php]].
 
-*Depends on*: base, net.
+*Depends on*: base, files.
 
 ### images
 
