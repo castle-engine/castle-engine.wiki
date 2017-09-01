@@ -216,6 +216,4 @@ to your fpc.cfg. This will automatically make everything compiled for Android (f
 
 # How to speedup Gradle building
 
-1. Consider enabling the _Gradle deamon_ following https://docs.gradle.org/2.14.1/userguide/gradle_daemon.html . This makes much faster builds.
-
-2. You can also put `org.gradle.jvmargs=-Xmx2048M` in your `~/.gradle/gradle.properties`. (We don't do it in every project, because it may unfortunately fail to work on some Windows machines, even when they have a lot of RAM...)
+You can put `org.gradle.jvmargs=-Xmx2048M` in your `~/.gradle/gradle.properties`. (We don't do it in every project, because it may unfortunately fail to work on some Windows machines, even when they have a lot of RAM...)
