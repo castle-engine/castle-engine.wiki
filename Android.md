@@ -10,7 +10,7 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
   * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
-  * [Test compiling and running android_demo](#test-compiling-and-running-android_demo)
+  * [Test compiling and running mobile demo](#test-compiling-and-running-mobile-demo)
 * [[Android FAQ|Android FAQ]]
 
 # Overview and examples
@@ -19,7 +19,7 @@ The description how to create a cross-platform project, that can work on Android
 
 The engine sources include many examples, and many of them are cross-platform and can be tested on Android. In particular, check out:
 
-* examples/android/android_demo/ - shows 3D world and navigation and graphic effects on Android,
+* examples/mobile/simple_3d_demo/ - shows 3D world and navigation and graphic effects on Android,
 * examples/2d_dragon_spine_android_game/ - shows 2D animation and Google Play Games integration on Android,
 * https://castle-engine.sourceforge.io/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
 
@@ -208,13 +208,11 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 
 Also, double check that your FPC config does not contain any weird -XP option. FPC can correctly determine it at runtime, and having it set in config file does more harm than good --- unless you know what it does and why you use it.
 
-## Test compiling and running android_demo
+## Test compiling and running mobile demo
 
-You should have everything set up now. Let's try compiling and running our android_demo application, in castle_game_engine/examples/android/android_demo/ .
+You should have everything set up now. Let's try compiling and running our mobile demo application, in `examples/mobile/simple_3d_demo/` .
 
-1. First compile and run a normal standalone version, in androiddemo_standalone.lpr . Just compile and run it as usual, using Lazarus or "androiddemo_standalone_compile.sh" script (which simply executes FPC from command-line with proper options).
-
-    *In CGE >= 6.2.0 (soon to be released), the <code>examples/android/androiddemo</code> was renamed to <code>examples/mobile/simple_3d_demo</code>. Everything described here works, just enter a different directory. When CGE 6.2.0 will be released, we will update this documentation.*
+1. First compile and run a normal standalone version, in simple_3d_demo_standalone.lpr . Just compile and run it as usual, using Lazarus or "simple_3d_demo_standalone_compile.sh" script (which simply executes FPC from command-line with proper options).
 
 2. Then compile a standalone version using our [[Build Tool|Build Tool]], by calling
 
@@ -228,13 +226,13 @@ You should have everything set up now. Let's try compiling and running our andro
     castle-engine compile --os=android --cpu=arm
     ~~~~
 
-    This should create "libandroiddemo.so" file, using FPC for Android and Android NDK tools.
+    This should create `libsimple_3d_demo.so` file, using FPC for Android and Android NDK tools.
 
 4. If all is well, go one step further, create an Android package using
     ~~~~
     castle-engine package --os=android --cpu=arm
     ~~~~
-    This recompiles a release version and creates a ready xxx.apk file that you can install on your Android device.
+    This recompiles a release version and creates a ready `simple_3d_demo.apk` file that you can install on your Android device.
 
 5. You can install and run the apk if your Android phone is connected to your computer (through USB cable).
 
