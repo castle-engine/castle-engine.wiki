@@ -106,6 +106,12 @@ Compile the project, with the syntax options and optimizations suggested for pro
 
 By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use <code>--os</code> and/or <code>--cpu</code> options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
 
+For example:
+
+* Call `castle-engine compile --cpu=x86_64` to compile a 64-bit version for the current operating system.
+* Call `castle-engine compile --os=linux --cpu=x86_64` to compile a 64-bit version for Linux.
+* Windows is a little weird (due to historical conventions beyond FPC), and you have to use `castle-engine compile --os=win64 --cpu=x86_64` (thus, you request 64-bit "twice" in the command-line) to get a 64-bit version on Windows. Use `castle-engine compile --os=win32 --cpu=i386` to get a 32-bit executable for Windows.
+
 Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use <code>--target</code>. A <i>target</i> is a collection of OS and CPU combinations that typically are distributed together. Right now, these targets are available:
 1. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>. *Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
 2. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
