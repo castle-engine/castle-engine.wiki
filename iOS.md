@@ -23,7 +23,7 @@ There are two ways to use the engine on iOS:
 
 1. Use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
 
-    Various engine examples demonstate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
+    Various engine examples demonstrate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
 2. Another way is to use the library from `src/library`. This can be compiled to a static library (.a) and this file can be added to your custom Xcode project. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
 
