@@ -134,7 +134,7 @@ This is in contrast to the Android emulator.
 
     **Tip: Scale the simulator window:** You will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
 
-    **Tip: Running on a real, physical device:** It works out of the box! You will need to set the *Development Team* in XCode (or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]).
+    **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in XCode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
 ## Alternative: Using the library in src/library/
 
