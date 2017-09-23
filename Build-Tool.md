@@ -129,10 +129,10 @@ Create an installable package with your application.
 
 Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _XCode project_.
 
-To make sure that we recompile everything in current mode (e.g. a release mode), by default this does "clean", and then "compile", and only then actually packages the result.
+To make sure that we recompile everything in the current mode (e.g. a _release mode_), this does `clean`, and then `compile`, and only then actually packages the result. You can change this behavior:
 
-* Use <code>--assume-compiled</code> to instead assume that you already compiled the application in proper mode. It will not do "clean" and "compile" in this case.
-* Use <code>--fast</code> to avoid cleaning the compilation at the beginning. In effect, we will recompile only what changed. This is faster, and probably OK during the development, but it cannot guarantee that we recompiled 100% of code in proper (e.g. release) mode. This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
+* Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. It will not do `clean` and `compile` in this case.
+* Use `--fast` to avoid cleaning at the beginning. In effect, we will recompile only what changed. This is faster, and probably OK during the development, but it cannot guarantee that we recompiled 100% of the code in proper (e.g. release) mode. This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
 
 Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
