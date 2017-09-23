@@ -129,11 +129,6 @@ Create an installable package with your application.
 
 Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _XCode project_.
 
-To make sure that we recompile everything in the current mode (e.g. a _release mode_), this does `clean`, and then `compile`, and only then actually packages the result. You can change this behavior:
-
-* Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. It will not do `clean` and `compile` in this case.
-* Use `--fast` to avoid cleaning at the beginning. In effect, we will recompile only what changed. This is faster, and probably OK during the development, but it cannot guarantee that we recompiled 100% of the code in proper (e.g. release) mode. This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
-
 Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
 * For the standalone platforms, right now we package to a simple zip / tar.gz archive containing the executable, libraries and data.
@@ -145,6 +140,11 @@ Note that the "packing" sometimes requires that the build tool can find it's <tt
 You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
 
 In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidSigningProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
+
+To make sure that we recompile everything in the current mode (e.g. a _release mode_), this does `clean`, and then `compile`, and only then actually packages the result. You can change this behavior:
+
+* Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. It will not do `clean` and `compile` in this case.
+* Use `--fast` to avoid cleaning at the beginning. In effect, we will recompile only what changed. This is faster, and probably OK during the development, but it cannot guarantee that we recompiled 100% of the code in proper (e.g. release) mode. This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
 
 install
 ----
