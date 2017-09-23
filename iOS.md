@@ -122,12 +122,10 @@ This is in contrast to the Android emulator.
     cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine package --target=ios
     ~~~~
-    **Tip: You can speedup this process**: Note that the `package` command by default recompiles everything every time, to make sure everything is recompiled for a release. When developing, it's often useful to make this process quicker, using these commands (instead of the above):
+    **Tip: You can speedup this process**: The `package` command by default recompiles everything every time, to make sure everything is recompiled for a release. When developing, it's often useful to make this process quicker, by adding `--fast` option:
     ~~~~
     cd <castle-engine>/examples/2d_dragon_spine_game/
-    # recompile only what changed
-    castle-engine compile --target=ios 
-    castle-engine package --target=ios --assume-compiled
+    castle-engine compile --target=ios --fast
     ~~~~
 3. Run *XCode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
 4. Run the project from XCode (*Command + R*), to see your game working in an *iPhone simulator*.
