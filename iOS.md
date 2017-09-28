@@ -10,6 +10,7 @@
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
 * [Some limitations of the library approach](#some-limitations-of-the-library-approach)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
+* [Alternative: Using FPC trunk (unstable)](#alternative-using-fpc-trunk-unstable)
 
 Supported iOS Devices
 =====================
@@ -197,3 +198,41 @@ You also cannot use the Window.Open and Window.Close from the Pascal code to for
 * http://wiki.lazarus.freepascal.org/Portal:iOS
 * Building FPC and cross-compiling: http://www.stack.nl/~marcov/buildfaq/
 <!-- Old: http://www.ragnemalm.se/lightweight/iphone-install/iphone-installation.html -->
+
+# Alternative: Using FPC trunk (unstable)
+
+Instead of using the stable FPC (3.0.2 / 3.0.3 now), you can try using the latest FPC trunk version (3.1.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
+
+1. arm / darwin
+2. aarch64 / darwin
+3. iPhoneSimulator / i386
+4. iPhoneSimulator / x86_64
+
+An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. Notes:
+
+* iPhoneSimulator is called _i-sim_ in the fpcupdeluxe UI.
+* Our build tool uses the `fpc` binary available on your `$PATH` environment variable. Make sure you create an appropriate symlink to make it call the FPC installed by [[fpcupdeluxe (this wiki page describes this)|fpcupdeluxe]].
+
+When you compiled your own FPC version, you will want to use `--fpc-version-iphone-simulator ""` on the command-line to the build tool. Otherwise the build tool will try to call FPC 3.0.3 for iPhone Simulator target (because the standard FPC 3.0.2 / 3.0.3 mix requires this). So you will usually call this in your project:
+
+```
+$ fpc -v
+Free Pascal Compiler version 3.0.2 [2017/02/12] for i386
+...
+$ castle-engine package --target=ios --fpc-version-iphone-simulator "" --fast
+...
+Compiling project "drawing_toy" for target "ios" in mode "release".
+FPC version: 3.1.1
+FPC executing...
+Compiling Release Version
+...
+Target OS: Darwin/iPhoneSim for i386
+...
+Target OS: Darwin/iPhoneSim for x86_64
+...
+Target OS: Darwin for ARM
+...
+Target OS: Darwin for AArch64
+```
+
+TODO: Uh, right now FPC 3.1.1 seems to crash when compiling our engine for Darwin/AArch64 (other combinations work OK). That's an FPC 3.1.1 bug (not reported yet, as we have not yet identified the exact cause or distilled a testcase to submit -- if you want to help, it would be much appreciated).
