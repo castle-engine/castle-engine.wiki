@@ -233,7 +233,7 @@ The `<android>` element provides various extra Android-specific information.
 The `<ios>` element provides various extra iOS-specific information.
 
 * `team` is the identifier of your Apple team, used to sign the application. See [how to find my Apple Developer Id](https://stackoverflow.com/questions/18727894/how-can-i-find-my-apple-developer-team-id-and-team-agent-apple-id). You can also set the _Development Team_ using the XCode GUI before compiling the project.
-# (And you can see what was written as `DEVELOPMENT_TEAM = ...` to the `xxx.xcodeproj` file, to know what is your team id.)
+<!-- (And you can see what was written as `DEVELOPMENT_TEAM = ...` to the `xxx.xcodeproj` file, to know what is your team id.) -->
 
 * `override_qualified_name` overrides the qualified name (by default taken from `qualified_name`) for iOS. This allows you to use different qualified names for Android and iOS applications, in case you need it.
 
