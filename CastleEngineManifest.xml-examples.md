@@ -222,13 +222,22 @@ The `<android>` element provides various extra Android-specific information.
 
 ~~~~xml
 ...
-  <ios team="..." />
+  <ios 
+     team="..." 
+     override_qualified_name="com.example.ios.qualified.name"
+     override_version_value="1.0"
+  />
 ...
 ~~~~
 
-The `<ios>` element provides various extra iOS-specific information. For now only one attribute is recognized:
+The `<ios>` element provides various extra iOS-specific information.
 
-* `team` is the identifier of your Apple team, used to sign the application. See [how to find my Apple Developer Id](https://stackoverflow.com/questions/18727894/how-can-i-find-my-apple-developer-team-id-and-team-agent-apple-id). You can also set the _Development Team_ using the XCode GUI before compiling the project. (And you can see what was written as `DEVELOPMENT_TEAM = ...` to the `xxx.xcodeproj` file, to know what is your team id.)
+* `team` is the identifier of your Apple team, used to sign the application. See [how to find my Apple Developer Id](https://stackoverflow.com/questions/18727894/how-can-i-find-my-apple-developer-team-id-and-team-agent-apple-id). You can also set the _Development Team_ using the XCode GUI before compiling the project.
+# (And you can see what was written as `DEVELOPMENT_TEAM = ...` to the `xxx.xcodeproj` file, to know what is your team id.)
+
+* `override_qualified_name` overrides the qualified name (by default taken from `qualified_name`) for iOS. This allows you to use different qualified names for Android and iOS applications, in case you need it.
+
+* `override_version_value` overrides the version name (by default taken from `<version value="..." />` attribute) for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it.
 
 ~~~~xml
 ...
