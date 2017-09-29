@@ -226,6 +226,7 @@ The `<android>` element provides various extra Android-specific information.
      team="..." 
      override_qualified_name="com.example.ios.qualified.name"
      override_version_value="1.0"
+     uses_non_exempt_encryption="true|false"
   />
 ...
 ~~~~
@@ -238,6 +239,12 @@ The `<ios>` element provides various extra iOS-specific information.
 * `override_qualified_name` overrides the qualified name (by default taken from `qualified_name`) for iOS. This allows you to use different qualified names for Android and iOS applications, in case you need it.
 
 * `override_version_value` overrides the version name (by default taken from `<version value="..." />` attribute) for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it.
+
+* `uses_non_exempt_encryption` says whether your application uses an encryption that requires you to do some legal things when it is distributed from U.S. This is important for distributing your application internationally from the Apple AppStore, which qualifies as _exporting your application from U.S._.
+
+    By default this is `true`, which is consistent with the default of the Apple _iTunes Connect_ setting. If your application does not use encryption at all (unlikely, in modern times, as even reading stuff through HTTPS qualifies as _"using encryption"_), or if you fall under some exemptions (e.g. you only use HTTPS), then you can set this to `false`. This way Apple _iTunes Connect_ will no longer bother you about this.
+
+    [Please read the Apple documentation on this issue](https://itunespartner.apple.com/en/apps/faq/Managing%20Your%20Apps_Export%20Compliance). Setting this to `false` is equivalent to using `<key>ITSAppUsesNonExemptEncryption</key><false/>` in the `xxx-Info.plist` file in your XCode project.
 
 ~~~~xml
 ...
