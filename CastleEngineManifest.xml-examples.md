@@ -288,7 +288,7 @@ By default, the build tool includes the `data/` subdirectory. It excludes some f
 
 The `<package>` element allows to list additional files/directories to include or exclude.
 
-* `<include>`: Add given files to the package. The `path` is treated like a subdirectory (relative to project directory) followed by a mask (with wildcards * and ?). We include the files matching the mask within the given subdirectory, possibly recursive (if `recursive="True"`).
+* `<include>`: Add given files to the package. The `path` is actually split (by last `/`) into a subdirectory (relative to the project directory) and the mask within it (with wildcards * and ?). We include the files matching the mask within the given subdirectory, possibly recursive (if `recursive="True"`).
 * `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). For example:
   * Use "*.xcf" to exclude all GIMP xcf files.
   * Use "data/internal/*" to exclude all files inside data/internal/ subdirectory.
