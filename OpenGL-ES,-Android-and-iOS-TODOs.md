@@ -17,13 +17,13 @@ OpenGLES renderer
   * And then we can implement Attribute.WireframeEffect on OpenGLES correctly,
   * and allow to set Wireframe on specific viewports (so that some viewports may view wireframe, independent of others) on OpenGLES.
 
-* (*Easier*) **Bump mapping**. The GLSL code is ready and it should be OpenGLES-compatible. Fixing this is a matter of making the code active for OpenGLES (remove relevant `{$ifndef OpenGLES}` in `src/x3d/opengl/castlerendererinternalshader.pas`) and testing.
+* (*Very easy*) **Bump mapping**. The GLSL code is ready and it should be OpenGLES-compatible. Fixing this is a matter of making the code active for OpenGLES (remove relevant `{$ifndef OpenGLES}` in `src/x3d/opengl/castlerendererinternalshader.pas`) and testing.
 
-* (*Easier/Harder?*) **Custom clip planes**. Not sure is this possible at all on OpenGLES, without discarding pixels in fragment shader --- which would be bad for performance (you would effectively render the whole, unclipped 3D object, and only clip it in the screen space in fragment shader). Again, implementing it *basically* is not hard. Whether it will have acceptable performance is unknown. Search `src/x3d/opengl/castlerendererinternalshader.pas` for "clipplane" stuff.
+* (*Harder?*) **Custom clip planes**. Not sure is this possible at all on OpenGLES, without discarding pixels in fragment shader --- which would be bad for performance (you would effectively render the whole, unclipped 3D object, and only clip it in the screen space in fragment shader). Search `src/x3d/opengl/castlerendererinternalshader.pas` for "clipplane" stuff.
 
-* (*Easier*) **3D textures**. They are only part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested.
+* (*Very easy*) **3D textures**. They are only part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested.
 
 Others
 ====
 
-* (*Easier*) The **FreeType library is not yet packaged automatically** with the Android or iOS application, so loading font files from .ttf files will fail on Android and iOS. This should be trivial to fix, for Android: just find the freetype library (.so) and place it in the `castle-engine/tools/build-tool/data/android/integrated-services/` as a component like `freetype` (analogous to `sound` and `ogg_vorbis` components, see [[components list|Android-Project-Services-Integrated-with-Castle-Game-Engine]]). And make it automatically added by the build tool as necessary (again, look at what `sound` and `ogg_vorbis` services do). Similar to iOS (see how `ogg_vorbis` service is done for iOS).
+* (*Easier*) The **FreeType library is not yet packaged automatically** with the Android or iOS application, so loading font files from .ttf files will fail on Android and iOS. This should be trivial to fix, for Android: just find the freetype library (.so) and place it in the `castle-engine/tools/build-tool/data/android/integrated-services/` as a service like `freetype` (analogous to `sound` and `ogg_vorbis` services, see [[components list|Android-Project-Services-Integrated-with-Castle-Game-Engine]]). And make it automatically added by the build tool as necessary (again, look at what `sound` and `ogg_vorbis` services do). Similar for iOS (see how `ogg_vorbis` service is done for iOS).
