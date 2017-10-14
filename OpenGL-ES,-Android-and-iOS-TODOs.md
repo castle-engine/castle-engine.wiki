@@ -17,8 +17,6 @@ OpenGLES renderer
   * And then we can implement Attribute.WireframeEffect on OpenGLES correctly,
   * and allow to set Wireframe on specific viewports (so that some viewports may view wireframe, independent of others) on OpenGLES.
 
-* (*Very easy*) **Bump mapping**. The GLSL code is ready and it should be OpenGLES-compatible. Fixing this is a matter of making the code active for OpenGLES (remove relevant `{$ifndef OpenGLES}` in `src/x3d/opengl/castlerendererinternalshader.pas`) and testing.
-
 * (*Harder?*) **Custom clip planes**. Not sure is this possible at all on OpenGLES, without discarding pixels in fragment shader --- which would be bad for performance (you would effectively render the whole, unclipped 3D object, and only clip it in the screen space in fragment shader). Search `src/x3d/opengl/castlerendererinternalshader.pas` for "clipplane" stuff.
 
 * (*Very easy*) **3D textures**. They are only part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested.
