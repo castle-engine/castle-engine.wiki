@@ -24,7 +24,8 @@ Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castl
 
 # Usage instructions
 
-- Download from https://github.com/newpascal/fpcupdeluxe/releases/latest .
+- Download from https://github.com/newpascal/fpcupdeluxe/releases/latest . 
+- Note that FPC / Lazarus are downloaded using [SVN](https://subversion.apache.org/), so you will most likely want to install SVN too. Or you can use a `trunkgit` version of FPC / Lazarus in which case you will want to install [GIT](https://git-scm.com/).
 - Run.
 - Select "Default" FPC version, "Default" Lazarus version.
 - Press big button "Install/update FPC+Laz" in bottom-left.
