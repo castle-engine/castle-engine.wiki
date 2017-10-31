@@ -21,6 +21,8 @@ OpenGLES renderer
 
 * (*Very easy*) **3D textures**. They are only part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested.
 
+* (*Very easy*) **Occlusion query**. The implementation in `src/x3d/opengl/castlesceneinternalocclusion.pas` is mostly valid for OpenGLES already -- it uses VBOs and shaders for rendering. However, it needs fixing to use triangles instead of quads (OpenGLES does not support GL_QUAD primitive). Also, we should use https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_occlusion_query_boolean.txt that may exist on OpenGLES.
+
 Others
 ====
 
