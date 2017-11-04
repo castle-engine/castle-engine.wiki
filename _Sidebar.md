@@ -12,7 +12,7 @@ Mobile devices:
 * [[Android FAQ]]
 * [[Android Services|Android Project Services Integrated with Castle Game Engine]] - Google Play Games, In-App Payments and more.
 * [[iOS]] - Basic Instructions
-* [[iOS Services]] - Apple Game Center, In-App Payments and more.
+* [[iOS Services]] - Apple Game Center and more.
 * [[OpenGL ES, Android and iOS TODOs]]
 
 Other:
