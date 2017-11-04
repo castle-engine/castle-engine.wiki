@@ -1,5 +1,5 @@
 Castle Game Engine:
-* https://castle-engine.sourceforge.io/[Homepage, with Downloads and Manual]
+* [Homepage with Downloads and Manual](https://castle-engine.sourceforge.io/)
 
 Wiki Contents:
 
