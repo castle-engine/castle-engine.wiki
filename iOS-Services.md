@@ -17,9 +17,15 @@ Inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] you ca
 
 Integration with the [Apple Game Center](https://developer.apple.com/game-center/).
 
-You will need to configure the achievements, leaderboars in the Game Center section of _iTunes Connect_. [See the Apple documentation for the details](https://developer.apple.com/library/content/documentation/LanguagesUtilities/Conceptual/iTunesConnectGameCenter_Guide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40013726).
+To use this, you will need to configure your application integration with _Game Center_ on the Apple websites:
 
-From your game, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the `examples/2d_dragon_spine_game/` example, in particular the [Game.pas unit source code](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas).
+* Login to https://developer.apple.com/ and create your App ID (if not created already) using the `qualified_name` like `io.castleengine.castlespine`.
+* Add _Game Center_ feature to your App ID (see the screenshot below):
+
+    <a href="https://castle-engine.sourceforge.io/images/original_size/app_id_gamekit.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/app_id_gamekit.png" alt="Add GameKit to App Id"></a>
+* Login to https://itunesconnect.apple.com/ and configure the achievements, leaderboars in the _Game Center_ section of _iTunes Connect_. [See the Apple documentation for the details](https://developer.apple.com/library/content/documentation/LanguagesUtilities/Conceptual/iTunesConnectGameCenter_Guide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40013726).
+
+Then from your Pascal code, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the `examples/2d_dragon_spine_game/` example, in particular the [Game.pas unit source code](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas).
     
 ## ogg_vorbis
 
