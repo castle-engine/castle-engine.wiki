@@ -135,6 +135,8 @@ This is in contrast to the Android emulator.
 
     **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in XCode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
+    <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in XCode"></a>
+
 ## Alternative: Using the library in src/library/
 
 Compile the engine library `cge_library.a` by:
