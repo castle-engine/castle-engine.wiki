@@ -33,7 +33,7 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 
 * iCloud must be enabled for your App ID in your https://developer.apple.com/ account.
 
-* You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below.
+* You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below. (_You should not need to adjust them, the generated XCode project should be already correct. The screenshot is only to allow you to make sure._)
 
 ## icloud_for_save_games
 
