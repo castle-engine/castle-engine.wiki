@@ -26,6 +26,8 @@ To use this, you will need to configure your application integration with _Game 
 * Login to https://itunesconnect.apple.com/ and configure the achievements, leaderboars in the _Game Center_ section of _iTunes Connect_. [See the Apple documentation for the details](https://developer.apple.com/library/content/documentation/LanguagesUtilities/Conceptual/iTunesConnectGameCenter_Guide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40013726).
 
 Then from your Pascal code, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the `examples/2d_dragon_spine_game/` example, in particular the [Game.pas unit source code](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas).
+
+Savegames also work is user is logged into the iCloud, [see Apple documentation](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/GameKit_Guide/SavedGames/SavedGames.html).
     
 ## ogg_vorbis
 
