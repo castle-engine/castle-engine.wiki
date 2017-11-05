@@ -27,7 +27,11 @@ To use this, you will need to configure your application integration with _Game 
 
 Then from your Pascal code, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the `examples/2d_dragon_spine_game/` example, in particular the [Game.pas unit source code](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas).
 
-Savegames also work is user is logged into the iCloud, [see Apple documentation](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/GameKit_Guide/SavedGames/SavedGames.html). Make sure that iCloud is enabled for your App ID in your https://developer.apple.com/ account.
+*Savegames in the cloud* work too. Use simple methods `TGameService.SaveGameSave`, `TGameService.SaveGameLoad` from Pascal code. Notes:
+
+* User must be logged into the iCloud, [see Apple documentation](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/GameKit_Guide/SavedGames/SavedGames.html), and have _iCloud Drive_ enabled.
+
+* iCloud must be enabled for your App ID in your https://developer.apple.com/ account. In the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. See the screenshot below.
     
 ## ogg_vorbis
 
