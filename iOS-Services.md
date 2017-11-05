@@ -31,8 +31,14 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 
 * User must be logged into the iCloud, [see Apple documentation](https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/GameKit_Guide/SavedGames/SavedGames.html), and have _iCloud Drive_ enabled.
 
-* iCloud must be enabled for your App ID in your https://developer.apple.com/ account. In the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. See the screenshot below.
-    
+* iCloud must be enabled for your App ID in your https://developer.apple.com/ account.
+
+* You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below.
+
+## icloud_for_save_games
+
+This service enhances the `apple_game_center` service to be able to store savegames in the cloud. See the `apple_game_center` documentation above.
+
 ## ogg_vorbis
 
 This integrates your project with Tremolo to allow loading and playing OggVorbis music on iOS.
