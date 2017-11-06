@@ -8,7 +8,7 @@
   * [iPhone Simulator is not an iPhone emulator](#iphone-simulator-is-not-an-iphone-emulator)
   * [Using the build tool](#using-the-build-tool)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
-* [Some limitations of the library approach](#some-limitations-of-the-library-approach)
+* [Limitations](#limitations)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
 * [Alternative: Using FPC trunk (unstable)](#alternative-using-fpc-trunk-unstable)
 
@@ -26,11 +26,11 @@ There are two ways to use the engine on iOS:
 
     Various engine examples demonstrate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
-2. An alternative way is to use the engine as a library that exposes a simple functionality of a VRML/X3D viewer. You can use this in your own custom iOS (XCode) projects. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
+2. An alternative way is to use the engine as a library that exposes a simple functionality of a VRML/X3D viewer. You can use this in your own custom XCode projects. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom user-interface in XCode**.
 
     The library API is defined in the `src/library` directory of the engine. An example application using this approach is located in `examples/library/ios_tester`.
 
-    This approach is documented in more details on [[iOS Using the Custom iOS Project]] page.
+    This approach is documented in more details on [[iOS Using the Custom XCode Project]] page.
 
 Building the App
 ================
@@ -145,18 +145,16 @@ This is in contrast to the Android emulator.
 
 Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Android|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#testing-mobile-opengl-es-rendering-without-an-android]] apply here too, as the Pascal code is platform independent.
 
-# Some limitations of the library approach
+# Limitations
 
-The Pascal library can only *react* to some events of the main program, and cannot *cause* some actions.
+The event loop on iOS must be controlled by the main program in Objective-C, not in Pascal. This means that `Application.ProcessMessages` does not work. The library cannot force the main process to handle some events, and wait for something to happen. This means that you cannot use `Application.ProcessMessages`, or things depending on them: 
 
-The event loop is controlled only by the main program. This means that Application.ProcessMessages does not work. The library cannot force the main process to handle some events, and wait for something to happen. This means that you cannot use Application.ProcessMessages, or things depending on them: 
+* `CastleMessages` (functions in this unit make modal windows, running a message loop inside and only returning when user exits --- similar to `ShowMessage` in Lazarus LCL / Delphi VCL),
+* `CastleWindowProgress` (it processes messages to redraw the screen inside `Progress.Step`).
 
-* CastleMessages (functions in this unit make modal windows, running a message loop inside and only returning when user exits --- similar to ShowMessage in LCL),
-* CastleWindowProgress (it wants to process messages and redraw the screen inside Progress.Step).
+However, you can still use the UI of messages and progress bar, by using `TCastleDialog` and `TCastleProgressBar` controls. You just have to continuously watch/update them yourself, for example in your `Window.OnUpdate` event.
 
-However, you can still use the UI of messages and progress bar, by using TCastleDialog and TCastleProgressBar controls. You just have to continuously watch/update them yourself, for example in your Window.OnUpdate event.
-
-You also cannot use the Window.Open and Window.Close from the Pascal code to force recreating OpenGL context. The context creation/destruction is only caused by the main program.
+Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Objective-C code, not Pascal. You also cannot use the `Window.Open` and `Window.Close` from the Pascal code to force recreating OpenGL context.
 
 # More information about FPC and iOS
 
