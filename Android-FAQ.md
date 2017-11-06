@@ -147,8 +147,6 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
     castle-engine run --os=android --cpu=arm
     ~~~~
 
-    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. Don't use `--verbose --leave-temp`.**
-
 2. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
     ~~~~
