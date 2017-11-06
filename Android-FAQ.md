@@ -73,7 +73,7 @@ Note: you will need to check "*Use Host GPU*" in emulator options. Otherwise the
 
 # Testing mobile (OpenGL ES) rendering without an Android
 
-You can compile a standalone program, for your normal OS, using OpenGLES instead of the traditional desktop OpenGL. This way you can test how your application looks like before actually compiling it for Android. The differences between desktop (OpenGL) and mobile (OpenGLES) are usually very small, some of them are due to optimization (mobile by default uses Gouraud shading, even with shader pipeline), or due to [[small number of things not yet implemented on OpenGLES|OpenGL ES, Android and iOS TODOs]].
+You can compile a standalone program, for your normal OS, using OpenGLES instead of the traditional desktop OpenGL. This way you can test how your application looks like before actually compiling it for Android. The differences between desktop (OpenGL) and mobile (OpenGLES) are usually very small, due to the [[small number of things not yet implemented on OpenGLES|OpenGL ES, Android and iOS TODOs]].
 
 Just define `OpenGLES` symbol in `src/castleconf.inc` inside the engine, or add -dOpenGLES to your `fpc.cfg` file. Then recompile (the engine and your game).
 
