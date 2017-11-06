@@ -4,9 +4,9 @@
   * [Get Mac OS X and XCode](#get-mac-os-x-and-xcode)
   * [Install FPC for Mac OS X](#install-fpc-for-mac-os-x)
   * [Installing FPC cross-compilers for iPhone and iPhoneSimulator](#installing-fpc-cross-compilers-for-iphone-and-iphonesimulator)
+  * [Testing FPC cross-compilers](#testing-fpc-cross-compilers)
   * [iPhone Simulator is not an iPhone emulator](#iphone-simulator-is-not-an-iphone-emulator)
   * [Using the build tool](#using-the-build-tool)
-  * [Alternative: Using the library in src/library/](#alternative-using-the-library-in-srclibrary)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
 * [Some limitations of the library approach](#some-limitations-of-the-library-approach)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
@@ -22,13 +22,15 @@ Overview and Examples
 
 There are two ways to use the engine on iOS:
 
-1. Use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
+1. The advised (and easier) way is to use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
 
     Various engine examples demonstrate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
-2. Another way is to use the library from `src/library`. This can be compiled to a static library (.a) and this file can be added to your custom Xcode project. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
+2. An alternative way is to use the engine as a library that exposes a simple functionality of a VRML/X3D viewer. You can use this in your own custom iOS (XCode) projects. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom code and user-interface in XCode**.
 
-    An example application using this approach is located in `examples/library/ios_tester`.
+    The library API is defined in the `src/library` directory of the engine. An example application using this approach is located in `examples/library/ios_tester`.
+
+    This approach is documented in more details on [[iOS Using the Custom iOS Project]] page.
 
 Building the App
 ================
@@ -64,6 +66,8 @@ It's easiest to get them from the FPC:
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
 - Select latest stable version (like `3.0.2` at the time of writing this)
 - Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.3.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
+
+## Testing FPC cross-compilers
 
 Before attempting the compilation of a full program, we advise testing that your `fpc` is installed OK and supports the necessary platforms.
 
@@ -136,46 +140,6 @@ This is in contrast to the Android emulator.
     **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in XCode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
     <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in XCode"></a>
-
-## Alternative: Using the library in src/library/
-
-Compile the engine library `cge_library.a` by:
-
-~~~~
-cd <castle-engine>/src/library/
-./compile-iOS.sh
-~~~~
-
-The script automatically compiles a static library that works with both a real device and the iPhoneSimulator.
-
-And now you can open an example XCode project in `castle_game_engine/examples/library/ios_tester/`, run it (*Command + R*), and see that it works in the simulator!
-
-_Note: you can uncomment debug or release compile flags inside `compile-iOS.sh`._
-
-**To create your own applications**:
-
-Unlike Android version of your app, the engine relies on OpenGL ES context prepared by iOS SDK in Xcode. So for this, just create a new Xcode iOS project. The easiest way to work with OpenGL ES on iOS is to use GLKViewController and GLKView.
-
-Once correctly prepared (either from Storyboard or entirely from code), add compiled library (cge_library.a) and the header file (castleengine.h) to the project. In source code, just initialize the engine calling the appropriate functions, and connect _update_ function of GLKViewController with CGE_Update() and _glkView:drawInRect:_ to CGE_Render().
-
-Please refer to ios_tester project in castle_game_engine/examples/library.
-
-All resources needed by your app have to be added to the Xcode project as in any other iOS app. Xcode will automatically copy them to the compiled bundle.
-
-**User Interaction**
-
-To enable user interaction to the engine, there is only one possibility at the moment: simulate mouse events. Add tap, pan and/or pinch gesture recognizers to the GLKView, and pass the events to the engine. Please refer to the example ios_tester project again. As a downside of this approach, there is no multi-touch support possible. We plan to support and process multi-touch gestures automatically in the engine in the future.
-
-**Recapitulation**
-
-To describe the process when using the library interface:
-
-1. Compile the library using castle_game_engine/src/library/compile-iOS.sh
-1.  Add cge_library.a and castleengine.h to your Xcode project
-1.  Prepare GLKViewController and init the OpenGL ES context
-1.  Init the engine (CGE_Open, CGE_SetUserInterface, CGE_Resize, CGE_Close)
-1.  Connect GLKViewController update and draw to CGE_Update and CGE_Render
-1.  Process touch gestures
 
 # Debugging the Pascal Code without iOS
 
