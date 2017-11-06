@@ -85,10 +85,10 @@ Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, i
 
 If you use our [[build tool|Build tool]] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
 
-1. Create a debug Android package with --verbose and --leave-temp options:
+1. Create a debug Android package:
 
     ~~~~
-    castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+    castle-engine package --os=android --cpu=arm --mode=debug
     ~~~~
 
     Install the apk and run it using any way you like, for example by
@@ -98,23 +98,10 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
     castle-engine run --os=android --cpu=arm
     ~~~~
 
-    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. Don't use `--verbose --leave-temp`.**
-
-2. In the output of "castle-engine package ..." command, look for line like
+2. Run ndk-gdb by
 
     ~~~~
-    Created temporary dir for package: /tmp/castle-engine902711
-    ~~~~
-
-    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. The directory you're looking for is always `castle-engine-output/android/project` inside your CGE project.**
-
-3. Run ndk-gdb by
-
-    ~~~~
-    cd /tmp/castle-engine902711/app/src/main/
-    # or, in Castle Game Engine >= 6.2.0:
-    # cd <my-project-directory>/castle-engine-output/android/project/
-
+    cd <my-project-directory>/castle-engine-output/android/project/
     ndk-gdb
     ~~~~
 
@@ -147,10 +134,10 @@ It is probably possible to use Lazarus to even have a graphical debugger. TODO: 
 
 Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the temporary directory of resulting Android project:
 
-1. Create a debug Android package with --verbose and --leave-temp options:
+1. Create a debug Android package:
 
     ~~~~
-    castle-engine package --os=android --cpu=arm --mode=debug --verbose --leave-temp
+    castle-engine package --os=android --cpu=arm --mode=debug
     ~~~~
 
     Install the apk and run it using any way you like, for example by
@@ -162,21 +149,10 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
 
     **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. Don't use `--verbose --leave-temp`.**
 
-2. In the output of "castle-engine package ..." command, look for line like
+2. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
     ~~~~
-    Created temporary dir for package: /tmp/castle-engine902711
-    ~~~~
-
-    **In the (soon to be released) Castle Game Engine 6.2.0, this process is simplified. The directory you're looking for is always `castle-engine-output/android/project` inside your CGE project.**
-
-3. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
-
-    ~~~~
-    cd /tmp/castle-engine902711/app/src/main
-    # or, in Castle Game Engine >= 6.2.0:
-    # cd <my-project-directory>/castle-engine-output/android/project/
-
+    cd <my-project-directory>/castle-engine-output/android/project/
     adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
     ~~~~
 
