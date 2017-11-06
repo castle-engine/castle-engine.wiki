@@ -83,7 +83,7 @@ Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, i
 
 # Debugging running application (on an Android device) using ndk-gdb
 
-If you use our [[build tool|Build tool]] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You still must run ndk-gdb within temporary Android project, like this:
+If you use our [[build tool|Build tool]] for compilation, the debug apk is already prepared such that you can debug it with "ndk-gdb". You must run `ndk-gdb` within the output Android project, like this:
 
 1. Create a debug Android package:
 
@@ -132,7 +132,7 @@ It is probably possible to use Lazarus to even have a graphical debugger. TODO: 
 
 # Getting useful backtrace of a crash (on an Android device) using ndk-stack
 
-Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the temporary directory of resulting Android project:
+Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the directory of resulting Android project:
 
 1. Create a debug Android package:
 
