@@ -263,12 +263,6 @@ It's very easy to add your own Android services, if you need to integrate with s
   services.add(new ServiceStartApp(this));
   ~~~~
 
-When developing new services, it's a good idea to to package your games with <code>--verbose --leave-temp</code> command-line parameters, like
-
-~~~~
-castle-engine package --os=android --cpu=arm --verbose --leave-temp
-~~~~
-
-This allows to inspect (in a temporary directory that is listed in the output) what the final, merged project looks like.
+When developing new services, it's useful to inspect the generated Android project in the <code>castle-engine-output/android/project</code>. This is created by the [[Build Tool]] by merging all the services with base project template.
 
 To communicate with the services from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGooglePlayGames</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works! A detailed explanation is also available in this forum post: https://sourceforge.net/p/castle-engine/discussion/general/thread/2f5db061/#8c9b .
