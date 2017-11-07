@@ -284,7 +284,7 @@ Note that it's often not necessary to specify these dependencies. The build tool
 
 The `<package>` element allows to fine-tune what files to include in the final package.
 
-By default, the build tool includes the `data/` subdirectory. It excludes some files known to be useful only for development, currently: `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications).
+By default, the build tool includes the `data/` subdirectory. It excludes some files known to be useful only for development, currently: `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications), `.svn`, `.git` (version control directories).
 
 The `<package>` element allows to list additional files/directories to include or exclude.
 
