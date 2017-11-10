@@ -18,7 +18,7 @@ OpenGLES renderer
 
 1. (*Very easy*) **3D textures**. They are part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested. A demos of 3D textures can be found in [demo-models/texturing_advanced](https://github.com/castle-engine/demo-models/tree/master/texturing_advanced).
 
-1. (*Very easy*) **Occlusion query**. The implementation in [castlesceneinternalocclusion.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castlesceneinternalocclusion.pas) is mostly valid for OpenGLES already: it uses VBOs and shaders for rendering. However, it needs fixing to use triangles instead of quads (OpenGLES does not support GL_QUAD primitive). Also, we should use (EXT_occlusion_query_boolean)[https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_occlusion_query_boolean.txt] that has a chance to exist on OpenGLES.
+1. (*Very easy*) **Occlusion query**. The implementation in [castlesceneinternalocclusion.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castlesceneinternalocclusion.pas) is mostly valid for OpenGLES already: it uses VBOs and shaders for rendering. However, it needs fixing to use triangles instead of quads (OpenGLES does not support GL_QUAD primitive). Also, we should use [EXT_occlusion_query_boolean](https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_occlusion_query_boolean.txt) that has a chance to exist on OpenGLES.
 
 1. (*Medium*) **Wireframe rendering**. Since `glPolygonMode` is not available at all on OpenGLES, we need to be able to generate wireframe geometry arrays on CPU, adding a "wireframe" option to `CastleArraysGenerator` that will generate a different (line) primitive for TGeometryArrays. Then the renderer can use such TGeometryArrays for OpenGLES.
 
@@ -34,7 +34,7 @@ OpenGLES renderer
 
     A non-trivial testcase to check is in [demo-models: clip_plane.x3dv](https://github.com/castle-engine/demo-models/blob/master/x3d/clip_plane.x3dv).
 
-Others missing features on Android / iOS
+Other missing features on Android / iOS
 ====
 
 * (*Easy*) The **FreeType library is not yet packaged automatically** with the Android or iOS application, so loading font files from .ttf files will fail on Android and iOS. This should be trivial to fix, for Android: just find the freetype library (.so) and place it in the `castle-engine/tools/build-tool/data/android/integrated-services/` as a service like `freetype` (analogous to `sound` and `ogg_vorbis` services, see [[components list|Android-Project-Services-Integrated-with-Castle-Game-Engine]]). And make it automatically added by the build tool as necessary (again, look at what `sound` and `ogg_vorbis` services do). Similar for iOS (see how `ogg_vorbis` service is done for iOS).
