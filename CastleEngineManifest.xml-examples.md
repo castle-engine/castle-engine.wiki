@@ -305,11 +305,18 @@ Above are just some examples of including and excluding.
       <path value="code/subdirectory/"/>
       <path value="code/another_subdirectory/"/>
     </search_paths>
+    <custom_options>
+      <option>-dMY_CUSTOM_SYMBOL</option>
+    </custom_options>
   </compiler_options>
 ...
 ~~~~
 
-The `<compiler_options>` specifies additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or other `xxx_source` attribute, or just in the main project directory if you don't specify the `xxx_source` attribute for your platform).
+The `<compiler_options>` element contains optional configuration for the compiler (FPC):
+
+* `<search_paths>` provide additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or other `xxx_source` attribute, or just in the main project directory if you don't specify the `xxx_source` attribute for your platform).
+
+* `<custom_options>` are custom compiler options, passed directly to the compiler. For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
 
 ~~~~xml
 ...
