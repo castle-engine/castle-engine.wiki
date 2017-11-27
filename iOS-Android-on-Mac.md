@@ -86,7 +86,6 @@ lrwxr-xr-x  1 root  (...) /usr/local/bin/ppc386-3.0.3 -> ../lib/fpc/3.0.3/ppc386
 lrwxr-xr-x  1 root  (...) /usr/local/bin/ppca64 -> ../lib/fpc/3.0.3/ppca64
 lrwxr-xr-x  1 root  (...) /usr/local/bin/ppcarm -> ../lib/fpc/3.0.3/ppcarm
 lrwxr-xr-x  1 root  (...) /usr/local/bin/ppcarm-3.0.2 -> ../lib/fpc/3.0.2/ppcrossarm
-lrwxr-xr-x  1 root  (...) /usr/local/bin/ppcjvm -> ../lib/fpc/3.0.2/ppcjvm
 lrwxr-xr-x  1 root  (...) /usr/local/bin/ppcx64 -> ../lib/fpc/3.0.2/ppcx64
 lrwxr-xr-x  1 root  (...) /usr/local/bin/ppcx64-3.0.3 -> ../lib/fpc/3.0.3/ppcx64
 ~~~~
@@ -95,7 +94,7 @@ Another solution would be to unlink ppcarm from version 3.0.3 and link it to our
 
 # Add Android NDK paths to fpc.cfg
 
-The last configuration step is to add the path to Android NDK libraries to your fpc.cfg. The default location of this file on macOS is at `/etc/fpc.cfg`. I recommend to open it and add following lines, for example under the section with Xcode libraries _(-Fl/Applications/Xcode.app/...)_:
+The last configuration step is to add the path to Android NDK libraries to your fpc.cfg. The default location of this file on macOS is `/etc/fpc.cfg`. I recommend to edit it and insert following lines, for example under the section with Xcode libraries _(-Fl/Applications/Xcode.app/...)_:
 
 ~~~~
 #ifdef android
@@ -110,7 +109,7 @@ The last configuration step is to add the path to Android NDK libraries to your 
 
 # Running the Build Tool
 
-As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--compiler-option` command line parameter. So, for example, the command line would be:
+As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--compiler-option` command line parameter. So, for example, the command line can be:
 
 ~~~~
 # Android
