@@ -13,6 +13,7 @@ Mobile devices:
 * [[Android Services|Android Project Services Integrated with Castle Game Engine]] - Google Play Games, In-App Payments and more.
 * [[iOS]] - Basic Instructions
 * [[iOS Services]] - Apple Game Center and more.
+* [[iOS+Android on Mac]] - Setting Everything Up on a Single Mac Computer
 * [[OpenGL ES, Android and iOS TODOs]]
 
 Other:
