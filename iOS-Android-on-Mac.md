@@ -2,11 +2,11 @@ You can read how the set the environment for deploying to [[Android]], and for d
 
 The main problem comes from the current state of the stable FPC release, when there are official FPC packages for macOS development (version 3.0.2) and cross compiler to iOS (version 3.0.3). And you have to manually compile the cross compiler for Android using FPC version 3.0.0.
 
-We hope this process will simplify a lot after FPC releases new stable version (3.1.1?). You can also use [[fpcupdeluxe]] that does everything for you.
+We hope this process will simplify a lot after FPC releases a new stable version (3.1.1?). You can also use [[fpcupdeluxe]] that does everything for you.
 
 # Compile Android cross compiler
 
-Cross compiler is not distributed as official package, so you need to compile it yourself. And you need FPC 3.0.0 for this (i.e. not 3.0.2) together with FPC sources for version 3.0.2.
+Cross compiler is not distributed as an official package, so you need to compile it yourself. And you need FPC 3.0.0 for this (i.e. not 3.0.2) together with FPC sources for version 3.0.2.
 
 1. Download and install [FPC 3.0.0 for macOS](https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/3.0.0/)
 `fpc-3.0.0.intel-macosx.dmg`
@@ -65,7 +65,7 @@ Navigate to `/usr/local/lib/fpc`. The official packages install there, so you sh
 
 To have everything organised, I recommend to copy our Android cross compiler into this structure, under 3.0.2 directory.
 
-Navigate to `$HOME/fpc_android` and copy all contents to `/usr/local/lib/fpc/3.0.2`. It means:
+Navigate to `$HOME/fpc_android/lib/fpc/3.0.2` and copy all contents to `/usr/local/lib/fpc/3.0.2`. It means:
 * copy `$HOME/fpc_android/lib/fpc/3.0.2/fpmkinst/arm-android` to `/usr/local/lib/fpc/3.0.2/fpmkinst/`
 * copy `$HOME/fpc_android/lib/fpc/3.0.2/units/arm-android` to `/usr/local/lib/fpc/3.0.2/units/`
 * copy `$HOME/fpc_android/lib/fpc/3.0.2/ppcrossarm` to `/usr/local/lib/fpc/3.0.2/`
