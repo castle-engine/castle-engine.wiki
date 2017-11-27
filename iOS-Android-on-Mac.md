@@ -65,10 +65,10 @@ Navigate to `/usr/local/lib/fpc`. The official packages install there, so you sh
 
 To have everything organised, I recommend to copy our Android cross compiler into this structure, under 3.0.2 directory.
 
-Navigate to `$HOME/fpc_android/lib/fpc/3.0.2` and copy all contents to `/usr/local/lib/fpc/3.0.2`. It means:
-* copy `$HOME/fpc_android/lib/fpc/3.0.2/fpmkinst/arm-android` to `/usr/local/lib/fpc/3.0.2/fpmkinst/`
-* copy `$HOME/fpc_android/lib/fpc/3.0.2/units/arm-android` to `/usr/local/lib/fpc/3.0.2/units/`
-* copy `$HOME/fpc_android/lib/fpc/3.0.2/ppcrossarm` to `/usr/local/lib/fpc/3.0.2/`
+Navigate to `~/fpc_android/lib/fpc/3.0.2` and copy all contents to `/usr/local/lib/fpc/3.0.2`. It means:
+* copy `~/fpc_android/lib/fpc/3.0.2/fpmkinst/arm-android` to `/usr/local/lib/fpc/3.0.2/fpmkinst/`
+* copy `~/fpc_android/lib/fpc/3.0.2/units/arm-android` to `/usr/local/lib/fpc/3.0.2/units/`
+* copy `~/fpc_android/lib/fpc/3.0.2/ppcrossarm` to `/usr/local/lib/fpc/3.0.2/`
 
 Unfortunately, it's not enough. When running `ppcarm` command to run ARM compiler, fpc automatically uses the version for iOS under version 3.0.3. Let's prepare the link to run our ARM compiler too.
 
@@ -110,11 +110,11 @@ The last configuration step, is to add path to Android NDK libraries to your fpc
 
 # Running the Build Tool
 
-As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--fpc_extra` command line parameter. So, for example, the command line would be:
+As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--compiler-option` command line parameter. So, for example, the command line would be:
 
 ~~~~
 # Android
-castle-engine package --os=android --cpu=arm --fpc_extra V3.0.2
+castle-engine package --os=android --cpu=arm --compiler-option=-V3.0.2
 ~~~~
 
 For iOS, nothing special is needed:
