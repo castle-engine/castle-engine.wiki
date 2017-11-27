@@ -23,11 +23,11 @@ export ANDROID_HOME=$HOME/Library/Android/sdk
 export ANDROID_NDK_HOME=$HOME/Library/Android/sdk/ndk-bundle
 ~~~~
 
-Create the cross compiler as described on our [Android](Android#fpc-for-android) page or [Lazarus wiki](http://wiki.freepascal.org/Android). Let's suppose you used the above packages, and installed them to default locations.
+Let's create the cross compiler as described on our [Android](Android#fpc-for-android) page or [Lazarus wiki](http://wiki.freepascal.org/Android). If you used the above packages and installed them to their default locations, following two lines should do it.
 
 ~~~~
 cd /usr/local/share/fpcsrc
-make clean crossall crossinstall OS_TARGET=android CPU_TARGET=arm CROSSOPT="-Cfvfpv3" INSTALL_PREFIX=$HOME/fpc_android
+sudo make clean crossall crossinstall OS_TARGET=android CPU_TARGET=arm CROSSOPT="-Cfvfpv3" INSTALL_PREFIX=$HOME/fpc_android
 ~~~~
 
 # Install FPC 3.0.2
@@ -70,7 +70,7 @@ Navigate to `~/fpc_android/lib/fpc/3.0.2` and copy all contents to `/usr/local/l
 * copy `~/fpc_android/lib/fpc/3.0.2/units/arm-android` to `/usr/local/lib/fpc/3.0.2/units/`
 * copy `~/fpc_android/lib/fpc/3.0.2/ppcrossarm` to `/usr/local/lib/fpc/3.0.2/`
 
-Unfortunately, it's not enough. When running `ppcarm` command to run ARM compiler, fpc automatically uses the version for iOS under version 3.0.3. Let's prepare the link to run our ARM compiler too.
+Unfortunately, it's not enough. When running `fpc -Parm` command to run ARM compiler, FPC automatically uses the ppcarm version for iOS under version 3.0.3. Let's prepare the link to run our ARM compiler too.
 
 ~~~~
 cd /usr/local/bin
@@ -95,7 +95,7 @@ Another solution would be to unlink ppcarm from version 3.0.3 and link it to our
 
 # Add Android NDK paths to fpc.cfg
 
-The last configuration step, is to add path to Android NDK libraries to your fpc.cfg. The default location for this file on macOS, is at `/etc/fpc.cfg`. I recommend to open it and add following lines, for example under the section with Xcode libraries _(-Fl/Applications/Xcode.app/...)_:
+The last configuration step is to add the path to Android NDK libraries to your fpc.cfg. The default location of this file on macOS is at `/etc/fpc.cfg`. I recommend to open it and add following lines, for example under the section with Xcode libraries _(-Fl/Applications/Xcode.app/...)_:
 
 ~~~~
 #ifdef android
