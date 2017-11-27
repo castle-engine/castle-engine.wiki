@@ -23,7 +23,7 @@ export ANDROID_HOME=$HOME/Library/Android/sdk
 export ANDROID_NDK_HOME=$HOME/Library/Android/sdk/ndk-bundle
 ~~~~
 
-Create the cross compiler as described on our [[Android]](Android#fpc-for-android) page or [[Lazarus wiki]](http://wiki.freepascal.org/Android). Let's suppose you used the above packages, and installed them to default locations.
+Create the cross compiler as described on our [Android](Android#fpc-for-android) page or [Lazarus wiki](http://wiki.freepascal.org/Android). Let's suppose you used the above packages, and installed them to default locations.
 
 ~~~~
 cd /usr/local/share/fpcsrc
@@ -110,7 +110,7 @@ The last configuration step, is to add path to Android NDK libraries to your fpc
 
 # Running the Build Tool
 
-As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--fpc_extra` command line parameter. So for example, the command line would be:
+As we have this confusion about `ppcarm` version, we have to tell the [[Build Tool]] we need to use FPC version 3.0.2 when compiling to Android. Use the `--fpc_extra` command line parameter. So, for example, the command line would be:
 
 ~~~~
 # Android
