@@ -1,4 +1,4 @@
-You can read how the set the environment for deploying to [[Android]], and for deploying to [[iOS]] devices in a separate pages. This page describes the process when you want to use a single Mac computer to do both.
+You can read how the set the environment for deploying to [[Android]], and for deploying to [[iOS]] devices on separate pages. This page describes the process when you want to use a single Mac computer to do both.
 
 The main problem comes from the current state of the stable FPC release, when there are official FPC packages for macOS development (version 3.0.2) and cross compiler to iOS (version 3.0.3). And you have to manually compile the cross compiler for Android using FPC version 3.0.0.
 
