@@ -124,7 +124,9 @@ Note: make sure that the compiler can find the units mentioned in game_units (ju
 Complete documented example
 ===
 
-Finally, this is the example of a most complete manifest file, with detailed documentation for every attribute:
+This section documents the complete manifest file, with every possible attribute documented.
+
+## Basic project information
 
 ~~~~xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -156,6 +158,8 @@ The `<project>` attributes:
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 
+## Version
+
 ~~~~xml
 ...
   <version value="1.0.0" code="1" />
@@ -166,6 +170,8 @@ The `<version>` element declares program version. It is used when packaging for 
 
 * `value`: User-visible version name. Any string representing your version. We advise, but do not require, to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
 * `code`: Optional (by default 1) version number. This must be a positive integer number specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
+
+## Icons
 
 ~~~~xml
 ...
@@ -180,6 +186,8 @@ The `<version>` element declares program version. It is used when packaging for 
 You can provide an optional icon of your application, in various formats, by listing them inside `<icons>` element. Each platform will use the most suitable icon format and size.
 
 For now, Windows will use the .ico version, and Android and iOS will use any version readable by our engine (like .png or .jpg). We take care to use the best icon format in the best possible way, resizing it (with good quality algorithm) if necessary.
+
+## Launch images (for now only for iOS)
 
 ~~~~xml
 ...
@@ -196,6 +204,8 @@ Some platforms enable to show a launch image (aka "splash screen") when the appl
 _Right now, this is only used for iOS applications_. The suggested sizes, and their usage, is shown in the example above. Note that there's no _iPhone Landscape_ launch image (for some reason, Apple doesn't want it).
 
 Note: if you want to adjust the loading image displayed by your application (this feature is used on all platforms), then you're not interested in this setting. Instead, adjust the `tiLoading` image in the `Theme` defined by `CastleControls` units. [Adjusting the theme images is documented in the manual](https://castle-engine.sourceforge.io/manual_2d_user_interface.php#section_theme).
+
+## Android information
 
 ~~~~xml
 ...
@@ -224,6 +234,8 @@ The `<android>` element provides various extra Android-specific information.
 * `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
 * `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android service|Android-Project-Services-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
     Note that with earlier FPC versions, you cannot increase target_sdk_version above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...` This is fixed is latest FPC 3.1.1, that supports -fPIC on Android.
+
+## iOS information
 
 ~~~~xml
 ...
@@ -258,6 +270,8 @@ The `<ios>` element provides various extra iOS-specific information.
 
 * See the [[iOS Services|iOS Services]] for information what can you use within the `<services>` element.
 
+## Dependencies
+
 ~~~~xml
 ...
   <dependencies>
@@ -281,6 +295,7 @@ The `<dependencies>` element allows to explicitly declare dependencies on variou
 
 Note that it's often not necessary to specify these dependencies. The build tool automatically adds the dependencies when it detects a particular file format in your game `data`. For example, if you have a file `music.ogg`, we will automatically add the `OggVorbis` and `Sound` dependencies.
 
+## Packaging (exclude and include files)
 
 ~~~~xml
 ...
@@ -310,6 +325,8 @@ The order of including and excluding: first we include everything specified, the
 
 Above are just some examples of including and excluding.
 
+## Compiled options and paths
+
 ~~~~xml
 ...
   <compiler_options>
@@ -329,6 +346,8 @@ The `<compiler_options>` element contains optional configuration for the compile
 * `<search_paths>` provide additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or other `xxx_source` attribute, or just in the main project directory if you don't specify the `xxx_source` attribute for your platform).
 
 * `<custom_options>` are custom compiler options, passed directly to the compiler. For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
+
+## The end
 
 ~~~~xml
 ...
