@@ -4,7 +4,7 @@ When you create a new project, you can generate a new manifest file by running <
 
 * [Simplest example](#simplest-example)
 * [Example of a larger manifest file (portable to Android and iOS too)](#example-of-a-larger-manifest-file-portable-to-android-and-ios-too)
-* [game_units attribute](#game_units-attribute)
+* [Specify the main game units for a cross-platform game](#specify-the-main-game-units-for-a-cross-platform-game)
 * [Complete documented example](#complete-documented-example)
   * [Basic project information](#basic-project-information)
   * [Version](#version)
@@ -107,29 +107,42 @@ Below is a sample project manifest with more information:
 </project>
 ~~~~
 
-game_units attribute
+Specify the main game units for a cross-platform game
 ===
 
-The `game_units` attribute, which you can use on `<project>` element, deserves a special explanation:
+To create a cross-platform game (that easily compiles to standalone, Android, iOS and other targets) you should use the `game_units` attribute in your manifest file. Like this:
 
-This attribute lists the units that have to be compiled with the game. They will be used by the *main program or library file*, which is created automatically before every compilation if you don't set appropriate `xxx_source` attribute for your platform. So if you don't set `android_source` / `ios_source` / `standalone_source` / `plugin_source`, but request compilation to a given platform, we will automatically generate a program/library as necessary.
-<!-- The `game_units` are also used by the `generate-program` command.  -->
-
-<b>This is the best attribute to use when making a game portable to both standalone and mobile</b>, as it allows you to avoid writing *any* Android or iOS specific code.
-
-Typically you will only list here one unit, the *main game unit*, that *usually* uses (directly or indirectly) all the other units from your game. But you can list on <code>game_units</code> a number of units, separated by commas.
-
-The engine assumes that you will use the <code>"initialization"</code> section of one of your units to create an instance of the class `TCastleWindowCustom`, and you will set it as `Application.MainWindow` value (where `Application` is defind by the engine `CastleWindow` unit). See the example code in the [examples/portable_game_skeleton/game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/portable_game_skeleton/game.pas).
-
-Note: make sure that the compiler can find the units mentioned in game_units (just like every other unit necessary). For example, you can add these lines to add `code/` subdirectory to your unit search path:
-
+~~~~xml
+<?xml version="1.0" encoding="utf-8"?>
+<project name="my-cool-game" game_units="MainCoolGameUnit">
+</project>
 ~~~~
-  <compiler_options>
-    <search_paths>
-      <path value="code/" />
-    </search_paths>
-  </compiler_options>
-~~~~
+
+The above example is a complete `CastleEngineManifest.xml` file, that allows to compile your game to any platform.
+
+* You can specify multiple unit names, separated by commas, like `game_units="OneUnit, TheOtherUnit"`. All the listed units will be automatically compiled into the game. But typically it is enough to specify a single _main unit_, and this unit can pull the other units by using them by a `uses SomeOtherUnit;` declaration in the Pascal source code.
+
+    The <code>initialization</code> section of one of your units must create an instance of the class [TCastleWindowCustom](https://castle-engine.sourceforge.io/apidoc/html/CastleWindow.TCastleWindowCustom.html), and you must set it as [Application.MainWindow](https://castle-engine.sourceforge.io/apidoc/html/CastleWindow.TCastleApplication.html#MainWindow). See the example code in the [examples/portable_game_skeleton/game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/portable_game_skeleton/game.pas).
+
+* The main program (or library) file, suitable for each platform, will be created automatically before every compilation, if you don't set appropriate `xxx_source` attribute for your platform. So if you don't set `android_source` / `ios_source` / `standalone_source` / `plugin_source`, but request compilation to a given platform, we will automatically generate a program (or library) file as necessary.
+
+    **This is an important attribute to use when making a game portable to both standalone and mobile**. It allows you to avoid writing *any* Android or iOS specific code. And you don't need to maintain the main program / library files. (These are the files typically with `.lpr` extension for FPC / Lazarus or `.dpr` for Delphi.)
+
+* Note: In order to use the [Lazarus IDE](http://www.lazarus-ide.org/), to develop and debug your application, it is often useful anyway to create the main program file for the standalone platform. You can even create and maintain it automatically using `castle-engine generate-program` command, see [the documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool#generate-program).
+
+    In this case you should specify the generated `my_cool_game.lpr` file in the `standalone_source` attribute. The other platforms (Android, iOS) can still use an auto-generated library file.
+
+    The standalone program file can be customized to initialize a specific window size or fullscreen mode, to parse command-line options and so on. These are features not available on mobile devices.
+
+* Note: make sure that the compiler can find the units mentioned in game_units (just like every other unit necessary). For example, you can add these lines to add `code/` subdirectory to your unit search path:
+
+   ~~~~
+   <compiler_options>
+     <search_paths>
+       <path value="code/" />
+     </search_paths>
+   </compiler_options>
+   ~~~~
 
 Complete documented example
 ===
