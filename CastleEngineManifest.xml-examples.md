@@ -6,6 +6,16 @@ When you create a new project, you can generate a new manifest file by running <
 * [Example of a larger manifest file (portable to Android and iOS too)](#example-of-a-larger-manifest-file-portable-to-android-and-ios-too)
 * [game_units attribute](#game_units-attribute)
 * [Complete documented example](#complete-documented-example)
+  * [Basic project information](#basic-project-information)
+  * [Version](#version)
+  * [Icons](#icons)
+  * [Launch images (for now only for iOS)](#launch-images-for-now-only-for-ios)
+  * [Android information](#android-information)
+  * [iOS information](#ios-information)
+  * [Dependencies](#dependencies)
+  * [Packaging (exclude and include files)](#packaging-exclude-and-include-files)
+  * [Compiled options and paths](#compiled-options-and-paths)
+  * [The end](#the-end)
 
 Simplest example
 ===
