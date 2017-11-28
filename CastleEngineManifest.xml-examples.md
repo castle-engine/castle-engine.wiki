@@ -72,7 +72,7 @@ Example information that can be expressed in the manifest file:
  * version number (on some platforms, the version numbers are not only displayed; they are also used to signal possible upgrades to user; in particular, on Android platform, the version numeric "code" should always be increasing),
  * author,
  * screen orientation (for mobile devices; by default, all orientations are OK, and they can change at runtime),
- * additional Android services (to integrate 3rd party services into your game, like Google Play Games; see [[Android Project Services Integrated with Castle Game Engine|Android Project Services Integrated with Castle Game Engine]] for more information).
+ * additional Android and iOS services (to integrate 3rd party services into your game, like _Google Play Games_ or _Apple Game Center_; see [[Android Project Services Integrated with Castle Game Engine|Android Project Services Integrated with Castle Game Engine]] and [[iOS Services|iOS Services]] for more information).
 
 Below is a sample project manifest with more information:
 
@@ -162,7 +162,7 @@ The `<project>` attributes:
 ...
 ~~~~
 
-The `<version>` element declares program version. It is used when packaging for some formats (Android package, Windows executable information). Attributes:
+The `<version>` element declares program version. It is used when packaging for some formats (Android package, Windows executable information, iOS project). Attributes:
 
 * `value`: User-visible version name. Any string representing your version. We advise, but do not require, to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
 * `code`: Optional (by default 1) version number. This must be a positive integer number specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
@@ -179,7 +179,7 @@ The `<version>` element declares program version. It is used when packaging for 
 
 You can provide an optional icon of your application, in various formats, by listing them inside `<icons>` element. Each platform will use the most suitable icon format and size.
 
-For now, Windows will use the .ico version, and Android will use any version readable by our engine (like .png or .jpg). We take care to use the best icon format in the best possible way, resizing it (with good quality algorithm) if necessary.
+For now, Windows will use the .ico version, and Android and iOS will use any version readable by our engine (like .png or .jpg). We take care to use the best icon format in the best possible way, resizing it (with good quality algorithm) if necessary.
 
 ~~~~xml
 ...
@@ -206,14 +206,19 @@ Note: if you want to adjust the loading image displayed by your application (thi
     min_sdk_version="9"
     target_sdk_version="18"
   >
-    <google_play_services app_id="123456" />
+    <services>
+      <service name="google_play_services" />
+      <service name="google_play_games">
+        <parameter key="app_id" value="XXXX" />
+      </service>
+    </services>
   </android>
 ...
 ~~~~
 
 The `<android>` element provides various extra Android-specific information.
 
-* See [[Android services|Android-Project-Services-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what services are available.
+* See [[Android services|Android-Project-Services-Integrated-with-Castle-Game-Engine]] for a description of `project_type`, and what _services_ are available inside the `<services>` element.
 * `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 23 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 23)"_ section in your Android SDK. Note that does *not* dictate the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
 * `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK).
 * `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
@@ -227,7 +232,12 @@ The `<android>` element provides various extra Android-specific information.
      override_qualified_name="com.example.ios.qualified.name"
      override_version_value="1.0"
      uses_non_exempt_encryption="true|false"
-  />
+  >
+    <services>
+      <service name="apple_game_center" />
+    </services>
+  </ios>
+
 ...
 ~~~~
 
@@ -246,6 +256,8 @@ The `<ios>` element provides various extra iOS-specific information.
 
     [Please read the Apple documentation on this issue](https://itunespartner.apple.com/en/apps/faq/Managing%20Your%20Apps_Export%20Compliance). Setting this to `false` is equivalent to using `<key>ITSAppUsesNonExemptEncryption</key><false/>` in the `xxx-Info.plist` file in your XCode project.
 
+* See the [[iOS Services|iOS Services]] for information what can you use within the `<services>` element.
+
 ~~~~xml
 ...
   <dependencies>
@@ -263,7 +275,7 @@ The `<ios>` element provides various extra iOS-specific information.
 ...
 ~~~~
 
-The `<dependencies>` element allows to explicitly declare dependencies on various libraries. These dependencies are applied on all platforms. On some platforms (for now: Windows, Android) the necessary libraries are automatically bundled with your binary when packaging.
+The `<dependencies>` element allows to explicitly declare dependencies on various libraries. These dependencies are applied on all platforms. On some platforms (for now: Windows, Android, iOS) the necessary libraries are automatically bundled with your binary when packaging.
 
 (Note for Android: It is necessary to use `project_type="integrated"` to have some of the dependencies applied -- like `Sound` and `OggVorbis`.)
 
