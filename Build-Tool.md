@@ -122,6 +122,12 @@ Use <code>--plugin</code> to compile a web browser plugin.
 
 In all cases, your programs will be compiled with the same FPC options as engine units, which means that we suggest ObjFpc syntax mode, and we turn the same optimizations as for the engine core.
 
+You can customize what options we pass to FPC by:
+
+1. Adding options to the `<custom_options>` in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. This is the good place to define options specific to your project (that should be used by all developers working with this project).
+
+2. Using `--compiler-option` command-line option. For example, `--compiler-option=-dMY_DEFINE` or `--compiler-option=-gl --compiler-option=-gh`. This is the good place to pass options specific to your development system or preferences, that should not be shared by all developers working on this project.
+
 package
 ----
 
@@ -143,8 +149,11 @@ In some cases, the <code>--mode</code> also affects the packaging wrapper. For e
 
 To make sure that we recompile everything in the current mode (e.g. a _release mode_), this does `clean`, and then `compile`, and only then actually packages the result. You can change this behavior:
 
-* Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. It will not do `clean` and `compile` in this case.
-* Use `--fast` to avoid cleaning at the beginning. In effect, we will recompile only what changed. This is faster, and probably OK during the development, but it cannot guarantee that we recompiled 100% of the code in proper (e.g. release) mode. This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
+* Use `--fast` to avoid cleaning at the beginning. In effect, we will recompile only what changed. This is usually much faster, and suitable for the development, if you call the `package` command often (e.g. because you're testing on an actual Android or iOS device). This is especially useful on iOS, when the full compilation takes a while (since it must compile for 4 platforms).
+
+    For the final release builds, it's more reliable to not use this option. This makes sure that we recompile 100% of your code in proper (e.g. release) mode, with proper options and such.
+
+* Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. We will not do `clean` and `compile` in this case at all. This is obviously much faster, but you need to make sure to call `compile` beforehand yourself.
 
 install
 ----
