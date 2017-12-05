@@ -176,7 +176,7 @@ The `<project>` attributes:
     Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
 * `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional. You need to provide this, or the `game_units`, to compile for standalone platforms.
-* `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using them is discouraged: it's better to specify only `game_units`, and let then engine auto-generate the appropriate main file for you.
+* _(Deprecated)_ `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using these attributes is discouraged: it's much better to specify only `game_units`, and let the engine auto-generate the appropriate main file for you. You need to understand a little the engine internals to create a valid `xxx_source` for Android, iOS or web plugin.
 * `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
