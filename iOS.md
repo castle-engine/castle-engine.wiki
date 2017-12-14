@@ -152,7 +152,7 @@ The event loop on iOS must be controlled by the main program in Objective-C, not
 * `CastleMessages` (functions in this unit make modal windows, running a message loop inside and only returning when user exits --- similar to `ShowMessage` in Lazarus LCL / Delphi VCL),
 * `CastleWindowProgress` (it processes messages to redraw the screen inside `Progress.Step`).
 
-However, you can still use the UI of messages and progress bar, by using `TCastleDialog` and `TCastleProgressBar` controls. You just have to continuously watch/update them yourself, for example in your `Window.OnUpdate` event.
+To make modal windows on iOS, use `CastleDialogs` unit with modal windows using `TUIState` class. You can also set `MessageOKPushesState := true`. To show progress bar, use `TCastleProgressBar` control, which you will need to continuously update yourself, for example in your `Window.OnUpdate` event.
 
 Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Objective-C code, not Pascal. You also cannot use the `Window.Open` and `Window.Close` from the Pascal code to force recreating OpenGL context.
 
