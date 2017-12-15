@@ -15,7 +15,7 @@ When you create a new project, you can generate a new manifest file by running <
   * [File type associations (Android and iOS)](#file-type-associations-android-and-ios)
   * [Dependencies](#dependencies)
   * [Packaging (exclude and include files)](#packaging-exclude-and-include-files)
-  * [Compiled options and paths](#compiled-options-and-paths)
+  * [Compiler options and paths](#compiler-options-and-paths)
   * [The end](#the-end)
 
 Simplest example
