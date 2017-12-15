@@ -300,11 +300,11 @@ The `<ios>` element provides various extra iOS-specific information.
 ...
   <associate_document_types>
     <document_type name="VRML Scene" icon="">
-      <file_ext ext="wrl" mime="model/vrml" uti="com.example.wrl" />
-      <file_ext ext="wrz" mime="model/vrml" uti="com.example.wrz" />
+      <file_extension extension="wrl" mime="model/vrml" />
+      <file_extension extension="wrz" mime="model/vrml" />
     </document_type>
     <document_type name="ZIP Archive">
-      <file_ext ext="zip" mime="application/zip" uti="com.pkware.zip-archive" ios-system="true" />
+      <file_extension extension="zip" mime="application/zip" ios_type_identifier="com.pkware.zip-archive" />
     </document_type>
     ...
   </associate_document_types>
@@ -320,15 +320,13 @@ The `<document_type>` element defines the document type to associate.
 
 * `icon`: icon file shown next to the `name`. When none supplied, the application icon will be used.
 
-The `<file_ext>` element specifies the actual file extension to match.
+The `<file_extension>` element specifies the actual file extension to match.
 
-* `ext`: file extension string without leading dot.
+* `extension`: file extension string without leading dot.
 
 * `mime`: mime type used on iOS. 
 
-* `uti`: Uniform Type Identifier for iOS. Should contain your domain name in reverse.
-
-* `ios-system`: In case you are associating the well known document type, you have to set this attribute to `true`. In that case be sure the `uti` attribute is among the system-declared identifiers, see [Apple documentation](https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html#//apple_ref/doc/uid/TP40009259-SW1)
+* `ios_type_identifier`: In case you are associating the well known document type on iOS, you have to set this attribute to one of the system-declared uniform type identifiers, see [Apple documentation](https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html#//apple_ref/doc/uid/TP40009259-SW1)
 
 To handle the actual URL to be opened, you have to implement `Window.OnDropFiles` event in your source code.
 
