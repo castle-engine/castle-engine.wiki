@@ -333,6 +333,8 @@ The `<file_extension>` element specifies the actual file extension to match.
 
 * `ios_type_identifier`: In case you are associating the well known document type on iOS, you have to set this attribute to one of the system-declared uniform type identifiers, see [Apple documentation](https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/UTIRef/Articles/System-DeclaredUniformTypeIdentifiers.html#//apple_ref/doc/uid/TP40009259-SW1)
 
+To make URL opening work on Android, you need to set `<android project_type="integrated">` in the manifest, see [Android information](#android-information).
+
 To handle the actual URL to be opened, you have to implement `Window.OnDropFiles` event in your source code.
 
 ## Dependencies
