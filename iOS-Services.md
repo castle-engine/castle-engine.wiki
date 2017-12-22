@@ -41,6 +41,16 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 
 This service enhances the `apple_game_center` service to be able to store savegames in the cloud. See the `apple_game_center` documentation above.
 
+## in_app_purchases
+
+Allows to sell products within the iOS application, through the _Apple AppStore_.
+
+In your game, use the [TInAppPurchases class from the CastleInAppPurchases unit](https://castle-engine.sourceforge.io/apidoc/html/CastleInAppPurchases.TInAppPurchases.html) to communicate with the AppStore, requesting information about the products, purchasing etc.
+
+You need (paid) Apple developer account to use this. And you will need to sign some legal forms to enable in-app purchases. See the [Apple documentation](https://developer.apple.com/in-app-purchase/) for all the details. And you will need to configure the products that can be purchased on the [Apple iTunes Connect website](https://itunesconnect.apple.com/). 
+
+Be sure to check that the capability _"In-App Purchase"_ is also _Enabled_ for given _App ID_, in your _Apple Developer Account_.
+
 ## ogg_vorbis
 
 This integrates your project with Tremolo to allow loading and playing OggVorbis music on iOS.
