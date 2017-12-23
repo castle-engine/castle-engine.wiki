@@ -148,6 +148,12 @@ Configuration File"_
     </service>
     ~~~~
 
+Note: You need to create a new "property" in _Google Analytics_ for tracking your mobile application, and obtain a "tracking ID" (like `UA-xxx`). However, since Google now advices using Firebase for tracking mobile applications, if you click on "Mobile" when creating a new Google Analytics property, it will suggest you to connect your application to Firebase. Instead, _create a "Website" property in "Google Analytics" to get a normal tracking ID, and then change the "view" to see mobile application data_. See:
+
+* https://stackoverflow.com/questions/44142353/creating-google-analytics-property-not-using-firebase
+* https://stackoverflow.com/questions/45853012/add-google-analytics-to-android-app-without-firebase
+* https://stackoverflow.com/questions/44421865/is-firebase-now-mandatory-for-use-of-google-analytics-mobile-properties
+
 ### google_in_app_purchases
 
 This service enables the _In-App Purchases_ through _Google Play_. The is the most popular way to purchase stuff on Android. Use [TInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.TInAppPurchases.html) class from the [CastleInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.html) unit to handle the purchases from your Pascal code.
