@@ -13,6 +13,13 @@ Inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] you ca
 
 # Currently supported services:
 
+  * [apple\_game\_center](#apple_game_center)
+  * [game\_analytics](#game_analytics)
+  * [google\_analytics](#google_analytics)
+  * [icloud\_for\_save\_games](#icloud_for_save_games)
+  * [in\_app\_purchases](#in_app_purchases)
+  * [ogg\_vorbis](#ogg_vorbis)
+
 ## apple_game_center
 
 Integration with the [Apple Game Center](https://developer.apple.com/game-center/).
