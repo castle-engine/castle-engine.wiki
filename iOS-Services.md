@@ -62,6 +62,12 @@ From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](ht
 
 Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
+Note: You need to create a new "property" in _Google Analytics_ for tracking your mobile application, and obtain a "tracking ID" (like `UA-xxx`). However, since Google now advices using Firebase for tracking mobile applications, if you click on "Mobile" when creating a new Google Analytics property, it will suggest you to connect your application to Firebase. Instead, _create a "Website" property in "Google Analytics" to get a normal tracking ID, and then change the "view" to see mobile application data_. See:
+
+* https://stackoverflow.com/questions/44142353/creating-google-analytics-property-not-using-firebase
+* https://stackoverflow.com/questions/45853012/add-google-analytics-to-android-app-without-firebase
+* https://stackoverflow.com/questions/44421865/is-firebase-now-mandatory-for-use-of-google-analytics-mobile-properties
+
 ## icloud_for_save_games
 
 This service enhances the `apple_game_center` service to be able to store savegames in the cloud. See the `apple_game_center` documentation above.
