@@ -45,7 +45,7 @@ From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](ht
 
 To make it work, you will also need to [download proprietary GameAnalytics SDK library](https://gameanalytics.com/docs/ios-sdk). Unpack, and from the _"Library non-bitcode"_ subdirectory copy the 2 files (`GameAnalytics.h` and `libGameAnalytics.a`) into the engine sources in `castle_game_engine/tools/build-tool/data/ios/services/game_analytics/cge_project_name/game_analytics` subdirectory.
 
-Note that you can have both _Game Analytics_ and _Google Analytics_ initialized (we will send all events to both of them).
+Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
 ## google_analytics
 
@@ -53,7 +53,7 @@ Integration with the [Google Analytics](https://analytics.google.com/).
 
 From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGoogleAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGoogleAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event).
 
-Note that you can have both _Game Analytics_ and _Google Analytics_ initialized (we will send all events to both of them).
+Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
 ## icloud_for_save_games
 
