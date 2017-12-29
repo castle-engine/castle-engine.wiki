@@ -52,6 +52,8 @@ From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](ht
 
 Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
+[This service uses CocoaPods, so make sure you have CocoaPods installed.](#common-notes-for-services-using-cocoapods)
+
 ## google_analytics
 
 Integration with the [Google Analytics](https://analytics.google.com/). 
@@ -59,6 +61,8 @@ Integration with the [Google Analytics](https://analytics.google.com/).
 From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGoogleAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGoogleAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event). **Also, all the purchases done using `in_app_purchases` service are automatically send to analytics, with correct price and currency.**
 
 Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
+
+[This service uses CocoaPods, so make sure you have CocoaPods installed.](#common-notes-for-services-using-cocoapods)
 
 Note: You need to create a new "property" in _Google Analytics_ for tracking your mobile application, and obtain a "tracking ID" (like `UA-xxx`). However, since Google now advices using Firebase for tracking mobile applications, if you click on "Mobile" when creating a new Google Analytics property, it will suggest you to connect your application to Firebase. Instead, _create a "Website" property in "Google Analytics" to get a normal tracking ID, and then change the "view" to see mobile application data_. See:
 
@@ -86,3 +90,14 @@ This integrates your project with Tremolo to allow loading and playing OggVorbis
 
 *This service is automatically added to your project if it has a dependency on OggVorbis, which in turn is automatic if your game data includes some `.ogg` file.* So there's seldom a need to request this service explicitly.
 
+# Common notes for services using CocoaPods
+
+Some of the services use [CocoaPods](https://cocoapods.org/) for installing 3rd-party dependencies easily (e.g. _Game Analytics_ or _Google Analytics_ libraries).
+
+In order to use such sevices:
+
+1. You need to have [CocoaPods](https://cocoapods.org/) installed on your system. Just execute `sudo gem install cocoapods` in the terminal, it should make the `pod` command available on your `$PATH`.
+
+    The build tool will internally use `pod` to download and install service dependencies. This happens completely automatically. If you never used CocoaPods before, be aware that the 1st run may take a while (even a couple of minutes) as a large CocoaPods repository is downloaded.
+
+2. You should no longer open the project using `my_project_name.xcodeproj` file. This will not work, as the `libPods...` library will not be built in this case. Instead, open and run in XCode the `my_project_name.xcworkspace` file (it is in the same directory as `my_project_name.xcodeproj`). Using this will correctly build and run the project with dependencies.
