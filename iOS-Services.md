@@ -48,9 +48,7 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 
 Integration with the [Game Analytics](https://gameanalytics.com/). 
 
-From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGameAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGameAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event).
-
-To make it work, you will also need to [download proprietary GameAnalytics SDK library](https://gameanalytics.com/docs/ios-sdk). Unpack, and from the _"Library non-bitcode"_ subdirectory copy the 2 files (`GameAnalytics.h` and `libGameAnalytics.a`) into the engine sources in `castle_game_engine/tools/build-tool/data/ios/services/game_analytics/cge_project_name/game_analytics` subdirectory.
+From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGameAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGameAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event). **Also, all the purchases done using `in_app_purchases` service are automatically send to analytics, with correct price and currency.**
 
 Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
@@ -58,7 +56,7 @@ Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialize
 
 Integration with the [Google Analytics](https://analytics.google.com/). 
 
-From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGoogleAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGoogleAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event).
+From you game Pascal code, use [TAnalytics class in the CastleAnalytics unit](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html). Initialize them with [InitializeGoogleAnalytics method](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#InitializeGoogleAnalytics) and send events to the analytics service using various methods like [Event](https://castle-engine.sourceforge.io/apidoc/html/CastleAnalytics.TAnalytics.html#Event). **Also, all the purchases done using `in_app_purchases` service are automatically send to analytics, with correct price and currency.**
 
 Note that you _can_ have both _Game Analytics_ and _Google Analytics_ initialized at the same time. We will send all events to both of them.
 
