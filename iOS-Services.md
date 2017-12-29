@@ -1,3 +1,5 @@
+# How to use iOS services in Castle Game Engine projects
+
 Inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] you can declare which additional services you want to integrate with your iOS application. It looks like this:
 
 ~~~~xml
