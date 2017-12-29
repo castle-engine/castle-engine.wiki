@@ -4,6 +4,7 @@ Table of Contents
 * [How to use iOS services in Castle Game Engine projects](#how-to-use-ios-services-in-castle-game-engine-projects)
 * [Currently supported services:](#currently-supported-services)
   * [apple\_game\_center](#apple_game_center)
+  * [facebook](#facebook)
   * [game\_analytics](#game_analytics)
   * [google\_analytics](#google_analytics)
   * [icloud\_for\_save\_games](#icloud_for_save_games)
@@ -28,13 +29,6 @@ Inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] you ca
 
 # Currently supported services:
 
-  * [apple\_game\_center](#apple_game_center)
-  * [game\_analytics](#game_analytics)
-  * [google\_analytics](#google_analytics)
-  * [icloud\_for\_save\_games](#icloud_for_save_games)
-  * [in\_app\_purchases](#in_app_purchases)
-  * [ogg\_vorbis](#ogg_vorbis)
-
 ## apple_game_center
 
 Integration with the [Apple Game Center](https://developer.apple.com/game-center/).
@@ -58,6 +52,37 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 * You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below. (_You should not need to adjust them, the generated XCode project should be already correct. The screenshot is only to allow you to make sure._)
 
     <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_icloud_settings.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_icloud_settings.png" alt="XCode iCloud Settings for Apple Game Center with savegames"></a>
+
+## facebook
+
+Integration with [Facebook SDK for iOS](https://developers.facebook.com/docs/ios/). Right now this integration:
+
+- Notifies Facebook when users run your application on iOS. This may be useful to see installation statistics inside _Facebook analytics_.
+- The Facebook SDK may also log in-app purchases done by users, if you set appropriate option in the Facebook application config.
+- In Pascal, right now you can only call `TFacebook.LoginButton` (use `CastleFacebook` unit) to show the Facebook login button. Users can click it to login/logout from the Facebook application. It does not serve much purpose now except checking that the integration actually works (e.g. you pointed to the correct Facebook app).
+
+When adding this to the `CastleEngineManifest.xml`, set also parameters describing application id and name for Facebook:
+
+~~~~xml
+<service name="facebook">
+  <parameter key="app_id" value="172609713237181" />
+  <parameter key="app_title" value="Escape from the Universe: iOS" />
+</service>
+~~~~
+
+To use this:
+
+- You will need to create a new application on Facebook: https://developers.facebook.com/apps or you can follow the link from https://developers.facebook.com/docs/ios/getting-started .
+
+    In Facebook application, configure at least the _Bundle ID_. It must match the `qualified_name` / `override_qualified_name` you set in `CastleEngineManifest.xml` for iOS. The [getting started guide](https://developers.facebook.com/docs/ios/getting-started) also advices to turn on _Single Sign On_.
+
+    In `CastleEngineManifest.xml`, set the `app_id` and `app_title` for the `facebook` service to match your Facebook application.
+
+- [We use CocoaPods to download the Facebook frameworks, so make sure you have CocoaPods installed](#common-notes-for-services-using-cocoapods)
+
+- Everything else mentioned on [getting started guide](https://developers.facebook.com/docs/ios/getting-started) is done for you automatically -- the project is out-of-the-box integrated with Facebook, using proper declarations in `Info.plist` and Objective-C code.
+
+    Note that compiling the Facebook SDK in latest XCode will produce a number of warnings. That's really a problem of Facebook SDK -- we cannot help it. You can just ignore them.
 
 ## game_analytics
 
