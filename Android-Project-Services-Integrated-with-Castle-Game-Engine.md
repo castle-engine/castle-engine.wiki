@@ -93,7 +93,7 @@ Requires:
 
 ### game_analytics
 
-Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code.
+Enable the [Game Analytics](http://www.gameanalytics.com/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code. Also, all the purchases done using `google_in_app_purchases` service are automatically send to analytics, with correct price and currency.
 
 * Using this service requires using also using the <code>google_play_services</code> service.
 * The core of this service is a closed-source library distributed by GameAnalytics. It will be automatically downloaded using the *Gradle* build system on the first build, so you don't have to do anything.
@@ -125,7 +125,7 @@ Requires:
 
 ### google_analytics
 
-Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code.
+Enable the [Google Analytics](https://www.google.com/analytics/) analytics of your apps. Use the [TAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.TAnalytics.html) class from the [CastleAnalytics](http://castle-engine.sourceforge.net/apidoc/html/CastleAnalytics.html) unit to initialize and send data to the analytics from your Pascal code. Also, all the purchases done using `google_in_app_purchases` service are automatically send to analytics, with correct price and currency.
 
 Requires:
 * Using this service requires using also the <code>google_play_services</code> service.
