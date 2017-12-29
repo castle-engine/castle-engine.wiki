@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+* [How to use iOS services in Castle Game Engine projects](#how-to-use-ios-services-in-castle-game-engine-projects)
+* [Currently supported services:](#currently-supported-services)
+  * [apple\_game\_center](#apple_game_center)
+  * [game\_analytics](#game_analytics)
+  * [google\_analytics](#google_analytics)
+  * [icloud\_for\_save\_games](#icloud_for_save_games)
+  * [in\_app\_purchases](#in_app_purchases)
+  * [ogg\_vorbis](#ogg_vorbis)
+* [Common notes for services using CocoaPods](#common-notes-for-services-using-cocoapods)
+
 # How to use iOS services in Castle Game Engine projects
 
 Inside the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] you can declare which additional services you want to integrate with your iOS application. It looks like this:
