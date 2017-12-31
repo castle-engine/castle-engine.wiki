@@ -82,7 +82,7 @@ To use this:
 
 - Everything else mentioned on [getting started guide](https://developers.facebook.com/docs/ios/getting-started) is done for you automatically -- the project is out-of-the-box integrated with Facebook, using proper declarations in `Info.plist` and Objective-C code.
 
-    Note that compiling the Facebook SDK in latest XCode will produce a number of warnings. That's really a problem of Facebook SDK -- we cannot help it. You can just ignore them.
+    Note that compiling the Facebook SDK in latest XCode will produce a large number of warnings (64, last time I checked...). That's a problem of Facebook SDK -- we cannot help it. You can just ignore them (or submit them to Facebook devs).
 
 ## game_analytics
 
