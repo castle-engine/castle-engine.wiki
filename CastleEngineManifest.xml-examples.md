@@ -165,6 +165,7 @@ This section documents the complete manifest file, with every possible attribute
   game_units="MyMainGameUnit, MyOtherGameUnit"
   android_project="android_application/"
   screen_orientation="any"
+  fullscreen_immersive="true"
   author="My Name">
 ...
 ~~~~
@@ -179,6 +180,7 @@ The `<project>` attributes:
 * `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional. You need to provide this, or the `game_units`, to compile for standalone platforms.
 * _(Deprecated)_ `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using these attributes is discouraged: it's much better to specify only `game_units`, and let the engine auto-generate the appropriate main file for you. You need to understand a little the engine internals to create a valid `xxx_source` for Android, iOS or web plugin.
 * `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
+* `fullscreen_immersive `: Indicates whether you want to have the status bar and navigation buttons hidden on Android and iOS . Allowed values are `true` (default), `false`.
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 
