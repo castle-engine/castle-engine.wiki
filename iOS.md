@@ -47,8 +47,8 @@ Note: If you browse the documentation on http://wiki.freepascal.org/iPhone/iPod_
 You will need to install this before installing the cross-compiler.
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
-- Select latest stable version (like `3.0.2` at the time of writing this)
-- Download the regular compiler (for macOS) from there (like `fpc-3.0.2.intel-macosx.dmg` at the time of writing this).
+- Select latest stable version (like `3.0.4` at the time of writing this)
+- Download the regular compiler (for macOS) from there (like `fpc-3.0.4.intel-macosx.dmg` at the time of writing this).
 
 The FPC compiler needs the "Xcode command-line developer tools" installed. In short, open */Applications/Utilities/Terminal* and execute `xcode-select --install`.
 
@@ -64,8 +64,8 @@ You will need to have FPC cross-compilers able to create these OS/CPU combinatio
 It's easiest to get them from the FPC:
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
-- Select latest stable version (like `3.0.2` at the time of writing this)
-- Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.3.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
+- Select latest stable version (like `3.0.4` at the time of writing this)
+- Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.5.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
 
 ## Testing FPC cross-compilers
 
@@ -74,13 +74,13 @@ Before attempting the compilation of a full program, we advise testing that your
 *First, test that you can compile for the necessary CPUs*. The cross-compiler for each CPU is actually a different FPC executable, so the lines below will make an error immediately if you cannot cross-compile to the given CPU. The desired result is that they should answer _No source file name in command line_.
 
 ~~~~
-fpc -Pi386    -l # maybe add -V3.0.3
-fpc -Px86_64  -l # maybe add -V3.0.3
+fpc -Pi386    -l # maybe add -V3.0.5
+fpc -Px86_64  -l # maybe add -V3.0.5
 fpc -Parm     -l 
 fpc -Paarch64 -l 
 ~~~~
 
-Note: Add `-V3.0.3` to the lines marked above, if you use the official "FPC for iOS" installed from `fpc-3.0.3.intel-macosx.cross.ios.dmg` file. See the `Getting Started - iOS.rtf` file inside for explanation.
+Note: Add `-V3.0.5` to the lines marked above, if you use the official "FPC for iOS" installed from `fpc-3.0.5.intel-macosx.cross.ios.dmg` file. See the `Getting Started - iOS.rtf` file inside for explanation.
 
 <!-- You can add `-it` to see the list of supported OSes for each one. -->
 
@@ -91,8 +91,8 @@ cd /tmp/
 echo 'library test_compilation; begin end.' > test_compilation.lpr
 
 SIMULATOR_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk'
-fpc -Pi386    -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.3
-fpc -Px86_64  -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.3
+fpc -Pi386    -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.5
+fpc -Px86_64  -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.5
 
 DEVICE_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk'
 fpc -Parm     -Tdarwin    -WP5.1 -Cfvfpv3 -Cparmv7 -XR${DEVICE_SDK} test_compilation.lpr
@@ -165,7 +165,7 @@ Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Obje
 
 # Alternative: Using FPC trunk (unstable)
 
-Instead of using the stable FPC (3.0.2 / 3.0.3 now), you can try using the latest FPC trunk version (3.1.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
+Instead of using the stable FPC (3.0.4 / 3.0.5 now), you can try using the latest FPC trunk version (3.1.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
 
 1. arm / darwin
 2. aarch64 / darwin
@@ -177,11 +177,11 @@ An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. No
 * iPhoneSimulator is called _i-sim_ in the fpcupdeluxe UI.
 * Our build tool uses the `fpc` binary available on your `$PATH` environment variable. Make sure you create an appropriate symlink to make it call the FPC installed by [[fpcupdeluxe (this wiki page describes this)|fpcupdeluxe]].
 
-When you compiled your own FPC version, you will want to use `--fpc-version-iphone-simulator ""` on the command-line to the build tool. Otherwise the build tool will try to call FPC 3.0.3 for iPhone Simulator target (because the standard FPC 3.0.2 / 3.0.3 mix requires this). So you will usually call this in your project:
+When you compiled your own FPC version, you will want to use `--fpc-version-iphone-simulator ""` on the command-line to the build tool. Otherwise the build tool will try to call FPC 3.0.5 for iPhone Simulator target (because the standard FPC 3.0.4 / 3.0.5 mix requires this). So you will usually call this in your project:
 
 ```
 $ fpc -v
-Free Pascal Compiler version 3.0.2 [2017/02/12] for i386
+Free Pascal Compiler version 3.0.4 [2017/11/26] for i386
 ...
 $ castle-engine package --target=ios --fpc-version-iphone-simulator "" --fast
 ...
