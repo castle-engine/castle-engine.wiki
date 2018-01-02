@@ -1,8 +1,8 @@
 * [Supported iOS Devices](#supported-ios-devices)
 * [Overview and Examples](#overview-and-examples)
 * [Building the App](#building-the-app)
-  * [Get Mac OS X and XCode](#get-mac-os-x-and-xcode)
-  * [Install FPC for Mac OS X](#install-fpc-for-mac-os-x)
+  * [Get macOS and Xcode](#get-macos-and-xcode)
+  * [Install FPC for macOS](#install-fpc-for-macos)
   * [Installing FPC cross-compilers for iPhone and iPhoneSimulator](#installing-fpc-cross-compilers-for-iphone-and-iphonesimulator)
   * [Testing FPC cross-compilers](#testing-fpc-cross-compilers)
   * [iPhone Simulator is not an iPhone emulator](#iphone-simulator-is-not-an-iphone-emulator)
@@ -22,37 +22,37 @@ Overview and Examples
 
 There are two ways to use the engine on iOS:
 
-1. The advised (and easier) way is to use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from XCode. **This is the advised approach if you develop games using Object Pascal**.
+1. The advised (and easier) way is to use the [[build tool]] to compile and package your game for iOS. Doing it is a matter of preparing [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] for your project (with `game_units` or `ios_source` defined), and then running <code>castle-engine package --target=ios</code>. This gives you a ready project that you can open, run and publish from Xcode. **This is the advised approach if you develop games using Object Pascal**.
 
     Various engine examples demonstrate this approach. Try e.g. `examples/2d_dragon_spine_game/` or `examples/2d_standard_ui/zombie_fighter/` .
 
-2. An alternative way is to use the engine as a library that exposes a simple functionality of a VRML/X3D viewer. You can use this in your own custom XCode projects. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom user-interface in XCode**.
+2. An alternative way is to use the engine as a library that exposes a simple functionality of a VRML/X3D viewer. You can use this in your own custom Xcode projects. **This approach is useful if you want to use the engine as a VRML/X3D file viewer, and wrap it in a custom user-interface in Xcode**.
 
     The library API is defined in the `src/library` directory of the engine. An example application using this approach is located in `examples/library/ios_tester`.
 
-    This approach is documented in more details on [[iOS Using the Custom XCode Project]] page.
+    This approach is documented in more details on [[iOS Using the Custom Xcode Project]] page.
 
 Building the App
 ================
 
-## Get Mac OS X and XCode
+## Get macOS and Xcode
 
-You will need any Mac computer with XCode installed (available in Mac App Store, free).
-<!-- While parts of the process can be done on any platform, but ultimately building and running requires Apple proprietary tools (XCode and friends), which are available only on Mac OS X. -->
+You will need any Mac computer with Xcode installed (available in Mac App Store, free).
+<!-- While parts of the process can be done on any platform, but ultimately building and running requires Apple proprietary tools (Xcode and friends), which are available only on macOS. -->
 
-Note: If you browse the documentation on http://wiki.freepascal.org/iPhone/iPod_development , it will talk about XCode templates and proprietary iOS SDK headers. For the sake of developing games using Castle Game Engine, this can be ignored -- we don't need these headers or templates (since our entire GUI is drawn using GLES through Castle Game Engine).
+Note: If you browse the documentation on http://wiki.freepascal.org/iPhone/iPod_development , it will talk about Xcode templates and proprietary iOS SDK headers. For the sake of developing games using Castle Game Engine, this can be ignored -- we don't need these headers or templates (since our entire GUI is drawn using GLES through Castle Game Engine).
 
-## Install FPC for Mac OS X
+## Install FPC for macOS
 
 You will need to install this before installing the cross-compiler.
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
 - Select latest stable version (like `3.0.2` at the time of writing this)
-- Download the regular compiler (for Mac OS X) from there (like `fpc-3.0.2.intel-macosx.dmg` at the time of writing this).
+- Download the regular compiler (for macOS) from there (like `fpc-3.0.2.intel-macosx.dmg` at the time of writing this).
 
-The FPC compiler needs the "XCode command-line developer tools" installed. In short, open */Applications/Utilities/Terminal* and execute `xcode-select --install`.
+The FPC compiler needs the "Xcode command-line developer tools" installed. In short, open */Applications/Utilities/Terminal* and execute `xcode-select --install`.
 
-See https://castle-engine.sourceforge.io/macosx_requirements.php for more information about developing desktop applications for Mac OS X using Castle Game Engine.
+See https://castle-engine.sourceforge.io/macosx_requirements.php for more information about developing desktop applications for macOS using Castle Game Engine.
 
 ## Installing FPC cross-compilers for iPhone and iPhoneSimulator
 
@@ -111,7 +111,7 @@ The reasons behind some of these compiler options:
 
 ## iPhone Simulator is not an iPhone emulator
 
-The <i>iPhone Simulator</i> is *not* an emulator of a real iPhone device, i.e. it does not emulate the processor (like ARM) inside the iPhone. Rather, it's a modified version of the normal (desktop) Mac OS X system, running on a normal (i386 or x86_64) CPU.
+The <i>iPhone Simulator</i> is *not* an emulator of a real iPhone device, i.e. it does not emulate the processor (like ARM) inside the iPhone. Rather, it's a modified version of the normal (desktop) macOS system, running on a normal (i386 or x86_64) CPU.
 
 See "iPhone Simulator is not iPhone" on http://wiki.freepascal.org/iPhone/iPod_development for more information.
 
@@ -132,14 +132,14 @@ This is in contrast to the Android emulator.
     cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine package --target=ios --fast
     ~~~~
-3. Run *XCode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
-4. Run the project from XCode (*Command + R*), to see your game working in an *iPhone simulator*.
+3. Run *Xcode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
+4. Run the project from Xcode (*Command + R*), to see your game working in an *iPhone simulator*.
 
     **Tip: Scale the simulator window:** You will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
 
-    **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in XCode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
+    **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in Xcode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
-    <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in XCode"></a>
+    <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in Xcode"></a>
 
 # Debugging the Pascal Code without iOS
 
