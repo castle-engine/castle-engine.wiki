@@ -49,9 +49,9 @@ Then from your Pascal code, you can use `TGameService` class from the `CastleGam
 
 * You must enable iCloud for your App ID in your https://developer.apple.com/ account.
 
-* You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in XCode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below. (_You should not need to adjust them, the generated XCode project should be already correct. The screenshot is only to allow you to make sure._)
+* You need to use an additional service `icloud_for_save_games`. In effect, in the application settings in Xcode, you should see that the _iCloud_ is active, with _iCloud Documents_ selected. Like on the screenshot below. (_You should not need to adjust them, the generated Xcode project should be already correct. The screenshot is only to allow you to make sure._)
 
-    <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_icloud_settings.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_icloud_settings.png" alt="XCode iCloud Settings for Apple Game Center with savegames"></a>
+    <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_icloud_settings.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_icloud_settings.png" alt="Xcode iCloud Settings for Apple Game Center with savegames"></a>
 
 ## facebook
 
@@ -82,7 +82,7 @@ To use this:
 
 - Everything else mentioned on [getting started guide](https://developers.facebook.com/docs/ios/getting-started) is done for you automatically -- the project is out-of-the-box integrated with Facebook, using proper declarations in `Info.plist` and Objective-C code.
 
-    Note that compiling the Facebook SDK in latest XCode will produce a large number of warnings (64, last time I checked...). That's a problem of Facebook SDK -- we cannot help it. You can just ignore them (or submit them to Facebook devs).
+    Note that compiling the Facebook SDK in latest Xcode will produce a large number of warnings (64, last time I checked...). That's a problem of Facebook SDK -- we cannot help it. You can just ignore them (or submit them to Facebook devs).
 
 ## game_analytics
 
@@ -140,4 +140,4 @@ In order to use such sevices:
 
     The build tool will internally use `pod` to download and install service dependencies. This happens completely automatically. If you never used CocoaPods before, be aware that the 1st run may take a while (even a couple of minutes) as a large CocoaPods repository is downloaded.
 
-2. You should no longer open the project using `my_project_name.xcodeproj` file. This will not work, as the `libPods...` library will not be built in this case. Instead, open and run in XCode the `my_project_name.xcworkspace` file (it is in the same directory as `my_project_name.xcodeproj`). Using this will correctly build and run the project with dependencies.
+2. You should no longer open the project using `my_project_name.xcodeproj` file. This will not work, as the `libPods...` library will not be built in this case. Instead, open and run in Xcode the `my_project_name.xcworkspace` file (it is in the same directory as `my_project_name.xcodeproj`). Using this will correctly build and run the project with dependencies.
