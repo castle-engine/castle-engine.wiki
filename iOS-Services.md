@@ -132,7 +132,7 @@ This integrates your project with Tremolo to allow loading and playing OggVorbis
 
 # Common notes for services using CocoaPods
 
-Some of the services use [CocoaPods](https://cocoapods.org/) for installing 3rd-party dependencies easily (e.g. _Game Analytics_ or _Google Analytics_ libraries).
+Some of the services use [CocoaPods](https://cocoapods.org/) for installing 3rd-party dependencies easily (e.g. _Game Analytics_ or _Google Analytics_ or _Facebook SDK_ libraries).
 
 In order to use such sevices:
 
