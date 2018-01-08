@@ -21,6 +21,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [sound](#sound)
   * [startapp](#startapp)
   * [ogg_vorbis](#ogg_vorbis)
+  * [photo_service](#photo_service)
   * [vibrate](#vibrate)
 * [It's easy to add more services!](#its-easy-to-add-more-services)
 
@@ -252,6 +253,12 @@ In effect, loading OggVorbis sound files in your Android games *just works* -- y
 We use very fast open-source OggVorbis implementation called *Tremolo*, see https://github.com/michaliskambi/tremolo-android . You can compile *Tremolo* in low-precision mode (`libtremolo-low-precision.so`) to get more efficiency (decoding will be faster, less CPU hungry), although then the quality is quite horrible in my tests.
 
 Note that on Android, the sound engine (with OpenAL underneath) has to be paused / resumed when user switches between applications. If you play some music, and you want resuming to start it again --- you need to register you callback on `SoundEngine.OnOpenClose` to handle this situation. If you play music using `TMusicPlayer`, this is taken care of automatically.
+
+### photo_service
+
+Operations with native picture gallery.
+
+Use the Pascal class `TPhotoService` (use `CastlePhotoService` unit) to store your image into Pictures folder in the system gallery. Using this service automatically adds the `WRITE_EXTERNAL_STORAGE` permission.
 
 ### vibrate
 
