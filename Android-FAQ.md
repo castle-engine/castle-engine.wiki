@@ -136,6 +136,8 @@ Random hints:
 
 - You can run `ndk-gdk --launch` to set up breakpoints before the application launches. When `ndk-gdk --launch` starts, you set up breakpoints in the GDB command-line, and when ready you execute `continue` in GDB.
 
+- If you get an error around the `[ .. readlink /system/bin/ps ..]` failing, a workaround is to edit `<ndk>/python-packages/gdbrunner/__init__.py` and set `ps_script = "ps"`.
+
 # Getting useful backtrace of a crash (on an Android device) using ndk-stack
 
 Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the directory of resulting Android project:
