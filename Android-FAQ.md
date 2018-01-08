@@ -101,7 +101,7 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
 2. Run ndk-gdb by
 
     ~~~~
-    cd <my-project-directory>/castle-engine-output/android/project/
+    cd <my-project-directory>/castle-engine-output/android/project/app/src/main/
     ndk-gdb
     ~~~~
 
@@ -150,7 +150,7 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
 2. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
 
     ~~~~
-    cd <my-project-directory>/castle-engine-output/android/project/
+    cd <my-project-directory>/castle-engine-output/android/project/app/src/main/
     adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
     ~~~~
 
