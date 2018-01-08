@@ -10,6 +10,7 @@ Table of Contents
   * [icloud\_for\_save\_games](#icloud_for_save_games)
   * [in\_app\_purchases](#in_app_purchases)
   * [ogg\_vorbis](#ogg_vorbis)
+  * [photo\_service](#photo_service)
 * [Common notes for services using CocoaPods](#common-notes-for-services-using-cocoapods)
 
 # How to use iOS services in Castle Game Engine projects
@@ -129,6 +130,12 @@ Be sure to check that the capability _"In-App Purchase"_ is also _Enabled_ for g
 This integrates your project with Tremolo to allow loading and playing OggVorbis music on iOS.
 
 *This service is automatically added to your project if it has a dependency on OggVorbis, which in turn is automatic if your game data includes some `.ogg` file.* So there's seldom a need to request this service explicitly.
+
+## photo_service
+
+Integration with PhotoLibrary.
+
+Use the Pascal class `TPhotoService` (use `CastlePhotoService` unit) to store your image into the system Photos app.
 
 # Common notes for services using CocoaPods
 
