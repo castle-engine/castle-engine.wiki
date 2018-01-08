@@ -130,6 +130,12 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
 
 It is probably possible to use Lazarus to even have a graphical debugger. TODO: if you have working instructions how to use ndk-gdb with Lazarus, please improve this wiki page!
 
+Random hints:
+
+- Setting a breakpoint on `fpc_raiseexception` is very useful -- this way you can catch all FPC exceptions.
+
+- You can run `ndk-gdk --launch` to set up breakpoints before the application launches. When `ndk-gdk --launch` starts, you set up breakpoints in the GDB command-line, and when ready you execute `continue` in GDB.
+
 # Getting useful backtrace of a crash (on an Android device) using ndk-stack
 
 Similar to the above instructions for <code>ndk-gdb</code>, you should compile your application in the *debug mode*, and enter the directory of resulting Android project:
