@@ -66,8 +66,8 @@ When adding this to the `CastleEngineManifest.xml`, set also parameters describi
 
 ~~~~xml
 <service name="facebook">
-  <parameter key="app_id" value="172609713237181" />
-  <parameter key="app_title" value="Escape from the Universe: iOS" />
+  <parameter key="app_id" value="11223344" />
+  <parameter key="app_title" value="My Application Name" />
 </service>
 ~~~~
 
