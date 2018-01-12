@@ -134,7 +134,7 @@ Random hints:
 
 - Setting a breakpoint on `fpc_raiseexception` is very useful -- this way you can catch all FPC exceptions.
 
-- You can run `ndk-gdk --launch` to set up breakpoints before the application launches. When `ndk-gdk --launch` starts, you set up breakpoints in the GDB command-line, and when ready you execute `continue` in GDB.
+- You can run `ndk-gdb --launch` to set up breakpoints before the application launches. When `ndk-gdb --launch` starts, you set up breakpoints in the GDB command-line, and when ready you execute `continue` in GDB.
 
 - If you get an error around the `[ .. readlink /system/bin/ps ..]` failing, a workaround is to edit `<ndk>/python-packages/gdbrunner/__init__.py` and set `ps_script = "ps"`.
 
