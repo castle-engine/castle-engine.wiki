@@ -161,7 +161,7 @@ This service enables the _In-App Purchases_ through _Google Play_. The is the mo
 
 ### google_play_games
 
-Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use the [TGameService](http://castle-engine.sourceforge.net/apidoc/html/CastleGameService.TGameService.html) class from the [CastleGameService](http://castle-engine.sourceforge.net/apidoc/html/GameService.html) unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
+Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use the [TGameService](http://castle-engine.sourceforge.net/apidoc/html/CastleGameService.TGameService.html) class from the [CastleGameService](http://castle-engine.sourceforge.net/apidoc/html/CastleGameService.html) unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
 
 Requires:
 * Using this service requires using also <code>google_play_services</code>
