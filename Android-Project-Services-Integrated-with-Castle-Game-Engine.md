@@ -60,7 +60,7 @@ The allowed values of `project_type` are:
 Merely declaring the project type as "integrated" (even without any extra services) immediately gives you:
 
 * _Immersive mode_ on newer Android devices. This is a "true" full-screen mode for games on Android, where the back/home buttons are usually hidden.
-* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
+* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/hgo/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
 * You can share text and links with other applications. Use [ShareText](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#ShareText) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
 * You can send Android standard on-screen notification ("toast") using [OnScreenNotification](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OnScreenNotification) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
 * Some services (like `sound` and `ogg_vorbis`) will be added automatically to your project if the sound files are detected in your game data. So merely declaring your project type as "integrated" makes sound work on Android.
@@ -161,7 +161,7 @@ This service enables the _In-App Purchases_ through _Google Play_. The is the mo
 
 ### google_play_games
 
-Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use the [TGooglePlayGames](http://castle-engine.sourceforge.net/apidoc/html/CastleGooglePlayGames.TGooglePlayGames.html) class from the [CastleGooglePlayGames](http://castle-engine.sourceforge.net/apidoc/html/CastleGooglePlayGames.html) unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
+Enable the [Google Play Games Services](https://developers.google.com/games/services/). Use the [TGameService](http://castle-engine.sourceforge.net/apidoc/html/CastleGameService.TGameService.html) class from the [CastleGameService](http://castle-engine.sourceforge.net/apidoc/html/GameService.html) unit in Pascal to initialize and use it, for example to sign-in, *send scores and achievements, view achievements and leaderboards, load and save savegames in the cloud*.
 
 Requires:
 * Using this service requires using also <code>google_play_services</code>
@@ -178,7 +178,7 @@ Requires:
   </android>
   ~~~~
 
-  After this, you need to call from Pascal code <code>GooglePlayGames.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
+  After this, you need to call from Pascal code <code>GameService.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
 
 ### helpshift
 
@@ -278,4 +278,4 @@ It's very easy to add your own Android services, if you need to integrate with s
 
 When developing new services, it's useful to inspect the generated Android project in the <code>castle-engine-output/android/project</code>. This is created by the [[Build Tool]] by merging all the services with base project template.
 
-To communicate with the services from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGooglePlayGames</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works! A detailed explanation is also available in this forum post: https://sourceforge.net/p/castle-engine/discussion/general/thread/2f5db061/#8c9b .
+To communicate with the services from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGameService</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works! A detailed explanation is also available in this forum post: https://sourceforge.net/p/castle-engine/discussion/general/thread/2f5db061/#8c9b .
