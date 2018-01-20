@@ -354,6 +354,8 @@ To handle the actual URL to be opened, you have to implement `Window.OnDropFiles
     <dependency name="Sound" />
     <!-- read .ogg (OggVorbis) compressed audio files -->
     <dependency name="OggVorbis" />
+    <!-- ability to download using https (not only http) -->
+    <dependency name="Https" />
   </dependencies>
 ...
 ~~~~
