@@ -20,15 +20,20 @@
 - The installed FPC/Lazarus environment is separated. This means that you can have several environments (e.g. one for FPC trunk, one for FPC stable).
 - Underneath, most of the stuff is usually downloaded from sources (SVN or GIT) and compiled on your system, but it's completely automated. You just point to what you want, click "install", and enjoy a working FPC/Lazarus installation after a short time:)
 
-Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castle Game Engine* in any way. You can install FPC/Lazarus in any way you like for the *Castle Game Engine* to work. But it's really a great tool to manage your FPC/Lazarus installation, and after playing around with it a bit I (Michalis) grew to respect it a lot.
+Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castle Game Engine* project. You can install FPC/Lazarus in any way you like for the *Castle Game Engine* to work. But fpcupdeluxe is really a great way to manage your FPC/Lazarus installation if you're an "advanced" user of FPC/Lazarus (you play around with various versions or cross-compilers), so give it a try:)
 
 # Usage instructions
 
 - Download from https://github.com/newpascal/fpcupdeluxe/releases/latest . 
-- Note that FPC / Lazarus are downloaded using [SVN](https://subversion.apache.org/), so you will most likely want to install SVN too. Or you can use a `trunkgit` version of FPC / Lazarus in which case you will want to install [GIT](https://git-scm.com/).
 - Run.
 - Select "Default" FPC version, "Default" Lazarus version.
 - Press big button "Install/update FPC+Laz" in bottom-left.
+
+<!--
+Commented out, as fpcupdeluxe includes SVN / GIT on Windows, and devs on Linux probably already have it... So this is probably too much information.
+- Note that FPC / Lazarus are downloaded using [SVN](https://subversion.apache.org/), so you will most likely want to install SVN too. Or you can use a `trunkgit` version of FPC / Lazarus in which case you will want to install [GIT](https://git-scm.com/).
+-->
+
 
 That's it!
 
