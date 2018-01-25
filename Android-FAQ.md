@@ -79,7 +79,7 @@ Just define `OpenGLES` symbol in `src/castleconf.inc` inside the engine, or add 
 
 Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. 
 * On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). 
-* On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](http://malideveloper.arm.com/develop-for-mali/tools/opengl-es-2-0-emulator/). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
+* On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](https://developer.arm.com/products/software-development-tools/graphics-development-tools/opengl-es-emulator). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
 
 # Debugging running application (on an Android device) using ndk-gdb
 
