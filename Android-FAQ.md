@@ -75,11 +75,21 @@ Note: you will need to check "*Use Host GPU*" in emulator options. Otherwise the
 
 You can compile a standalone program, for your normal OS, using OpenGLES instead of the traditional desktop OpenGL. This way you can test how your application looks like before actually compiling it for Android. The differences between desktop (OpenGL) and mobile (OpenGLES) are usually very small, due to the [[small number of things not yet implemented on OpenGLES|OpenGL ES, Android and iOS TODOs]].
 
-Just define `OpenGLES` symbol in `src/castleconf.inc` inside the engine, or add -dOpenGLES to your `fpc.cfg` file. Then recompile (the engine and your game).
+Just define `OpenGLES` symbol in `src/castleconf.inc` inside the engine sources. Or add `-dOpenGLES` to your `fpc.cfg` file, or to the `<compiler_options>` in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. Then recompile (the engine and your game).
 
 Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, it is **not** something automatically installed on your OS. 
+
 * On Linux, you can install OpenGL ES + EGL by installing packages libgles2-mesa-dev and libegl1-mesa-dev (these are Debian names, other distros probably have something similar). 
-* On Windows, you can install [Mali OpenGL ES 2.0 Emulator by ARM](https://developer.arm.com/products/software-development-tools/graphics-development-tools/opengl-es-emulator). Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
+
+* On Windows, you can install:
+
+    * [Mali OpenGL ES 2.0 Emulator by ARM](https://developer.arm.com/products/software-development-tools/graphics-development-tools/opengl-es-emulator). 
+
+    * Angle. [Official usage and download instructions are here](https://github.com/Microsoft/angle/wiki), but it may be easiest to just copy `libEGL.dll` and `libGLESv2.dll` from your [Google Chrome](https://www.google.com/chrome/browser/desktop/index.html) installation, like `C:\Program Files (x86)\Google\Chrome\Application\64.0.3282.119`. Just copy these two DLL files to the directory of your game .exe.
+
+        Note that you will need to compile your application for the same architecture as _Google Chrome_, which is most probably 64-bit Windows, not 32-bit. So make sure to choose 64-bit Windows and CPU as target (e.g. in Lazarus project compilation options, or using CGE build tool like `castle-engine.exe compile --os=win64 --cpu=x86_64`).
+
+    * Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
 
 # Debugging running application (on an Android device) using ndk-gdb
 
