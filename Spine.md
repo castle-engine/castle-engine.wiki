@@ -42,15 +42,19 @@ Overview of Spine and 2D usage in the engine
 
 See our [engine tutorial](http://castle-engine.sourceforge.net/tutorial_intro.php) for an overview how to use the engine and what is a scene manager.
 
-To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneManager) and scene instance (T2DScene) from Castle2DSceneManager unit. They adjust our normal scene manager (TCastleSceneManager) and scene loader (TCastleScene), to make them perfect for 2D worlds. The adjustments are really minor (look inside the Castle2DSceneManager unit source if you're curions), so you may as well use diretly the TCastleSceneManager and TCastleScene, and go wild mixing 2D and 3D inside a single game. This is possible because our implementation of Spine converts the Spine project under the hood into an X3D node graph. This means that Spine animation is a full 3D model, and can use stuff like interpolators for animation.
+To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneManager) and scene instance (T2DScene) from Castle2DSceneManager unit.
 
-This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
+To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See the manual about playing animations: https://castle-engine.sourceforge.io/manual_scene.php .
 
-Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
+Advanced usage notes: 
 
-To play a Spine animation, use TCastleScene.PlayAnimation. Use TCastleScene.Animations to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model (that appopriately names it's animations, more precisely: X3D TimeSensor nodes), not only Spine.
+- We also support multiple Spine skins. You can choose a skin at loading, by loading a filename like <tt>my_animation.json#my_skin_name</tt> instead of <tt>my_animation.json</tt>. You need to know the available skin names beforehand (you see them in Spine, and in our log console, for example you can run view3dscene with <tt>--debug-log</tt> command-line option to see them).
 
-Underneath, we also support multiple Spine skins. You can choose a skin at loading, by loading a filename like <tt>my_animation.json#my_skin_name</tt> instead of <tt>my_animation.json</tt>. You need to know the available skin names beforehand (you see them in Spine, and in our log console, for example you can run view3dscene with <tt>--debug-log</tt> command-line option to see them).
+- The differences between 2D classes (`T2DScene` and `T2DSceneManager`) and their more general ancestors (`TCastleScene` and `TCastleSceneManager`) are small. You should use the 2D classes to comfortably make 2D games, but if necessary you you may as well use directly the `TCastleSceneManager` and `TCastleScene`, and you can mix 2D and 3D models inside a single game. 
+
+- Our implementation of Spine converts the Spine project under the hood into an X3D node graph. This means that Spine animation is a full 3D model, and uses stuff like X3D interpolators for animation. This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
+
+- Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
 
 Creating Spine models
 ====
@@ -60,7 +64,7 @@ Basically, just create Spine models/animations as usual, and export them to JSON
 Atlas
 ----
 
-We fully support all Spine texture atlas options. It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. The default atlas creation options are Ok (in particular *Bleed* should be ON, as it by default; it is necessary to avoid visible seams later).
+We fully support all Spine texture atlas options. It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. The default atlas creation options are Ok (in particular *Bleed* should be ON; it is necessary to avoid visible seams later).
 
 Spine features support
 ====
