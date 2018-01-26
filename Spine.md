@@ -78,6 +78,7 @@ Notable features supported
 * You can also work without the atlas (we expect images then to be inside <tt>images/<attachment-name>.png</tt>).
 * Support for "mesh" attachment.
 * Partial support for "skinnedmesh" attachment. The skinnedmesh in setup pose is affected by bones correctly, and during animation it moves as a whole (is affected by parent bone transformation). Missing is the ability to recalculate vertexes affected by bones during animation (that is, to deform skinnedmesh during animation).
+* Spine "paths" are fully supported. Internally they are converted to `NurbsCurve` X3D nodes, fully supported by the engine -- you can render them, or query them for any purpose. They are invisible by default (`Shape.render` = false), since that is the intention of Spine paths, but you can make them visible easily if needed. From view3dscene, use _"Edit->Reveal All Hidden Shapes"_ to show them.
 
 Missing (contributions are welcome!)
 ---
