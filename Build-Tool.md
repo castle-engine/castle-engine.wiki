@@ -118,8 +118,6 @@ Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use
 
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
-Use <code>--plugin</code> to compile a web browser plugin.
-
 In all cases, your programs will be compiled with the same FPC options as engine units, which means that we suggest ObjFpc syntax mode, and we turn the same optimizations as for the engine core.
 
 You can customize what options we pass to FPC by:
@@ -127,6 +125,10 @@ You can customize what options we pass to FPC by:
 1. Adding options to the `<custom_options>` in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. This is the good place to define options specific to your project (that should be used by all developers working with this project).
 
 2. Using `--compiler-option` command-line option. For example, `--compiler-option=-dMY_DEFINE` or `--compiler-option=-gl --compiler-option=-gh`. This is the good place to pass options specific to your development system or preferences, that should not be shared by all developers working on this project.
+
+Use <code>--plugin</code> to compile a web browser plugin.
+
+Use <code>--output DIR</code> to place the output files (executable, temporary <code>castle-engine-output</code> subdirectory) in a specified directory. When not given, they are placed in the current project directory. This option is also available for other commands, like `package`, `install` and `run`. <i>This is available only since Castle Game Engine >= 6.5</i>.
 
 package
 ----
