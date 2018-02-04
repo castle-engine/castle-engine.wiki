@@ -38,3 +38,11 @@ Other missing features on Android / iOS
 ====
 
 * (*Easy*) The **FreeType library is not yet packaged automatically** with the Android or iOS application, so loading font files from .ttf files will fail on Android and iOS. This should be trivial to fix, for Android: just find the freetype library (.so) and place it in the `castle-engine/tools/build-tool/data/android/integrated-services/` as a service like `freetype` (analogous to `sound` and `ogg_vorbis` services, see [[components list|Android-Project-Services-Integrated-with-Castle-Game-Engine]]). And make it automatically added by the build tool as necessary (again, look at what `sound` and `ogg_vorbis` services do). Similar for iOS (see how `ogg_vorbis` service is done for iOS).
+
+    Some helpful notes:
+
+    If someone compiles freetype for Android, which is probably easy, we will be able to use it easily to Android, just like we use e.g. openal (for playing sounds) or tremolo (for loading OggVorbis). If anyone is interested in helping with this, google around "freetype android", and see how we inlude native libraries in Android: castle-engine/tools/build-tool/data/android/integrated-services/ogg_vorbis , castle-engine/tools/build-tool/data/android/integrated-services/sound .
+
+    And see https://github.com/michaliskambi/tremolo-android how I compiled tremolo for Android.
+
+    Another alternative is to try using Pascal reimplementation of FreeType: see Lazarus sources lazarus/components/lazutils/lazfreetype.pas, and http://wiki.freepascal.org/LazFreeType . It's a pure Pascal implementation, as far as I know. You don't need to deal with compiling FreeType C code for Android then, but you will need to test it and possibly adjust CGE code that uses freetype to work with LazFreeType. You can copy LazFreeType to CastleNativeFreeType or such -- we cannot use LCL (because CGE core does not depend on LCL), but we can copy (licenses are compatible).
