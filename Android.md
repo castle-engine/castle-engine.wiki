@@ -15,13 +15,13 @@ You can create games (and other applications) for Android using our Castle Game 
 
 # Overview and examples
 
-The description how to create a cross-platform project, that can work on Android (and other platforms) is in the manual: https://castle-engine.sourceforge.io/manual_mobile.php . This page describes tools you need to install to make the building for Android work.
+The description how to create a cross-platform project, that can work on Android (and other platforms) is in the manual: https://castle-engine.io/manual_mobile.php . This page describes tools you need to install to make the building for Android work.
 
 The engine sources include many examples, and many of them are cross-platform and can be tested on Android. In particular, check out:
 
 * examples/mobile/simple_3d_demo/ - shows 3D world and navigation and graphic effects on Android,
 * examples/2d_dragon_spine_android_game/ - shows 2D animation and Google Play Games integration on Android,
-* https://castle-engine.sourceforge.io/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
+* https://castle-engine.io/darkest_before_dawn.php - a complete 3D game, with full source code, for Android and standalone, using our engine.
 
 Use the [[Build Tool|Build Tool]] to easily compile these programs for Android (or other platforms --- they all can be compiled as standalone games too!). But first be sure to install the Android tools described below. They will be called by the [[Build Tool|Build Tool]] under the hood.
 
@@ -63,18 +63,18 @@ Run the Android _SDK Manager_, and install some components:
 * In <b>newer Android SDK (at least 2.3.1)</b> the _SDK Manager_ is a part of the _Android Studio_. 
     * Run _Android Studio_, if you see a wizard prompting you to create new project -- cancel it, then choose _Configure -&gt; SDK Manager_.
 
-        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_1.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_1.png" alt="Android SDK Manager 1"></a>
+        <a href="https://castle-engine.io/images/original_size/sdk_manager_1.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_1.png" alt="Android SDK Manager 1"></a>
     * Make sure that it knows the correct path to the Android SDK. You may need to _Edit_ the SDK location if you installed to a non-standard path.
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
 
-        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
+        <a href="https://castle-engine.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
     * On the *"SDK Tools"* tab (2nd tab), select the _"Android SDK Build-tools"_ version 23.0.2. Check _"Show Package Details"_ at the bottom to be able to select the exact _"Android SDK Build-tools"_ version. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
 
-        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
+        <a href="https://castle-engine.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
     * Also on the *"SDK Tools"* tab (2nd tab), select "NDK".
     * Also on the *"SDK Tools"* tab (2nd tab), from the section *"Support Repository"* (usually at the bottom of the list), make sure *"Android Support Repository"* and *"Google Repository"* are selected.
 
-        <a href="https://castle-engine.sourceforge.io/images/original_size/sdk_manager_4.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/sdk_manager_4.png" alt="Android SDK Manager 4"></a>
+        <a href="https://castle-engine.io/images/original_size/sdk_manager_4.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_4.png" alt="Android SDK Manager 4"></a>
     * Click _OK_, choose _Accept_ at the license question.
 
 * In <b>older Android SDK</b>, it was a program called just <code>android</code> in SDK <code>tools/</code> subdirectory. You can just run <code>android</code> from the command-line, if you set up the $PATH as instructed above. On Windows, you can also run it by executing *SDK Manager.exe* from the main SDK directory.
