@@ -36,13 +36,17 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best *Java Development Kit* version. Or install directly a package like <code>openjdk-X-jdk</code>.
 * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java JDK download" if this link doesn't work:) You usually want to install the latest version, like *Java SE Development Kit 8uXXX*. By default, it will be installed in `C:\Program Files\Java\jdk1.8.0_XXX`.
 
-Warning: do not use Java SDK version >= 9 now, keep version 8. Java version 9 has problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle in turn requires upgrading other stuff in our Android toolchain. Michalis is working on it (in branch https://github.com/castle-engine/castle-engine/tree/upgrade-gradle ), in the meantime please stick to Java <= 8.
+*Warning: do not use Java SDK version >= 9 now, use Java version 8*. Java version 9 has problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle in turn requires upgrading other stuff in our Android toolchain. Michalis is working on it (in branch https://github.com/castle-engine/castle-engine/tree/upgrade-gradle ), in the meantime please stick to Java <= 8.
+
+*For Windows users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java (Java 8, which is good version for us). You will want to set `JAVA_HOME` environment variable later to something like `C:/Program Files/Android/Android Studio/jre`.
 
 <!-- Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary. -->
 
 ## Install Android SDK
 
 Download and install Android SDK from http://developer.android.com/sdk/index.html .
+
+*For Windows users who install full Android Studio*: The Android SDK and NDK are automatically managed by the _Android Studio_. Location of Android SDK is visible in the Android Studio _Settings -> Android SDK_, it looks like `C:\Users\<my-user-name>\AppData\Local\Android\Sdk`. The NDK will be installed there too, in `ndk-bundle` subdirectory.
 
 <!--
 You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
@@ -90,7 +94,7 @@ If you know what you're doing, you can actually use other versions of SDK compon
 
 Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html . 
 
-(Skip this step if you have already installed NDK using the *SDK Manager* described above. The NDK in this case is ready, in `<android-sdk>/ndk-bundle` directory.)
+*For Windows users who install full Android Studio*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK.
 
 ## Adjust environment after installing NDK
 
@@ -154,14 +158,9 @@ Common problems:
 
 You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (usually ARM)*".
 
-* We **advice using FPC >= 3.0.2** for Android compilation. So, right now you can use FPC trunk (3.1.1) or the latest stable FPC (3.0.2). Only these FPC versions can compile libraries targeting latest Android APIs. *More details*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23. See 
-    * http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html , 
-    * http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 ,
-    * http://wiki.freepascal.org/Android .
-* To compile *stable* Castle Game Engine <= 6.0.2 with the FPC 3.0.2 (only this exact version) for Android, you will need to apply [[this 1-line patch|https://github.com/castle-engine/castle-engine/commit/a83b0bc618f5fa9039c97cde5f47640ce337ba9f]].
-* **You cannot use older FPC, like 2.6.x**. Although late FPC 2.6 has some Android support already, it has some incompatible definitions.
+You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android .
 
-**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.2 or 3.1.1 (trunk) for Android.**
+**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.4 or 3.1.1 (trunk) for Android.**
 
 As an alternative, below we describe how to manually compile latest FPC 3.1.1 for Android:
 * Make sure you have installed the latest stable FPC version (3.0.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
