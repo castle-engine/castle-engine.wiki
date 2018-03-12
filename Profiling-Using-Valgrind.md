@@ -56,7 +56,7 @@ callgrind_control -i off
 kcachegrind
 ```
 
-There's lots of useful information shown by `kcachegrind`, personally I find it the most useful to look at the _Call Graph_ and "drill down" by moving/clicking to see where is the bottleneck.
+There's lots of useful information shown by `kcachegrind`. Personally I found it easiest to look at the "_Call Graph_" tab. "Drill down" by moving in this graph (and clicking on routines) to find the bottleneck that you can fix.
 
 ## Analyze memory usage
 
