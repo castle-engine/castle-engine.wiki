@@ -1,16 +1,19 @@
 # How to "profile" (analyze time and memory usage) your Castle Game Engine applications
 
+Table of Contents:
+* [Intro](#intro)
+* [Compiling](#compiling)
+* [Analyze speed](#analyze-speed)
+* [Analyze memory usage](#analyze-memory-usage)
+
+## Intro
+
 Most of this description actually applies to any program compiled using [FPC](https://www.freepascal.org/), not just _Castle Game Engine_.
 
 Note that this document is just a summary. Your real guide should be the documentation of FPC, Valgrind and Valgrind/Callgrind manual:
 
 - http://valgrind.org/docs/manual/cl-manual.html
 - http://wiki.lazarus.freepascal.org/Profiling
-
-Table of Contents:
-* [Compiling](#compiling)
-* [Analyze speed](#analyze-speed)
-* [Analyze memory usage](#analyze-memory-usage)
 
 ## Compiling
 
