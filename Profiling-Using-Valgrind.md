@@ -89,7 +89,9 @@ Open the `massif_output.txt` in any text editor. It may look scary, but remain c
     
     The "peak" is at 42nd snapshot in the example above. A graph (above the `Number of snapshots` line) should confirm that this is the highest moment in time.
 
-* Then find the analysis if this "peak" in `massif_output.txt` file, e.g. searching regexp `^ 42`.
+* Then find the analysis of this "peak" in `massif_output.txt` file, e.g. searching regexp `^ 42`.
+
+    Browse it, and the main "memory eater" should be visible.
 
 * Note that a memory may be allocated in some other library, e.g. inside OpenGL. 
 
