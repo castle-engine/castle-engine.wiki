@@ -75,5 +75,22 @@ massif_fpc ./my-program
 Afterwards investigate the resulting massif.out.xxx file, by
 
 ```
-ms_print massif.out.xxx
+ms_print massif.out.xxx > massif_output.txt
 ```
+
+Open the `massif_output.txt` in any text editor. It may look scary, but remain calm :) 
+
+* You usually want to find the "peak" snapshot (moment when your application was using the most memory). You can find it looking at the `Detailed snapshots` line:
+
+    ```
+    Number of snapshots: 58
+     Detailed snapshots: [1, 2, ..., 42 (peak), 46, 52]
+    ```
+    
+    The "peak" is at 42nd snapshot in the example above. A graph (above the `Number of snapshots` line) should confirm that this is the highest moment in time.
+
+* Then find the analysis if this "peak" in `massif_output.txt` file, e.g. searching regexp `^ 42`.
+
+* Note that a memory may be allocated in some other library, e.g. inside OpenGL. 
+
+    This often happens because you use a lot of texture memory. Use [TextureMemoryProfiler](https://castle-engine.io/apidoc/html/CastleGLImages.html#TextureMemoryProfiler) to analyze your texture memory usage. Use [various optimization hints related to textures](https://castle-engine.io/manual_optimization.php#section_textures) to decrease texture memory usage.
