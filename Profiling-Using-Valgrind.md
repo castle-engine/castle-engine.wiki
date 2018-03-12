@@ -56,6 +56,8 @@ callgrind_control -i off
 kcachegrind
 ```
 
+There's lots of useful information shown by `kcachegrind`, personally I find it the most useful to look at the _Call Graph_ and "drill down" by moving/clicking to see where is the bottleneck.
+
 ## Analyze memory usage
 
 Use valgrind's `massif` tool.
