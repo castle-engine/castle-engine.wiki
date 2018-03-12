@@ -12,7 +12,7 @@ Note that this document is just a summary. Your real guide should be the documen
 If you use our [[Build Tool]], just recompile your project like this:
 
 ```
-castle-engine clean # make sure to recompile everything
+castle-engine clean
 castle-engine compile --mode=valgrind
 ```
 
