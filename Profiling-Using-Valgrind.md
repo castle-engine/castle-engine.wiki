@@ -7,6 +7,11 @@ Note that this document is just a summary. Your real guide should be the documen
 - http://valgrind.org/docs/manual/cl-manual.html
 - http://wiki.lazarus.freepascal.org/Profiling
 
+Table of Contents:
+* [Compiling](#compiling)
+* [Analyze speed](#analyze-speed)
+* [Analyze memory usage](#analyze-memory-usage)
+
 ## Compiling
 
 If you use our [[Build Tool]], just recompile your project like this:
