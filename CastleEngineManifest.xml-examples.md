@@ -240,7 +240,7 @@ Note: if you want to adjust the loading image displayed by your application (thi
     compile_sdk_version="23"
     build_tools_version="23.0.2"
     min_sdk_version="9"
-    target_sdk_version="18"
+    target_sdk_version="23"
   >
     <services>
       <service name="google_play_services" />
