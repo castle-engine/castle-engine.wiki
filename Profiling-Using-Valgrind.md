@@ -1,10 +1,12 @@
 # How to "profile" (analyze time and memory usage) your Castle Game Engine applications
 
 Table of Contents:
+
 * [Intro](#intro)
 * [Compiling](#compiling)
 * [Analyze speed](#analyze-speed)
 * [Analyze memory usage](#analyze-memory-usage)
+* [Alternative profiling methods, without Valgrind](#alternative-profiling-methods-without-valgrind)
 
 ## Intro
 
