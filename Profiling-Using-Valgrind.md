@@ -10,9 +10,9 @@ Table of Contents:
 
 ## Intro
 
-Most of this description actually applies to any program compiled using [FPC](https://www.freepascal.org/), not just _Castle Game Engine_.
+This document describes how to use [Valgrind](http://valgrind.org/) to profile your [Castle Game Engine](https://castle-engine.io/) applications.
 
-Note that this document is just a summary. Your real guide should be the documentation of FPC, Valgrind and Valgrind/Callgrind manual:
+Note that this document is just a summary. For the full description, read the documentation of [FPC](https://www.freepascal.org/), Valgrind and Callgrind manual:
 
 - http://valgrind.org/docs/manual/cl-manual.html
 - http://wiki.lazarus.freepascal.org/Profiling
