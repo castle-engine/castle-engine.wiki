@@ -13,10 +13,15 @@ Use `TGLImage` as your main way to draw. In this approach, you would create `TGL
     - http://castle-engine.io/manual_2d_ui_custom_drawn.php shows the "core" of this approach: new `TUIControl` descendant with your own `Render` implementation, in which we call `TGLImage.Draw`.
 
 - The important API reference links: [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [TGLImageCore](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage` (these 2 classes may be merged into one during CGE 6.6 development; just use `TGLImage` in your applications and freely use methods documented at both `TGLImage` and `TGLImageCore` reference). I sometimes use the name `TGLImage` and `TGLImageCore` interchangeably here, as I already merged these two classes into one in my head :)
+
 - You can render sprites using the appropriate `TGLImage.Draw` overload (where you specify which part of the source image to render). Or use ready class `TSprite` (it uses `TGLImage` underneath).
+
 - To render pixel-art, set `TGLImage.SmoothScaling` to `false`.
+
 - Numerous engine demos use `TGLImage`. Example `isometric_game` draws simple map using it.
+
 - Besides `TGLImage` and `TSprite`, there are also simple drawing helpers like `DrawRectangle`.
+
 - To have fixed resolution (regardless of the actual window size in pixels), use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ). However, while it scales correctly all the existing `TUIControl` instances, you will need to put some additional work to make UI scaling affect your custom `TUIControl` descendant. This is documented at the bottom of http://castle-engine.io/manual_2d_ui_custom_drawn.php -- basically, look at your `ScreenRect` and scale all coordinates by `UIScale` before passing them to `TGLImage`. So the scaling is *not* hidden from you in this case -- you get the information you need, but you need to put some code to make it happen correctly.
 
 **Advice when to use**: This approach is very easy to start. You have relatively small API to learn. You just learn how to use `TGLImage`, and you draw inside your own `TMyControl.Render` however you like. **If all you really want is a flexible API to draw images -- this is it.**
@@ -30,12 +35,19 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
     - The `TCastleScene` is incredibly versatile. You can load game models from files. E.g. Spine animations, Blender models etc. You can plan animations. Everything described on http://castle-engine.io/manual_scene.php works.
     - Using `T2DSceneManager` is briefly shown in http://castle-engine.io/manual_2d_user_interface.php .
     - https://castle-engine.io/manual_physics.php shows how to use physics with it.
+    
 - The engine examples `2d_dragon_spine_game` and `physics/physics_2d_game_sopwith/` show this approach.
+
 - The important API reference links: [TCastleScene](https://castle-engine.io/apidoc/html/CastleScene.TCastleScene.html), [TCastleSceneCore](https://castle-engine.io/apidoc/html/CastleSceneCore.TCastleSceneCore.html), [TCastle2DSceneManager](https://castle-engine.io/apidoc/html/Castle2DSceneManager.TCastle2DSceneManager.html).
+
 - To construct your own scene (not loaded from external file), you need to create a graph of X3D nodes. Various examples showing it are around the engine, the simpler is http://castle-engine.io/x3d_implementation_geometry2d.php . It instantiates a `TRectangle2DNode`. One could instead instantiate also `TIndexedFaceSetNode` which represents a free mesh, with custom texture coordinates and anything else you may need.
+
 - You can render sprites by constructing your own `TIndexedFaceSetNode` instances and changing texture coordinates. Or you can use existing utility `tools/sprite-sheet-to-x3d/` that converts sprite sheets in various formats to an X3D model. Such model can then be easily loaded to `TCastle2DScene`, you can play it's animation (using `Scene.PlayAnimation` method, test with view3dscene menu "Animations -> Names Animations -> ..."). You can look at the X3D file using a text editor to see how the "sprite" is really just an `IndexedFaceSet` node with animated texture coordinates.
+
 - To render pixel-art, set texture filtering to "nearest". It's easiest to do this by setting `Scene.Attributes.MagnificationFilter := magNearest`. Alternatively, you could control this on a particular shape using `TTexturePropertiesNode`, links on http://castle-engine.io/x3d_implementation_texturing.php .
+
 - You can use physics in this approach (see example `physics/physics_2d_game_sopwith/`).
+
 - To have fixed resolution (regardless of the actual window size in pixels), set `TCastle2DSceneManager.ProjectionAuto` to `false` and set either `ProjectionHeight` or `ProjectionWidth`. See the `2d_dragon_spine_game` example. Or you can use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ) to just make `TCastle2DSceneManager` have the same width or height, regardless of the actual window size -- in this case, the projection width or height will be the same, even if you leave `TCastle2DSceneManager.ProjectionAuto` as `true`. All the scaling is completely hidden from you, inside `TCastle2DSceneManager` you just work in your preferred coordinates.
 
 **Advice when to use**: 
