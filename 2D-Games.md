@@ -16,7 +16,7 @@ Use `TGLImage` as your main way to draw. In this approach, you would create `TGL
 - Besides `TGLImage` and `TSprite`, there are also simple drawing helpers like `DrawRectangle`.
 - To have fixed resolution (regardless of the actual window size in pixels), use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ). However, while it scales correctly all the existing `TUIControl` instances, you will need to put some additional work to make UI scaling affect your custom `TUIControl` descendant. This is documented at the bottom of http://castle-engine.io/manual_2d_ui_custom_drawn.php -- basically, look at your `ScreenRect` and scale all coordinates by `UIScale` before passing them to `TGLImage`. So the scaling is *not* hidden from you in this case.
 
-*Advice when to use*: This approach is very easy to start. You have relatively small API to learn. You just learn how to use `TGLImage`, and you draw inside your own `TMyControl.Render` however you like. *If all you really want is a flexible API to draw images -- this is it.*
+**Advice when to use**: This approach is very easy to start. You have relatively small API to learn. You just learn how to use `TGLImage`, and you draw inside your own `TMyControl.Render` however you like. **If all you really want is a flexible API to draw images -- this is it.**
 
 # Full-featured: Render using TCastle2DScene
 
@@ -31,9 +31,9 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 - You can use physics in this approach (see example `physics/physics_2d_game_sopwith/`).
 - To have fixed resolution (regardless of the actual window size in pixels), set `TCastle2DSceneManager.ProjectionAuto` to `false` and set either `ProjectionHeight` or `ProjectionWidth`. See the `2d_dragon_spine_game` example. Or you can use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ) to just make `TCastle2DSceneManager` have the same width or height, regardless of the actual window size -- in this case, the projection width or height will be the same, even if you leave `TCastle2DSceneManager.ProjectionAuto` as `true`. All the scaling is completely hidden from you, inside `TCastle2DSceneManager` you just work in your preferred coordinates.
 
-*Advice when to use*: 
+**Advice when to use**: 
 
-* This approach is extremely versatile, so *this is the approach I advice if you plan to draw something more than images*. 
+* This approach is extremely versatile, so **this is the approach I advice if you plan to draw something more than images**. 
 
 * This approach is also easy, if you mostly load 2D models from existing files (Spine JSON, X3D exported from Blender or sprite-sheet-to-x3d). But it is a little more work to construct your own X3D graph -- as there are simply a lot of X3D nodes that you can use. But it pays off in my experience, you really can do everything. Our [Cat-astrophe Games](http://cat-astrophe-games.com/) games ("Dragon Squash", "Escape from the Universe", ["The Unholy Society"](http://store.steampowered.com/app/746750/The_Unholy_Society/)) are all implemented using this approach.
 
