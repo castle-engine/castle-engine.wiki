@@ -32,7 +32,7 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 
 - Manual:
     - https://castle-engine.io/manual_load_3d.php introduces the `TCastleScene`, an ancestor of `TCastle2DScene`.
-    - The `TCastleScene` is incredibly versatile. You can load game models from files. E.g. Spine animations, Blender models etc. You can plan animations. Everything described on http://castle-engine.io/manual_scene.php works.
+    - The `TCastleScene` is incredibly versatile. You can load game models from files. E.g. Spine animations, Blender models etc. You can play animations. Everything described on http://castle-engine.io/manual_scene.php works.
     - Using `T2DSceneManager` is briefly shown in http://castle-engine.io/manual_2d_user_interface.php .
     - https://castle-engine.io/manual_physics.php shows how to use physics with it.
     
