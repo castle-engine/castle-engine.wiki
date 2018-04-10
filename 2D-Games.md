@@ -46,9 +46,13 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 
 - To render pixel-art, set texture filtering to "nearest". It's easiest to do this by setting `Scene.Attributes.MagnificationFilter := magNearest`. Alternatively, you could control this on a particular shape using `TTexturePropertiesNode`, links on http://castle-engine.io/x3d_implementation_texturing.php .
 
+- To have fixed resolution (regardless of the actual window size in pixels), set `TCastle2DSceneManager.ProjectionAuto` to `false` and set either `ProjectionHeight` or `ProjectionWidth`. See the `2d_dragon_spine_game` example. Or you can use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ) to just make `TCastle2DSceneManager` have the same width or height, regardless of the actual window size -- in this case, the projection width or height will be the same, even if you leave `TCastle2DSceneManager.ProjectionAuto` as `true`. All the scaling is completely hidden from you, inside `TCastle2DSceneManager` you just work in your preferred coordinates.
+
 - You can use physics in this approach (see example `physics/physics_2d_game_sopwith/`).
 
-- To have fixed resolution (regardless of the actual window size in pixels), set `TCastle2DSceneManager.ProjectionAuto` to `false` and set either `ProjectionHeight` or `ProjectionWidth`. See the `2d_dragon_spine_game` example. Or you can use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ) to just make `TCastle2DSceneManager` have the same width or height, regardless of the actual window size -- in this case, the projection width or height will be the same, even if you leave `TCastle2DSceneManager.ProjectionAuto` as `true`. All the scaling is completely hidden from you, inside `TCastle2DSceneManager` you just work in your preferred coordinates.
+- You can mix 2D and 3D freely. `TCastle2DSceneManager` is a descendant of a general `TCastleSceneManager`. The `TCastle2DSceneManager` defines projection settings and controls camera in a way that is usually most comfortable for 2D games, but it does not limit the rendering to 2D in any way. You can insert a `TCastleScene` with 3D content to `TCastle2DSceneManager`.
+
+    (Or you could insert a `TCastle2DScene` into a 3D world in `TCastleSceneManager`. Really, every combination works. The "2D" classes can be mixed, and can even contain, 3D content. The "2D" classes add some comfortable stuff to make 2D rendering more natural (see API docs), but it's nothing limiting.)
 
 **Advice when to use**: 
 
