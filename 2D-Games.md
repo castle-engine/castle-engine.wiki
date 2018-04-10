@@ -7,11 +7,12 @@ There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
 
 Use `TGLImage` as your main way to draw. In this approach, you would create `TGLImage` instance for each image, and then draw it in overridden `TUIControl.Render` method. This is the same approach as we use for our user-interface rendering (various TUIControl instances).
 
-- http://castle-engine.io/manual_quick_2d_game.php contains some very basic demo of TGLImage usage.
-- http://castle-engine.io/manual_2d_user_interface.php talks about our user-interface.
-- http://castle-engine.io/manual_2d_ui_custom_drawn.php shows the "core" of this approach: new `TUIControl` descendant with your own `Render` implementation, in which we call `TGLImage.Draw`.
+- Manual: 
+    - http://castle-engine.io/manual_quick_2d_game.php contains some very basic demo of TGLImage usage.
+    - http://castle-engine.io/manual_2d_user_interface.php talks about our user-interface.
+    - http://castle-engine.io/manual_2d_ui_custom_drawn.php shows the "core" of this approach: new `TUIControl` descendant with your own `Render` implementation, in which we call `TGLImage.Draw`.
 
-- The API reference for [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage` (these 2 classes may be merged into one during CGE 6.6 development, the reasons for separation are not that important anymore; just use `TGLImage` in your applications and freely use methods documented at both `TGLImage` and `TGLImageCore` reference). I sometimes use the name `TGLImage` and `TGLImageCore` interchangeably here, as I already merged these two classes into one in my head :)
+- The important API reference links: [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [TGLImageCore](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage` (these 2 classes may be merged into one during CGE 6.6 development; just use `TGLImage` in your applications and freely use methods documented at both `TGLImage` and `TGLImageCore` reference). I sometimes use the name `TGLImage` and `TGLImageCore` interchangeably here, as I already merged these two classes into one in my head :)
 - You can render sprites using the appropriate `TGLImage.Draw` overload (where you specify which part of the source image to render). Or use ready class `TSprite` (it uses `TGLImage` underneath).
 - To render pixel-art, set `TGLImage.SmoothScaling` to `false`.
 - Numerous engine demos use `TGLImage`. Example `isometric_game` draws simple map using it.
@@ -24,9 +25,12 @@ Use `TGLImage` as your main way to draw. In this approach, you would create `TGL
 
 Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2DSceneManager` control to the window, and inside it draw things by creating `TCastle2DScene` instances.
 
-- Using `T2DSceneManager` is briefly shown in http://castle-engine.io/manual_2d_user_interface.php .
+- Manual:
+    - https://castle-engine.io/manual_load_3d.php introduces the `TCastleScene`, an ancestor of `TCastle2DScene`.
+    - The `TCastleScene` is incredibly versatile. You can load game models from files. E.g. Spine animations, Blender models etc. You can plan animations. Everything described on http://castle-engine.io/manual_scene.php works.
+    - Using `T2DSceneManager` is briefly shown in http://castle-engine.io/manual_2d_user_interface.php .
+    - https://castle-engine.io/manual_physics.php shows how to use physics with it.
 - The engine examples `2d_dragon_spine_game` and `physics/physics_2d_game_sopwith/` show this approach.
-- The `TCastle2DScene` (descendant of `TCastleScene`) is incredibly versatile. You can load game models from files. E.g. Spine animations, Blender models etc. You can plan animations. Everything described on http://castle-engine.io/manual_scene.php works.
 - The important API reference links: [TCastleScene](https://castle-engine.io/apidoc/html/CastleScene.TCastleScene.html), [TCastleSceneCore](https://castle-engine.io/apidoc/html/CastleSceneCore.TCastleSceneCore.html), [TCastle2DSceneManager](https://castle-engine.io/apidoc/html/Castle2DSceneManager.TCastle2DSceneManager.html).
 - To construct your own scene (not loaded from external file), you need to create a graph of X3D nodes. Various examples showing it are around the engine, the simpler is http://castle-engine.io/x3d_implementation_geometry2d.php . It instantiates a `TRectangle2DNode`. One could instead instantiate also `TIndexedFaceSetNode` which represents a free mesh, with custom texture coordinates and anything else you may need.
 - You can render sprites by constructing your own `TIndexedFaceSetNode` instances and changing texture coordinates. Or you can use existing utility `tools/sprite-sheet-to-x3d/` that converts sprite sheets in various formats to an X3D model. Such model can then be easily loaded to `TCastle2DScene`, you can play it's animation (using `Scene.PlayAnimation` method, test with view3dscene menu "Animations -> Names Animations -> ..."). You can look at the X3D file using a text editor to see how the "sprite" is really just an `IndexedFaceSet` node with animated texture coordinates.
