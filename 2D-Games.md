@@ -1,4 +1,7 @@
-There are 2 basic methods to draw 2D games:
+There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
+
+* [Simple: Render using TGLImage](#simple-render-using-tglimage)
+* [Full-featured: Render using TCastle2DScene](#full-featured-render-using-tcastle2dscene)
 
 # Simple: Render using TGLImage
 
