@@ -11,6 +11,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [google_play_services](#google_play_services)
   * [admob](#admob)
   * [chartboost](#chartboost)
+  * [freetype](#freetype)
   * [game_analytics](#game_analytics)
   * [giftiz](#giftiz)
   * [google_analytics](#google_analytics)
@@ -48,8 +49,6 @@ Inside the <android> element you will usually add a <services> list, for example
   </services>
 </android>
 ~~~~
-
-*Compatibility*: Use the `<components>` and `<component>` names instead of `<services>` and `<service>` in Castle Game Engine < 6.2.0.
 
 The allowed values of `project_type` are:
 * `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
@@ -91,6 +90,14 @@ Enable the [Chartboost](http://chartboost.com/) ads. Use [TAds](http://castle-en
 Requires:
 * Using this service requires using also <code>google_play_services</code>.
 * The core of this service is a closed-source library distributed by Chartboost. Download it from https://dashboard.chartboost.com/tools/sdk , unpack to some temporary location, and copy the <code>lib/chartboost.jar</code> file from the SDK to the <code>castle_game_engine/tools/build-tool/data/android/integrated-services/chartboost/app/libs/</code> directory.
+
+### freetype
+
+Enable loading the `.ttf` font files on Android (and other font formats handled by the https://www.freetype.org/ library).
+
+You can e.g. pass a `.ttf` file URL to the [TTextureFont.Load](https://castle-engine.io/apidoc/html/CastleFonts.TTextureFont.html#Load) method. See engine examples like [examples/fonts/font_from_texture.lpr](https://github.com/castle-engine/castle-engine/blob/master/examples/fonts/font_from_texture.lpr) to see how to use fonts in CGE.
+
+*There is usually no need to include this service explicitly*, it is automatically added if your game has "dependency" on "FreeType". Such dependency is in turn automatically detected when the build tool notices a <code>.ttf</code> file inside your data, although it can also be explicitly requested by declaring <code>&lt;dependency name="FreeType" /&gt;</code> in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
 ### game_analytics
 
