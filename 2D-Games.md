@@ -24,6 +24,8 @@ Use `TGLImage` as your main way to draw. In this approach, you would create `TGL
 
 - To have fixed resolution (regardless of the actual window size in pixels), use UI scaling ( http://castle-engine.io/manual_2d_user_interface.php#section_scaling ). However, while it scales correctly all the existing `TUIControl` instances, you will need to put some additional work to make UI scaling affect your custom `TUIControl` descendant. This is documented at the bottom of http://castle-engine.io/manual_2d_ui_custom_drawn.php -- basically, look at your `ScreenRect` and scale all coordinates by `UIScale` before passing them to `TGLImage`. So the scaling is *not* hidden from you in this case -- you get the information you need, but you need to put some code to make it happen correctly.
 
+    To have the scaling automatically applied, you can use `TCastleImageControl` instead of directly drawing with `TGLImage`. `TCastleImageControl` is an UI control that wraps `TGLImage` underneath, and allows to control the image like a normal UI control: with anchors, automatically applied scaling and so on.
+
 **Advice when to use**: This approach is very easy to start. You have relatively small API to learn. You just learn how to use `TGLImage`, and you draw inside your own `TMyControl.Render` however you like. **If all you really want is a flexible API to draw images -- this is it.**
 
 # Full-featured: Render using TCastle2DScene
