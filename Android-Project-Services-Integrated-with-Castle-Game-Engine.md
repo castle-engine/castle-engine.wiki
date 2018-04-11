@@ -93,6 +93,8 @@ Requires:
 
 ### freetype
 
+_(Since Castle Game Engine 6.5)_
+
 Enable loading the `.ttf` font files on Android (and other font formats handled by the https://www.freetype.org/ library).
 
 You can e.g. pass a `.ttf` file URL to the [TTextureFont.Load](https://castle-engine.io/apidoc/html/CastleFonts.TTextureFont.html#Load) method. See engine examples like [examples/fonts/font_from_texture.lpr](https://github.com/castle-engine/castle-engine/blob/master/examples/fonts/font_from_texture.lpr) to see how to use fonts in CGE.
