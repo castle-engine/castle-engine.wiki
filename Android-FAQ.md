@@ -89,7 +89,7 @@ Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, i
 
         Note that you will need to compile your application for the same architecture as _Google Chrome_, which is most probably 64-bit Windows, not 32-bit. So make sure to choose 64-bit Windows and CPU as target (e.g. in Lazarus project compilation options, or using CGE build tool like `castle-engine.exe compile --os=win64 --cpu=x86_64`).
 
-    * Also this post has useful links: http://www.g-truc.net/post-0457.html , in particular http://code.google.com/p/angleproject/ looks nice.
+    * Also this post has useful links: http://www.g-truc.net/post-0457.html .
 
 # Debugging running application (on an Android device) using ndk-gdb
 
