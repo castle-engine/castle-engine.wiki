@@ -26,6 +26,8 @@ Use `TGLImage` as your main way to draw. In this approach, you would create `TGL
 
     To have the scaling automatically applied, you can use `TCastleImageControl` instead of directly drawing with `TGLImage`. `TCastleImageControl` is an UI control that wraps `TGLImage` underneath, and allows to control the image like a normal UI control: with anchors, automatically applied scaling and so on.
 
+- To use custom shader, set `TGLImage.CustomShader` or `TCastleImageControl.CustomShader`. Demo in `examples/images_videos/image_render_custom_shader.lpr`.
+
 **Advice when to use**: This approach is very easy to start. You have relatively small API to learn. You just learn how to use `TGLImage`, and you draw inside your own `TMyControl.Render` however you like. **If all you really want is a flexible API to draw images -- this is it.**
 
 # Full-featured: Render using TCastle2DScene
@@ -55,6 +57,8 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 - You can mix 2D and 3D freely. `TCastle2DSceneManager` is a descendant of a general `TCastleSceneManager`. The `TCastle2DSceneManager` defines projection settings and controls camera in a way that is usually most comfortable for 2D games, but it does not limit the rendering to 2D in any way. You can insert a `TCastleScene` with 3D content to `TCastle2DSceneManager`.
 
     (Or you could insert a `TCastle2DScene` into a 3D world in `TCastleSceneManager`. Really, every combination works. The "2D" classes can be mixed, and can even contain, 3D content. The "2D" classes add some comfortable stuff to make 2D rendering more natural (see API docs), but it's nothing limiting.)
+
+- To use custom shader, use X3D shader nodes. Demo in `examples/3d_rendering_processing/display_box_custom_shaders.lpr`.
 
 **Advice when to use**: 
 
