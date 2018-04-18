@@ -5,7 +5,9 @@ There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
 
 # Simple: Render using TGLImage
 
-Use `TGLImage` as your main way to draw. In this approach, you would create `TGLImage` instance for each image, and then draw it in overridden `TUIControl.Render` method. This is the same approach as we use for our user-interface rendering (various TUIControl instances).
+Use `TGLImage` as your main way to draw. In this approach, you create `TGLImage` instance for each image, and then draw it in overridden `TUIControl.Render` method. This is the same approach as we use for our user-interface rendering (various `TUIControl` instances). **The main advantage of this approach is simplicity: you just draw 2D images.**
+
+A similar approach is to draw your game using multiple `TCastleImageControl` instances. `TCastleImageControl` is a simple user-interface control that draws images, using `TGLImage` under the hood, exposing mostly the same features.
 
 - Manual: 
     - http://castle-engine.io/manual_quick_2d_game.php contains some very basic demo of TGLImage usage.
