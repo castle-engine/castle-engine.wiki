@@ -18,6 +18,7 @@ Mobile devices:
 
 Other:
 * [[2D Games]] - How to Draw 2D Stuff
+* [[How to make rendering prettier?]]
 * [[Blender]] - How to Export from Blender
 * [[Curves tool]]
 * [[fpcupdeluxe]]
