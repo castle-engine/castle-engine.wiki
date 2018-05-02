@@ -19,9 +19,14 @@ Mobile devices:
 Other:
 * [[2D Games]] - How to Draw 2D Stuff
 * [[How to make rendering prettier?]]
+* [[Profiling Using Valgrind]]
 * [[Blender]] - How to Export from Blender
 * [[Curves tool]]
 * [[fpcupdeluxe]]
 * [[Spine]]
 * [[Units Map]]
 * [[Web Plugin]]
+
+Upgrading:
+
+* [[Upgrading to Castle Game Engine 6.4]]
