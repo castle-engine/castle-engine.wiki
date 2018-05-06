@@ -60,7 +60,7 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 
     (Or you could insert a `TCastle2DScene` into a 3D world in `TCastleSceneManager`. Really, every combination works. The "2D" classes can be mixed, and can even contain, 3D content. The "2D" classes add some comfortable stuff to make 2D rendering more natural (see API docs), but it's nothing limiting.)
 
-- To use custom shader, use X3D shader nodes. Demo in `examples/3d_rendering_processing/display_box_custom_shaders.lpr`.
+- To use custom shader, use X3D shader nodes. Demo in `examples/3d_rendering_processing/display_box_custom_shaders.lpr`. You can use `ComposedShader` node and friends (that *override* standard engine shaders, see https://castle-engine.io/x3d_implementation_shaders.php ) or `Effect` node and friends (that *extend* standard engine shaders, see https://castle-engine.io/compositing_shaders.php ). Various demos as X3D scenes are inside [our demo models](https://github.com/castle-engine/demo-models), see in particular [shaders](https://github.com/castle-engine/demo-models/tree/master/shaders) and [compositing_shaders](https://github.com/castle-engine/demo-models/tree/master/compositing_shaders) subdirectories.
 
 **Advice when to use**: 
 
