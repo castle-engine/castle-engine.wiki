@@ -12,4 +12,4 @@ This page is the opposite of the manual page [How to optimize your games](https:
 
     Some day `PhongShading` and `SeparateDiffuseTexture` will be the default in _Castle Game Engine_ (after some major release version bump, like 7.0 or 8.0). But we want to optimize them more before doing this.
 
-* Coming soon: Use [physically based rendering (PBR), see my plans](https://github.com/michaliskambi/x3d-tests/wiki/Include-PhysicalMaterial-and-PhysicalEnvironmentLight-in-the-official-X3D-specification).
+* Coming soon: You will be able to use [physically based rendering (PBR), see my plans](https://github.com/michaliskambi/x3d-tests/wiki/Include-PhysicalMaterial-and-PhysicalEnvironmentLight-in-the-official-X3D-specification).
