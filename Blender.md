@@ -27,7 +27,7 @@ Table of Contents
 
 * **Modifiers are exported OK**. So you don't need to *"Apply"* modifiers like *Mirror* or *Subdivision Surface* before exporting.
 
-* **Other small improvements of our exporter version from https://castle-engine.io/creating_data_blender.php **:
+* **Other small improvements of our exporter version from https://castle-engine.io/creating_data_blender.php**:
   * Exports *Clamp X / Y* texture settings. Useful when you don't want your texture to "repeat".
   * Exports "Shadeless" material (only emit color) in a way that activates an optimized "shadeless" rendering path in *Castle Game Engine*.
 
