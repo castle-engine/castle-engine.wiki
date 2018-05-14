@@ -1,6 +1,6 @@
 # Exporting from Blender to X3D
 
-A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from https://castle-engine.sourceforge.io/creating_data_blender.php .
+A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from https://castle-engine.io/creating_data_blender.php .
 
 Table of Contents
 =================
@@ -13,7 +13,7 @@ Table of Contents
 
 ## General notes
 
-* It **does not support animations**. To export animations from Blender that can work in [Castle Game Engine](https://castle-engine.sourceforge.io/) and [view3dscene](https://castle-engine.sourceforge.io/view3dscene.php), use our [Blender castle-anim-frames exporter](https://castle-engine.sourceforge.io/creating_data_blender.php) instead. The Castle-anim-frames exporter internally exports to a series of X3D files, so the rest of this page still matters to you anyway:)
+* It **does not support animations**. To export animations from Blender that can work in [Castle Game Engine](https://castle-engine.io/) and [view3dscene](https://castle-engine.io/view3dscene.php), use our [Blender castle-anim-frames exporter](https://castle-engine.io/creating_data_blender.php) instead. The Castle-anim-frames exporter internally exports to a series of X3D files, so the rest of this page still matters to you anyway:)
 
 * Latest exporter **honours the <tt>Backface culling</tt> setting in Blender**. It makes the back faces invisible. If it's not OK, try flipping the normals (*"Recalculate Normals"*, Ctrl + N, Ctrl + Shift + N), or turning the "backface culling" off. You can find the appropriate checkbox *"Backface Culling"* at the material settings once you change the Blender UI mode (at the header, default is *"Blender Render"*) to *"Blender Game"*.
 
@@ -21,13 +21,13 @@ Table of Contents
 
 * **"Vertex painting" is not supported**.
 
-* **Points and spot lights are exported OK. Directional light ("sun") is incorrect in official exporter version.** Use our exporter version from https://castle-engine.io/blender.php to have <tt>DirectionalLight</tt> working OK.
+* **Points and spot lights are exported OK. Directional light ("sun") is incorrect in official exporter version.** Use our exporter version from https://castle-engine.io/creating_data_blender.php to have <tt>DirectionalLight</tt> working OK.
 
 * **Camera is exported, but it's gravity up vector will be messed up**. It is exported is such way that the gravity up vector (which is also used as the main rotation axis in some camera modes) will be set to whatever is the camera's current up vector (instead of being controlled independently from camera up). In view3dscene, use the *"Navigation -> Set Up (and Gravity Up) to +Y"*.
 
 * **Modifiers are exported OK**. So you don't need to *"Apply"* modifiers like *Mirror* or *Subdivision Surface* before exporting.
 
-* **Other small improvements of our exporter version from https://castle-engine.io/blender.php**:
+* **Other small improvements of our exporter version from https://castle-engine.io/creating_data_blender.php **:
   * Exports *Clamp X / Y* texture settings. Useful when you don't want your texture to "repeat".
   * Exports "Shadeless" material (only emit color) in a way that activates an optimized "shadeless" rendering path in *Castle Game Engine*.
 
@@ -63,7 +63,7 @@ Table of Contents
 
 ## Extra material textures (normal maps, specular maps) with CommonSurfaceShader
 
-If you check the *Use CommonSurfaceShader* checkbox at exporting (available only in [our modified Blender exporter for now](https://castle-engine.sourceforge.io/creating_data_blender.php)), then the X3D file will contain a [CommonSurfaceShader](https://castle-engine.sourceforge.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) describing some advanced material properties. This enables to smoothly use normal maps, specular maps and more from *Blender* to *Castle Game Engine*.
+If you check the *Use CommonSurfaceShader* checkbox at exporting (available only in [our modified Blender exporter for now](https://castle-engine.io/creating_data_blender.php)), then the X3D file will contain a [CommonSurfaceShader](https://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) describing some advanced material properties. This enables to smoothly use normal maps, specular maps and more from *Blender* to *Castle Game Engine*.
 
 You should set up the textures in Blender *"texture slots"* to influence the appropriate shading parameters, and they will be automatically used by the exporter.
 
