@@ -83,6 +83,7 @@ Notable features supported
 * Support for "mesh" attachment.
 * Partial support for "skinnedmesh" attachment. The skinnedmesh in setup pose is affected by bones correctly, and during animation it moves as a whole (is affected by parent bone transformation). Missing is the ability to recalculate vertexes affected by bones during animation (that is, to deform skinnedmesh during animation).
 * Spine "paths" are fully supported. Internally they are converted to `NurbsCurve` X3D nodes, fully supported by the engine -- you can render them, or query them for any purpose. They are invisible by default (`Shape.render` = false), since that is the intention of Spine paths, but you can make them visible easily if needed. From view3dscene, use _"Edit->Reveal All Hidden Shapes"_ to show them.
+* [Cross-fading between animations (Spine and otherwise) is supported since Castle Game Engine 6.5](https://castle-engine.io/wp/2018/03/21/animation-blending/)
 
 Missing (contributions are welcome!)
 ---
@@ -95,7 +96,6 @@ Some more exotic Spine animation features are not implemented (yet!). If you wou
 * Animating vertexes of meshes using FFD. Should be easy, this is just CoordinateInterpolator in X3D.
 * Animating vertexes of skinned meshes to deform them by the bones. Should be easy, as it is already started --- skinned meshes are correctly calculated in setup pose. It remains to calculate them for all frames of related bones, and for frames where FFD changes, and use CoordinateInterpolator.
 * IK (Inverse Kinematics). Difficulty unknown, this is a new Spine feature.
-* Cross-fading between animations. This is not really a "Spine feeature", but it's something possible thanks to Spine providing us with bone information. As part of this, we should investigate / propose a general method to add cross-fading animations to X3D. This may be quite simple actually, like: "some output events send a value with given weight, and at the end of frame, all fields set this way (with weights) are recalculated as a sum of all values received (in this frame) with appropriate weights".
 
 [![ Spine 2D animations rendered using Castle Game Engine (view3dscene)](http://img.youtube.com/vi/liNwT96HUqI/0.jpg)](http://www.youtube.com/watch?v=liNwT96HUqI)
 [![New Spine features in Castle Game Engine, including slot timeline attachments](http://img.youtube.com/vi/7JZhrJ4N2Pg/0.jpg)](http://www.youtube.com/watch?v=7JZhrJ4N2Pg)
