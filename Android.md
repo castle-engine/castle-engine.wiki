@@ -38,9 +38,9 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 
 *Warning: do not use Java SDK version >= 9 now, use Java version 8*. Java version 9 has problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle in turn requires upgrading other stuff in our Android toolchain. Michalis is working on it (in branch https://github.com/castle-engine/castle-engine/tree/upgrade-gradle ), in the meantime please stick to Java <= 8.
 
-    You can have multiple Java versions installed, but then make sure that the correct one (<= 8) is indicated by the $PATH and $JAVA_HOME environment variables (if you set them).
+* You can have multiple Java versions installed, but then make sure that the correct one (<= 8) is indicated by the $PATH and $JAVA_HOME environment variables (if you set them).
 
-    On Debian and derivatives, you can switch between installed Java versions using a command like `sudo update-java-alternatives -l; sudo update-java-alternatives -s java-1.8.0-...`.
+* On Debian and derivatives, you can switch between installed Java versions using a command like `sudo update-java-alternatives -l; sudo update-java-alternatives -s java-1.8.0-...`.
 
 
 
