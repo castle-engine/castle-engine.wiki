@@ -100,7 +100,7 @@ If you know what you're doing, you can actually use other versions of SDK compon
 
 Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html . 
 
-*For Windows users who install full Android Studio*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK.
+*For Windows users who install full Android Studio*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK. Of course, if you want you can alternatively install NDK separately, without Android Studio.
 
 ## Adjust environment after installing NDK
 
