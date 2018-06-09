@@ -120,9 +120,8 @@ For example compile and install (on an Android device, typically connected throu
     ~~~~
     git clone https://github.com/googlesamples/android-ndk android-ndk-samples
     ~~~~
-* Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside <code>android-ndk-samples/hello-gl2/app/build.gradle</code> file:
-    * Line like <code>compileSdkVersion = 23</code> means that you need to install Android *"SDK Platform"* in version 23 (not earlier, not later). 
-    * Line like <code>buildToolsVersion = 23.0.2</code> means that you need the version 23.0.2 of the *"Android SDK Build-tools"*.
+* Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside [android-ndk-samples/hello-gl2/app/build.gradle](https://github.com/googlesamples/android-ndk/blob/master/hello-gl2/app/build.gradle) file:
+    * Line like <code>compileSdkVersion = 25</code> means that you need to install Android *"SDK Platform"* in version 25 (not earlier, not later). Along with *"Android SDK Build-tools"* with the same major version.
     * Install them using the Android SDK tool, if needed, just like described above in the *"Install Android SDK components"* section.
 * Compile the example code by this command-line:
 
