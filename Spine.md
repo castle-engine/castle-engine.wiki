@@ -23,7 +23,7 @@ Spine is a great software to design 2D animations for games, using modern techni
 You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spine animations, so **try it now**!
 
 1. Our engine examples contain sample animations in [examples/2d_dragon_spine_android_game/data/](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game/data). You can also open example Spine projects (downloaded along with Spine installation).
-2. Just open a project exported from Spine (as a JSON file) using [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php) *File->Open*.
+2. Just open a project exported from Spine (as a JSON file) using [view3dscene](https://castle-engine.io/view3dscene.php) *File->Open*.
 3. To run an animation, use *Animations->Named Animations* menu item in view3dscene, and choose one of the animations. You may want to check first the *Loop* menu item, otherwise Spine animations don't loop by default.
 
 [![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=AuI4zgmT-YQ)
@@ -43,7 +43,7 @@ See our [engine tutorial](https://castle-engine.io/tutorial_intro.php) for an ov
 
 To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneManager) and scene instance (T2DScene) from Castle2DSceneManager unit.
 
-To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See the manual about playing animations: https://castle-engine.sourceforge.io/manual_scene.php .
+To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See [the manual about playing animations](https://castle-engine.io/manual_scene.php).
 
 Advanced usage notes: 
 
@@ -91,7 +91,7 @@ Missing (contributions are welcome!)
 
 Some more exotic Spine animation features are not implemented (yet!). If you would like to see support for them [please submit an issue](https://github.com/castle-engine/castle-engine/issues) or ask on [Castle Game Engine forum](https://sourceforge.net/p/castle-engine/discussion/). Or submit a pull request :). Many of the features below are a matter of adding some reading and conversion to X3DLoadInternalSpine unit.
 
-* Attachment type "regionsequence" (should be easy, but needs test models; in principle, this should be exactly how you can use things like "xxx@counter(4).png" in X3D MovieTexture with our engine, see <http://castle-engine.sourceforge.net/x3d_extensions.php#section_ext_movie_from_image_sequence> ).
+* Attachment type "regionsequence" (should be easy, but needs test models; in principle, this should be exactly how you can use things like "xxx@counter(4).png" in X3D MovieTexture with our engine, see <https://castle-engine.io/x3d_extensions.php#section_ext_movie_from_image_sequence> ).
 * Attachment type "boundingbox" (easy to do, convert to X3D TransformSensor; will need special code to actually use it for something).
 * Events and Event Timeline (easy to do; note that events don't do anything by themself, they just allow animator to "name" some events on the timeline; we would convert them to some sensor that can be watched (using X3D ROUTE) by user code).
 * Animating vertexes of meshes using FFD. Should be easy, this is just CoordinateInterpolator in X3D.
