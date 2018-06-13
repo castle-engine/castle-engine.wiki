@@ -21,26 +21,26 @@ Spine is a great software to design 2D animations for games, using modern techni
 * you can change attachments during animation,
 * and more (see Spine website for exhaustive list :).
 
-You can use view3dscene <http://castle-engine.sourceforge.net/view3dscene.php> to open Spine animations, so **try it now**!
+You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spine animations, so **try it now**!
 
-1. Our engine examples contain sample animations in castle_game_engine/examples/2d_dragon_spine_android_game/data/ . Try also example Spine projects (downloaded along with Spine installation). Of course, if you already use Spine, try it on your existing Spine projects too!
+1. Our engine examples contain sample animations in [examples/2d_dragon_spine_android_game/data/](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game/data). You can also open example Spine projects (downloaded along with Spine installation).
 2. Just open a project exported from Spine (as a JSON file) using [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php) *File->Open*.
-3. To run an animation, use *Animations->Named Animations* menu item, and choose one of the animations. You may want to use first the *Force Looping* menu item, otherwise Spine animations don't loop by default.
+3. To run an animation, use *Animations->Named Animations* menu item in view3dscene, and choose one of the animations. You may want to check first the *Loop* menu item, otherwise Spine animations don't loop by default.
 
 [![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=AuI4zgmT-YQ)
 
 How to use Spine animations in your own games
 ====
 
-Example 2d_dragon_spine_android_game
+Try 2d_dragon_spine_android_game example
 ----
 
-First of all, see our simple 2D game example in castle_game_engine/examples/2d_dragon_spine_android_game/game.pas . The source code is really simple, we just load the game and let the character move. The main code is inside <tt>code/game.pas</tt> file ([view 2d_dragon_spine_android_game/game.pas directly here](http://svn.code.sf.net/p/castle-engine/code/trunk/castle_game_engine/examples/2d_dragon_spine_android_game/code/game.pas) ). The game can be compiled for standalone (Linux, Windows, Mac OS X, many others) as well as to Android.
+First of all, see our simple 2D game example [2d_dragon_spine_game](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game). It's part of the *Castle Game Engine* examples. The source code is really simple, we just load the game and let the character move. The main code is inside [game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas) unit. The demo can be compiled for all CGE platforms (desktop, mobile).
 
 Overview of Spine and 2D usage in the engine
 ----
 
-See our [engine tutorial](http://castle-engine.sourceforge.net/tutorial_intro.php) for an overview how to use the engine and what is a scene manager.
+See our [engine tutorial](https://castle-engine.io/tutorial_intro.php) for an overview how to use the engine and what is a scene manager.
 
 To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneManager) and scene instance (T2DScene) from Castle2DSceneManager unit.
 
@@ -59,17 +59,19 @@ Advanced usage notes:
 Creating Spine models
 ====
 
-Basically, just create Spine models/animations as usual, and export them to JSON. Often it is comfortable to test your animations first in [view3dscene](http://castle-engine.sourceforge.net/view3dscene.php) before trying them out in your game.
+Basically, just create Spine models/animations as usual, and export them to JSON. Often it is comfortable to test your animations first in [view3dscene](https://castle-engine.io/view3dscene.php) before trying them out in your game.
+
+You can also [export from Dragon Bones](https://castle-engine.io/creating_data_dragon_bones.php).
 
 Atlas
 ----
 
-We fully support all Spine texture atlas options. It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. The default atlas creation options are Ok (in particular *Bleed* should be ON; it is necessary to avoid visible seams later).
+We fully support all Spine texture atlas options. It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. The default atlas creation options are Ok. Note that *Bleed* should be ON (it is necessary to avoid visible seams during rendering).
 
 Spine features support
 ====
 
-Notable features supported
+Notable Spine features supported by Castle Game Engine
 ----
 
 * Of course, full display of skeleton with attachments, and full playback of normal bone animations.
@@ -88,7 +90,7 @@ Notable features supported
 Missing (contributions are welcome!)
 ---
 
-Some more exotic Spine animation features are not implemented (yet!). If you would like to see support for them [please submit a feature request](https://sourceforge.net/p/castle-engine/tickets/) or ask on [Castle Game Engine forum](https://sourceforge.net/p/castle-engine/discussion/) or submit a patch yourself :). Many of the below features are really simple to implement (it is only a matter of adding simple reading and conversion to X3DLoadInternalSpine unit, see engine sources).
+Some more exotic Spine animation features are not implemented (yet!). If you would like to see support for them [please submit an issue](https://github.com/castle-engine/castle-engine/issues) or ask on [Castle Game Engine forum](https://sourceforge.net/p/castle-engine/discussion/). Or submit a pull request :). Many of the features below are a matter of adding some reading and conversion to X3DLoadInternalSpine unit.
 
 * Attachment type "regionsequence" (should be easy, but needs test models; in principle, this should be exactly how you can use things like "xxx@counter(4).png" in X3D MovieTexture with our engine, see <http://castle-engine.sourceforge.net/x3d_extensions.php#section_ext_movie_from_image_sequence> ).
 * Attachment type "boundingbox" (easy to do, convert to X3D TransformSensor; will need special code to actually use it for something).
