@@ -2,14 +2,13 @@ Castle Game Engine <https://castle-engine.io/> has an advanced support for Spine
 
 * [Intro](#intro)
 * [How to use Spine animations in your own games](#how-to-use-spine-animations-in-your-own-games)
-  * [Example 2d_dragon_spine_android_game](#example-2d_dragon_spine_android_game)
+  * [Try 2d_dragon_spine_android_game example](#try-2d_dragon_spine_android_game-example)
   * [Overview of Spine and 2D usage in the engine](#overview-of-spine-and-2d-usage-in-the-engine)
 * [Creating Spine models](#creating-spine-models)
   * [Atlas](#atlas)
 * [Spine features support](#spine-features-support)
-  * [Notable features supported](#notable-features-supported)
+  * [Notable Spine features supported by Castle Game Engine](#notable-spine-features-supported-by-castle-game-engine)
   * [Missing (contributions are welcome!)](#missing-contributions-are-welcome)
-
 
 Intro
 ====
