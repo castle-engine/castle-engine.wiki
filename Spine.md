@@ -1,4 +1,4 @@
-Castle Game Engine <http://castle-engine.sourceforge.net/> has an advanced support for Spine <http://esotericsoftware.com/> 2D animations.
+Castle Game Engine <https://castle-engine.io/> has an advanced support for Spine <http://esotericsoftware.com/> 2D animations.
 
 * [Intro](#intro)
 * [How to use Spine animations in your own games](#how-to-use-spine-animations-in-your-own-games)
