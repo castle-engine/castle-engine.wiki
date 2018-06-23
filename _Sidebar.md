@@ -26,6 +26,8 @@ Other:
 * [[Spine]]
 * [[Units Map]]
 * [[Web Plugin]]
+* [[CastleWindow backends]]
+    * [[CastleWindow DispmanX backend]]
 
 Upgrading:
 
