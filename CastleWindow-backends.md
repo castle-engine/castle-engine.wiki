@@ -1,13 +1,13 @@
 When [creating a window for Castle Game Engine rendering](https://castle-engine.io/manual_window.php) you can use:
 
-* [TCastleControl](https://castle-engine.io/apidoc/html/CastleControl.TCastleControl.html) component, which is a regular visual component you drop on Lazarus/Delphi form.
-* Or [TCastleWindow](https://castle-engine.io/apidoc/html/CastleWindow.TCastleWindow.html) class, which is our own independent class to create/show a window with an OpenGL(ES) context suitable for *Castle Game Engine* rendering.
+* [TCastleControl](https://castle-engine.io/apidoc/html/CastleControl.TCastleControl.html) component, which is a regular visual component you drop on a Lazarus/Delphi form.
+* Or [TCastleWindow](https://castle-engine.io/apidoc/html/CastleWindow.TCastleWindow.html) class, which is our own independent class to show a window with an OpenGL(ES) context suitable for *Castle Game Engine* rendering.
 
-The `TCastleWindow` is implemented using various *backends*, which correspond to the API we use to manage the window and OpenGL(ES) context properties. By default, we choose a backend that seems "best" for the current operating system you're compiling to, but you can override this choice by defining a symbol `CASTLE_WINDOW_xxx` at the compilation time. You can define this symbol in various places, e.g. [in CastleEngineManifest.xml file](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths).
+The `TCastleWindow` has a number of alternative *backends*, using different libraries underneath to manage the window and OpenGL(ES) context properties. By default, we use a backend that is considered "best" for the current operating system you're compiling to, but you can override this choice by defining a symbol `CASTLE_WINDOW_xxx` at the compilation time. You can define this symbol in various places, e.g. [in CastleEngineManifest.xml file](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths).
 
-Right now, you always use exactly one "backend", which is determined at the compile-time when you compile your game. In the future, we want to rework the CastleWindow infrastructure to enable you to use multiple backends, each backend in a separate unit, and (optionally) select the best backend at runtime.
+Right now, we always use exactly one "backend", which is determined at the compile-time when you compile your application. In the future, we want to rework the CastleWindow infrastructure to enable you to use multiple backends, each backend in a separate unit, and (optionally) allow you to select the best backend at runtime.
 
-Available backends for now:
+Available backends:
 
 # WinAPI backend (CASTLE_WINDOW_WINAPI)
 
@@ -23,7 +23,7 @@ At some point, this will be also available under `CASTLE_WINDOW_GTK` symbol. At 
 
 # Xlib (X11) backend (CASTLE_WINDOW_XLIB)
 
-An alternative backend useful on most Unix systems, like Linux. Doesn't depend on GTK, but in exchange doesn't provide nicely-looking menu bar and dialog boxes (but then, most games don't need them). It's main strength is that it allows to optionally change screen resolution when starting the game, which is not possible with the GTK backend.
+An alternative backend useful on most Unix systems, like Linux. Doesn't depend on GTK, but in exchange doesn't provide nicely-looking menu bar and dialog boxes (but then, most games don't need them), and it's full-screen is realized using an obsolete method that doesn't allow to even switch applications with Alt+Tab. It's main strength is that it allows to optionally change screen resolution when starting the game, which is not possible with the GTK backend.
 
 By default it uses `glX` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Unix systems.
 
