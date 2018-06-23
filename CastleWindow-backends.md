@@ -52,7 +52,7 @@ Backend to place *Castle Game Engine* rendering in a shared library. Useful for 
 
 Use the Castle Game Engine on the Raspberry Pi under Linux (tested with Raspbian) without X or Wayland.
 
-See [[CastleWindow DispmanX backend]] for details.
+See [[DispmanX backend]] for details.
 
 # Template (CASTLE_WINDOW_TEMPLATE)
 
