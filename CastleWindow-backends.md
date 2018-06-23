@@ -9,6 +9,15 @@ Right now, we always use exactly one "backend", which is determined at the compi
 
 Available backends:
 
+* [WinAPI backend (CASTLE_WINDOW_WINAPI)](#winapi-backend-castle_window_winapi)
+* [GTK backend (CASTLE_WINDOW_GTK_2)](#gtk-backend-castle_window_gtk_2)
+* [Xlib (X11) backend (CASTLE_WINDOW_XLIB)](#xlib-x11-backend-castle_window_xlib)
+* [Lazarus LCL backend (CASTLE_WINDOW_LCL)](#lazarus-lcl-backend-castle_window_lcl)
+* [Android backend (CASTLE_WINDOW_ANDROID)](#android-backend-castle_window_android)
+* [Library backend (CASTLE_WINDOW_LIBRARY)](#library-backend-castle_window_library)
+* [DispmanX backend (CASTLE_WINDOW_DISPMANX)](#dispmanx-backend-castle_window_dispmanx)
+* [Template (CASTLE_WINDOW_TEMPLATE)](#template-castle_window_template)
+
 # WinAPI backend (CASTLE_WINDOW_WINAPI)
 
 The default backend on Windows. Looks native and supports everything.
