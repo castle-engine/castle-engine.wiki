@@ -67,3 +67,11 @@ below), which it translates and relays to the engine as all backends do.
     (such as multisampling) into account. (Though it does enable the maximum
     level of multisampling available on the Pi, which is 4 - there's just no
     way to change that right now.)
+
+Tip
+---
+
+Even though a CGE game built with the DispmanX backend *can* apparently be launched while the X desktop is active, that is probably not a good idea, since X will then continue to receive all the same input that your game does. One of the ways to stop the X server (Raspbian) is:
+```
+sudo service lightdm stop
+```
