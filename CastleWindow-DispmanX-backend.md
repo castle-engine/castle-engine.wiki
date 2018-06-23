@@ -39,8 +39,8 @@ A new [[CastleWindow backend|CastleWindow backends]], right now available only i
 
   For input, the DispmanX backend relies on the `/dev/input/eventX` files
   provided by Linux. By listening to all of those device files, the backend 
-  gets informed about touchpad, mouse, and keyboard input (read about below), 
-which it translates and relays to the engine as all backends do.
+  gets informed about touchpad, mouse, and keyboard input (read about limitations
+below), which it translates and relays to the engine as all backends do.
 
   Notes and limitations:
   ---------------------
