@@ -27,7 +27,7 @@ Other:
 * [[Units Map]]
 * [[Web Plugin]]
 * [[CastleWindow backends]]
-    * [[CastleWindow DispmanX backend]]
+    * [[DispmanX backend]]
 
 Upgrading:
 
