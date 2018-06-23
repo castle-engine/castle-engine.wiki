@@ -49,9 +49,7 @@ below), which it translates and relays to the engine as all backends do.
     "official" display for the Raspberry Pi). It should work on other
     displays - please test and report!
 
-  - Touch input is supposed to work, but wasn't formally tested and green-
-    lighted (the `draw_toy` example app does not seem to work correctly,
-    and we haven't yet established why that is).
+  - Touch input is supposed to work, but wasn't formally tested and green-lighted (the `draw_toy` example app does not seem to work correctly, and we haven't yet established why that is).
 
   - Mouse input has yet to be reviewed by the engine author. Currently,
     the mouse pointer starts at the center of the screen, but is totally
