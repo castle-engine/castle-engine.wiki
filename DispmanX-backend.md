@@ -64,7 +64,7 @@ below), which it translates and relays to the engine as all backends do.
   - This backend does not currently take any of the configuration options
     (such as multisampling) into account. (Though it does enable the maximum
     level of multisampling available on the Pi, which is 4 - there's just no
-    way to change that right now.)
+    way to select a different value right now.)
 
 Tip
 ---
