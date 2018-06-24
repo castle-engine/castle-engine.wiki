@@ -32,9 +32,8 @@ Raspberry Pi under Linux (tested with Raspbian) without X or Wayland.
 This is possible because Broadcom (the manufacturer of the System-on-Chip)
 provides a low-level graphics API called DispmanX, which, in cooperation
 with several other Broadcom-provided libraries, makes it possible to
-access the VideoCore 4 chip that is at the core of all the Pi's special
-abilities, configure the connected display and then draw on it via GLESv2
-(using EGL for housekeeping and presentation tasks).
+access the Pi's VideoCore 4 chip, configure the connected display and 
+then draw on it via GLESv2 (using EGL for housekeeping and presentation tasks).
 
 For input, the DispmanX backend relies on the `/dev/input/eventX` files
 provided by Linux. By listening to all of those device files, the backend 
