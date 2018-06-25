@@ -14,7 +14,7 @@ Some reasons why CGE API is not thread-safe:
 
 - All OpenGL(ES) commands must be done from the same thread anyway. This is a limitation of OpenGL.
 
-    So to e.g. load textures *to GPU* while doing a smooth rendering from another thread, we would need to implement another renderer some day. E.g. Vulkan allows to use multi-threading ( https://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#fundamentals-threadingbehavior ,https://www.reddit.com/r/vulkan/comments/52aodq/multithreading_in_vulkan_where_should_i_start/ ). Although the burden of protecting multi-thread access in Vulkan lies in the hands of user, so it's not something trivial to take advantage of anyway, but at least it becomes possible.
+    So to e.g. load textures *to GPU* while doing a smooth rendering from another thread, we would need to implement another renderer some day. E.g. Vulkan allows to use multi-threading ( https://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#fundamentals-threadingbehavior , https://developer.nvidia.com/sites/default/files/akamai/gameworks/blog/munich/mschott_vulkan_multi_threading.pdf , https://www.reddit.com/r/vulkan/comments/52aodq/multithreading_in_vulkan_where_should_i_start/ ). Although the burden of protecting multi-thread access in Vulkan lies in the hands of user, so it's not something trivial to take advantage of anyway, but at least it becomes possible.
 
 - Right now, some engine code uses global caches (for texture/audio data, for X3D prototypes, and much more). These would need to be reworked to be thread-safe (so, more complicated code and possibly a little slower) or be separate per thread (so, less caching -> less gains).
 
