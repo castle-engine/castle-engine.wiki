@@ -28,6 +28,7 @@ Other:
 * [[Web Plugin]]
 * [[CastleWindow backends]]
     * [[DispmanX backend]]
+* [[Multithreading]]
 
 Upgrading:
 
