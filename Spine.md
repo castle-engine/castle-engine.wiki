@@ -73,7 +73,7 @@ Spine features support
 Notable Spine features supported by Castle Game Engine
 ----
 
-* Of course, full display of skeleton with attachments, and full playback of normal bone animations.
+* Of course, complete rendering of skeleton with attachments, and complete playback of normal bone animations (hierarchy of translations, rotations, scaling). All animations are imported from Spine, and can be selected by `TCastleSceneCore.PlayAnimation(...)` method.
 * Animation of slot timeline attachment, this allows to change the attachment during animation, e.g. to make something appear/disappear or for frame-by-frame animations.
 * Animation of slot color and transparency.
 * Animating slot draw order (draw order timeline).
