@@ -44,7 +44,7 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
     
 - The engine examples `2d_dragon_spine_game` and `physics/physics_2d_game_sopwith/` show this approach.
 
-- The important API reference links: [TCastleScene](https://castle-engine.io/apidoc/html/CastleScene.TCastleScene.html), [TCastleSceneCore](https://castle-engine.io/apidoc/html/CastleSceneCore.TCastleSceneCore.html), [TCastle2DSceneManager](https://castle-engine.io/apidoc/html/Castle2DSceneManager.TCastle2DSceneManager.html).
+- The important API reference links: [TCastleScene](https://castle-engine.io/apidoc/html/CastleScene.TCastleScene.html), [TCastleSceneCore](https://castle-engine.io/apidoc/html/CastleSceneCore.TCastleSceneCore.html), [TCastle2DSceneManager](https://castle-engine.io/apidoc-unstable/html/Castle2DSceneManager.TCastle2DSceneManager.html).
 
 - To construct your own scene (not loaded from external file), you need to create a graph of X3D nodes. Various examples showing it are around the engine, the simpler is http://castle-engine.io/x3d_implementation_geometry2d.php . It instantiates a `TRectangle2DNode`. One could instead instantiate also `TIndexedFaceSetNode` which represents a free mesh, with custom texture coordinates and anything else you may need.
 
