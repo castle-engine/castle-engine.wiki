@@ -179,9 +179,9 @@ You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/)
 
 You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android .
 
-**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.4 or 3.1.1 (trunk) for Android.**
+**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.4 or 3.3.1 (trunk) for Android.**
 
-As an alternative, below we describe how to manually compile latest FPC 3.1.1 for Android:
+As an alternative, below we describe how to manually compile latest FPC 3.3.1 for Android:
 * Make sure you have installed the latest stable FPC version (3.0.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
 * Get and compile FPC from SVN.
 
@@ -201,8 +201,8 @@ make clean all install INSTALL_PREFIX=$HOME/installed/fpc/android
 
 # On Unix (not on Windows), this is also useful for comfort:
 cd $HOME/installed/fpc/android/bin
-ln -s ../lib/fpc/3.1.1/ppcrossarm .
-ln -s ../lib/fpc/3.1.1/ppc386 .
+ln -s ../lib/fpc/3.3.1/ppcrossarm .
+ln -s ../lib/fpc/3.3.1/ppc386 .
 
 # On Windows, it is useful to copy some helper binaries from the last stable FPC release.
 # These include:
