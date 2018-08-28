@@ -203,12 +203,17 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 
 ~~~~
 #ifdef android
-#ifdef cpuarm
--Fl/home/michalis/sources/android/ndk/platforms/android-23/arch-arm/usr/lib/
+
+#ifdef CPUARM
+-Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-arm/usr/lib/
 #endif
-#ifdef cpu386
--Fl/home/michalis/sources/android/ndk/platforms/android-23/arch-x86/usr/lib/
+#ifdef CPU386
+-Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-x86/usr/lib/
 #endif
+#ifdef CPUX86_64
+-Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-x86_64/usr/lib/
+#endif
+
 #endif
 ~~~~
 
