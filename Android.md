@@ -202,7 +202,7 @@ ln -s ../lib/fpc/3.1.1/ppc386 .
 Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-html/user/usersu10.html if you're unsure where's your configuration file; you can create a new one using "fpcmkcfg" program). This way FPC will find the correct NDK tools to link your programs:
 
 ~~~~
-#ifdef android
+#ifdef ANDROID
 
 #ifdef CPUARM
 -Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-arm/usr/lib/
