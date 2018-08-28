@@ -93,6 +93,11 @@ Run the Android _SDK Manager_, and install some components:
     * From the section *"Android 6.0 (API 23)"* (again, be sure to use this exact version), install the *"SDK Platform"* and *"Google APIs"* subcomponents. Note that this does not set the *minimal* Android version of the resulting applications. The final Android games created using our engine can work even with Android 2.2 (version 8).
     * From the section *"Extras"* (usually at the bottom of the list), install *"Android Support Repository"* and *"Google Repository"*.
 
+* If you prefer to <b>use the command-line</b>, you can alternatively download only _Android SDK command-line tools_. Set `$ANDROID_HOME` environment variable, and then execute
+    ```
+    tools/bin/sdkmanager --install 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository'
+    ```
+    Remember to use apostrophes as shown above. You will have to download NDK separately in this case.
 
 If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [[Build Tool|Build Tool]]. But it's probably easiest if you use their default versions at the beginning.
 
@@ -158,6 +163,15 @@ Common problems:
     * rename clang++.exe -> clang++_64.exe (or just remove it)
     * copy clang.exe -> clang++.exe (yes, just copy to a new name, this is the same executable).
 * The error *Could not find tools.jar* usually means you did not set JAVA_HOME correctly (to point to JDK).
+* If you get errors when executing `/usr/local/android/android-sdk-linux/build-tools/23.0.2/aidl` on 64-bit (x86_64) Linux:
+
+    That is because Google distributes them as compiled for a 32-bit (i386) Linux system. Install some additional libraries to make them work. On Debian:
+    
+    ```
+    apt-get install libc6-i386 lib32stdc++6 lib32z1
+    ```
+
+    (In general, old build-tools are distributed only for Linux 32-bit, and new build-tools are distributed only for Linux 64-bit. Google doesn't provide alternatives for both architectures here.) See https://stackoverflow.com/questions/24158727/android-sdk-aapt-error-libstdc-so-6-cannot-open-shared-object-file .
 
 ## FPC for Android
 
