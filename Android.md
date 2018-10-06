@@ -176,7 +176,7 @@ You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC su
 **The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.4 or 3.3.1 (trunk) for Android.**
 
 As an alternative, below we describe how to manually compile latest FPC 3.3.1 for Android:
-* Make sure you have installed the latest stable FPC version (3.0.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
+* Make sure you have installed the latest stable FPC version (3.0.4 at the time of this writing), it is required to compile (bootstrap) new FPC version.
 * Get and compile FPC from SVN.
 
 Here'a an example how to do it from the command-line.
@@ -205,7 +205,7 @@ ln -s ../lib/fpc/3.3.1/ppc386 .
 ~~~~
 
 * See http://wiki.freepascal.org/Android for links to more info.
-* In the same way, you could compile FPC 3.0.2 cross-compiler for Android (start with FPC 3.0.0, previous stable version, to "bootstrap" the 3.0.2 compiler).
+* In the same way, you could compile FPC 3.0.4 cross-compiler for Android (start with FPC 3.0.2, previous stable version, to "bootstrap" the 3.0.4 compiler).
 
 Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-html/user/usersu10.html if you're unsure where's your configuration file; you can create a new one using "fpcmkcfg" program). This way FPC will find the correct NDK tools to link your programs:
 
