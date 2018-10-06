@@ -52,7 +52,7 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 
 Download and install Android SDK from http://developer.android.com/sdk/index.html .
 
-*For Windows users who install full Android Studio*: The Android SDK and NDK are automatically managed by the _Android Studio_. Location of Android SDK is visible in the Android Studio _Settings -> Android SDK_, it looks like `C:\Users\<my-user-name>\AppData\Local\Android\Sdk`. The NDK will be installed there too, in `ndk-bundle` subdirectory.
+*For users who install full Android Studio (on any platform -- tested Windows and Linux)*: The Android SDK and NDK are automatically managed by the _Android Studio_. Location of Android SDK is visible in the Android Studio _Settings -> Android SDK_, it looks like `C:\Users\<my-user-name>\AppData\Local\Android\Sdk`. The NDK will be installed there too, in `ndk-bundle` subdirectory.
 
 <!--
 You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
@@ -105,7 +105,7 @@ If you know what you're doing, you can actually use other versions of SDK compon
 
 Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html . 
 
-*For Windows users who install full Android Studio*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK. Of course, if you want you can alternatively install NDK separately, without Android Studio.
+*For users who install full Android Studio (on any platform -- tested Windows and Linux)*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK. Of course, if you want you can alternatively install NDK separately, without Android Studio.
 
 ## Adjust environment after installing NDK
 
