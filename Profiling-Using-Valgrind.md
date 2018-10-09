@@ -103,14 +103,16 @@ Open the `massif_output.txt` in any text editor. It may look scary, but remain c
 
 ## Alternative profiling methods, without Valgrind
 
-Valgrind is really powerful, and I advice getting familiar with it. But if it seems too difficult (or not available on your platform), please be aware that there are other ways to profile speed and memory usage of your programs.
+Valgrind is really powerful, and I advice getting familiar with it. But if it seems too difficult (or not available on your platform), there are other ways to profile speed and memory usage of your programs.
 
 For example:
 
-* You can measure the speed of your routines using [ProcessTimer](https://castle-engine.io/apidoc/html/CastleTimeUtils.html#ProcessTimer) from `CastleTimeUtils` units. There's an example code under that link. 
+* You can measure the speed of operations using [TCastleProfiler](https://castle-engine.io/apidoc-unstable/html/CastleTimeUtils.TCastleProfiler.html) (since CGE 6.5). It's automatically used for various CGE loading operations (all you need to do is enable it, and show somewhere the report). It's trivial to use it also for your own routines. The gathered times are grouped in a tree structure, so you can see what contributed to what.
 
-    Although this approach does not provide a deep analysis like `callgrind`, but it's trivial to use. And it's much better than not profiling at all and judging the speed "by a hunch". Our intuitions about "what is fast / what is slow" are often wrong, it's always better to actually measure the thing you want to optimize.
+* You can measure the speed of your routines using [ProcessTimer](https://castle-engine.io/apidoc/html/CastleTimeUtils.html#ProcessTimer) from `CastleTimeUtils` units. There's an example code under that link. 
 
 * You can measure the memory usage of your textures using [TextureMemoryProfiler](https://castle-engine.io/apidoc/html/CastleGLImages.html#TextureMemoryProfiler). It measures the memory usage on GPU, so it's actually something very different than what `massif` measures, and it makes sense independently if you use `massif` or not.
 
 * See the [manual about optimization](https://castle-engine.io/manual_optimization.php) for more ideas.
+
+As a general rule, avoid judging the speed "by a hunch". Our intuitions about "what is fast / what is slow" are often wrong, it's always better to actually measure the thing you want to optimize. And optimized code is usually harder to read/maintain, so you will do wisely by optimizing only what is really necessary.
