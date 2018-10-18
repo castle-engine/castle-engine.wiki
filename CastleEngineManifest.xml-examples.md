@@ -173,6 +173,7 @@ This section documents the complete manifest file, with every possible attribute
   ios_source="code/my_game_ios.lpr"
   plugin_source="code/my_game_plugin.lpr"
   game_units="MyMainGameUnit, MyOtherGameUnit"
+  editor_units="MyVisualComponents"
   android_project="android_application/"
   screen_orientation="any"
   fullscreen_immersive="true"
