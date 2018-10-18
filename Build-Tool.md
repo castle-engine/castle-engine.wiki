@@ -15,6 +15,7 @@ Together with the engine we include a tool "castle-engine" to help with building
   * [auto-generate-textures](#auto-generate-textures)
   * [auto-generate-clean](#auto-generate-clean)
   * [generate-program](#generate-program)
+  * [editor](#editor)
 
 Quick installation instructions
 ====
@@ -238,3 +239,14 @@ Generate _standalone (desktop) program code_ in the file `xxx_standalone.lpr`. I
 You can use this program code to compile the project using any tool you want, not necessarily our build tool. E.g. maybe you like using `fpmake`. You can also customize this project file, and then use it as a `standalone_source` in the `CastleEngineManifest.xml`.
 
 Also generates _Lazarus project information_ in the file `xxx_standalone.lpi`. Together with `xxx_standalone.lpr`, this allows you to open this project in [Lazarus](http://www.lazarus-ide.org/) to edit, compile, debug and run it from Lazarus. You can also compile it using `lazbuild`.
+
+editor
+----
+
+Run the _Castle Game Engine Editor_ within this project. The executed editor will include possible project-specific components.
+
+* In simple cases, this is just a shortcut for running `castle-editor` and opening the current project, which can also be done by calling `castle-editor ../path-to-project/CastleEngineManifest.xml`.
+
+* If your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] contains `<editor_components>` section, then this automatically builds and runs a custom CGE editor (a fork of the CGE editor, for use in your project), with your custom components included. 
+
+     The custom editor is compiled and present inside `castle-engine-output/editor/`, so it is tied to your project, cleared with `castle-engine clean` and so on. You should always execute it using `castle-engine editor` command.
