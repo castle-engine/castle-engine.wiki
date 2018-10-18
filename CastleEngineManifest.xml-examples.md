@@ -194,6 +194,7 @@ The `<project>` attributes:
 * `fullscreen_immersive `: Indicates whether you want to have the status bar and navigation buttons hidden on Android and iOS . Allowed values are `true` (default), `false`.
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
+* `editor_units`: List of the units that register custom components useful in CGE editor. See the section above for more information.
 
 ## Version
 
