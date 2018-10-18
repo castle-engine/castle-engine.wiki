@@ -16,6 +16,7 @@ When you create a new project, you can generate a new manifest file by running <
   * [Dependencies](#dependencies)
   * [Packaging (exclude and include files)](#packaging-exclude-and-include-files)
   * [Compiler options and paths](#compiler-options-and-paths)
+  * [Editor components](#editor-components)
   * [The end](#the-end)
 
 Simplest example
@@ -421,6 +422,14 @@ The `<compiler_options>` element contains optional configuration for the compile
     For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
 
     Note that custom option may also be `@my-custom-config.cfg` in which case FPC reads `my-custom-config.cfg` file, and you can put more options inside (using features like `#IFDEF MSWINDOWS` for platform-specific options).
+
+## Editor components
+
+Your game can define custom component classes useful with the _Castle Game Engine Editor_. These component classes heave to descend from `TCastleUserInterface` or `TCastleTransform`, and must be registered in the `initialization` section of some unit by calling `RegisterSerializableComponent(TMyButton, 'My Button');`.
+
+You should list the units that contain these components in the `editor_units` attribute, which has a syntax similar to the `game_units` attribute: a number of units separated by commas.
+
+When you call the build tool with `castle-engine editor` command, it will automatically build and run a special version of the CGE editor with your `editor_units` included. This way you get special editor version that includes your project-specific components.
 
 ## The end
 
