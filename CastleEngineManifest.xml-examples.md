@@ -432,7 +432,11 @@ The `<compiler_options>` element contains optional configuration for the compile
 
     For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
 
+    You can also change FPC "syntax mode" by using option `-Mdelphi`. The default FPC mode is "ObjFpc", which is not exactly compatible with Delphi, but has some advantages over Delphi.
+
     Note that custom option may also be `@my-custom-config.cfg` in which case FPC reads `my-custom-config.cfg` file, and you can put more options inside (using features like `#IFDEF MSWINDOWS` for platform-specific options).
+
+    The custom compilation options specified here are also placed in auto-generated Lazarus lpi and lpk files. This is used by `castle-engine generate-program` and `castle-engine editor` commands of the [[Build Tool|Build Tool]]. The point is that _your source code is always compiled with these compilation options_.
 
 ## The end
 
