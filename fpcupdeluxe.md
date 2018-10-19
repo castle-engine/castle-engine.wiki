@@ -119,7 +119,13 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 - Select CPU=arm, OS=android, and click "Install cross-compiler".
 
-For 64-bit Android CPU (aarch64, which is a 64-bit version of ARM), it's similar:
+That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). Notes:
+
+- The fpcupdeluxe by default uses "hard floats" when compiling Android cross-compiler [[and this is very good (it makes the engine fast)|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#notes-about-compiling-with-hard-floats--cfvfpv3]].
+
+- It works with FPC trunk as well as stable (tested with FPC 3.0.2, should also work with 3.0.0). You should use FPC >= 3.0.2 (because it gives Android PIC support, which allows using platform >= 23, which is in turn necessary by some [CGE Android components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine) ).
+
+**For 64-bit Android CPU (aarch64, which is a 64-bit version of ARM):**
 
 - Get the "cross binutils" and Android libraries:
         - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
@@ -128,12 +134,6 @@ For 64-bit Android CPU (aarch64, which is a 64-bit version of ARM), it's similar
 
 - Select CPU=aarch64, OS=android, and click "Install cross-compiler".
 
-
-That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). Notes:
-
-- The fpcupdeluxe by default uses "hard floats" when compiling Android cross-compiler [[and this is very good (it makes the engine fast)|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#notes-about-compiling-with-hard-floats--cfvfpv3]].
-
-- It works with FPC trunk as well as stable (tested with FPC 3.0.2, should also work with 3.0.0). You should use FPC >= 3.0.2 (because it gives Android PIC support, which allows using platform >= 23, which is in turn necessary by some [CGE Android components](https://github.com/castle-engine/castle-engine/wiki/Android-Project-Components-Integrated-with-Castle-Game-Engine) ).
 
 # More information about fpcupdeluxe
 
