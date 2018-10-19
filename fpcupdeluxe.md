@@ -119,6 +119,16 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 - Select CPU=arm, OS=android, and click "Install cross-compiler".
 
+For 64-bit Android CPU (aarch64, which is a 64-bit version of ARM), it's similar:
+
+- Get the "cross binutils" and Android libraries:
+        - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
+        - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
+        - From `android-ndk-XXX/platforms/android-26/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`. 
+
+- Select CPU=aarch64, OS=android, and click "Install cross-compiler".
+
+
 That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). Notes:
 
 - The fpcupdeluxe by default uses "hard floats" when compiling Android cross-compiler [[and this is very good (it makes the engine fast)|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#notes-about-compiling-with-hard-floats--cfvfpv3]].
