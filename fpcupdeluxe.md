@@ -129,9 +129,9 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 - Get the "cross binutils" and Android libraries:
 
-        - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
-        - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
-        - From `android-ndk-XXX/platforms/android-26/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`. 
+    - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
+    - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
+    - From `android-ndk-XXX/platforms/android-26/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`. 
 
 - Select CPU=aarch64, OS=android, and click "Install cross-compiler".
 
