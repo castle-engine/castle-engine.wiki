@@ -89,22 +89,20 @@ Run the Android _SDK Manager_, and install some components:
 
 * If you prefer to <b>use the command-line</b>, you can alternatively download only _Android SDK command-line tools_. Set `$ANDROID_HOME` environment variable, and then execute
     ```
-    tools/bin/sdkmanager --install 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository'
+    tools/bin/sdkmanager --install 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository' 'ndk-bundle'
     ```
-    Remember to use apostrophes as shown above. You will have to download NDK separately in this case.
+    Remember to use apostrophes as shown above.
 
 If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [[Build Tool|Build Tool]]. But it's probably easiest if you use their default versions at the beginning.
 
 ## Install Android NDK
 
-Install Android NDK from http://developer.android.com/tools/sdk/ndk/index.html . 
-
-*For users who install full Android Studio (on any platform -- tested Windows and Linux)*: The Android NDK installation is managed by Android Studio. The NDK will be installed under the `ndk-bundle` subdirectory of Android SDK. Of course, if you want you can alternatively install NDK separately, without Android Studio.
+The Android NDK should already be installed under the `ndk-bundle` subdirectory of Android SDK, if you followed the above steps :) Both the _GUI version of the SDK Manager_ and the command-line `sdkmanager` install NDK, as described above.
 
 ## Adjust environment after installing NDK
 
 * Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. (Even if it's inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out (testing `$ANDROID_HOME/ndk-bundle`), but Google tools can't, they need `$ANDROID_NDK_HOME`.)
-* (*Not necessary if you  will use [[fpcupdeluxe|fpcupdeluxe]] to get cross-compiler using a friendly GUI*) On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>.../android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
+* (*Not necessary if you  will use [[fpcupdeluxe|fpcupdeluxe]] to get cross-compiler using a friendly GUI*) On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
 
 ## Test Android SDK + NDK before going further!
@@ -212,14 +210,17 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 ~~~~
 #ifdef ANDROID
 
+#ifdef CPUAARCH64
+-Fl&lt;android-sdk&gt;/ndk-bundle/platforms/android-23/arch-arm64/usr/lib/
+#endif
 #ifdef CPUARM
--Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-arm/usr/lib/
+-Fl&lt;android-sdk&gt;/ndk-bundle/platforms/android-23/arch-arm/usr/lib/
 #endif
 #ifdef CPU386
--Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-x86/usr/lib/
+-Fl&lt;android-sdk&gt;/ndk-bundle/platforms/android-23/arch-x86/usr/lib/
 #endif
 #ifdef CPUX86_64
--Fl/usr/local/android/android-ndk-current/platforms/android-23/arch-x86_64/usr/lib/
+-Fl&lt;android-sdk&gt;/ndk-bundle/platforms/android-23/arch-x86_64/usr/lib/
 #endif
 
 #endif
