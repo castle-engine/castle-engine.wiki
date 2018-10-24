@@ -249,4 +249,4 @@ Run the _Castle Game Engine Editor_ within this project. The executed editor wil
 
 * If your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] contains `editor_units` attribute, then this automatically builds and runs a custom CGE editor (a fork of the CGE editor, for use in your project), with your custom components included. 
 
-     The custom editor is compiled and present inside `castle-engine-output/editor/`, so it is tied to your project, cleared with `castle-engine clean` and so on. You should always execute it using `castle-engine editor` command.
+     The custom editor is compiled and present inside `castle-engine-output/editor/`, so it is tied to your project, cleared with `castle-engine clean` and so on. You should always execute it using `castle-engine editor` command. Or using the _"Project -> Restart Editor (may rebuild editor with custom controls)"_ menu editor from the CGE editor (vanilla build or custom build, doesn't matter, the "Restart editor" will always build custom editor if project uses `editor_units`).
