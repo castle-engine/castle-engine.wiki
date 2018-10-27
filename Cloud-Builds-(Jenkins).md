@@ -4,7 +4,9 @@ We maintain an official [Cloud Builds (Jenkins)](https://jenkins.castle-engine.i
 
 On the server, you can build _Castle Game Engine_ projects in an automated fashion.
 
-The service is completely free for <i>public open-source projects</i>. For closed-source projects, it is available as a reward for [https://www.patreon.com/castleengine](supporting CGE on Patreon at a higher tier). We also use it internally, to test CGE itself after every commit.
+The service is completely free for <i>public open-source projects</i>. For closed-source projects, it is available as a reward for [supporting CGE on Patreon at a higher tier](https://www.patreon.com/castleengine). We also use it internally, to test CGE itself after every commit.
+
+If you are interested in this, please send an email to Michalis Kamburelis: `michalis.kambi@gmail.com` . We will set everything up.
 
 What it does:
 
