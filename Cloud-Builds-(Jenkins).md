@@ -24,6 +24,8 @@ What it does:
 
 * We can also automatically generate API docs of your code (using FpDoc or PasDoc), and upload them somewhere.
 
+* You can run [auto-generate-textures command of the build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool#auto-generate-textures). All command-line utilities (used internally by the build tool, e.g. NVidia Texture Tools) are already installed for you.
+
 # Using it
 
 ## Configure and view the job in Jenkins (web view)
