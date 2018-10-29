@@ -6,7 +6,7 @@ On the server, you can build _Castle Game Engine_ projects in an automated fashi
 
 The service is completely free for <i>public open-source projects</i>. For closed-source projects, it is available as a reward for [supporting CGE on Patreon at a higher tier](https://www.patreon.com/castleengine). We also use it internally, to test CGE itself after every commit.
 
-If you are interested in this, please send an email to Michalis Kamburelis: `michalis.kambi@gmail.com` . We will set everything up.
+If you are interested in this, just [send an email to Michalis Kamburelis](michalis.kambi@gmail.com). We will set everything up.
 
 What it does:
 
@@ -30,10 +30,147 @@ What it does:
 
 ## Configure and view the job in Jenkins (web view)
 
-Login to https://jenkins.castle-engine.io/ with the username/password Michalis send you :)
+Login to https://jenkins.castle-engine.io/ with your username/password. 
 
-TODO
+Notes:
+
+* For now, there is no automatic registration. Instead just [send an email to Michalis Kamburelis](michalis.kambi@gmail.com) with your desired Jenkins username, and I will create it for you. You will receive an automatically generated password (which you can later change from Jenkins yourself).
+* It is best to configure your account such that your username matches the SVN username (if you use SVN) and/or your email matches your GIT email (if you use GIT). This way your commits will be automatically matched to you in Jenkins.
+
+TODO: For now, I will also create a project for you.
+
+In Jenkins, you can configure the project's repository (GIT, SVN) and how often it is checked for modifications, repository credentials (if the project is not publicly accessible) and some more.
+
+TODO screenshot
+
+Note: If your repository is private (not publicly accessible), you will need to input your credentials (username/password to login to SVN/GIT). I advice creating a read-only account for your repository (e.g. called `jenkins`) for this purpose. For best security, *do not* use your regular read-write account to get the repository contents inside Jenkins. I do my best to keep this Jenkins installation secure (and we are using this server for various [private projects at Cat-astrophe Games](http://cat-astrophe-games.com/), so we really trust it with content that must be secure), but you should follow the rule _"reveal as little as possible"_ anyway.
+
+On the Jenkins page, you can see the statistics about recent builds (how long they took, whether they succeeded) and you can download _artifacts_ of your project. The _"artifacts"_ are just files that you consider the "output" from the build process. In case of CGE games, it is usually a couple of archives like `my_game-0.1.0-linux-x86_64.tar.gz`, `my_game-0.1.0-win32-i386.zip`, `my_game-0.1.0-win64-x86_64.zip`, produced by the [build tool `package` command](https://github.com/castle-engine/castle-engine/wiki/Build-Tool#package).
+
+You can also see the logs for each build. If a build compilation failed, these logs will contain the information "why". The _logs are the first thing to consult_ if you want to know what happened (and what failed) during the build.
 
 ## Configure what commands are executed to do the job (Jenkinsfile)
 
-TODO
+### Specify how to build your project
+
+Place a file named `Jenkinsfile` (no extension, and case matters!) in the top-level of your repository. In this file, place this content:
+
+```
+pipeline {
+  agent { docker { image 'kambi/castle-engine-cloud-builds-tools:cge-stable' } }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'castle-engine package --os=linux --cpu=x86_64'
+        sh 'castle-engine package --os=win32 --cpu=i386'
+        sh 'castle-engine package --os=win64 --cpu=x86_64'
+        sh 'castle-engine package --os=android --cpu=arm'
+      }
+    }
+  }
+}
+```
+
+Of course, comment out the lines for platforms you don't use. If your game doesn't compile on Android, comment it out.
+
+### Choose Castle Game Engine version (by choosing Docker image)
+
+The image declaration `kambi/castle-engine-cloud-builds-tools:cge-stable` refers to our [Docker image with Castle Game Engine and various tools (FPC, Lazarus, Android SDK and NDK, ...)](https://hub.docker.com/r/kambi/castle-engine-cloud-builds-tools/). It defines an environment in which your build will run. You really don't need to be concerned with the details like "what is Docker and how does it work", these are being handled by Jenkins, you only choose a Docker image from 3 possibilities:
+
+- `kambi/castle-engine-cloud-builds-tools:cge-stable` - stable CGE version.
+
+- `kambi/castle-engine-cloud-builds-tools:cge-unstable` - unstable CGE version (latest code from GitHub).
+
+- `kambi/castle-engine-cloud-builds-tools:cge-none` - no CGE inside the container (this is useful for jobs that don't need CGE, or that test CGE itself).
+
+Note: If you use the `castle-engine-cloud-builds-tools:cge-unstable` image, you can additionally configure the build to run always after (TODO) `castle_game_engine_update_image` job finished. This way after *every commit to Castle Game Engine*, your game will be also rebuild to use the latest engine.
+
+### Choose FPC and Lazarus version
+
+By default, building uses the latest stable FPC version (currently 3.0.4), as advised by CGE. To switch to another FPC/Lazarus version, add a command like `source /usr/local/fpclazarus/bin/setup.sh 3.0.2 && ...` or `source /usr/local/fpclazarus/bin/setup.sh trunk && ...` at the beginning of the shell command. Like this:
+
+```
+pipeline {
+  agent { docker { image 'castle-engine-cloud-builds-tools:cge-stable' } }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'source /usr/local/fpclazarus/bin/setup.sh trunk && castle-engine package --os=linux --cpu=x86_64'
+        sh 'source /usr/local/fpclazarus/bin/setup.sh trunk && castle-engine package --os=win32 --cpu=i386'
+        sh 'source /usr/local/fpclazarus/bin/setup.sh trunk && castle-engine package --os=win64 --cpu=x86_64'
+        sh 'source /usr/local/fpclazarus/bin/setup.sh trunk && castle-engine package --os=android --cpu=arm'
+      }
+    }
+  }
+}
+```
+
+As you can see, each build can use a different FPC version, if you want to.
+
+### Email notifications
+
+You can input your email to be notified when the build fails (e.g. compilation failed) or when it becomes stable again. To do this, add to the `Jenkinsfile` a section `post` with this content:
+
+```
+pipeline {
+  agent { ... }
+  stages { ... }
+  post {
+    regression {
+      mail to: 'michalis.kambi@gmail.com',
+        subject: "[jenkins] Build started failing: ${currentBuild.fullDisplayName}",
+        body: "See the build details on ${env.BUILD_URL}"
+    }
+    failure {
+      mail to: 'michalis.kambi@gmail.com',
+        subject: "[jenkins] Build failed: ${currentBuild.fullDisplayName}",
+        body: "See the build details on ${env.BUILD_URL}"
+    }
+    fixed {
+      mail to: 'michalis.kambi@gmail.com',
+        subject: "[jenkins] Build is again successfull: ${currentBuild.fullDisplayName}",
+        body: "See the build details on ${env.BUILD_URL}"
+    }
+  }
+}
+```
+
+### Save the resulting files
+
+You usually want to save the build files (artifacts) after a successful build. This allows to download them later using Jenkins web interface. To do this, to the `Jenkinsfile` a section `post` with this content:
+
+```
+pipeline {
+  agent { ... }
+  stages { ... }
+  post {
+    success {
+      archiveArtifacts artifacts: 'my_game-*.tar.gz,my_game-*zip,my_game-*.apk'
+    }
+  }
+}
+```
+
+As you see, you just trivially list files (using wildcards like `*`) to consider "artifacts". Remember to replace `my_game` with the name of your game project.
+
+If you want to archive artifacts, and have email notifications (see the previous section), just combine them both in a single `post` clause. So `post` clause will contain subclauses like `success`, `failure` and so on. As you can guess, many more possibilities are possible, you do a *lot* of things depending on whether a build fails, succeeds and so on.
+
+### More ideas
+
+Many more possibilities are possible. You can execute any Unix shell script (before, after, or instead of the presented commands). The Docker image contains a basic Debian stable installation. It's all executed in a secure Docker container, and will not affect other builds. Some ideas:
+
+- You can build and run your test suite using FPCUnit.
+
+- You can build API documentation using `fpdoc` or `pasdoc`. They are both preinstalled in the image. (TODO: Add pasdoc.)
+
+- You can run `castle-engine auto-generate-textures`. The tools to make it work are preinstalled in the image.
+
+After each job execution, the environment is cleared, except the files inside your project directory.
+
+### Jenkinsfile documentation
+
+For more information about `Jenkinsfile`, and Jenkins with Pipeline plugin (which is what is happening here), see
+
+- [Jenkins Pipeline documentation](https://jenkins.io/doc/pipeline/tour/hello-world/)
+- [Jenkinsfile syntax](https://jenkins.io/doc/book/pipeline/syntax/). I advise using the "declarative" syntax of `Jenkinsfile`, as it's just simpler. The examples above on this page use it.
+- [https://jenkins.io/doc/pipeline/steps/](All possible "steps" (think: "commands you can use") in the `Jenkinsfile`)
