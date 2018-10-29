@@ -12,7 +12,7 @@ What it does:
 
 * We automatically rebuild and package your game when you make a commit to SVN or GIT repository. You also get a web access to trigger the build *now*.
 
-* We have a ready FPC/Lazarus build environment for Windows 32-bit, Windows 64-bit, Linux 64-bit (x86_64) and  Android. macOS is also available for projects that specifically ask for it. The FPC versions can be chosen for each build, any version supported by CGE (like 3.0.2, 3.0.4, fresh 3.3.1) is supported. So you can check whether your software compiles with all FPC versions that matter to you.
+* We have a ready FPC/Lazarus build environment for Windows 32-bit, Windows 64-bit, Linux 64-bit (x86_64) and  Android. The FPC versions can be chosen for each build, any version supported by CGE (like 3.0.2, 3.0.4, fresh 3.3.1) is supported. So you can check whether your software compiles with all FPC versions that matter to you.
 
 * The builds can use [Castle Game Engine latest stable release](https://castle-engine.io/), or [Castle Game Engine bleeding-edge version from GitHub](https://github.com/castle-engine/castle-engine/). In the latter case, each commit to CGE will also cause a rebuild of your project, so you always stay current.
 
