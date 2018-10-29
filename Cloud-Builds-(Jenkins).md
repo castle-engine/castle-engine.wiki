@@ -1,5 +1,19 @@
 We maintain an official [Cloud Builds (Jenkins)](https://jenkins.castle-engine.io/) server.
 
+Table of Contents:
+
+* [Features Overview](#features-overview)
+* [Using it](#using-it)
+  * [Configure and view the job in Jenkins (web view)](#configure-and-view-the-job-in-jenkins-web-view)
+  * [Configure what commands are executed to do the job (Jenkinsfile)](#configure-what-commands-are-executed-to-do-the-job-jenkinsfile)
+    * [Specify how to build your project](#specify-how-to-build-your-project)
+    * [Choose Castle Game Engine version (by choosing Docker image)](#choose-castle-game-engine-version-by-choosing-docker-image)
+    * [Choose FPC and Lazarus version](#choose-fpc-and-lazarus-version)
+    * [Email notifications](#email-notifications)
+    * [Save the resulting files](#save-the-resulting-files)
+    * [More ideas](#more-ideas)
+    * [Jenkinsfile documentation](#jenkinsfile-documentation)
+
 # Features Overview
 
 On the server, you can build _Castle Game Engine_ projects in an automated fashion.
