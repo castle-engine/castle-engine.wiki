@@ -67,7 +67,7 @@ You can also see the logs for each build. If a build compilation failed, these l
 
 ### Specify how to build your project
 
-Place a file named `Jenkinsfile` (no extension, and case matters!) in the top-level of your repository. In this file, place this content:
+Place a file named `Jenkinsfile` (no extension, and case matters!) in the top-level of your repository. Inside, place this content:
 
 ```
 pipeline {
@@ -85,7 +85,9 @@ pipeline {
 }
 ```
 
-Of course, comment out the lines for platforms you don't use. If your game doesn't compile on Android, comment it out.
+Of course, remove the lines for platforms you don't use. E.g. if your game doesn't compile on Android, remove it.
+
+You can also comment out the lines. C-like "star comments" are supported, like `/* This is a comment. */`.
 
 ### Choose Castle Game Engine version (by choosing Docker image)
 
