@@ -196,6 +196,7 @@ And the script inside `my_script.sh` should be committed in your repository, and
 #!/bin/bash
 set -euo pipefail
 IFS=$'\n\t'
+# See http://redsymbol.net/articles/unofficial-bash-strict-mode/ for the explanation of 2 lines above.
 
 # Remove previous artifacts
 rm -f *.tar.gz *.zip *.apk
