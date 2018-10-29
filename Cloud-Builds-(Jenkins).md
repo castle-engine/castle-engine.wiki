@@ -10,8 +10,8 @@ Table of Contents:
     * [Choose Castle Game Engine version (by choosing Docker image)](#choose-castle-game-engine-version-by-choosing-docker-image)
     * [Choose FPC and Lazarus version](#choose-fpc-and-lazarus-version)
     * [Email notifications](#email-notifications)
-    * [Save the resulting files](#save-the-resulting-files)
-    * [More ideas](#more-ideas)
+    * [Save the resulting files (archive artifacts)](#save-the-resulting-files-archive-artifacts)
+    * [More ideas for things that can be done](#more-ideas-for-things-that-can-be-done)
     * [Jenkinsfile documentation](#jenkinsfile-documentation)
 
 # Features Overview
