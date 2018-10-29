@@ -380,6 +380,8 @@ Note that it's often not necessary to specify these dependencies. The build tool
 
 ## Packaging (exclude and include files)
 
+An example usage:
+
 ~~~~xml
 ...
   <package>
@@ -392,26 +394,49 @@ Note that it's often not necessary to specify these dependencies. The build tool
 ...
 ~~~~
 
-The `<package>` element allows to fine-tune what files to include in the final package.
+The `<package>` element allows to fine-tune what files to include in the _package_. Package is created using the `castle-engine package` command of the build tool.
 
-By default, the build tool includes the `data/` subdirectory. It excludes some files known to be useful only for development, currently: `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications).
+By default, the build tool includes only the `data/` subdirectory. And it excludes some files known to be useful only for development, like `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications). To be precise, the defaults are equivalent to:
+
+~~~~xml
+...
+  <package>
+    <include path="data/*" recursive="True" />
+    <exclude path="*.xcf" />
+    <exclude path="*.blend*" />
+    <exclude path="*~" />
+    <exclude path="*/.DS_Store" />
+    <exclude path="*/thumbs.db" />
+  </package>
+...
+~~~~
 
 The `<package>` element allows to list additional files/directories to include or exclude.
 
+The important fact to understand _how the inclusion/exclusion masks work_ is that the paths (specified in the `path` attribute) are matched against the relative _path_ (like `data/my_subdirectory/my_image.png`) of every existing file in the project. 
+
 * `<include>`: Add given files to the package. The `path` is actually split (by last `/`) into a subdirectory (relative to the project directory) and the mask within it (with wildcards * and ?). We include the files matching the mask within the given subdirectory, possibly recursive (if `recursive="True"`).
 
-    E.g. `<include path="gfx/textures/*.psd" recursive="True" />` adds files matching `*.psd` that are found inside the subdirectory `gfx/textures/` (or any of it's subdirectories).
+    For example: 
+    * `<include path="gfx/textures/*.psd" recursive="True" />` adds files matching `*.psd` that are found inside the subdirectory `gfx/textures/` (or any of it's subdirectories).
 
-* `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). For example:
-  * Use `<exclude path="*.xcf" />` to exclude all GIMP xcf files.
-  * Use `<exclude path="data/internal/*" />` to exclude all files inside data/internal/ subdirectory.
-  * Use `<exclude path="data/internal/*.xcf" />` to exclude all GIMP files inside data/internal/ subdirectory.
-  * Use `<exclude path=".svn" />` to exclude `.svn` but only *at the project top-level directory*. 
-  * Use `<exclude path="*/.svn" />` to exclude `.svn` *at any place within the project, not only at project top-level directory*. Remember that the `path` must match the complete path inside the project, hence you need `*/.svn`.
+* `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). 
 
-The order of including and excluding: first we include everything specified, then we remove excluded stuff.
+    For example:
+    * Use `<exclude path="*.xcf" />` to exclude all GIMP xcf files.
+    * Use `<exclude path="data/internal/*" />` to exclude all files inside data/internal/ subdirectory.
+    * Use `<exclude path="data/internal/*.xcf" />` to exclude all GIMP files inside data/internal/ subdirectory.
+    * Use `<exclude path=".gitignore" />` to exclude file named `.gitignore` but only *at the project top-level directory*. 
+    * Use `<exclude path="*/.gitignore" />` to exclude file named `.gitignore` *at any place within the project, not only at the project top-level directory*.
+    * Use `<exclude path=".svn/*" />` to exclude `.svn` subdirectory but only *at the project top-level directory*. 
+    * Use `<exclude path="*/.svn/*" />` to exclude `.svn` subdirectory *at any place within the project, not only at the project top-level directory*.
 
-Above are just some examples of including and excluding.
+The order of including and excluding: 
+
+* first we include all included files, 
+* then we remove excluded stuff.
+
+The inclusion and exclusion compare _paths_ of _files_. The directories themselves are not considered for inclusion or exclusion. Empty directories (with no included files) are simply not packed.
 
 ## Compiler options and paths
 
