@@ -399,10 +399,15 @@ By default, the build tool includes the `data/` subdirectory. It excludes some f
 The `<package>` element allows to list additional files/directories to include or exclude.
 
 * `<include>`: Add given files to the package. The `path` is actually split (by last `/`) into a subdirectory (relative to the project directory) and the mask within it (with wildcards * and ?). We include the files matching the mask within the given subdirectory, possibly recursive (if `recursive="True"`).
+
+    E.g. `<include path="gfx/textures/*.psd" recursive="True" />` adds files matching `*.psd` that are found inside the subdirectory `gfx/textures/` (or any of it's subdirectories).
+
 * `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). For example:
-  * Use "*.xcf" to exclude all GIMP xcf files.
-  * Use "data/internal/*" to exclude all files inside data/internal/ subdirectory.
-  * Use "data/internal/*.xcf" to exclude all GIMP files inside data/internal/ subdirectory.
+  * Use `<exclude path="*.xcf" />` to exclude all GIMP xcf files.
+  * Use `<exclude path="data/internal/*" />` to exclude all files inside data/internal/ subdirectory.
+  * Use `<exclude path="data/internal/*.xcf" />` to exclude all GIMP files inside data/internal/ subdirectory.
+  * Use `<exclude path=".svn" />` to exclude `.svn` but only *at the project top-level directory*. 
+  * Use `<exclude path="*/.svn" />` to exclude `.svn` *at any place within the project, not only at project top-level directory*. Remember that the `path` must match the complete path inside the project, hence you need `*/.svn`.
 
 The order of including and excluding: first we include everything specified, then we remove excluded stuff.
 
