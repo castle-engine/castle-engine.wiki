@@ -151,7 +151,7 @@ pipeline {
 }
 ```
 
-### Save the resulting files
+### Save the resulting files (archive artifacts)
 
 You usually want to save the build files (artifacts) after a successful build. This allows to download them later using Jenkins web interface. To do this, to the `Jenkinsfile` a section `post` with this content:
 
@@ -171,9 +171,42 @@ As you see, you just trivially list files (using wildcards like `*`) to consider
 
 If you want to archive artifacts, and have email notifications (see the previous section), just combine them both in a single `post` clause. So `post` clause will contain subclauses like `success`, `failure` and so on. As you can guess, many more possibilities are possible, you do a *lot* of things depending on whether a build fails, succeeds and so on.
 
-### More ideas
+### More ideas for things that can be done
 
-Many more possibilities are possible. You can execute any Unix shell script (before, after, or instead of the presented commands). The Docker image contains a basic Debian stable installation. It's all executed in a secure Docker container, and will not affect other builds. Some ideas:
+Many more possibilities are possible. 
+
+- You can execute any Unix shell script (before, after, or instead of the presented commands). Like this:
+
+```
+pipeline {
+  agent { docker { image 'kambi/castle-engine-cloud-builds-tools:cge-stable' } }
+  stages {
+    stage('Build') {
+      steps {
+        sh './my_script.sh'
+      }
+    }
+  }
+}
+```
+
+And the script inside `my_script.sh` should be committed in your repository, and could look like this:
+
+```
+#!/bin/bash
+set -euo pipefail
+IFS=$'\n\t'
+
+# Remove previous artifacts
+rm -f *.tar.gz *.zip *.apk
+
+# Additional command-line options for the build tool
+BUILD_TOOL_DEFINE=--compiler-option=-dJENKINS_COMPILATION
+
+# Build for Windows 64-bit, and Linux 64-bit
+castle-engine --os=win64 --cpu=x86_64 $BUILD_TOOL_DEFINE package
+castle-engine --os=linux --cpu=x86_64 $BUILD_TOOL_DEFINE package
+```
 
 - You can build and run your test suite using FPCUnit.
 
@@ -181,7 +214,7 @@ Many more possibilities are possible. You can execute any Unix shell script (bef
 
 - You can run `castle-engine auto-generate-textures`. The tools to make it work are preinstalled in the image.
 
-After each job execution, the environment is cleared, except the files inside your project directory.
+The Docker image contains a basic Debian stable installation. It's all executed in a secure Docker container, and will not affect other builds.  After each job execution, the environment is cleared, except the files changed/added inside your project directory.
 
 ### Jenkinsfile documentation
 
