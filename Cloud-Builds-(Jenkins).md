@@ -173,4 +173,4 @@ For more information about `Jenkinsfile`, and Jenkins with Pipeline plugin (whic
 
 - [Jenkins Pipeline documentation](https://jenkins.io/doc/pipeline/tour/hello-world/)
 - [Jenkinsfile syntax](https://jenkins.io/doc/book/pipeline/syntax/). I advise using the "declarative" syntax of `Jenkinsfile`, as it's just simpler. The examples above on this page use it.
-- [https://jenkins.io/doc/pipeline/steps/](All possible "steps" (think: "commands you can use") in the Jenkinsfile).
+- [All possible "steps" (think: "commands you can use") in the Jenkinsfile](https://jenkins.io/doc/pipeline/steps/).
