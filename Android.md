@@ -12,6 +12,7 @@ You can create games (and other applications) for Android using our Castle Game 
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running mobile demo](#test-compiling-and-running-mobile-demo)
 * [[Android FAQ|Android FAQ]]
+* [[Android SDK and NDK troubleshooting|Android SDK and NDK troubleshooting]]
 
 # Overview and examples
 
@@ -151,25 +152,6 @@ For example compile and install (on an Android device, typically connected throu
     ~~~~
 
 And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in the Android emulator.
-
-Common problems:
-* Really, really make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must have the exact required versions (not earlier, not later).
-* In case of errors about <code>libz.so.1</code> (resulting in later errors about *Exception in thread "png-cruncher...*) on Linux 64-bit, see here: http://stackoverflow.com/questions/29241640/error-unable-to-run-mksdcard-sdk-tool . Install additional libraries as needed.
-* The Android NDK for 32-bit Windows has a known error in version r12b, see https://github.com/android-ndk/ndk/issues/139 . The clang binaries are for 64-bit architecture. It will prevent compiling the NDK samples (not related to CGE...). This should be fixed in next NDK release. An easy fix for now is to go to "ndk\toolchains\llvm\prebuilt\windows\bin" directory and:
-    * rename clang.exe -> clang_64.exe (or just remove it)
-    * rename clang_32.exe -> clang.exe
-    * rename clang++.exe -> clang++_64.exe (or just remove it)
-    * copy clang.exe -> clang++.exe (yes, just copy to a new name, this is the same executable).
-* The error *Could not find tools.jar* usually means you did not set JAVA_HOME correctly (to point to JDK).
-* If you get errors when executing `/usr/local/android/android-sdk-linux/build-tools/23.0.2/aidl` on 64-bit (x86_64) Linux:
-
-    That is because Google distributes them as compiled for a 32-bit (i386) Linux system. Install some additional libraries to make them work. On Debian:
-    
-    ```
-    apt-get install libc6-i386 lib32stdc++6 lib32z1
-    ```
-
-    (In general, old build-tools are distributed only for Linux 32-bit, and new build-tools are distributed only for Linux 64-bit. Google doesn't provide alternatives for both architectures here.) See https://stackoverflow.com/questions/24158727/android-sdk-aapt-error-libstdc-so-6-cannot-open-shared-object-file .
 
 ## FPC for Android
 
