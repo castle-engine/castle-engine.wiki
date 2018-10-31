@@ -11,8 +11,8 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Test Android SDK + NDK before going further!](#test-android-sdk--ndk-before-going-further)
   * [FPC for Android](#fpc-for-android)
   * [Test compiling and running mobile demo](#test-compiling-and-running-mobile-demo)
-* [[Android FAQ|Android FAQ]]
-* [[Android SDK and NDK troubleshooting|Android SDK and NDK troubleshooting]]
+* [[Android FAQ]]
+* [[Android SDK and NDK troubleshooting]]
 
 # Overview and examples
 
