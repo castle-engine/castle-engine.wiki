@@ -68,7 +68,7 @@ If you don't know what an *"environment variable"* is, google *"how to set envir
 
 ## Install Android SDK components
 
-Run the Android _SDK Manager_, and install some components:
+Install some components of the Android _SDK Manager_:
 
 * The GUI version of the _SDK Manager_ is part of the _Android Studio_. 
     * Run _Android Studio_. If you see a wizard prompting you to create a new project -- you can cancel it. Then choose _Configure -&gt; SDK Manager_.
@@ -89,7 +89,13 @@ Run the Android _SDK Manager_, and install some components:
 
 * If you prefer to <b>use the command-line</b>, you can alternatively download only _Android SDK command-line tools_. Set `$ANDROID_HOME` environment variable, and then execute
     ```
-    tools/bin/sdkmanager --install 'platform-tools' 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository' 'ndk-bundle'
+    tools/bin/sdkmanager --install \
+      'platform-tools' \
+      'platforms;android-23' \
+      'extras;google;google_play_services' \
+      'build-tools;23.0.2' \
+      'extras;android;m2repository' \
+      'ndk-bundle'
     ```
     Remember to use apostrophes as shown above.
 
