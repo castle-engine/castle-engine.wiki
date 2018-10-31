@@ -37,13 +37,16 @@ apt-get install libc6-i386 lib32stdc++6 lib32z1
 
 # Error "No toolchains found in the NDK toolchains folder for ABI with prefix: mipsel-linux-android"
 
-This error occurs since NDK 18. They removed mips target (which we never used anyway), but old Gradle versions expect to find their folders.
+This error occurs since Android NDK 18. They removed MIPS CPU support (which we never used), but old Gradle versions still expect to find the relevant folders.
 
-A workaround is to create them manually, by running:
+A workaround is to create the necessary folders manually (it's OK to leave them empty), by running:
 
 ```
 mkdir -p $ANDROID_NDK_HOME/toolchains/mipsel-linux-android-4.9/prebuilt/linux-x86_64
 mkdir -p $ANDROID_NDK_HOME/toolchains/mips64el-linux-android-4.9/prebuilt/linux-x86_64
 ```
 
-This problem should disappear once we upgrade Gradle.
+This problem should disappear once we upgrade Gradle. See also
+
+* https://github.com/castle-engine/castle-engine/issues/105
+* https://github.com/google/filament/issues/15
