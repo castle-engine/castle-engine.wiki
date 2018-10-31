@@ -89,7 +89,7 @@ Run the Android _SDK Manager_, and install some components:
 
 * If you prefer to <b>use the command-line</b>, you can alternatively download only _Android SDK command-line tools_. Set `$ANDROID_HOME` environment variable, and then execute
     ```
-    tools/bin/sdkmanager --install 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository' 'ndk-bundle'
+    tools/bin/sdkmanager --install 'platform-tools' 'platforms;android-23' 'extras;google;google_play_services' 'build-tools;23.0.2' 'extras;android;m2repository' 'ndk-bundle'
     ```
     Remember to use apostrophes as shown above.
 
