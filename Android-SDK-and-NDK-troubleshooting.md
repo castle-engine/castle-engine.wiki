@@ -1,5 +1,14 @@
 Some things that can go wrong with Android SDK / NDK:
 
+Table of Contents:
+
+* [Make sure you have the right SDK platform installed](#make-sure-you-have-the-right-sdk-platform-installed)
+* [libz errors, "exception in thread png-cruncher" errors](#libz-errors-exception-in-thread-png-cruncher-errors)
+* [clang errors](#clang-errors)
+* ["Could not find tools.jar" error](#could-not-find-toolsjar-error)
+* [Errors when executing aidl on 64-bit (x86_64) Linux](#errors-when-executing-aidl-on-64-bit-x86_64-linux)
+* [Error "No toolchains found in the NDK toolchains folder for ABI with prefix: mipsel-linux-android"](#error-no-toolchains-found-in-the-ndk-toolchains-folder-for-abi-with-prefix-mipsel-linux-android)
+
 # Make sure you have the right SDK platform installed
 
 Make sure that you installed the right versions of *SDK Platform* and *Android SDK Build-tools*. You need them both, and both must have the exact required versions (not earlier, not later).
