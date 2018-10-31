@@ -118,6 +118,8 @@ It is a good idea at this point to test compiling (and deploying to your actual 
 
 **Please do not skip this step.** It is easy to make a mistake in the installation procedure above (very possible if you have never used Android SDK or NDK before). Sometimes, there's also a real bug / problem in the Android SDK or NDK (google usually has the solution). **Detecting (and fixing) these problems here (not later) will save you a lot headaches!**
 
+If you run into trouble, consult [[Android SDK and NDK troubleshooting]].
+
 For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
 
 * Download it from GitHub, like this:
