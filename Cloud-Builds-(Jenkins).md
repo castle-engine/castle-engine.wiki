@@ -123,6 +123,8 @@ pipeline {
 
 As you can see, each build can use a different FPC version, if you want to.
 
+Note that some FPC versions do not support some targets. Right now: FPC 3.0.2 doesn't support Android/ARM.
+
 ### Email notifications
 
 You can input your email to be notified when the build fails (e.g. compilation failed) or when it becomes stable again. To do this, add to the `Jenkinsfile` a section `post` with this content:
