@@ -35,3 +35,4 @@ Other:
 Upgrading:
 
 * [[Upgrading to Castle Game Engine 6.4]]
+* [[Upgrading to Castle Game Engine 6.6]]
