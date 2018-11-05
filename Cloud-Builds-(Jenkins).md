@@ -12,6 +12,7 @@ Table of Contents:
     * [Email notifications](#email-notifications)
     * [Save the resulting files (archive artifacts)](#save-the-resulting-files-archive-artifacts)
     * [More ideas for things that can be done](#more-ideas-for-things-that-can-be-done)
+    * [Jenkinsfile examples](#jenkinsfile-examples)
     * [Jenkinsfile documentation](#jenkinsfile-documentation)
 
 # Features Overview
