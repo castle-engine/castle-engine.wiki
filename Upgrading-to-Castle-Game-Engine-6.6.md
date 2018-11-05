@@ -1,0 +1,18 @@
+A number of big changes happened to our _user-interface classes_, rooted in `TCastleUserInterface` class (previously called `TUIControl`). As always, in most cases we are backward-compatible and old code will still work (eventually emitting compiler messages that advise to use new naming, e.g. if you use `TUIControl` or `TUIControlRect` then you will get a message to instead just use `TCastleUserInterface`).
+
+But in some cases you will have to adjust your code:
+
+* _The user interface coordinates (all positions, sizes) are float-based now._ See [this post](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/) for details. In some cases, you may need to adjust your code. For example if you do `SomeIntValue := MyOtherControl.Width div 2;`, now you will have to change it to `SomeFloatValue := MyOtherControl.Width / 2;`.
+
+* The interpretation of `FullSize` is now consistent across all `TCastleUserInterface` ancestors. It _always_ overrides the control to fill the parent, even for `TCastleButton`, even for `TCastleImageControl` with `TCastleImageControl.Stretch=false` value. 
+
+    Also, changing `Left`/`Bottom` properties doesn't matter when you use `FullSize`. Previously, it was possible to use `FullSize` to have a rectangle with the same size as parent, but still move it using `Left`/`Bottom` properties. It is no longer possible: `FullSize` always means _fill the parent_, so the rendered area of the control covers the parent. You can use `WidthFraction := 1; HeightFraction := 1;` to set size equal to the parent, but control the position as you like.
+
+* `TCastleImageControl.ProportionalScaling` values `psFit` and `psEnclose` work a bit differently.
+
+    Previously, they placed the scaled image in the middle of the rectangle determined by `Left`,`Bottom`,`Width`,`Height`. Now, auto-sizing changes size, but the content keeps at the same left-bottom corner. So the scaled image's left-bottom corner is always at the position indicated by `Left`,`Bottom` properties.
+
+    To center image, just use `MyImageControl.Anchor(hpMiddle); MyImageControl.Anchor(vpMiddle);`.
+
+    This is consistent with other UI controls.
+   
