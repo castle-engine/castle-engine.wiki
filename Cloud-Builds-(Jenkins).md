@@ -247,11 +247,11 @@ The Docker image contains a basic Debian stable installation. It's all executed 
 
 ### Jenkinsfile examples
 
-We use this approach with all _Castle Game Engine_ application, and you can find a lot of `Jenkinsfile` examples in our repositories. See e.g.
+We use this approach with all the _Castle Game Engine_ applications. So you can find many `Jenkinsfile` examples in our repositories. See e.g.
 
-* ["Wyrd Forest" Jenkinsfile](https://github.com/castle-engine/wyrd-forest/blob/master/Jenkinsfile), ["Darkest Before The Dawn" Jenkinsfile](https://github.com/castle-engine/darkest-before-dawn/blob/master/Jenkinsfile) -- typical building of cross-platform application
+* ["Wyrd Forest" Jenkinsfile](https://github.com/castle-engine/wyrd-forest/blob/master/Jenkinsfile), ["Darkest Before The Dawn" Jenkinsfile](https://github.com/castle-engine/darkest-before-dawn/blob/master/Jenkinsfile) -- typical building of cross-platform application.
 
-* ["Castle Game Engine" Jenkinsfile](https://github.com/castle-engine/castle-engine/blob/master/Jenkinsfile) -- trivially run a number of tests
+* ["Castle Game Engine" Jenkinsfile](https://github.com/castle-engine/castle-engine/blob/master/Jenkinsfile) -- trivially run a number of tests.
 
 ### Jenkinsfile documentation
 
