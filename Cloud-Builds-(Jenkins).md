@@ -89,6 +89,32 @@ Of course, remove the lines for platforms you don't use. E.g. if your game doesn
 
 You can also comment out the lines. C-like "star comments" are supported, like `/* This is a comment. */`.
 
+It is nice split long-running stages into multiple stages. It is also useful to run everything with `--verbose` inside Jenkins. So a better version of the above example looks like this:
+
+```
+pipeline {
+  agent {
+    docker {
+      image 'kambi/castle-engine-cloud-builds-tools:cge-unstable'
+    }
+  }
+  stages {
+    stage('Build Desktop') {
+      steps {
+        sh 'castle-engine package --os=win64 --cpu=x86_64 --verbose'
+        sh 'castle-engine package --os=win32 --cpu=i386 --verbose'
+        sh 'castle-engine package --os=linux --cpu=x86_64 --verbose'
+      }
+    }
+    stage('Build Mobile') {
+      steps {
+        sh 'castle-engine package --os=android --cpu=arm --verbose'
+      }
+    }
+  }
+}
+```
+
 ### Choose Castle Game Engine version (by choosing Docker image)
 
 The image declaration `kambi/castle-engine-cloud-builds-tools:cge-stable` refers to our [Docker image with Castle Game Engine and various tools (FPC, Lazarus, Android SDK and NDK, ...)](https://hub.docker.com/r/kambi/castle-engine-cloud-builds-tools/). It defines an environment in which your build will run. You really don't need to be concerned with the details like "what is Docker and how does it work", these are being handled by Jenkins, you only choose a Docker image from 3 possibilities:
@@ -218,6 +244,14 @@ castle-engine --os=linux --cpu=x86_64 $BUILD_TOOL_DEFINE package
 - You can run `castle-engine auto-generate-textures`. The tools to make it work are preinstalled in the image.
 
 The Docker image contains a basic Debian stable installation. It's all executed in a secure Docker container, and will not affect other builds.  After each job execution, the environment is cleared, except the files changed/added inside your project directory.
+
+### Jenkinsfile examples
+
+We use this approach with all _Castle Game Engine_ application, and you can find a lot of `Jenkinsfile` examples in our repositories. See e.g.
+
+* ["Wyrd Forest" Jenkinsfile](https://github.com/castle-engine/wyrd-forest/blob/master/Jenkinsfile), ["Darkest Before The Dawn" Jenkinsfile](https://github.com/castle-engine/darkest-before-dawn/blob/master/Jenkinsfile) -- typical building of cross-platform application
+
+* ["Castle Game Engine" Jenkinsfile](https://github.com/castle-engine/castle-engine/blob/master/Jenkinsfile) -- trivially run a number of tests
 
 ### Jenkinsfile documentation
 
