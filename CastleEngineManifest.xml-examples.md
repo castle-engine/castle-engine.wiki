@@ -450,6 +450,9 @@ The inclusion and exclusion compare _paths_ of _files_. The directories themselv
     <custom_options>
       <option>-dMY_CUSTOM_SYMBOL</option>
     </custom_options>
+    <library_paths>
+      <path value="static_libraries/"/>
+    <library_paths>
   </compiler_options>
 ...
 ~~~~
@@ -467,6 +470,9 @@ The `<compiler_options>` element contains optional configuration for the compile
     Note that custom option may also be `@my-custom-config.cfg` in which case FPC reads `my-custom-config.cfg` file, and you can put more options inside (using features like `#IFDEF MSWINDOWS` for platform-specific options).
 
     The custom compilation options specified here are also placed in auto-generated Lazarus lpi and lpk files. This is used by `castle-engine generate-program` and `castle-engine editor` commands of the [[Build Tool|Build Tool]]. The point is that _your source code is always compiled with these compilation options_.
+
+
+* `<library_paths>` define paths where the linked may found `xxx.o` files. This is typically used to statically link with Pascal units code compiled from other languages. It corresponds to the FPC `-Fl` command-line option.
 
 ## The end
 
