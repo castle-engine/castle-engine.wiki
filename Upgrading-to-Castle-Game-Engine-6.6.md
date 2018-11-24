@@ -2,6 +2,10 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
 But in some cases you will have to adjust your code:
 
+* The default `TCastleLabel` color is now `Black`, not `White`. This compatibility break seemed unavoidable, unfortunately our UI controls were inconsistent -- most assumed a modern "black colors over white background scheme" (TCastleEdit, TCastleRectangleControl, TCastleCheckbox...), but TCastleLabel was by default white. So it e.g. was invisible over default TCastleRectangleControl.
+
+    If you depended that the label is by default white, then now simply adjust your code to always set `MyLabel.Color := White` after creating `MyLabel := TCastleLabel.Create(...)`. Alternatively, temporarily, you can set `Theme.DefaultLabelWhite := true` at the initialization of your game. (But beware that `Theme.DefaultLabelWhite` is only a temporary compatibility crutch. It doesn't play nicely with designs created in CGE editor, since the (de)serialization will still assume that by default label has white color.)
+
 * _The user interface coordinates (all positions, sizes) are float-based now._ See [this post](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/) for details. In some cases, you may need to adjust your code. For example if you do `SomeIntValue := MyOtherControl.Width div 2;`, now you will have to change it to `SomeFloatValue := MyOtherControl.Width / 2;`.
 
 * The interpretation of `FullSize` is now consistent across all `TCastleUserInterface` ancestors. It _always_ overrides the control to fill the parent, even for `TCastleButton`, even for `TCastleImageControl` with `TCastleImageControl.Stretch=false` value. 
