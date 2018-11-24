@@ -19,3 +19,5 @@ But in some cases you will have to adjust your code:
 * Anchors are always _on_ now. The ability to turn them on / off in previous CGE versions was more confusing than helpful, and it was also useless.
 
     Previously you could deactivate anchor by setting `HasHorizontalAnchor` to `false` (in fact, it was `false` by default). Now, you should achieve the same effect by calling `Anchor(hpLeft);` (which is also the default state). This aligns left control border to left parent border with 0 delta, which has the same effect as "no anchor".
+
+* Some components are no longer registered on the component palette. To bring them back (e.g. to open LFM files that refer to these components), you can define `{$I CASTLE_REGISTER_ALL_COMPONENTS_IN_LAZARUS}` to the `src/castleconf.inc` file. See [this commit log](https://github.com/castle-engine/castle-engine/commit/5cb6fb2ea3a4159cf7d371b6abde42acc667a515) for reasons.
