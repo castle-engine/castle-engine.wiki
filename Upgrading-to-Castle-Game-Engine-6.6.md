@@ -8,6 +8,8 @@ But in some cases you will have to adjust your code:
 
 * The default `TCastleSceneManager.BackgroundColor` is now very dark gray `Vector4(0.1, 0.1, 0.1, 1)`, instead of pure black `Vector4(0, 0, 0, 1)`. This makes a better default, as pure black things (3D / 2D models, or user interface, like labels) are still visible over this background (as well as pure white things).
 
+    If you'd like to restore the old default, just set `MySceneManager.BackgroundColor := Black` after creating any `TCastleSceneManager` instance. If you use `TCastleWindow` or `TCastleControl` or `TCastle2DControl`, they contain a default scene manager. You trivially modify it's properties by e.g. `Window.SceneManager.BackgroundColor := Black`.
+
 * _The user interface coordinates (all positions, sizes) are float-based now._ See [this post](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/) for details. In some cases, you may need to adjust your code. For example if you do `SomeIntValue := MyOtherControl.Width div 2;`, now you will have to change it to `SomeFloatValue := MyOtherControl.Width / 2;`.
 
 * The interpretation of `FullSize` is now consistent across all `TCastleUserInterface` ancestors. It _always_ overrides the control to fill the parent, even for `TCastleButton`, even for `TCastleImageControl` with `TCastleImageControl.Stretch=false` value. 
