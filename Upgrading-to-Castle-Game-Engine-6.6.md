@@ -2,6 +2,8 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
 But in some cases you will have to adjust your code:
 
+* The default `TCastleSceneManager.BackgroundColor` is now very dark gray `Vector4(0.1, 0.1, 0.1, 1)`, instead of pure black `Vector4(0, 0, 0, 1)`. This makes a better default, as pure black things (3D / 2D models, or user interface, like labels) are still visible over this background (as well as pure white things).
+
 * The default `TCastleLabel` color is now `Black`, not `White`. This compatibility break seemed unavoidable, unfortunately our UI controls were inconsistent -- most assumed a modern "black colors over white background scheme" (TCastleEdit, TCastleRectangleControl, TCastleCheckbox...), but TCastleLabel was by default white. So it e.g. was invisible over default TCastleRectangleControl.
 
     If you depended that the label is by default white, then now simply adjust your code to always set `MyLabel.Color := White` after creating `MyLabel := TCastleLabel.Create(...)`. Alternatively, temporarily, you can set `Theme.DefaultLabelWhite := true` at the initialization of your game. (But beware that `Theme.DefaultLabelWhite` is only a temporary compatibility crutch. It doesn't play nicely with designs created in CGE editor, since the (de)serialization will still assume that by default label has white color.)
