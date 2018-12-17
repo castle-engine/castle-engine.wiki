@@ -166,7 +166,7 @@ This section documents the complete manifest file, with every possible attribute
 <?xml version="1.0" encoding="utf-8"?>
 <project name="my_game"
   caption="My Game Title"
-  qualified_name="com.domain.my.my_game"
+  qualified_name="org.domain.my.my_game"
   executable_name="my_game"
   standalone_source="code/my_game.lpr"
   android_source="code/my_game_android.lpr"
@@ -184,7 +184,7 @@ The `<project>` attributes:
 
 * `name`: Required name of your game. It determines the names of various output files/packages of your game. It should not contain spaces or non-ASCII characters. It's best to also specify it as OnGetApplicationName inside your code.
 * `caption`: User-visible game title. Optional (by default equal to `name`). Here you can use spaces, any special characters and so on.
-* `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for a game hosted on https://example.com/tetris , a sensible qualified name would be "com.example.tetris".
+* `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for a game hosted on https://example.org/tetris , a sensible qualified name would be "org.example.tetris".
     Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
 * `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional. You need to provide this, or the `game_units`, to compile for standalone platforms.
@@ -283,7 +283,7 @@ The `<android>` element provides various extra Android-specific information.
 ...
   <ios 
      team="..." 
-     override_qualified_name="com.example.ios.qualified.name"
+     override_qualified_name="org.example.ios.qualified.name"
      override_version_value="1.0"
      uses_non_exempt_encryption="true|false"
   >
