@@ -71,7 +71,7 @@ Then you can run it by simply executing the file <code>my-cool-game.exe</code> o
 castle-engine run
 ~~~~
 
-You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [[Build Tool|Build Tool]] documentation! To learn how to write games, follow our [Castle Game Engine manual](http://castle-engine.sourceforge.net/tutorial_intro.php).
+You can also package the project by <code>castle-engine package</code>, package source by <code>castle-engine package-source</code> and do everything else mentioned in the [[Build Tool|Build Tool]] documentation! To learn how to write games, follow our [Castle Game Engine manual](https://castle-engine.io/manual_intro.php).
 
 Example of a larger manifest file (portable to Android and iOS too)
 ===
@@ -124,7 +124,7 @@ The above example is a complete `CastleEngineManifest.xml` file, that allows to 
 
 * You can specify multiple unit names, separated by commas, like `game_units="OneUnit, TheOtherUnit"`. All the listed units will be automatically compiled into the game. But typically it is enough to specify a single _main unit_, and this unit can pull the other units by using them by a `uses SomeOtherUnit;` declaration in the Pascal source code.
 
-    The <code>initialization</code> section of one of your units must create an instance of the class [TCastleWindowCustom](https://castle-engine.sourceforge.io/apidoc/html/CastleWindow.TCastleWindowCustom.html), and you must set it as [Application.MainWindow](https://castle-engine.sourceforge.io/apidoc/html/CastleWindow.TCastleApplication.html#MainWindow). See the example code in the [examples/portable_game_skeleton/game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/portable_game_skeleton/game.pas).
+    The <code>initialization</code> section of one of your units must create an instance of the class [TCastleWindowCustom](https://castle-engine.io/apidoc/html/CastleWindow.TCastleWindowCustom.html), and you must set it as [Application.MainWindow](https://castle-engine.io/apidoc/html/CastleWindow.TCastleApplication.html#MainWindow). See the example code in the [examples/portable_game_skeleton/game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/portable_game_skeleton/game.pas).
 
 * The main program (or library) file, suitable for each platform, will be created automatically before every compilation, if you don't set appropriate `xxx_source` attribute for your platform. So if you don't set `android_source` / `ios_source` / `standalone_source` / `plugin_source`, but request compilation to a given platform, we will automatically generate a program (or library) file as necessary.
 
@@ -185,7 +185,7 @@ The `<project>` attributes:
 
 * `name`: Required name of your game. It determines the names of various output files/packages of your game. It should not contain spaces or non-ASCII characters. It's best to also specify it as OnGetApplicationName inside your code.
 * `caption`: User-visible game title. Optional (by default equal to `name`). Here you can use spaces, any special characters and so on.
-* `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for games hosted on http://castle-engine.sourceforge.net/castle.php , a sensible qualified name would be "net.sourceforge.castleengine.castle".
+* `qualified_name`: Unique identifier of your game for some purposes (right now: for Android application store, like Google Play store). It is optional (by default equal to `"unknown." + <name>"). Convention is to base this on the website address of your project. For example, for games hosted on https://castle-engine.io/castle.php , a sensible qualified name would be "net.sourceforge.castleengine.castle".
     Note that this is just a convention, the only important fact is to make this string really unique. Note that some special characters (like dash) should be avoided, to make parts of it suitable as Java identifiers. Don't worry, you will get a clear error in case your name is invalid.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
 * `standalone_source`: Main file for standalone (desktop -- Windows, Linux, MacOSX...) targets. Optional. You need to provide this, or the `game_units`, to compile for standalone platforms.
@@ -241,7 +241,7 @@ Some platforms enable to show a launch image (aka "splash screen") when the appl
 
 _Right now, this is only used for iOS applications_. The suggested sizes, and their usage, is shown in the example above. Note that there's no _iPhone Landscape_ launch image (for some reason, Apple doesn't want it).
 
-Note: if you want to adjust the loading image displayed by your application (this feature is used on all platforms), then you're not interested in this setting. Instead, adjust the `tiLoading` image in the `Theme` defined by `CastleControls` units. [Adjusting the theme images is documented in the manual](https://castle-engine.sourceforge.io/manual_2d_user_interface.php#section_theme).
+Note: if you want to adjust the loading image displayed by your application (this feature is used on all platforms), then you're not interested in this setting. Instead, adjust the `tiLoading` image in the `Theme` defined by `CastleControls` units. [Adjusting the theme images is documented in the manual](https://castle-engine.io/manual_2d_user_interface.php#section_theme).
 
 ## Android information
 
