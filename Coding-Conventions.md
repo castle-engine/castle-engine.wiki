@@ -256,7 +256,7 @@ In particular:
 
   Nowadays, I usually define "of object" callbacks, assuming that all non-trivial code is usually in some class, and the "of object" is more natural to be used in OOP.
 
-- Order of methods: place the implementation of constructors (`Create*` first), then destructor (`Destroy`), then the rest. I do not have a precise rule about the ordering of the rest of methods -- I usually like to group related methods together.
+- Order of methods: place the implementation of constructors (`Create*`) first, then destructor (`Destroy`), and then the rest of methods. I do not have a precise rule about the ordering of the rest of methods -- I usually like to group related methods together.
 
 # Other languages
 
