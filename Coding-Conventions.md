@@ -248,11 +248,13 @@ In particular:
 
   Nowadays, I usually define "of object" callbacks, assuming that all non-trivial code is usually in some class, and the "of object" is more natural to be used in OOP.
 
-- Other languages:
+# Other languages
 
-    - Indent by 4 spaces in Java and Objective-C.
+- Indent by 4 spaces in Java and Objective-C.
 
-    - Never use tabs. (Unless they are inherent to the language, like `Makefile`).
+- Never use tabs. (Unless they are inherent to the language, like `Makefile`).
+
+- Follow the standard coding conventions for that language.
 
 # Optimization guidelines
 
