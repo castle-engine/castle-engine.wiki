@@ -3,8 +3,8 @@
 In general, we follow the standard Lazarus and Delphi coding conventions, used throughout most modern Object Pascal code.
 
 These are documented nicely on:
-- http://edn.embarcadero.com/article/10280 - Object Pascal Style Guide
-- https://web.archive.org/web/20170607183644/http://kodu.ut.ee/~jellen/delphi/cs.html - Delphi Language Coding Standards Document
+- [Object Pascal Style Guide](http://edn.embarcadero.com/article/10280)
+- [Delphi Language Coding Standards Document](https://web.archive.org/web/20170607183644/http://kodu.ut.ee/~jellen/delphi/cs.html)
 
 In particular:
 
@@ -93,7 +93,7 @@ In particular:
     if Foo then
       Bar else
       Xyz;
-    ~~~
+    ~~~~
 
 - Never leave trailing whitespace at the end of lines (in the long run,  it causes unnecessary diffs when someone removes it).
 
