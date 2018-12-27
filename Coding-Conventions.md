@@ -1,3 +1,11 @@
+Table of Contents
+=================
+
+* [Pascal Coding Conventions](#pascal-coding-conventions)
+* [Other languages](#other-languages)
+* [Optimization guidelines](#optimization-guidelines)
+* [Submitting your code contributions](#submitting-your-code-contributions)
+
 # Pascal Coding Conventions
 
 In general, we follow the standard Lazarus and Delphi coding conventions, used throughout most modern Object Pascal code.
