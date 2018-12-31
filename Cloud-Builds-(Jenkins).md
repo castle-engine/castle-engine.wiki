@@ -154,7 +154,7 @@ Note that some FPC versions do not support some targets. Right now: FPC 3.0.2 do
 
 ### Email notifications
 
-You can input your email to be notified when the build fails (e.g. compilation failed) or when it becomes stable again. To do this, add to the `Jenkinsfile` a section `post` with this content:
+You can be notified via email when the build fails (e.g. compilation failed) or when it becomes stable again. To do this, add to the `Jenkinsfile` a section `post` with this content:
 
 ```
 pipeline {
@@ -182,7 +182,7 @@ pipeline {
 
 ### Save the resulting files (archive artifacts)
 
-You usually want to save the build files (artifacts) after a successful build. This allows to download them later using Jenkins web interface. To do this, to the `Jenkinsfile` a section `post` with this content:
+You usually want to save the build files (artifacts) after a successful build. This allows to download them later using Jenkins web interface. To do this, add to the `Jenkinsfile` a section `post` with this content:
 
 ```
 pipeline {
@@ -198,11 +198,11 @@ pipeline {
 
 As you see, you just trivially list files (using wildcards like `*`) to consider "artifacts". Remember to replace `my_game` with the name of your game project.
 
-If you want to archive artifacts, and have email notifications (see the previous section), just combine them both in a single `post` clause. So `post` clause will contain subclauses like `success`, `failure` and so on. As you can guess, many more possibilities are possible, you do a *lot* of things depending on whether a build fails, succeeds and so on.
+If you want to archive artifacts, and have email notifications (see the previous section), just combine them both in a single `post` clause. So `post` clause will contain subclauses like `success`, `failure` and so on. As you can guess, many more possibilities are possible, you can do a *lot* of things depending on whether a build fails, succeeds and so on.
 
 ### More ideas for things that can be done
 
-Many more possibilities are possible. 
+Many, many more possibilities are possible. Jenkins is incredible, IMHO.
 
 - You can execute any Unix shell script (before, after, or instead of the presented commands). Like this:
 
