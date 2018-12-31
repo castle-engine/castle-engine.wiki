@@ -126,7 +126,7 @@ The image declaration `kambi/castle-engine-cloud-builds-tools:cge-stable` refers
 
 - `kambi/castle-engine-cloud-builds-tools:cge-none` - no CGE inside the container (this is useful for jobs that don't need CGE, or that test CGE itself).
 
-Note: If you use the `castle-engine-cloud-builds-tools:cge-unstable` image, you can additionally configure the build to run always after (TODO) `castle_game_engine_update_image` job finished. This way after *every commit to Castle Game Engine*, your game will be also rebuild to use the latest engine.
+Note: If you use the `castle-engine-cloud-builds-tools:cge-unstable` image, I can additionally configure the build to run always after _Castle Game Engine_ changed. (Internally, the build of `castle_game_engine_update_image` will cause a rebuild of your game.) This way after *every commit to Castle Game Engine*, your game will be also rebuild to use the latest engine.
 
 ### Choose FPC and Lazarus version
 
