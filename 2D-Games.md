@@ -5,8 +5,8 @@ There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
 
 See also:
 
-* [Why 2 methods to render stuff?]
-* [Can these methods be combined, to render using TGLImage within TCastleScene]
+* [Why 2 methods to render stuff?](#why-2-methods-to-render-stuff)
+* [Can these methods be combined, to render using TGLImage within TCastleScene](#can-these-methods-be-combined-to-render-using-tglimage-within-tcastlescene)
 
 # Simple: Render using TGLImage
 
