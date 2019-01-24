@@ -6,7 +6,7 @@ There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
 See also:
 
 * [Why 2 methods to render stuff?](#why-2-methods-to-render-stuff)
-* [Can these methods be combined, to render using TGLImage within TCastleScene](#can-these-methods-be-combined-to-render-using-tglimage-within-tcastlescene)
+* [Can these methods be combined, to render using TGLImage within TCastleScene?](#can-these-methods-be-combined-to-render-using-tglimage-within-tcastlescene)
 
 # Simple: Render using TGLImage
 
@@ -82,8 +82,10 @@ Because they are both useful :)
 * Drawing using TGLImage is imperative. 
 * Settings things up using TCastle2DScene is declarative.
 
-The *declarative* approach is more powerful (the engine can do automatically a lot of more stuff for you, this way). The *imperative* stuff is simpler to use, and enough for simle use-cases.
+The *declarative* approach is more powerful (the engine can do automatically a lot of more stuff for you, this way).
 
-# Can these methods be combined, to render using TGLImage within TCastleScene
+The *imperative* stuff is simpler to use, and enough for simple use-cases. I wondered about removing this approach, but it seems many people like it, and it *is* enough for many use-cases.
+
+# Can these methods be combined, to render using TGLImage within TCastleScene?
 
 I plan to enable rendering using TGLImage into a TCastleScene one day. Then you could render user interface into TCastleScene, rotate this TCastleScene, and have easy user-interface in 3D. This is part of https://castle-engine.io/planned_features.php .
