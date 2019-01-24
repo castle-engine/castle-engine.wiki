@@ -3,6 +3,11 @@ There are 2 basic methods to draw 2D stuff in *Castle Game Engine*:
 * [Simple: Render using TGLImage](#simple-render-using-tglimage)
 * [Full-featured: Render using TCastle2DScene](#full-featured-render-using-tcastle2dscene)
 
+See also:
+
+* [Why 2 methods to render stuff?]
+* [Can these methods be combined, to render using TGLImage within TCastleScene]
+
 # Simple: Render using TGLImage
 
 Use `TGLImage` as your main way to draw. In this approach, you create `TGLImage` instance for each image, and then draw it in overridden `TUIControl.Render` method. This is the same approach as we use for our user-interface rendering (various `TUIControl` instances). **The main advantage of this approach is simplicity: you just draw 2D images.**
@@ -69,3 +74,16 @@ Use `TCastle2DSceneManager` (or `T2DSceneManager` in CGE <= 6.4). Add `TCastle2D
 * This approach is also easy, if you mostly load 2D models from existing files (Spine JSON, X3D exported from Blender or sprite-sheet-to-x3d). But it is a little more work to construct your own X3D graph -- as there are simply a lot of X3D nodes that you can use. But it pays off in my experience, you really can do everything. Our [Cat-astrophe Games](http://cat-astrophe-games.com/) games ("Dragon Squash", "Escape from the Universe", ["The Unholy Society"](http://store.steampowered.com/app/746750/The_Unholy_Society/)) are all implemented using this approach.
 
 * This approach allows engine to take care of animations, physics, and other cool stuff for you.
+
+# Why 2 methods to render stuff?
+
+Because they are both useful :) 
+
+* Drawing using TGLImage is imperative. 
+* Settings things up using TCastle2DScene is declarative.
+
+The *declarative* approach is more powerful (the engine can do automatically a lot of more stuff for you, this way). The *imperative* stuff is simpler to use, and enough for simle use-cases.
+
+* Can these methods be combined, to render using TGLImage within TCastleScene
+
+I plan to enable rendering using TGLImage into a TCastleScene one day. Then you could render user interface into TCastleScene, rotate this TCastleScene, and have easy user-interface in 3D. This is part of https://castle-engine.io/planned_features.php .
