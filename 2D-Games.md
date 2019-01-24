@@ -84,6 +84,6 @@ Because they are both useful :)
 
 The *declarative* approach is more powerful (the engine can do automatically a lot of more stuff for you, this way). The *imperative* stuff is simpler to use, and enough for simle use-cases.
 
-* Can these methods be combined, to render using TGLImage within TCastleScene
+# Can these methods be combined, to render using TGLImage within TCastleScene
 
 I plan to enable rendering using TGLImage into a TCastleScene one day. Then you could render user interface into TCastleScene, rotate this TCastleScene, and have easy user-interface in 3D. This is part of https://castle-engine.io/planned_features.php .
