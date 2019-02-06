@@ -1,6 +1,10 @@
-A number of big changes happened to our _user-interface classes_, rooted in `TCastleUserInterface` class (previously called `TUIControl`). As always, in most cases we are backward-compatible and old code will still work (eventually emitting compiler messages that advise to use new naming, e.g. if you use `TUIControl` or `TUIControlRect` then you will get a message to instead just use `TCastleUserInterface`).
+This page documents some compatibility-breaking changes in _Castle Game Engine_ API version 6.6, compared to the previous 6.4 release.
 
-But in some cases you will have to adjust your code:
+Note that *we try to do most of our changes without breaking compatibility, merely marking old API as "deprecated"*. This way you can keep using old API, and compiler nicely warns about it (although we advise to eventually upgrade "deprecated" stuff too, as "deprecated" stuff may be removed after a couple of more releases). The page below only lists changes that *had to be done by removing/changing something previously available*, and you just have to upgrade your code along with upgrading to CGE 6.6.
+
+[If you are unsure how to upgrade something, or why something changed, please talk with us!](https://castle-engine.io/talk.php)
+
+A number of big changes happened to our _user-interface classes_, rooted in `TCastleUserInterface` class (previously called `TUIControl`). The things you need to be aware of:
 
 * The default `TCastleLabel` color is now `Black`, not `White`. This compatibility break seemed unavoidable, unfortunately our UI controls were inconsistent -- most assumed a modern "black colors over white background scheme" (TCastleEdit, TCastleRectangleControl, TCastleCheckbox...), but TCastleLabel was by default white. So it e.g. was invisible over default TCastleRectangleControl.
 
@@ -8,13 +12,15 @@ But in some cases you will have to adjust your code:
 
 * The default `TCastleSceneManager.BackgroundColor` is now very dark gray `Vector4(0.1, 0.1, 0.1, 1)`, instead of pure black `Vector4(0, 0, 0, 1)`. This makes a better default, as pure black things (3D / 2D models, or user interface, like labels) are still visible over this background (as well as pure white things).
 
-    If you'd like to restore the old default, just set `MySceneManager.BackgroundColor := Black` after creating any `TCastleSceneManager` instance. If you use `TCastleWindow` or `TCastleControl` or `TCastle2DControl`, they contain a default scene manager. You trivially modify it's properties by e.g. `Window.SceneManager.BackgroundColor := Black`.
+    If you'd like to restore the old default, just set `MySceneManager.BackgroundColor := Black` after creating any `TCastleSceneManager` instance. If you use `TCastleWindow` or `TCastleControl` or `TCastle2DControl`, they contain a default scene manager. You can trivially modify it's properties by e.g. `Window.SceneManager.BackgroundColor := Black`.
 
     Note that this doesn't matter if you use [Background node to specify a background color (or skybox textures) in X3D](https://castle-engine.io/x3d_implementation_environmentaleffects.php). It also doesn't matter if your scene manager is transparent (`TCastleSceneManager.Transparent` is `true`). In these cases, scene manager `BackgroundColor` doesn't matter.
 
-* _The user interface coordinates (all positions, sizes) are float-based now._ See [this post](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/) for details. In some cases, you may need to adjust your code. For example if you do `SomeIntValue := MyOtherControl.Width div 2;`, now you will have to change it to `SomeFloatValue := MyOtherControl.Width / 2;`.
+* _The user interface coordinates (all positions, sizes, as well as font sizes) are float-based now._ See [this post](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/) for details. In some cases, you may need to adjust your code. For example if you do `SomeIntValue := MyOtherControl.Width div 2;`, now you will have to change it to `SomeFloatValue := MyOtherControl.Width / 2;`.
 
-* The interpretation of `FullSize` is now consistent across all `TCastleUserInterface` ancestors. It _always_ overrides the control to fill the parent, even for `TCastleButton`, even for `TCastleImageControl` with `TCastleImageControl.Stretch=false` value. 
+* The interpretation of `FullSize=true` is now consistent across all `TCastleUserInterface` ancestors. It _always_ overrides the control to fill the parent.
+
+    So `FullSize=true` works the same. Even for `TCastleButton`. Even for `TCastleImageControl` with `TCastleImageControl.Stretch=false` value. 
 
     Also, changing `Left`/`Bottom` properties doesn't matter when you use `FullSize`. Previously, it was possible to use `FullSize` to have a rectangle with the same size as parent, but still move it using `Left`/`Bottom` properties. It is no longer possible: `FullSize` always means _fill the parent_, so the rendered area of the control covers the parent. You can use `WidthFraction := 1; HeightFraction := 1;` to set size equal to the parent, but control the position as you like.
 
