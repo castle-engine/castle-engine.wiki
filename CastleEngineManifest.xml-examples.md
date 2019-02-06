@@ -249,7 +249,6 @@ Note: if you want to adjust the loading image displayed by your application (thi
   <android
     project_type="integrated"
     compile_sdk_version="23"
-    build_tools_version="23.0.2"
     min_sdk_version="9"
     target_sdk_version="23"
   >
@@ -269,7 +268,7 @@ The `<android>` element provides various extra Android-specific information.
 
 * `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 23 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 23)"_ section in your Android SDK. Note that this does *not* determine the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
 
-* `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK).
+* `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK). *(This property is ignored since CGE >= 6.5. Underlying Gradle auto-detects the necessary build tools version.)* 
 
 * `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
 
