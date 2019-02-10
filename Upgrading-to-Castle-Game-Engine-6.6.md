@@ -36,7 +36,7 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
     Previously you could deactivate anchor by setting `HasHorizontalAnchor` to `false` (in fact, it was `false` by default). Now, you should achieve the same effect by calling `Anchor(hpLeft);` (which is also the default state). This aligns left control border to left parent border with 0 delta, which has the same effect as "no anchor".
 
-* Some components are no longer registered on the component palette. To bring them back (e.g. to open LFM files that refer to these components), you can define `{$I CASTLE_REGISTER_ALL_COMPONENTS_IN_LAZARUS}` to the `src/castleconf.inc` file. See [this commit log](https://github.com/castle-engine/castle-engine/commit/5cb6fb2ea3a4159cf7d371b6abde42acc667a515) for reasons.
+* Some components are no longer registered on the component palette. To bring them back (e.g. to open LFM files that refer to these components), you can define `{$define CASTLE_REGISTER_ALL_COMPONENTS_IN_LAZARUS}` to the `src/castleconf.inc` file. See [this commit log](https://github.com/castle-engine/castle-engine/commit/5cb6fb2ea3a4159cf7d371b6abde42acc667a515) for reasons.
 
 * `TCastleFont.Scale` was removed (as it was a trap, due to how it was implemented and specified, it was only working on some `TCastleFont` descendants). Use only `TCastleFont.Size`. For `TTextureFont` (which is the most commonly used font descendant) the `Scale` property is still present, so usually writing `Font.Scale := 0.5` continues to work, if `Font` is of class `TTextureFont`.
 
