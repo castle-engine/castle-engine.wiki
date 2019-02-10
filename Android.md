@@ -78,8 +78,12 @@ Install some components of the Android _SDK Manager_:
     * Make sure that it knows the correct path to the Android SDK. You may need to _Edit_ the SDK location if you installed (or want to install) to a non-standard path.
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 6.0 (Marshmallow) - API 23"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 6.0 (Marshmallow) - API 23"* section the *"Android SDK Platform 23"* and *"Google APIs"* subcomponents are selected.
 
+        *Since Castle Game Engine >= 6.5, use API 27 instead of API 23.*
+
         <a href="https://castle-engine.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
     * On the *"SDK Tools"* tab (2nd tab), select the _"Android SDK Build-tools"_ version 23.0.2. Check _"Show Package Details"_ at the bottom to be able to select the exact _"Android SDK Build-tools"_ version. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
+
+        *Since Castle Game Engine >= 6.5, use build tools in the version 27.0.3 (in principle, any 27.x should be OK).*
 
         <a href="https://castle-engine.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
     * Also on the *"SDK Tools"* tab (2nd tab), select "NDK".
