@@ -55,7 +55,7 @@ mkdir -p $ANDROID_NDK_HOME/toolchains/mipsel-linux-android-4.9/prebuilt/linux-x8
 mkdir -p $ANDROID_NDK_HOME/toolchains/mips64el-linux-android-4.9/prebuilt/linux-x86_64
 ```
 
-This problem should disappear once we upgrade Gradle. See also
+This problem should no longer be present (we upgraded Gradle in CGE). See also
 
 * https://github.com/castle-engine/castle-engine/issues/105
 * https://github.com/google/filament/issues/15
