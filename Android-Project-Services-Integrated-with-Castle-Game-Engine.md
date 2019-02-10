@@ -36,6 +36,8 @@ You need to declare the project type as "integrated" to use any of the services 
 </android>
 ~~~~
 
+*Since Castle Game Engine 6.5 it is no longer necessary to specify `project_type="integrated"`, it is the default now.* Reasons: almost all real-world applications need the "integrated" type in practice, it allows to include various services, and additional libraries (like FreeType and OpenAL).
+
 Inside the <android> element you will usually add a <services> list, for example like this:
 
 ~~~~xml
@@ -51,8 +53,8 @@ Inside the <android> element you will usually add a <services> list, for example
 ~~~~
 
 The allowed values of `project_type` are:
-* `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default right now.
-* `integrated`: We include extra Java integration code that allows to use Android project services that communicate with Object Pascal code. This opens the door for the services mentioned below.
+* `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default in CGE < 6.4.
+* `integrated`: We include extra Java integration code that allows to use Android project services that communicate with Object Pascal code. This opens the door for the services mentioned below. It also allows to integrate with various native-code libraries (like FreeType and OpenAL). This is the default in CGE >= 6.5.
 
 ## Immediate benefits of the "integrated" project type
 
