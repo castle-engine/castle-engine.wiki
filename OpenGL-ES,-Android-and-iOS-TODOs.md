@@ -28,12 +28,6 @@ OpenGLES renderer
     * And then we can implement Attribute.WireframeEffect on OpenGLES correctly,
     * and allow to set Wireframe on specific viewports (so that some viewports may view wireframe, independent of others) on OpenGLES.
 
-1. (*Medium*) **Custom clip planes**. One solution is to discard pixels in the fragment shader. Search [castlerendererinternalshader.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castlerendererinternalshader.pas) for `TShader.EnableClipPlane`.
-
-    It's not an optimal solution: you will effectively render the whole, unclipped 3D object, and only clip it in the screen space in fragment shader. As far as I know, fixed-function `glClipPlane` is doing something much better, it actually clips the geometry. But I don't know can we do something more optimal on OpenGLES, to have a variable number (8 or less) custom clip planes.
-
-    A non-trivial testcase to check is in [demo-models: clip_plane.x3dv](https://github.com/castle-engine/demo-models/blob/master/x3d/clip_plane.x3dv).
-
 Other missing features on Android / iOS
 ====
 
