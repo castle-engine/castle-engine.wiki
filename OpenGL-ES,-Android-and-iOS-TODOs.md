@@ -22,7 +22,7 @@ OpenGLES renderer
 
 1. (*Medium*) **Wireframe rendering**. Since `glPolygonMode` is not available at all on OpenGLES, we need to be able to generate wireframe geometry arrays on CPU, adding a "wireframe" option to `CastleArraysGenerator` that will generate a different (line) primitive for TGeometryArrays. Then the renderer can use such TGeometryArrays for OpenGLES.
 
-    This is started now, by having <code>Shape.shading = "WIREFRAME"</code> option, see (Shape.shading field)[https://castle-engine.sourceforge.io/x3d_implementation_shape_extensions.php#section_ext_shading] . We need to 
+    This is started now, by having <code>Shape.shading = "WIREFRAME"</code> option, see [Shape.shading field](https://castle-engine.sourceforge.io/x3d_implementation_shape_extensions.php#section_ext_shading). We need to 
     * make it available for *all* geometry shapes
     * make this feature more flexible, so that the renderer can switch between wireframe/non-wireframe rendering without any cost.
     * And then we can implement Attribute.WireframeEffect on OpenGLES correctly,
