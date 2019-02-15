@@ -37,7 +37,7 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best *Java Development Kit* version. Or install directly a package like <code>openjdk-X-jdk</code>.
 * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java JDK download" if this link doesn't work:) You usually want to install the latest version, like *Java SE Development Kit 8uXXX*. By default, it will be installed in `C:\Program Files\Java\jdk1.8.0_XXX`.
 
-*Warning: do not use Java SDK version >= 9 now, use Java version 8*. Java version 9 has problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle in turn requires upgrading other stuff in our Android toolchain. Michalis is working on it (in branch https://github.com/castle-engine/castle-engine/tree/upgrade-gradle ), in the meantime please stick to Java <= 8.
+*Possibly outdated warning: do not use Java SDK version >= 9 now, use Java version 8*. Java version 9 had problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle should help with this (TODO: test Java 9 with latest version of Gradle plugin). If in doubt, please stick to Java <= 8.
 
 * You can have multiple Java versions installed, but then make sure that the correct one (<= 8) is indicated by the $PATH and $JAVA_HOME environment variables (if you set them).
 
