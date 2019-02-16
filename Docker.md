@@ -1,0 +1,98 @@
+# Using Castle Game Engine inside a Docker image
+
+We have a [Docker](https://www.docker.com/) image that contains _Castle Game Engine_ along with various tools preconfigured. The image is available on [Docker hub, the image is called "kambi/castle-engine-cloud-builds-tools"](https://hub.docker.com/r/kambi/castle-engine-cloud-builds-tools/).
+
+Using the Docker image gives you a stable environment where we have:
+
+- FPC (stable and unstable versions) with cross-compilers for various platforms
+- Android SDK and NDK
+- [Texture compression tools useful with CGE](https://castle-engine.io/creating_data_auto_generated_textures.php)
+- Castle Game Engine (stable and unstable versions, depending on the Docker image tag: `cge-stable`, `cge-unstable`, `cge-none`).
+
+This Docker image is used by our [Cloud Builds (Jenkins)](https://github.com/castle-engine/castle-engine/wiki/Cloud-Builds-(Jenkins)) . It can also be used on your local computer. Instead of downloading FPC, CGE, Android SDK and NDK etc., you only have to get the Docker image.
+
+# Getting the Docker, basic Docker concepts and links
+
+Follow the https://www.docker.com/ to install Docker. You will most likely want to follow the official docs about [Installing Docker Community Edition](https://docs.docker.com/install/).
+
+You should read the [Docker documentation](https://docs.docker.com/) and [Reference](https://docs.docker.com/reference/) to understand some Docker terminology.
+
+Here's a short version:
+
+- _"Docker image"_ is like a template for a virtual machine.
+
+- _"Docker container"_ is like an actual virtual machine with installed OS (Linux).
+
+- A stopped container is like a stopped operating system, you can run it again (and have the same files).
+
+There are two ways to use Docker container:
+
+- You can easily create and destroy temporary Docker containers, even to just execute a single command.
+
+- You can also just create and use one Docker container for a long time.
+
+# Using the Docker image
+
+Commands below may serve as an example how to use our Docker image to easily create a Docker container `my-cge-container`, and use it quite like a virtual machine.
+
+Treat these commands as an example, please. There are various ways of doing this. These commands are written with a Linux user in mind --- on Windows you will have to adjust them.
+
+First run a container from a console like this:
+
+```
+docker run --name my-cge-container --volume="${HOME}":/home/sharedhome/ -it kambi/castle-engine-cloud-builds-tools:cge-unstable bash
+```
+
+You can play around in the resulting shell, end by Ctrl + D (or `exit` and Enter).
+
+Next time, enter this container like this:
+
+```
+docker start my-cge-container # make container running
+docker attach my-cge-container # attach to the new "bash" process inside
+```
+
+To remove the container from your system:
+
+```
+docker rm my-cge-container
+```
+
+Inside the container, you have a regular Linux command-line.
+
+* Try commands like `fpc -l` or `castle-engine --version` to make sure you have FPC and CGE inside the container. Note that FPC version is switchable within the container: executing `source /usr/local/fpclazarus/bin/setup.sh trunk` will make you use FPC 3.3.1 within this shell.
+
+* Try `ls /home/sharedhome/` to make sure you see your shared directory, if you followed the above example usage of `--volume`.
+
+* You can install whatever you need (`apt-get install ...` works), and just use it as a regular virtual machine.
+
+* Example above shows using `--volume` option for `docker run` to share your $HOME directory. You can also copy files between host/container using `docker cp` ( https://docs.docker.com/engine/reference/commandline/cp/ ).
+
+# Using the Docker image to compile CGE applications
+
+Inside the Docker container, just use the installed `castle-engine` build tool to compile your projects, like this:
+
+```
+cd /home/sharedhome/my-game/
+castle-engine compile
+```
+
+Your project directory needs to have a [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) file inside. Or you can compile any Pascal source with `castle-engine simple-compile`. There are many other commands available, see the [build tool documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool).
+
+You can easily create an Android application (APK file) with:
+
+```
+castle-engine package --os=android --cpu=arm
+```
+
+This way you don't need to install all the things mentioned at https://github.com/castle-engine/castle-engine/wiki/Android -- they are already available inside the Docker container.
+
+(But note that you cannot use `castle-engine install ...` or `castle-engine run ...` inside the Docker container, since it doesn't see your USB devices. You have to copy APK file to your phone in any way, and install and run on the phone, like any other application in APK form.)
+
+If you want to [generate compressed textures](https://castle-engine.io/creating_data_auto_generated_textures.php), you can run in Docker container
+
+```
+castle-engine auto-generate-textures
+```
+
+The advantage is, again, that you don't need to install all the tools mentioned on the [generating compressed textures](https://castle-engine.io/creating_data_auto_generated_textures.php) docs. These tools are ready inside the Docker container.
