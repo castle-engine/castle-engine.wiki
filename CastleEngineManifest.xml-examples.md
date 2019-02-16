@@ -249,7 +249,7 @@ Note: if you want to adjust the loading image displayed by your application (thi
   <android
     project_type="integrated"
     compile_sdk_version="27"
-    min_sdk_version="9"
+    min_sdk_version="16"
     target_sdk_version="27"
   >
     <services>
@@ -268,13 +268,11 @@ The `<android>` element provides various extra Android-specific information.
 
 * `compile_sdk_version`: The Android SDK _platform version_ used to compile the project. You must have this version installed in the Android SDK. For example, if this is 27 (the current default), then you must install the _"SDK Platform"_ and _"Google APIs"_ components of the _"Android 6.0 (API 27)"_ section in your Android SDK. Note that this does *not* determine the minimum (or maximum) Android version your application supports. It is optional, the default value is shown above.
 
-* `build_tools_version`: The Android SDK build tools version used to compile the project. You must have this (exact) version of the _"Android SDK Build-tools"_ installed (from the _"Tools"_ section of Android SDK). *(This property is ignored since CGE >= 6.5. Underlying Gradle auto-detects the necessary build tools version.)* 
+* `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. See the [[Android FAQ: What Android devices are supported?|Android-FAQ#what-android-devices-are-supported]] for a reason behind the current value.
 
-* `min_sdk_version`: The minimum supported Android version. It is a hard limit on where the application is installable, it also limits for which devices it appears in the Google Play store. Default is "9", you can only increase it.
+* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android service|Android-Project-Services-Integrated-with-Castle-Game-Engine]] that requires increasing this version.
 
-* `target_sdk_version`: Which Android version of Android Java APIs you can use. Don't worry about it, unless you use a specific [[Android service|Android-Project-Services-Integrated-with-Castle-Game-Engine]] that requires increasing this version. Default is "18", you can only increase it.
-
-    Note that with earlier FPC versions, you cannot increase `target_sdk_version` above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...` This is fixed is latest FPC 3.1.1, that supports `-fPIC` on Android.
+    Note that with FPC versions earlier than 3.0.2, you cannot increase `target_sdk_version` above 22. That's due to missing PIC support. See http://lists.freepascal.org/pipermail/fpc-devel/2015-September/035948.html and http://fpc-devel.freepascal.narkive.com/tMJHK2Hw/fpc-app-crash-with-has-text-relocations-android-6-0 . Compiling with -fPIC doesn't help, your app will crash then with `java.lang.IllegalArgumentException: Unable to load native library:...`
 
 ## iOS information
 
