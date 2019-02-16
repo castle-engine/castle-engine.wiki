@@ -205,22 +205,24 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 #ifdef ANDROID
 
 #ifdef CPUAARCH64
--Fl<android-sdk>/ndk-bundle/platforms/android-23/arch-arm64/usr/lib/
+-Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm64/usr/lib/
 #endif
 #ifdef CPUARM
--Fl<android-sdk>/ndk-bundle/platforms/android-23/arch-arm/usr/lib/
+-Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm/usr/lib/
 #endif
 #ifdef CPU386
--Fl<android-sdk>/ndk-bundle/platforms/android-23/arch-x86/usr/lib/
+-Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86/usr/lib/
 #endif
 #ifdef CPUX86_64
--Fl<android-sdk>/ndk-bundle/platforms/android-23/arch-x86_64/usr/lib/
+-Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86_64/usr/lib/
 #endif
 
 #endif
 ~~~~
 
 Also, double check that your FPC config does not contain any weird -XP option. FPC can correctly determine it at runtime, and having it set in config file does more harm than good --- unless you know what it does and why you use it.
+
+Note that the lines above point to `android-16`. Yes, use exactly this version. This is the NDK platform version, and it should correspond to the `min_sdk_version` in [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]]. It is a *different* number than the `compile_sdk_version` (and the SDK platform version you installed).
 
 ## Test compiling and running mobile demo
 
