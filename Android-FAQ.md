@@ -15,7 +15,14 @@ Questions related to [Android](Android) development.
 
 # What Android devices are supported
 
-Any Android >= 2.3 with OpenGL ES 2.0 is OK. This practically includes all existing Android devices. We have successfully tested our games on various Android versions, from 2.3.0 up to the latest Android 6.0. You can check whether your device supports OpenGLES 2.0 e.g. using this app: https://play.google.com/store/apps/details?id=nl.svdree.glesinfo .
+Any Android >= 4.1 (platform android-16). Reasons:
+
+- Android 2.0 (platform android-5) is necessary, to have `OpenGL ES 2.0`.
+- Android 2.3 (platform android-9) is necessary, to `NativeActivity` and `EGL`.
+- Android 4.1 (platform android-16) is necessary, because
+    - New executables (with PIC) can run only on Android 4.1+ (according to http://wiki.freepascal.org/Android ).
+    - New Android NDK just supports only >= 16.
+    - In theory, you could workaround it, by explicitly compiling Android library *without* PIC support, and sticking to an ancient version of Android NDK. But this would give you an application that, in turn, doesn't work on newer phones (since platform 23, PIC support is required).
 
 # Loading and packaging game data
 
