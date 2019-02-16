@@ -60,7 +60,7 @@ docker rm my-cge-container
 
 Inside the container, you have a regular Linux command-line.
 
-* Try commands like `fpc -l` or `castle-engine --version` to make sure you have FPC and CGE inside the container. Note that FPC version is switchable within the container: executing `source /usr/local/fpclazarus/bin/setup.sh trunk` will make you use FPC 3.3.1 within this shell.
+* Try commands like `fpc -l` or `castle-engine --version` to make sure you have FPC and CGE inside the container.
 
 * Try `ls /home/sharedhome/` to make sure you see your shared directory, if you followed the above example usage of `--volume`.
 
@@ -75,9 +75,10 @@ Inside the Docker container, just use the installed `castle-engine` build tool t
 ```
 cd /home/sharedhome/my-game/
 castle-engine compile
+castle-engine package
 ```
 
-Your project directory needs to have a [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) file inside. Or you can compile any Pascal source with `castle-engine simple-compile`. There are many other commands available, see the [build tool documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool).
+Your project directory needs to have a [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) file inside. Or you can compile any Pascal source with `castle-engine simple-compile someunit.pas`. There are many other commands available, see the [build tool documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool).
 
 You can easily create an Android application (APK file) with:
 
@@ -85,9 +86,7 @@ You can easily create an Android application (APK file) with:
 castle-engine package --os=android --cpu=arm
 ```
 
-This way you don't need to install all the things mentioned at https://github.com/castle-engine/castle-engine/wiki/Android -- they are already available inside the Docker container.
-
-(But note that you cannot use `castle-engine install ...` or `castle-engine run ...` inside the Docker container, since it doesn't see your USB devices. You have to copy APK file to your phone in any way, and install and run on the phone, like any other application in APK form.)
+This way you don't need to install all the things mentioned at https://github.com/castle-engine/castle-engine/wiki/Android -- they are already available inside the Docker container. You get an APK, which you can copy to your Android device (phone, tablet) in any way, and then install and run it -- like any other application in APK form.
 
 If you want to [generate compressed textures](https://castle-engine.io/creating_data_auto_generated_textures.php), you can run in Docker container
 
@@ -96,3 +95,11 @@ castle-engine auto-generate-textures
 ```
 
 The advantage is, again, that you don't need to install all the tools mentioned on the [generating compressed textures](https://castle-engine.io/creating_data_auto_generated_textures.php) docs. These tools are ready inside the Docker container.
+
+You can also use command-line `fpc` or `lazbuild` to build Pascal applications. By default we use the latest stable FPC/Lazarus, but this can be switched by executing command like `source /usr/local/fpclazarus/bin/setup.sh trunk`.  This will make you use FPC 3.3.1 within this shell.
+
+# Limitations
+
+Although [Lazarus](https://www.lazarus-ide.org/) is installed inside the container, but it's primary use is to run `lazbuild` to compile Lazarus packages. As the container doesn't have visual libraries (X) installed, or connected to your host display, you cannot readily use GUI Lazarus for development. It is [possible to execute GUI application inside Docker](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/), but it may be easier to just install Lazarus in a normal way, on your host system.
+
+Using Android SDK to install and run APK will not work, as inside the Docker container it doesn't see your USB devices. So `adb devices`, `adb logcat`, `castle-engine install --os=android --cpu=arm`, `castle-engine run --os=android --cpu=arm` will not work within the container. For this, you need to [[install Android SDK/NDK on your regular host system|Android]].
