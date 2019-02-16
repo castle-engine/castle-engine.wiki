@@ -31,6 +31,7 @@ Other:
     * [[DispmanX backend]]
 * [[Multithreading]]
 * [[Cloud Builds (Jenkins)]]
+* [[Docker]]
 * [[Coding Conventions]]
 
 Upgrading:
