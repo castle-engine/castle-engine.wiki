@@ -93,11 +93,11 @@ In particular:
     end;
 
     // THIS IS NOT OK, BUT IS USED IN A LOT OF CODE:
-    // (Michalis was using this for a long time,
-    // until it was pointed to him that it's not optimal,
-    // and most e.g. Lazarus code doesn't use it):
-    // Try not to use this in new code, but don't be surprised if it still occurs somewhere.
-    // We gradually get rid of it.
+    // (Michalis was using this convention for a long time,
+    // until it was pointed to him that it doesn't look optimal,
+    // and Michalis agreed :)
+    // Do not use this in new code, but don't be surprised if it still occurs somewhere.
+    // Michalis will gradually get rid of it in CGE sources.)
     if Foo then
       Bar else
       Xyz;
