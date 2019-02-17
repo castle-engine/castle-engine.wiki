@@ -206,21 +206,21 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 ~~~~
 #ifdef ANDROID
 
-# 32-bit Android CPUs
-#ifdef CPUARM
--Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm/usr/lib/
-#endif
-#ifdef CPU386
--Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86/usr/lib/
-#endif
+  # 32-bit Android CPUs
+  #ifdef CPUARM
+  -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm/usr/lib/
+  #endif
+  #ifdef CPU386
+  -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86/usr/lib/
+  #endif
 
-# 64-bit Android CPUs
-#ifdef CPUAARCH64
--Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-arm64/usr/lib/
-#endif
-#ifdef CPUX86_64
--Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-x86_64/usr/lib/
-#endif
+  # 64-bit Android CPUs
+  #ifdef CPUAARCH64
+  -Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-arm64/usr/lib/
+  #endif
+  #ifdef CPUX86_64
+  -Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-x86_64/usr/lib/
+  #endif
 
 #endif
 ~~~~
