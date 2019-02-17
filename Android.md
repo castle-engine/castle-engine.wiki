@@ -199,14 +199,13 @@ ln -s ../lib/fpc/3.3.1/ppc386 .
 * See http://wiki.freepascal.org/Android for links to more info.
 * In the same way, you could compile FPC 3.0.4 cross-compiler for Android (start with FPC 3.0.2, previous stable version, to "bootstrap" the 3.0.4 compiler).
 
+## Add paths to NDK libraries for FPC configuration
+
 Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-html/user/usersu10.html if you're unsure where's your configuration file; you can create a new one using "fpcmkcfg" program). This way FPC will find the correct NDK tools to link your programs:
 
 ~~~~
 #ifdef ANDROID
 
-#ifdef CPUAARCH64
--Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm64/usr/lib/
-#endif
 #ifdef CPUARM
 -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm/usr/lib/
 #endif
@@ -214,7 +213,10 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86/usr/lib/
 #endif
 #ifdef CPUX86_64
--Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86_64/usr/lib/
+-Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-x86_64/usr/lib/
+#endif
+#ifdef CPUAARCH64
+-Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-arm64/usr/lib/
 #endif
 
 #endif
@@ -222,7 +224,11 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 
 Also, double check that your FPC config does not contain any weird -XP option. FPC can correctly determine it at runtime, and having it set in config file does more harm than good --- unless you know what it does and why you use it.
 
-Note that the lines above point to `android-16`. Yes, use exactly this version. This is the NDK platform version, and it should correspond to the `min_sdk_version` in [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]]. It is a *different* number than the `compile_sdk_version` (and the SDK platform version you installed).
+Note that the lines above point to `android-16` (for 32-bit CPUs). Yes, use exactly this version. This is the NDK platform version, and it should correspond to the `min_sdk_version` in [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]]. It is a *different* number than the `compile_sdk_version` (and the SDK platform version you installed).
+
+For 64-bit CPUs, these lines point to `android-21`, earliest version with 64-bit CPU support.
+
+If you use [[fpcupdeluxe|fpcupdeluxe]], it is safest to remove/rename it's `<fpcupdeluxe>/cross/lib/arm-android/` and `<fpcupdeluxe>/cross/lib/arch64-android/`. This way we make sure to use `android-16` (32-bit) / `android-21` (64-bit).
 
 ## Test compiling and running mobile demo
 
