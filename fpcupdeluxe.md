@@ -115,7 +115,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
     1. You can just let fpcupdeluxe download them by itself on the first run.
     2. [Getting them manually is described in details here](http://wiki.lazarus.freepascal.org/fpcup#Android_ARM_crosscompiler) . Copy them from your Android NDK:
         - From `android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/arm-android`.
-        - From `android-ndk-XXX/platforms/android-23/arch-arm/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `android-23` as this is the Android platform we use by default. See `compile_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
+        - From `android-ndk-XXX/platforms/android-16/arch-arm/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `android-16` as this is the mininal Android platform we use by default. See `min_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
 
 - Select CPU=arm, OS=android, and click "Install cross-compiler".
 
@@ -131,7 +131,7 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
     - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
     - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
-    - From `android-ndk-XXX/platforms/android-26/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`. 
+    - From `android-ndk-XXX/platforms/android-21/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`.  We choose `android-21` as the earliest platform that features 64-bit support.
 
 - Select CPU=aarch64, OS=android, and click "Install cross-compiler".
 
