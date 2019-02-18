@@ -125,7 +125,6 @@ export CASTLE_ENGINE_PATH="${HOME}"/castle-engine/
 export ANDROID_HOME="${HOME}/android-sdk/"
 export ANDROID_NDK_HOME="${ANDROID_HOME}/ndk-bundle/"
 export PATH="${PATH}:\
-${ANDROID_HOME}tools/:\
 ${ANDROID_HOME}platform-tools/:\
 ${ANDROID_NDK_HOME}:\
 ${ANDROID_NDK_HOME}toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/:\
