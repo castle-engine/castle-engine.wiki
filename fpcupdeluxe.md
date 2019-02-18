@@ -113,18 +113,21 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 **For 32-bit Android CPU (32-bit version of ARM, called just `arm`):**
 
-- Get the Android "cross binutils" and Android libraries:
-    1. You can just let fpcupdeluxe download them by itself on the first run. They will be in `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` directories.
-    2. After fpcupdeluxe compiled FPC, I advise adjusting these files to use the latest "cross binutils" from Android NDK, and use the libraries version advised in our [[Android]] docs. This way your applications are guaranteed to work on all Android versions supported by CGE.
-        2.1. You can copy them from your Android NDK:
-            - From `android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/arm-android`.
-            - From `android-ndk-XXX/platforms/android-16/arch-arm/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `android-16` as this is the mininal Android platform we use by default. See `min_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
-            - [This process is also described in fpcup docs](http://wiki.lazarus.freepascal.org/fpcup#Android_ARM_crosscompiler).
-        2.2. Alternatively, you can rename `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` to something like `<fpcupdeluxe>/cross/bin/arm-android-unused` and `<fpcupdeluxe>/cross/lib/arm-android-unused`. Then add to your $PATH the path to the necessary Android NDK tools, and manually add to your fpc.cfg the paths (`-Fl...`) to the Android libraries from `android-16` platform. This is described in our [[Android]] docs.
+1. In fpcupdeluxe, in the "Cross" tab, select CPU as `arm`, OS as `android`, and click _"Install cross-compiler"_.
 
-- Select CPU=arm, OS=android, and click "Install cross-compiler".
+    fpcupdeluxe will download the Android "cross binutils" and Android libraries on the first run. They will be in `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` directories.
 
-- Now you can use `castle-engine package --os=android --cpu=arm` in your projects.
+2. _(Optional but advised step)_ Afterwards, I advise adjusting the Android "cross binutils" and Android libraries, to use the latest from Android NDK, and use the libraries version advised in our [[Android]] docs. This way your applications are guaranteed to work on all Android versions supported by CGE.
+
+    1. You can copy them from your Android NDK:
+
+        - From `android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/arm-android`.
+        - From `android-ndk-XXX/platforms/android-16/arch-arm/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `android-16` as this is the mininal Android platform we use by default. See `min_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
+        - [This process is also described in fpcup docs](http://wiki.lazarus.freepascal.org/fpcup#Android_ARM_crosscompiler).
+
+    2. Alternatively, you can rename `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` to something like `<fpcupdeluxe>/cross/bin/arm-android-unused` and `<fpcupdeluxe>/cross/lib/arm-android-unused`. Then add to your $PATH the path to the necessary Android NDK tools, and manually add to your fpc.cfg the paths (`-Fl...`) to the Android libraries from `android-16` platform. This is described in our [[Android]] docs.
+
+3. Now you can use `castle-engine package --os=android --cpu=arm` in your projects.
 
 That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable (3.0.4 now).
 
@@ -132,19 +135,21 @@ That's it. It's almost too easy (again, much respect to the fpcup and fpcupdelux
 
 The workflow is analogous:
 
-- Use Android "cross binutils" and Android libraries from latest Android NDK:
+1. In fpcupdeluxe, in the "Cross" tab, select CPU as `arm`, OS as `aarch64`, and click _"Install cross-compiler"_.
 
-    1. Override the fpcupdeluxe files with 
+2. _(Optional but advised step)_ 
+
+    1. Override the fpcupdeluxe files:
 
         - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
+
         - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
+
         - From `android-ndk-XXX/platforms/android-21/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`.  We choose `android-21` as the earliest platform that features 64-bit support.
 
-    2. Alternatively, rename the directories `<fpcupdeluxe>/cross/bin/aarch64-android` and `<fpcupdeluxe>/cross/lib/aarch64-android` to add to them suffix like `-unused`. And follow [[Android]] docs to put the latest Android NDK on $PATH, and manually add the paths to NDK libraries (from `android-21`) as `-Fl...` to fpc.cfg.
+    2. Alternatively, rename the directories `<fpcupdeluxe>/cross/bin/aarch64-android` and `<fpcupdeluxe>/cross/lib/aarch64-android` to add to their names suffix like `-unused`. And follow [[Android]] docs to put the latest Android NDK on $PATH, and manually add the paths to NDK libraries (from `android-21`) as `-Fl...` to fpc.cfg.
 
-- Select CPU=aarch64, OS=android, and click "Install cross-compiler".
-
-- Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects.
+3. Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects.
 
 # More information about fpcupdeluxe
 
