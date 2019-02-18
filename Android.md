@@ -114,8 +114,24 @@ The Android NDK should already be installed under the `ndk-bundle` subdirectory 
 ## Adjust environment after installing NDK
 
 * Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. (Even if it's inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out (testing `$ANDROID_HOME/ndk-bundle`), but Google tools can't, they need `$ANDROID_NDK_HOME`.)
-* (*Not necessary if you  will use [[fpcupdeluxe|fpcupdeluxe]] to get cross-compiler using a friendly GUI*) On $PATH: put the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
+* To `$PATH` add the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
+* In the same way as above, to `$PATH` add the NDK subdirectory with aarch64 binutils. This is like `${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/`.
 * Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
+
+For example, when compiling Android application from Linux/x86_64, the environment variables as below make sense:
+
+```
+export CASTLE_ENGINE_PATH="${HOME}"/castle-engine/
+export ANDROID_HOME="${HOME}/android-sdk/"
+export ANDROID_NDK_HOME="${ANDROID_HOME}/ndk-bundle/"
+export PATH="${PATH}:\
+${ANDROID_HOME}tools/:\
+${ANDROID_HOME}platform-tools/:\
+${ANDROID_NDK_HOME}:\
+${ANDROID_NDK_HOME}toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/:\
+${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/"
+export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
+```
 
 ## Test Android SDK + NDK before going further!
 
