@@ -176,7 +176,10 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
 
     ~~~~
     cd <my-project-directory>/castle-engine-output/android/project/app/src/main/
+    # if your applications runs using 32-bit Android CPU (Arm)
     adb logcat | ndk-stack -sym ./obj/local/armeabi-v7a
+    # if your applications runs using 64-bit Android CPU (Aarch64)
+    adb logcat | ndk-stack -sym ./obj/local/arm64-v8a
     ~~~~
 
     This assumes that the Android tools, including Android NDK tools, are available on your environment variable $PATH. See http://developer.android.com/ndk/guides/ndk-stack.html for more information about the <code>ndk-stack</code>.
