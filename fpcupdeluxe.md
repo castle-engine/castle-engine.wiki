@@ -131,7 +131,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable (3.0.4 now).
 
-**For 64-bit Android CPU (aarch64, which is a 64-bit version of ARM):**
+**For 64-bit Android CPU (a 64-bit version of ARM, called `aarch64`):**
 
 The workflow is analogous:
 
@@ -150,6 +150,8 @@ The workflow is analogous:
     2. Alternatively, rename the directories `<fpcupdeluxe>/cross/bin/aarch64-android` and `<fpcupdeluxe>/cross/lib/aarch64-android` to add to their names suffix like `-unused`. And follow [[Android]] docs to put the latest Android NDK on $PATH, and manually add the paths to NDK libraries (from `android-21`) as `-Fl...` to fpc.cfg.
 
 3. Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects.
+
+Note that you need to use FPC trunk (3.3.1) for this. FPC 3.0.x doesn't support building for Android/Aarch64.
 
 # More information about fpcupdeluxe
 
