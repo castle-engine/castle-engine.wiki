@@ -189,7 +189,7 @@ Requires:
   </android>
   ~~~~
 
-  After this, you need to call from Pascal code <code>GameService.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitializeJavaActivity</code>).
+  After this, you need to call from Pascal code <code>GameService.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitialize</code>).
 
 ### helpshift
 
