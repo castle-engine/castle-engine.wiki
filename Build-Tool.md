@@ -87,7 +87,7 @@ However, using the build tool is nice to automate some tasks. For example, in ca
 
 Main advantages of using the build tool:
 
-* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>"castle-engine package --os=android --cpu=arm"</code>. It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb".
+* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>"castle-engine package --target=android"</code> (in CGE <= 6.4, you have to use <code>"castle-engine package --os=android --cpu=arm"</code>). <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
 * It can trivially easy package your game for iOS. Just call <code>"castle-engine package --target=ios"</code>, and then open the created project in XCode (to run it in simulator, publish...).
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
@@ -114,8 +114,9 @@ For example:
 * Windows is a little weird (due to historical conventions beyond FPC), and you have to use `castle-engine compile --os=win64 --cpu=x86_64` (thus, you request 64-bit "twice" in the command-line) to get a 64-bit version on Windows. Use `castle-engine compile --os=win32 --cpu=i386` to get a 32-bit executable for Windows.
 
 Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use <code>--target</code>. A <i>target</i> is a collection of OS and CPU combinations that typically are distributed together. Right now, these targets are available:
-1. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>. *Note that this feature is only available in CGE >= 6.2.0. Use the [engine code from GitHub](https://github.com/castle-engine/castle-engine/) to test it now! :)*
-2. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
+1. <code>android</code> (since CGE >= 6.5), which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
+2. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>.
+3. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
 
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
@@ -141,7 +142,7 @@ Alternatively, on some platforms (iOS), this instead creates _"something as clos
 Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
 * For the standalone platforms, right now we package to a simple zip / tar.gz archive containing the executable, libraries and data.
-* For the Android (when <code>--os=android --cpu=arm</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
+* For the Android (when <code>--target=android</code> or <code>--os=android --cpu=arm/aarch64</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
 * For iOS (when <code>--target=ios</code>), we create an XCode project, that you can run and publish using XCode.
 
 Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
