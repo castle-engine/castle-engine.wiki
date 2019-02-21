@@ -11,6 +11,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [google_play_services](#google_play_services)
   * [admob](#admob)
   * [chartboost](#chartboost)
+  * [facebook](#facebook)
   * [freetype](#freetype)
   * [game_analytics](#game_analytics)
   * [giftiz](#giftiz)
@@ -92,6 +93,28 @@ Enable the [Chartboost](http://chartboost.com/) ads. Use [TAds](http://castle-en
 Requires:
 * Using this service requires using also <code>google_play_services</code>.
 * The core of this service is a closed-source library distributed by Chartboost. Download it from https://dashboard.chartboost.com/tools/sdk , unpack to some temporary location, and copy the <code>lib/chartboost.jar</code> file from the SDK to the <code>castle_game_engine/tools/build-tool/data/android/integrated-services/chartboost/app/libs/</code> directory.
+
+### facebook
+
+Integrates your application with [Facebook Core SDK](https://developers.facebook.com/docs/android/).
+
+This integration allows to use Facebook Analytics. Various events are logged automatically (like starting the application or making a purchase). You can also log custom events (only _"level achieved"_ for now) by `TFacebook.LogAchievedLevel('level_name')` in Pascal (see `CastleFacebook` unit).
+
+You need to link the application to a Facebook application on http://developers.facebook.com/ : 
+
+- In `CastleEngineManifest.xml`, you need to specify Facebook Application Id, like this:
+
+    ```
+    <service name="facebook">
+      <parameter key="app_id" value="11223344" />
+    </service>
+    ```
+
+- Fill the necessary information in the Facebook application settings. In particular:
+
+    You need to provide to Facebook a "key hash" derived from your application signing keys. See the https://developers.facebook.com/docs/app-events/getting-started-app-events-android , section _"3. Add Your Development and Release Key Hashes"_. 
+
+    Do also steps mentioned there in _"4. Tell Us about Your Android Project"_.
 
 ### freetype
 
