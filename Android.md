@@ -105,6 +105,17 @@ Install some components of the Android _SDK Manager_:
     ```
     Remember to use apostrophes as shown above.
 
+    *Since Castle Game Engine >= 6.5*
+    ```
+    tools/bin/sdkmanager --install \
+      'platform-tools' \
+      'platforms;android-27' \
+      'extras;google;google_play_services' \
+      'build-tools;27.0.3' \
+      'extras;android;m2repository' \
+      'ndk-bundle'
+    ```
+
 If you know what you're doing, you can actually use other versions of SDK components (other versions of *"SDK Platform"* and *"Android SDK Build-tools"*). You will need to declare them on a per-project basis in <code>CastleEngineManifest.xml</code>, see [[Build Tool|Build Tool]]. But it's probably easiest if you use their default versions at the beginning.
 
 ## Install Android NDK
