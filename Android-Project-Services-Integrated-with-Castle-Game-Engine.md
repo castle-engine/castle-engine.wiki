@@ -8,7 +8,6 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 * [Declare project as "integrated"](#declare-project-as-integrated)
 * [Immediate benefits of the "integrated" project type](immediate-benefits-of-the-integrated-project-type)
 * [Services](#services)
-  * [google_play_services](#google_play_services)
   * [admob](#admob)
   * [chartboost](#chartboost)
   * [facebook](#facebook)
@@ -18,6 +17,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [google_analytics](#google_analytics)
   * [google_in_app_purchases](#google_in_app_purchases)
   * [google_play_games](#google_play_games)
+  * [google_play_services](#google_play_services)
   * [helpshift](#helpshift)
   * [heyzap](#heyzap)
   * [sound](#sound)
@@ -68,16 +68,6 @@ Merely declaring the project type as "integrated" (even without any extra servic
 * Some services (like `sound` and `ogg_vorbis`) will be added automatically to your project if the sound files are detected in your game data. So merely declaring your project type as "integrated" makes sound work on Android.
 
 ## Services
-
-### google_play_services
-
-This service includes the [Google Play Services](https://en.wikipedia.org/wiki/Google_Play_Services) library into your Android projects. It doesn't provide anything immediately useful, but it's required by some other services, like <code>google_play_games</code>, <code>google_analytics</code>, <code>admob</code>, <code>heyzap</code>.
-
-The necessary files from Google will be automatically downloaded, along with all their dependencies, using the *Gradle* build system, at the first build. You only have to declare using the service by
-
-~~~~xml
-<service name="google_play_services" />
-~~~~
 
 ### admob
 
@@ -213,6 +203,16 @@ Requires:
   ~~~~
 
   After this, you need to call from Pascal code <code>GameService.Initialize</code> to connect to *Google Play Games* when you want (usually, at the beginning of your game: from <code>TCastleApplication.OnInitialize</code>).
+
+### google_play_services
+
+This service includes the [Google Play Services](https://en.wikipedia.org/wiki/Google_Play_Services) library into your Android projects. It doesn't provide anything immediately useful, but it's required by some other services, like <code>google_play_games</code>, <code>google_analytics</code>, <code>admob</code>, <code>heyzap</code>.
+
+The necessary files from Google will be automatically downloaded, along with all their dependencies, using the *Gradle* build system, at the first build. You only have to declare using the service by
+
+~~~~xml
+<service name="google_play_services" />
+~~~~
 
 ### helpshift
 
