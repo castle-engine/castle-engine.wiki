@@ -38,17 +38,13 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best *Java Development Kit* version. Or install directly a package like <code>openjdk-X-jdk</code>.
 * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java JDK download" if this link doesn't work:) You usually want to install the latest version, like *Java SE Development Kit 8uXXX*. By default, it will be installed in `C:\Program Files\Java\jdk1.8.0_XXX`.
 
-*Possibly outdated warning: do not use Java SDK version >= 9 now, use Java version 8*. Java version 9 had problems when used with the older version of Gradle (resulting in _"Could not determine java version from '9.0.4'"_ error message), but upgrading Gradle should help with this (TODO: test Java 9 with latest version of Gradle plugin). If in doubt, please stick to Java <= 8.
+**Do not use Java JDK version >= 9 now, use Java version 8**. Java >= 9 will cause Android SDK manager error _"java.lang.NoClassDefFoundError: javax/xml/bind/annotation/XmlSchema"_.
 
 * You can have multiple Java versions installed, but then make sure that the correct one (<= 8) is indicated by the $PATH and $JAVA_HOME environment variables (if you set them).
 
 * On Debian and derivatives, you can switch between installed Java versions using a command like `sudo update-java-alternatives -l; sudo update-java-alternatives -s java-1.8.0-...`.
 
-
-
 *For Windows users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java (Java 8, which is good version for us). You will want to set `JAVA_HOME` environment variable later to something like `C:/Program Files/Android/Android Studio/jre`.
-
-<!-- Note: previous versions of this wiki mentioned also the need to install <code>ant</code>. It's no longer used. We have migrated to 100% use the new Google build system using the *Gradle*. It will be automatically downloaded at the first build, so there's no installation necessary. -->
 
 ## Install Android SDK
 
