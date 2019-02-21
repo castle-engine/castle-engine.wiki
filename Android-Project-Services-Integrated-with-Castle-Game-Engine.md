@@ -94,11 +94,11 @@ You need to link the application to a Facebook application on http://developers.
 
 - In `CastleEngineManifest.xml`, you need to specify Facebook Application Id, like this:
 
-    ```
+    ~~~~xml
     <service name="facebook">
       <parameter key="app_id" value="11223344" />
     </service>
-    ```
+    ~~~~
 
 - Fill the necessary information in the Facebook application settings. In particular:
 
