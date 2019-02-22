@@ -9,6 +9,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 * [Immediate benefits of the "integrated" project type](immediate-benefits-of-the-integrated-project-type)
 * [Services](#services)
   * [admob](#admob)
+  * [apps_flyer](#apps_flyer)
   * [chartboost](#chartboost)
   * [facebook](#facebook)
   * [freetype](#freetype)
@@ -75,6 +76,18 @@ This service enables the AdMob banner and interstitial advertisements. Use [TAds
 
 Requires:
 * Using this service requires using also <code>google_play_services</code>.
+
+### apps_flyer
+
+Integration with [AppsFlyer](https://www.appsflyer.com/).
+
+You need to declare in `CastleEngineManifest.xml` the "dev key" you have from AppsFlyer, like this:
+
+~~~~xml
+<service name="apps_flyer">
+  <parameter key="dev_key" value="..." />
+</service>
+~~~~
 
 ### chartboost
 
