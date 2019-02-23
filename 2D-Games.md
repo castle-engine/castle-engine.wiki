@@ -19,7 +19,10 @@ A similar approach is to draw your game using multiple `TCastleImageControl` ins
     - http://castle-engine.io/manual_2d_user_interface.php talks about our user-interface.
     - http://castle-engine.io/manual_2d_ui_custom_drawn.php shows the "core" of this approach: new `TUIControl` descendant with your own `Render` implementation, in which we call `TGLImage.Draw`.
 
-- The important API reference links: [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [TGLImageCore](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage` (these 2 classes may be merged into one during CGE 6.6 development; just use `TGLImage` in your applications and freely use methods documented at both `TGLImage` and `TGLImageCore` reference). I sometimes use the name `TGLImage` and `TGLImageCore` interchangeably here, as I already merged these two classes into one in my head :)
+- The important API reference links:
+    - In Castle Game Engine 6.4: [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [TGLImageCore](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage`.
+    - In Castle Game Engine >= 6.5 [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html).
+    - I use the name `TGLImage` throughout this document, to mean `TGLImage` or `TDrawableImage`, independent on CGE version, now.
 
 - You can render sprites using the appropriate `TGLImage.Draw` overload (where you specify which part of the source image to render). Or use ready class `TSprite` (it uses `TGLImage` underneath).
 
