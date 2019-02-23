@@ -21,7 +21,7 @@ A similar approach is to draw your game using multiple `TCastleImageControl` ins
 
 - The important API reference links:
     - In Castle Game Engine 6.4: [TGLImage](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImage.html) and [TGLImageCore](https://castle-engine.io/apidoc/html/CastleGLImages.TGLImageCore.html). `TGLImageCore` is an ancestor of `TGLImage`.
-    - In Castle Game Engine >= 6.5 [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html).
+    - In Castle Game Engine >= 6.5 they were merged into one class: [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html).
     - I use the name `TGLImage` throughout this document, to mean `TGLImage` or `TDrawableImage`, independent on CGE version, now.
 
 - You can render sprites using the appropriate `TGLImage.Draw` overload (where you specify which part of the source image to render). Or use ready class `TSprite` (it uses `TGLImage` underneath).
