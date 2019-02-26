@@ -70,4 +70,4 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
     Moreover, there is an underlying cache (of both TEncodedImage and TDrawableImage) used. So you can set multiple images to the same URL, and don't worry about the resources duplication on GPU -- we will actually use the same resources underneath.
 
-    Also `TCastleButton.CustomBackgroundCorners` are gone, and `TCastleButton.ImageAlphaTest`. They are replaced by a lot of settings inside new `TCastleImagePersistent` subcomponents, In particular you have `MyButton.CustomBackgroundXxx.ProtectedSides` and `MyButton.Image.Alpha`.
+    Also `TCastleButton.CustomBackgroundCorners` and `TCastleButton.ImageAlphaTest` are removed. They are replaced by a lot of settings inside new `TCastleImagePersistent` subcomponents, In particular you have `MyButton.CustomBackgroundXxx.ProtectedSides` and `MyButton.Image.Alpha`.
