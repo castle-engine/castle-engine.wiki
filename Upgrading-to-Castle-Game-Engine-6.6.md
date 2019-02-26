@@ -57,17 +57,17 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     MyButton.CustomBackgroundNormal.URL := 'castle-data:/my_image.png';
     ```
 
-    Evenatually, you can also do more elaborate version:
+    Eventually, you can also do more elaborate version:
 
     ```
     MyButton.CustomBackgroundNormal.Image := LoadImage('castle-data:/my_image.png');
-    MyButton.CustomBackgroundNormal.OwnsImage := true;
+    MyButton.CustomBackgroundNormal.OwnsImage := true; // actually this is no longer needed
     ```
 
-    The contained image is now owned by default, which makes the usual use-case simpler. This is also what forced us to break compatibility --- although we could make an API that seems backward-compatible (compiles OK), but it would have bad consequences to you at runtime, with applications crashing, since the default of `OwnsXxx`  is now true.
+    The contained image is now owned by default, which makes the usual use-case simpler. So the behaviour is like previous `TCastleButton.OwnsImage`, `TCastleButton.OwnsCustomBackgroundXxx` would be `true` by default. This change is the reason why we break compatibility --- although we could make an API that _seems_ backward-compatible (that is, _compiles OK_), but it would have bad consequences at runtime, with applications crashing, since the default of `OwnsXxx`  is now true (and you would free the same pointer two times, in some circumstances). We decided that it's better to break compatibility at compile-time.
 
     This change makes it possible to easily configure these images using CGE editor. But it also makes configuring these images through code easier. 
 
-    Moreover, there is an underlying cache (of both TEncodedImage and TDrawableImage) used. So you can set multiple images to the same URL, and don't worry about the resources duplication on GPU -- we will actually use the same resources underneath.
+    Moreover, there is an underlying cache (of both TEncodedImage and TDrawableImage) used. So you can set multiple images to the same URL, and don't worry about the resources duplication on GPU -- we will actually share all the resources underneath, across all `TCastleImagePersistent` with the same URL. (You can turn it off by `TCastleImagePersistent.Cache` is special circumstances, e.g. when loading image from URL but then editing it at runtime in some controls.)
 
-    Also `TCastleButton.CustomBackgroundCorners` and `TCastleButton.ImageAlphaTest` are removed. They are replaced by a lot of settings inside new `TCastleImagePersistent` subcomponents, In particular you have `MyButton.CustomBackgroundXxx.ProtectedSides` and `MyButton.Image.Alpha`.
+    Also `TCastleButton.CustomBackgroundCorners` and `TCastleButton.ImageAlphaTest` are removed. They are replaced by new settings inside `TCastleImagePersistent` subcomponents, In particular you have `MyButton.CustomBackgroundXxx.ProtectedSides` and `MyButton.Image.Alpha`.
