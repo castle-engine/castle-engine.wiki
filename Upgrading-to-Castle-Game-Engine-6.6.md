@@ -43,3 +43,29 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 * By default, fonts show a fallback glyph (like "?") if you try to render a missing character in the font. This is usually a good idea -- it allows the user to see that something is there (so e.g. "backspace" makes sense, otherwise you would "backspace" invisible characters sometimes), the developer knows that something is missing (the [log](https://castle-engine.io/manual_log.php) will also contain warnings about missing characters). However, if you want to restore previous behaviour (that silently ignores missing glyphs) set `TTextureFont.FontData.UseFallbackGlyph := false`.
 
 * `TGLImage.ClipLine` and `TCastleImageControl.ClipLine` are expressed in local (texture) image coordinates, in which image `(X, Y)` span from `(0, 0)` (bottom-left) to `(1, 1)` (top-right). Previously, they worked in the final screen coordinates. The new definition is much more useful, it allows to express common use-cases with a constant equation, e.g. reject left half of the image by `ClipLine = (1, 0, 0.5)`, regardless of the image size and position on the screen. It also plays nicely with UI scaling -- the previous definition was working in final device screen coordinates, and we avoid exposing them in UI API.
+
+* `TCastleButton.Image` and 4x `TCastleButton.CustomBackgroundXxx` properties change from TCastleImage to TCastleImagePersistent. Instead of assigning them like
+
+    ```
+    MyButton.CustomBackgroundNormal := LoadImage('castle-data:/my_image.png');
+    MyButton.OwnsCustomBackgroundNormal := true;
+    ```
+
+    you should now use
+
+    ```
+    MyButton.CustomBackgroundNormal.URL := 'castle-data:/my_image.png';
+    ```
+
+    Evenatually, you can also do more elaborate version:
+
+    ```
+    MyButton.CustomBackgroundNormal.Image := LoadImage('castle-data:/my_image.png');
+    MyButton.CustomBackgroundNormal.OwnsImage := true;
+    ```
+
+    The contained image is now owned by default, which makes the usual use-case simpler. This is also what forced us to break compatibility --- although we could make an API that seems backward-compatible (compiles OK), but it would have bad consequences to you at runtime, with applications crashing, since the default of `OwnsXxx`  is now true.
+
+    This change makes it possible to easily configure these images using CGE editor. But it also makes configuring these images through code easier. 
+
+    Moreover, there is an underlying cache (of both TEncodedImage and TDrawableImage) used. So you can set multiple images to the same URL, and don't worry about the resources duplication on GPU -- we will actually use the same resources underneath.
