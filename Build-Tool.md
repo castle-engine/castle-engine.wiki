@@ -114,9 +114,14 @@ For example:
 * Windows is a little weird (due to historical conventions beyond FPC), and you have to use `castle-engine compile --os=win64 --cpu=x86_64` (thus, you request 64-bit "twice" in the command-line) to get a 64-bit version on Windows. Use `castle-engine compile --os=win32 --cpu=i386` to get a 32-bit executable for Windows.
 
 Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use <code>--target</code>. A <i>target</i> is a collection of OS and CPU combinations that typically are distributed together. Right now, these targets are available:
-1. <code>android</code> (since CGE >= 6.5), which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
-2. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>.
-3. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
+
+1. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
+
+2. <code>android</code> (since CGE >= 6.5), which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
+
+3. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>.
+
+4. <code>nintendo-switch</code>, which builds an application for [Nintendo Switch](https://www.nintendo.com/switch/). Refer to the _Castle Game Engine for Nintendo Switch_ documentation for details. The integration code and documentation is not public -- [contact Michalis Kamburelis](https://castle-engine.io/talk.php) if you're interested in using CGE on Nintendo Switch.
 
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
