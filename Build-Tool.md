@@ -20,29 +20,33 @@ Together with the engine we include a tool "castle-engine" to help with building
 Quick installation instructions
 ====
 
-1. **Download** [Castle Game Engine](https://castle-engine.sourceforge.io/)
+1. **Download** [Castle Game Engine](https://castle-engine.io/)
 
-2. **Compile** castle-engine tool:
-    - By command-line: just execute the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt> 
-    - Alternatively, by Lazarus: 
+2. **If you get binary release of Castle Game Engine &gt;= 6.5**, then the build tool executable (called `castle-engine`) is already available in the `bin` subdirectory.
+
+    **Otherwise, you can compile the build tool yourself**:
+    - By command-line: just execute the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt>
+    - Alternatively, by Lazarus:
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
       2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
 
-3. **Make <tt>castle-engine</tt> binary available on environment variable $PATH**. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. Either extend your $PATH to include <tt>..../castle_game_engine/tools/build-tool/</tt> directory, or move the <tt>castle-engine\[.exe\]</tt> to some directory that is already part of your $PATH.
+3. **(Optional) Make <tt>castle-engine</tt> executable available on the environment variable $PATH**. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. You want to extend your `$PATH` to include <tt>..../castle_game_engine/bin/</tt> directory. If you don't know how to set the environment variable, search the Internet (e.g. <a href="https://www.computerhope.com/issues/ch000549.htm">these are quick instructions how to do it on various Windows versions</a>).
 
-4. To compile projects using the build tool, **it must also be able to find the engine (either in source or compiled form)**:
+    This step is optional. If you use [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) to compile your projects, then it will find the build tool regardless of this.
 
-    - One way to achieve this (advised) is to define an environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
+4. **(Optional) Define environment variable `$CASTLE_ENGINE_PATH`**. To compile projects using the build tool, it must be able to find the engine.
 
-      For example, on Unix, you could put this in your <tt>~/.bashrc</tt> file:
+    You can define an environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
 
-      ~~~~
-      export CASTLE_ENGINE_PATH=$HOME/sources/castle_game_engine/
-      ~~~~
+    For example, on Unix, you could put this in your <tt>~/.bashrc</tt> file:
 
-      On Windows, you can define environment variable in the "Advanced" section of the system properties in the control panel. Google to find an exact instructions for your Windows version, if unsure.
+    ~~~~
+    export CASTLE_ENGINE_PATH=$HOME/sources/castle_game_engine/
+    ~~~~
 
-    - Alternative is to specify within your FPC configuration file (<tt>fpc.cfg</tt>, see [here if you don't know where to find it](http://www.freepascal.org/docs-html/user/usersu10.html)) the directory where you store the compiled units of our engine (<tt>\*.ppu</tt>, <tt>\*.o</tt> files). Specify them in <tt>fpc.cfg</tt> using the <tt>-Fu</tt> option. This assumes that you compiled the engine earlier, e.g. using "make" in <tt>castle_game_engine</tt> (or because the compiled engine units are already installed by the Debian package).
+    On Windows, you can define environment variable in the "Advanced" section of the system properties in the control panel. Google to find an exact instructions for your Windows version, if unsure.
+
+    This step is optional. If you use CGE &gt;= 6.5 binary release (with build tool and castle-editor in the `bin` subdirectory) the engine path will be automatically detected anyway. It is also possible to keep the precompiled CGE units anywhere on system where FPC can find them (list them in your [FPC configuration file](http://www.freepascal.org/docs-html/user/usersu10.html)).
 
 Quick usage instructions
 ====
@@ -79,9 +83,9 @@ Special file/directory names:
 
     We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
- * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](https://castle-engine.sourceforge.io/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
+ * The <code>data/material_properties.xml</code> file, if found, is assumed to be used for [material properties configuration](https://castle-engine.io/creating_data_material_properties.php). The subcommand <tt>castle-engine auto-generate-textures</tt> will use it to know which textures should be compressed and downscaled. At runtime, load this file to MaterialProperties.URL to actually use the compressed and downscaled versions.
 
-Note that *using the build tool is optional*. The [Castle Game Engine](https://castle-engine.sourceforge.io/) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
+Note that *using the build tool is optional*. The [Castle Game Engine](https://castle-engine.io/) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
 
 However, using the build tool is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
 
@@ -152,7 +156,7 @@ Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to sp
 
 Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
 
-You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing. 
+You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing.
 
 In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidSigningProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
 
@@ -227,7 +231,7 @@ Use this instead of "compile" only if there's some good reason you don't want to
 auto-generate-textures
 ----
 
-Create GPU-compressed versions of textures, and downscaled textures, for the textures mentioned in &lt;auto_generated_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed and downscaled textures can then be automatically used in your application. See https://castle-engine.sourceforge.io/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
+Create GPU-compressed versions of textures, and downscaled textures, for the textures mentioned in &lt;auto_generated_textures&gt; inside the file <code>data/material_properties.xml</code>. Such GPU-compressed and downscaled textures can then be automatically used in your application. See https://castle-engine.io/creating_data_material_properties.php for instructions how to use it and example <code>data/material_properties.xml</code>.
 
 If the output textures are already created, they are updated only if the output timestamp is earlier than input. This usually allows to automatically do only the necessary work, similar to how Makefiles operate. To force recreating all textures, just call "auto-generate-clean" first.
 
@@ -253,6 +257,6 @@ Run the _Castle Game Engine Editor_ within this project. The executed editor wil
 
 * In simple cases, this is just a shortcut for running `castle-editor` and opening the current project, which can also be done by calling `castle-editor ../path-to-project/CastleEngineManifest.xml`.
 
-* If your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] contains `editor_units` attribute, then this automatically builds and runs a custom CGE editor (a fork of the CGE editor, for use in your project), with your custom components included. 
+* If your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] contains `editor_units` attribute, then this automatically builds and runs a custom CGE editor (a fork of the CGE editor, for use in your project), with your custom components included.
 
      The custom editor is compiled and present inside `castle-engine-output/editor/`, so it is tied to your project, cleared with `castle-engine clean` and so on. You should always execute it using `castle-engine editor` command. Or using the _"Project -> Restart Editor (may rebuild editor with custom controls)"_ menu from the CGE editor (vanilla build or custom build, doesn't matter, the "Restart editor" will always build custom editor if project uses `editor_units`).
