@@ -107,4 +107,5 @@ You can also use command-line `fpc` or `lazbuild` to build Pascal applications. 
     - `adb logcat`
     - `castle-engine install --target=android`
     - `castle-engine run --target=android`
-    If you need these commands to work, you need to [[install Android SDK/NDK on your regular host system|Android]] and work without the Docker. As a workaround, you can also copy the APK file to your phone, and install it by clicking -- but you will not see the logs in this case.
+
+    If you need these commands to work, you need to [[install Android SDK/NDK on your regular host system|Android]] and work without the Docker. As a workaround, you can also copy the APK file to your phone, and install APK by selecting it on your phone. This works, but you will not see the logs of the running application, which are quite valuable when debugging.
