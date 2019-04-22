@@ -100,6 +100,11 @@ You can also use command-line `fpc` or `lazbuild` to build Pascal applications. 
 
 # Limitations
 
-Although [Lazarus](https://www.lazarus-ide.org/) is installed inside the container, but it's primary use is to run `lazbuild` to compile Lazarus packages. As the container doesn't have visual libraries (X) installed, or connected to your host display, you cannot readily use GUI Lazarus for development. It is [possible to execute GUI application inside Docker](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/), but it may be easier to just install Lazarus in a normal way, on your host system.
+- **No GUI**. Although [Lazarus](https://www.lazarus-ide.org/) is installed inside the container, but it's primary use is to run `lazbuild` to compile Lazarus packages. The container doesn't have visual libraries (X) installed, and is not connected to your host display, so you cannot readily use GUI Lazarus for development. It is [possible to execute GUI application inside Docker](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/), but it may be easier to just install Lazarus in a normal way, on your host system.
 
-Using Android SDK to install and run APK will not work, as inside the Docker container it doesn't see your USB devices. So `adb devices`, `adb logcat`, `castle-engine install --target=android`, `castle-engine run --target=android` will not work within the container. For this, you need to [[install Android SDK/NDK on your regular host system|Android]].
+- **No connection to host USB port to connect to your phone**. Using Android SDK to install and run APK on your phone will not work, as inside the Docker container we don't see your USB devices. So commands like this will not work within the container:
+    - `adb devices`
+    - `adb logcat`
+    - `castle-engine install --target=android`
+    - `castle-engine run --target=android`
+    If you need these commands to work, you need to [[install Android SDK/NDK on your regular host system|Android]] and work without the Docker. As a workaround, you can also copy the APK file to your phone, and install it by clicking -- but you will not see the logs in this case.
