@@ -83,7 +83,7 @@ Your project directory needs to have a [CastleEngineManifest.xml](https://github
 You can easily create an Android application (APK file) with:
 
 ```
-castle-engine package --os=android --cpu=arm
+castle-engine package --target=android
 ```
 
 This way you don't need to install all the things mentioned at https://github.com/castle-engine/castle-engine/wiki/Android -- they are already available inside the Docker container. You get an APK, which you can copy to your Android device (phone, tablet) in any way, and then install and run it -- like any other application in APK form.
@@ -102,4 +102,4 @@ You can also use command-line `fpc` or `lazbuild` to build Pascal applications. 
 
 Although [Lazarus](https://www.lazarus-ide.org/) is installed inside the container, but it's primary use is to run `lazbuild` to compile Lazarus packages. As the container doesn't have visual libraries (X) installed, or connected to your host display, you cannot readily use GUI Lazarus for development. It is [possible to execute GUI application inside Docker](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/), but it may be easier to just install Lazarus in a normal way, on your host system.
 
-Using Android SDK to install and run APK will not work, as inside the Docker container it doesn't see your USB devices. So `adb devices`, `adb logcat`, `castle-engine install --os=android --cpu=arm`, `castle-engine run --os=android --cpu=arm` will not work within the container. For this, you need to [[install Android SDK/NDK on your regular host system|Android]].
+Using Android SDK to install and run APK will not work, as inside the Docker container it doesn't see your USB devices. So `adb devices`, `adb logcat`, `castle-engine install --target=android`, `castle-engine run --target=android` will not work within the container. For this, you need to [[install Android SDK/NDK on your regular host system|Android]].
