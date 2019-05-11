@@ -1,4 +1,4 @@
-# Compilation using FpMake
+# Using FpMake / FpPkg with Castle Game Engine
 
 You can compile and install _Castle Game Engine_ units using FPC `fpmake` / `fppkg`.
 
