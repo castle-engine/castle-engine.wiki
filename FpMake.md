@@ -32,4 +32,17 @@ in the main CGE directory should work. (Note: it fails with Access Violation wit
 
 # Compiling your applications
 
-Since the CGE units are now compiled to a directory listed in `fpc.cfg` file, you can just compile your applications from the command-line by `fpc my_application.lpr`. You can also use [InstantFPC](http://wiki.freepascal.org/InstantFPC) without any additional configuration (that is, you can use CGE units inside program files processed by InstantFPC).
+Since the CGE units are now compiled to a directory listed in `fpc.cfg` file, you can just compile your applications from the command-line by `fpc my_application.lpr`.
+
+# Compiling and running your applications with InstantFPC
+
+Once you installed CGE units this way, you can use [InstantFPC](http://wiki.freepascal.org/InstantFPC) without any additional configuration. That is, you can use CGE units inside program files processed by InstantFPC.
+
+InstantFPC allows to use Pascal programs like scripts. You do not explicitly invoke compilation. Instead you run the Pascal source code and (thanks to Unix shebang) it is automatically recompiled and run under the hood. The scripts developed this way work on Unix or Windows (with Cygwin). 
+
+See the [InstantFPC](http://wiki.freepascal.org/InstantFPC) for more information.
+
+Examples:
+
+* https://github.com/castle-engine/castle-engine/blob/master/examples/simple_command_line_utilities/instant_fpc_test_list_pascal_files - list Pascal files in the current directory, using `CastleFindFiles`
+* https://github.com/castle-engine/castle-engine/blob/master/examples/simple_command_line_utilities/instant_fpc_test_open_window - open a window, with text taken from the 1st command-line parameter, using `CastleWindow` and `TCastleLabel`.
