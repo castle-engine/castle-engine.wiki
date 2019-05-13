@@ -12,12 +12,9 @@ Using pure fpmake, this looks like this:
 
 ```
 fpc fpmake.pp
-./fpmake
-./fpmake install
+./fpmake --globalunitdir=xxx 
+./fpmake install --globalunitdir=xxx --prefix=xxx --baseinstalldir=xxx
 ```
-
-If you have an error _Could not find unit directory for dependency package "rtl"_, then you need to pass `--globalunitdir=xxx` command-line option to both `fpmake` invocations. (Documentation claims that also `$FPCDIR` environment variable should work, but for me it only worked in FPC 2.x, and stopped at 3.x.)
-
 Instead of doing `install` command, you could also manually modify your <code>fpc.cfg</code> file to add the necessary unit path, like <code>-FuXxx/castle_game_engine/units/x86_64-linux</code>.
 
 # Using FpPkg
