@@ -25,7 +25,9 @@ Simply doing
 fppkg install
 ```
 
-in the main CGE directory should work. (Note: it fails with Access Violation with `FPC 3.3.1-r41725` on Win64 now. Use the `fpmake` approach instead.)
+in the main CGE directory should work. 
+
+Note: if it fails with Access Violation (as it happens with `FPC 3.3.1-r41725` on Win64 now) then use the `fpmake` approach instead, see above.
 
 # Compiling your applications
 
