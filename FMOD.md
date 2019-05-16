@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+* [Introduction](#introduction)
+* [Activating FMOD in CGE](#activating-fmod-in-cge)
+* [Getting FMOD library and copying it to your project](#getting-fmod-library-and-copying-it-to-your-project)
+  * [On Windows](#on-windows)
+  * [On Linux](#on-linux)
+  * [On Nintendo Switch](#on-nintendo-switch)
+* [Limitations](#limitations)
+
+# Introduction
+
 *Castle Game Engine* can use various *backends* for our [sound (CastleSoundEngine unit)](https://castle-engine.io/manual_sound.php). By default we use [OpenAL](https://www.openal.org/) which works nicely, is open-source and cross-platform (works on desktop and mobile). However, you may choose to use another backend.
 
 One of the alternative backends is [FMOD](https://www.fmod.com/), using a commercial (closed-source) FMOD library. FMOD works nicely, and is even more cross-platform (in particular it supports also [Nintendo Switch](https://castle-engine.io/wp/2019/03/23/castle-game-engine-supports-nintendo-switch/)).
