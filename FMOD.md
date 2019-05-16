@@ -44,7 +44,7 @@ You also have to distribute FMOD library with your application. Currently, it is
   </package>
 ```
 
-# On Linux
+## On Linux
 
 _"FMOD Studio API"_ on Linux is a tar.gz archive. Unpack it anywhere, and from `api\core\lib\x86_64` subdirectory (assuming you use Linux on x86_64 CPU) copy the 3 `libfmod.so*` files (one is actual library, 2 are just symlinks). We advise copying these 3 files to the `libraries/x86_64-linux/` subdirectory of your project.
 
