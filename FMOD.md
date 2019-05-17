@@ -19,7 +19,7 @@ Note that using FMOD is not free. See https://www.fmod.com/ for library download
 
 # Activating FMOD in CGE
 
-Use `CastleFMODSoundBackend` unit, and call `UseFMODSoundBackend` procedure at any point. You usually want to call it early, before any sound was loaded or played, this was the default sound backend (OpenAL on desktop and mobile) will not even be initialized.
+Use `CastleFMODSoundBackend` unit, and call `UseFMODSoundBackend` procedure at any point. You usually want to call it early, before any sound was loaded or played, this way the default sound backend (OpenAL on desktop and mobile) will not even be initialized.
 
 Compiling and using `CastleFMODSoundBackend` unit means that the application will link to FMOD at startup. You have to distribute FMOD libraries if you use `CastleFMODSoundBackend` (whether you call `UseFMODSoundBackend` or not). See the next section for details.
 
