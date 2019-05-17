@@ -19,25 +19,9 @@ Note that using FMOD is not free. See https://www.fmod.com/ for library download
 
 # Activating FMOD in CGE
 
-Simply define these two symbols at compilation of CGE:
+Use `CastleFMODSoundBackend` unit, and call `UseFMODSoundBackend` procedure at any point. You usually want to call it early, before any sound was loaded or played, this was the default sound backend (OpenAL on desktop and mobile) will not even be initialized.
 
-```
-CASTLE_SOUND_BACKEND_ENABLE_FMOD
-CASTLE_SOUND_BACKEND_DEFAULT_FMOD
-```
-
-If you use our [editor](https://castle-engine.io/manual_editor.php) or [[Build Tool]], you can define them in your [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file, like this:
-
-```xml
-  <compiler_options>
-    <custom_options>
-      <option>-dCASTLE_SOUND_BACKEND_ENABLE_FMOD</option>
-      <option>-dCASTLE_SOUND_BACKEND_DEFAULT_FMOD</option>
-    </custom_options>
-  </compiler_options>
-```
-
-Compiling and using the FMOD backend means that the application will link to FMOD at startup. You have to distribute FMOD libraries if you define `CASTLE_SOUND_BACKEND_ENABLE_FMOD` (whether you set `CASTLE_SOUND_BACKEND_DEFAULT_FMOD` or not). See the next section for details.
+Compiling and using `CastleFMODSoundBackend` unit means that the application will link to FMOD at startup. You have to distribute FMOD libraries if you use `CastleFMODSoundBackend` (whether you call `UseFMODSoundBackend` or not). See the next section for details.
 
 # Getting FMOD library and copying it to your project
 
@@ -69,12 +53,6 @@ The dynamic library must be known even during compilation (as Unix linker checks
  <compiler_options>
     <custom_options>
       <option>@fpc-options.cfg</option>
-      <!-- 
-        And keep here existing custom options, 
-        e.g. 2 lines with -dCASTLE_SOUND_BACKEND_xxx that you
-        probably added following the section above.
-        Alternatively, you could move all options to fpc-options.cfg .
-      -->
     </custom_options>
   </compiler_options>
 ```
