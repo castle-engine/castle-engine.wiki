@@ -8,6 +8,7 @@ When you create a new project, you can generate a new manifest file by running <
 * [Editor components](#editor-components)
 * [Complete documented example](#complete-documented-example)
   * [Basic project information](#basic-project-information)
+  * [Data directory](#data-directory)
   * [Version](#version)
   * [Icons](#icons)
   * [Launch images (for now only for iOS)](#launch-images-for-now-only-for-ios)
@@ -194,6 +195,18 @@ The `<project>` attributes:
 * `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 * `editor_units`: List of the units that register custom components useful in CGE editor. See the section above for more information.
+
+## Data directory
+
+By default, we expect a subdirectory named `data` inside the project directory. This is the only "special" directory name for _Castle Game Engine_ projects, it will be specially packaged, and [your application can read from it on any platform using URL like 'castle-data:/xxx.png'](https://castle-engine.io/manual_data_directory.php).
+
+If you don't have any data files in your project, you can say it explicitly to avoid some warnings from the build tool:
+
+~~~~xml
+...
+  <data exists="false" />
+...
+~~~~
 
 ## Version
 
