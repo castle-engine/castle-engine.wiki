@@ -10,7 +10,7 @@ Build Tool:
 Mobile devices:
 * [[Android]] - Basic Instructions
 * [[Android FAQ]]
-* [[Android Services|Android Project Services Integrated with Castle Game Engine]] - Google Play Games, In-App Payments and more.
+* [[Android Services]] - Google Play Games, In-App Payments and more.
 * [[Android SDK and NDK troubleshooting]]
 * [[iOS]] - Basic Instructions
 * [[iOS Services]] - Apple Game Center and more.
