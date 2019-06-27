@@ -84,8 +84,8 @@ To use command-line FPC:
         ~~~~
         #INCLUDE <full-home-path>/fpcupdeluxe/fpc/bin/<os-cpu>/fpc.cfg
         ~~~~
-
-        (Be sure to replace `<os-cpu>` and `<full-home-path>` with good values, to make them actually existing directories on your system.) This is necessary, otherwise `fpc` would not find it's configuration file, and would not know the location of it's standard units (`System`, `SysUtils`...).
+ 
+        Warning: If you use this approach, make sure that the specified path `<full-home-path>/fpcupdeluxe/fpc/bin/<os-cpu>/fpc.cfg` always exists. Otherwise `fpc` will not find it's configuration file, and will not know the location of it's standard units (`System`, `SysUtils`...). In this case not only `fpc` will not work, even  the "bootstrapping" (installing new FPC versions using fpcupdeluxe, during which FPC is compiled with FPC) may not work.
 
 For the sake of the [[Castle Game Engine build tool|Build-Tool]], we need the `fpc` to be available on `$PATH` to run the FPC compiler. Any approach described above is good. Go ahead, compile and install the CGE [[build tool|https://github.com/castle-engine/castle-engine/wiki/Build-Tool]] now, and compile some CGE examples!
 
