@@ -34,6 +34,4 @@ Other missing features on Android / iOS
 
 * On-screen keyboard on iOS is not available yet. On Android it's partially working since CGE 6.5 (we can show the keyboard, but we don't process keys yet).
 
-* FindFiles on Android doesn't descend into subdirectories. Fixing it requires generating special file with full package contents inside CGE package.
-
 * TGLImage.GetContents is not available on OpenGLES, as it doesn't support glGetTexImage. Fixing it is a matter of implementing alternative way that draws texture to FBO and grabs using SaveScreenGL (using glReadPixels internally).
