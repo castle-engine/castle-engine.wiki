@@ -10,7 +10,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 * [Declare project as "integrated"](#declare-project-as-integrated)
 * [Immediate benefits of the "integrated" project type](immediate-benefits-of-the-integrated-project-type)
 * [Services](#services)
-  * [admob](#admob)
+  * [admob](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/admob)
   * [apps_flyer](#apps_flyer)
   * [chartboost](#chartboost)
   * [facebook](#facebook)
@@ -74,10 +74,7 @@ Merely declaring the project type as "integrated" (even without any extra servic
 
 ### admob
 
-This service enables the AdMob banner and interstitial advertisements. Use [TAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.TAds.html) class from the [CastleAds](http://castle-engine.sourceforge.net/apidoc/html/CastleAds.html) unit to show and control the ads from your Pascal code, with `AdNetwork` set to `anAdMob`.
-
-Requires:
-* Using this service requires using also <code>google_play_services</code>.
+[Documentation is inside the service directory.](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/admob)
 
 ### apps_flyer
 
