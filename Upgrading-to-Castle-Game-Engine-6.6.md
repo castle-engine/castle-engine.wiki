@@ -72,4 +72,8 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
     Also `TCastleButton.CustomBackgroundCorners` and `TCastleButton.ImageAlphaTest` are removed. They are replaced by new settings inside `TCastleImagePersistent` subcomponents, In particular you have `MyButton.CustomBackgroundXxx.ProtectedSides` and `MyButton.Image.Alpha`.
 
-* The callback `TAdClosedEvent` (used by `TAds.OnFullScreenAdClosed`) parameters changed. Previously they were `(const Sender: TObject; const Watched: boolean)`, now they are `(const Sender: TObject; const WatchedStatus: TAdWatchStatus)`. The `WatchedStatus` enum provides more detailed information why the ad was not watched. To upgrade your code easily, change the `Watched: boolean` -&gt; `WatchedStatus: TAdWatchStatus` declaration and instead of `Watched` use `WatchedStatus = wsWatched`.
+* The callback `TAdClosedEvent` (used by `TAds.OnFullScreenAdClosed`) parameters changed. 
+
+    * Previously they were `(const Sender: TObject; const Watched: boolean)`.
+    * Now they are `(const Sender: TObject; const WatchedStatus: TAdWatchStatus)`. The `WatchedStatus` enum provides more detailed information why the ad was not watched. 
+    * To upgrade your code easily, change the `Watched: boolean` -&gt; `WatchedStatus: TAdWatchStatus` declaration and instead of `Watched` use `WatchedStatus = wsWatched`.
