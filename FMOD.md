@@ -21,7 +21,7 @@ Note that using FMOD is not free. See https://www.fmod.com/ for library download
 
 Use `CastleFMODSoundBackend` unit, and call `UseFMODSoundBackend` procedure at any point. You usually want to call it early, before any sound was loaded or played, this way the default sound backend (OpenAL on desktop and mobile) will not even be initialized.
 
-Compiling and using `CastleFMODSoundBackend` unit means that the application will link to FMOD at startup. You have to distribute FMOD libraries if you use `CastleFMODSoundBackend` (whether you call `UseFMODSoundBackend` or not). See the next section for details.
+The `UseFMODSoundBackend` will switch to FMOD backend only if the FMOD library (from https://www.fmod.com/) is found. See instructions below about hot to get and where to place FMOD library. If FMOD library is loaded dynamically, and it is not found, then a warning is produced (you can see it in [log](https://castle-engine.io/manual_log.php)) and `UseFMODSoundBackend` does nothing.
 
 # Getting FMOD library and copying it to your project
 
@@ -35,7 +35,7 @@ TODO: We want to simplify the instructions below in the future. The plan is to s
 
 _"FMOD Studio API"_ on Windows is an install package, and when you run it you get `C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows` (if installed to the default directory). For Windows 64-bit just copy the DLL from `C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\core\lib\x64\fmod.dll` alongside the game exe.
 
-You also have to distribute FMOD library with your application. Currently, it is easiest to add this to your `CastleEngineManifest.xml` file:
+You have to distribute the FMOD library with your application. Currently, it is easiest to add this to your `CastleEngineManifest.xml` file:
 
 ```xml
   <package>
@@ -47,27 +47,9 @@ You also have to distribute FMOD library with your application. Currently, it is
 
 _"FMOD Studio API"_ on Linux is a tar.gz archive. Unpack it anywhere, and from `api\core\lib\x86_64` subdirectory (assuming you use Linux on x86_64 CPU) copy the 3 `libfmod.so*` files (one is actual library, 2 are just symlinks). We advise copying these 3 files to the `libraries/x86_64-linux/` subdirectory of your project.
 
-The dynamic library must be known even during compilation (as Unix linker checks the symbols when linking). To make it work, compile on Linux with command-line option `-k-Llibraries/x86_64-linux/` for FPC (this passes the `-Llibraries/x86_64-linux/` option to the linker, which means "look for libraries in `libraries/x86_64-linux/`). You can do this by adding to `CastleEngineManifest.xml` this:
+The FMOD library is loaded dynamically (that is, using `dlopen` / `dlsym` and friends on Unix). So it doesn't need to be present at compilation-time. 
 
-```xml
- <compiler_options>
-    <custom_options>
-      <option>@fpc-options.cfg</option>
-    </custom_options>
-  </compiler_options>
-```
-
-Then create `fpc-options.cfg` file with these contents:
-
-```
-#ifdef LINUX
-#ifdef CPUX86_64
--k-Llibraries/x86_64-linux/
-#endif
-#endif
-```
-
-To make it work on user's system, create a shell (bash) script that sets `$LD_LIBRARY_PATH` to include your local fmod copy, and then executes the application. Like this:
+It of course needs to be present when you run the application, both on developer and user system. Create a shell (bash) script that sets `$LD_LIBRARY_PATH` to include your local fmod copy, and then executes the application. Like this:
 
 ```bash
 #!/bin/bash
