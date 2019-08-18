@@ -2,7 +2,7 @@
 
 One of the ways how we keep the engine architecture maintainable is to strictly limit the dependencies between unit groups. For example, the 3D or UI stuff depends on images, but the units in the `images` group cannot depend on units in the `3d` or `ui` groups. A strict dependency tree allows to easily debug some hard problems (when you want to strip the used units, to get to the "bottom of the problem").
 
-We list the dependencies below. **Yes, they are automatically checked** so they are really always followed (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
+We list the dependencies below. **They can be automatically checked** (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
 
 Table of Contents
 =================
