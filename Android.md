@@ -38,11 +38,13 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 * On Debian or Ubuntu, you can install the <code>default-jdk</code> package that will pull in (as dependencies) the best *Java Development Kit* version. Or install directly a package like <code>openjdk-X-jdk</code>.
 * On Windows, download the latest version from http://www.oracle.com/technetwork/java/javase/downloads/index.html . Just google for "Java JDK download" if this link doesn't work:) You usually want to install the latest version, like *Java SE Development Kit 8uXXX*. By default, it will be installed in `C:\Program Files\Java\jdk1.8.0_XXX`.
 
-**Do not use Java JDK version >= 9 now, use Java version 8**. Java >= 9 will cause Android SDK manager error _"java.lang.NoClassDefFoundError: javax/xml/bind/annotation/XmlSchema"_.
+**Do not use Java JDK version >= 9 now, use Java version 8**. Java >= 9 will cause Android SDK manager error _"java.lang.NoClassDefFoundError: javax/xml/bind/annotation/XmlSchema"_. This is unfortunately a problem of Android SDK (completely unrelated too CGE), you can search the Internet for solutions to it. Unfortunately, the only reliable solution seems to be to use older Java version.
 
 * You can have multiple Java versions installed, but then make sure that the correct one (<= 8) is indicated by the $PATH and $JAVA_HOME environment variables (if you set them).
 
 * On Debian and derivatives, you can switch between installed Java versions using a command like `sudo update-java-alternatives -l; sudo update-java-alternatives -s java-1.8.0-...`.
+
+* Note that on new Debian, the Java is only available in version 11. You need to follow the instructions from https://wiki.debian.org/Java/Sun to get Java 8. Yes, it's a terrible experience --- blame Android SDK.
 
 *For Windows users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java (Java 8, which is good version for us). You will want to set `JAVA_HOME` environment variable later to something like `C:/Program Files/Android/Android Studio/jre`.
 
