@@ -50,11 +50,13 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 
 Download and install Android SDK from http://developer.android.com/sdk/index.html .
 
-*For users who install full Android Studio (on any platform -- tested Windows and Linux)*: The Android SDK and NDK are automatically managed by the _Android Studio_. Location of Android SDK is visible in the Android Studio _Settings -> Android SDK_, it looks like `C:\Users\<my-user-name>\AppData\Local\Android\Sdk`. The NDK will be installed there too, in `ndk-bundle` subdirectory.
+You can:
 
-<!--
-You can choose the version with or without *Android Studio*, it doesn't matter for our needs. When developing games using our engine, you will only use Object Pascal (it is not necessary to write a single line of Java). However, if you want to *really* understand Android development, I recommend you first create and deploy a simple Java application using the SDK. At least compile a "Blank Activity" using Android Studio in SDK, or (even better) follow http://developer.android.com/training/basics/firstapp/index.html . This will help you understand and test how Android SDK works, which may be useful later if you encounter trouble.
--->
+* Install the whole _Android Studio and SDK Tools_ (main download on the above page). This is easier (some configuration can be then done using GUI), and thus is advised for new users. 
+
+    Location of the Android SDK is visible in the Android Studio _Settings -> Android SDK_, on Windows it looks like `C:\Users\<my-user-name>\AppData\Local\Android\Sdk`. The NDK will be installed there too, in `ndk-bundle` subdirectory. You may need to know this location for the next steps.
+
+* Or you can install only the _Command line tools only_ (see the bottom of the above page). The rest can be installed using the `sdkmanager` on the command-line, see our instructions below. This allows to download less, but you will have to work more with the command-line.
 
 ## Adjust environment after installing SDK
 
@@ -120,7 +122,7 @@ The Android NDK should already be installed under the `ndk-bundle` subdirectory 
 
 ## Adjust environment after installing NDK
 
-* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. (Even if it's inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out (testing `$ANDROID_HOME/ndk-bundle`), but Google tools can't, they need `$ANDROID_NDK_HOME`.)
+* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. Do this even if it's inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out (testing `$ANDROID_HOME/ndk-bundle`), but Google tools really need `$ANDROID_NDK_HOME`.
 * To `$PATH` add the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
 * In the same way as above, to `$PATH` add the NDK subdirectory with aarch64 binutils. This is like `${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/`.
 * Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
