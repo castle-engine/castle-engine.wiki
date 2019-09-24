@@ -14,249 +14,279 @@ These are documented nicely on:
 - [Object Pascal Style Guide](http://edn.embarcadero.com/article/10280)
 - [Delphi Language Coding Standards Document](https://web.archive.org/web/20170607183644/http://kodu.ut.ee/~jellen/delphi/cs.html)
 
-In particular:
+Some particular conventions:
 
-- Indent by 2 spaces. No tabs.
+## Indent by 2 spaces
 
-- Use `CamelCase` for everything.
+## Do not use tabs or trailing whitespace
 
-    - Including constants. So write `MyConstant` instead of e.g. `MY_CONSTANT`.
+Do not leave "trailing whitespace" at the end of lines. In the long run, it causes unnecessary diffs when someone removes this whitespace.
 
-    - Including local variables. Even 1-letter variable names (so write `I` instead of `i`).
+## Use `CamelCase` for everything
 
-    - Including type names. Even the type names that are Pascal keywords (so write `String` / `Boolean` instead of `string` / `boolean`). Note: this rule was changed during CGE 6.5 development. So you will find a lot of code using lowercase `string` now in engine sources, but new code should use `String`.
+- Including constants. So write `MyConstant` instead of e.g. `MY_CONSTANT`.
 
-- Put "begin" on a separate line. I.e. do not mimic C "K & R" style (https://en.wikipedia.org/wiki/Indent_style#K.26R) in Pascal:
+- Including local variables. Even 1-letter variable names (so write `I` instead of `i`).
 
-    ~~~~
-    // DON'T WRITE THIS:
-    for I := 1 to 10 do begin
-      Writeln(I);
-    end;
-    ~~~~
-    Instead, the "begin" should usually be indented the same as "end".
-    ~~~~
-    // THIS IS OK:
-    for I := 1 to 10 do
-    begin
-      Writeln(I);
-    end;
-    ~~~~
-    To look simpler, it's OK to omit begin/end when they would surround only 1 statement:
-    ~~~~
-    // THIS IS EVEN BETTER:
-    for I := 1 to 10 do
-      Writeln(I);
-    ~~~~
+- Including type names. Even the type names that are Pascal keywords (so write `String` / `Boolean` instead of `string` / `boolean`). Note: this rule was changed during CGE 6.5 development. So you will find a lot of code using lowercase `string` now in engine sources, but new code should use `String`.
 
-- The "else" keyword is written on a new line, unless it's right after "end". So:
+## Put `begin` on a new line, indentation of `begin` and `end` should match
 
-    ~~~~
-    // THIS IS OK:
-    if Foo then
-      Bar
-    else
-      Xyz;
+Do *not* mimic C "K & R" style (https://en.wikipedia.org/wiki/Indent_style#K.26R) in Pascal:
 
-    // THIS IS ALSO OK:
-    if Foo then
-    begin
-      Bar
-    end else
-    begin
-      Xyz;
-    end;
+~~~~pascal
+// DON'T WRITE THIS:
+for I := 1 to 10 do begin
+  Writeln(I);
+end;
+~~~~
 
-    // THIS IS ALSO OK:
-    if Foo then
-    begin
-      Bar
-    end else
-      Xyz;
+Instead, the "begin" should usually be indented the same as "end".
 
-    // THIS IS ACCEPTABLE, BUT BETTER AVOID IT:
-    if Foo then
-      Bar
-    else
-    begin
-      Xyz;
-    end;
+~~~~pascal
+// THIS IS OK:
+for I := 1 to 10 do
+begin
+  Writeln(I);
+end;
+~~~~
 
-    // THIS IS NOT OK:
-    if Foo then
-    begin
-      Bar
-    end
-    else
-    begin
-      Xyz;
-    end;
+To look simpler, it's OK to omit begin/end when they would surround only 1 statement:
 
-    // THIS IS NOT OK, BUT IS USED IN A LOT OF CODE:
-    // (Michalis was using this convention for a long time,
-    // until it was pointed to him that it doesn't look optimal,
-    // and Michalis agreed :)
-    // Do not use this in new code, but don't be surprised if it still occurs somewhere.
-    // Michalis will gradually get rid of it in CGE sources.)
-    if Foo then
-      Bar else
-      Xyz;
-    ~~~~
+~~~~pascal
+// THIS IS EVEN BETTER:
+for I := 1 to 10 do
+  Writeln(I);
+~~~~
 
-- Never leave trailing whitespace at the end of lines (in the long run,  it causes unnecessary diffs when someone removes it).
+## Put `else` on a new line, unless it's right after `end`
 
-- Never use "with" keyword. Using "with" makes the code very difficult to read, as some of the symbols inside the "with A do begin .... end" clause  are bound to A, and some are not, and it's completely invisible to the human reader which symbols are which.
+The "else" keyword is written on a new line, unless it's right after "end". So:
 
-    And it's impossible to determine it, without intimately knowing the complete API of class/record A.
+~~~~pascal
+// THIS IS OK:
+if Foo then
+  Bar
+else
+  Xyz;
 
-    E.g. what does this code do?
+// THIS IS ALSO OK:
+if Foo then
+begin
+  Bar
+end else
+begin
+  Xyz;
+end;
 
-    ```
-    with A do
-    begin
-      SourceX := X;
-      SourceY := Y;
-    end;
-    ```
+// THIS IS ALSO OK:
+if Foo then
+begin
+  Bar
+end else
+  Xyz;
 
-    Does it modify A contents, or does it modify outside variables,
-    merely reading the A contents? You really don't know,
-    until I show you the documentation of the class of A, and all it's ancestors.
+// THIS IS ACCEPTABLE, BUT BETTER AVOID IT:
+if Foo then
+  Bar
+else
+begin
+  Xyz;
+end;
 
-    Compare with a clear:
+// THIS IS NOT OK:
+if Foo then
+begin
+  Bar
+end
+else
+begin
+  Xyz;
+end;
 
-    ```
-    SourceX := A.X;
-    SourceY := A.Y;
-    ```
+// THIS IS NOT OK, BUT IS USED IN A LOT OF CODE:
+// (Michalis was using this convention for a long time,
+// until it was pointed to him that it doesn't look optimal,
+// and Michalis agreed :)
+// Do not use this in new code, but don't be surprised if it still occurs somewhere.
+// Michalis will gradually get rid of it in CGE sources.)
+if Foo then
+  Bar else
+  Xyz;
+~~~~
 
-    or
+## Do not use `with`
 
-    ```
-    A.SourceX := X;
-    A.SourceY := Y;
-    ```
+Never use "with" keyword. Using "with" makes the code very difficult to read, as some of the symbols inside the "with A do begin .... end" clause  are bound to A, and some are not, and it's completely invisible to the human reader which symbols are which.
 
-    The "with" also makes the code very fragile to any changes of A API. Every time you add a new field/property/method to A, then the code inside "with A do begin .... end" may change it's meaning. It may compile, but suddenly will do something completely different.
+And it's impossible to determine it, without intimately knowing the complete API of class/record A.
 
-    Likewise, every time you remove a field/property/method from A, the code inside "with A do begin .... end" may compile, if you happen to have a variable outside of this block with a name matching the name inside A.
+E.g. what does this code do?
 
-- The uses clause of our units and examples should follow the order
+```pascal
+with A do
+begin
+  SourceX := X;
+  SourceY := Y;
+end;
+```
 
-    - standard units (RTL, LCL, VCL...)
-    - then our own (CastleXxx) units
-    - then eventual game-specific units (GameXxx)
+Does it modify A contents, or does it modify outside variables,
+merely reading the A contents? You really don't know,
+until I show you the documentation of the class of A, and all it's ancestors.
 
-    Each part should start from a newline.
-    ```
-    // THIS IS OK:
-    uses SysUtils, Classes,
-      CastleUtils, CastleSceneManager,
-      GameStatePlay;
-    ```
+Compare with a clear:
 
-- Indenting inside classes:
+```pascal
+SourceX := A.X;
+SourceY := A.Y;
+```
 
-    ```
+or
+
+```pascal
+A.SourceX := X;
+A.SourceY := Y;
+```
+
+The "with" also makes the code very fragile to any changes of A API. Every time you add a new field/property/method to A, then the code inside "with A do begin .... end" may change it's meaning. It may compile, but suddenly will do something completely different.
+
+Likewise, every time you remove a field/property/method from A, the code inside "with A do begin .... end" may compile, if you happen to have a variable outside of this block with a name matching the name inside A.
+
+## Order of the `uses` clause: standard, CGE, application
+
+The uses clause of our units and examples should follow the order
+
+- standard units (RTL, LCL, VCL...)
+- then our own (CastleXxx) units
+- then eventual game-specific units (GameXxx)
+
+Each part should start from a newline.
+
+```pascal
+// THIS IS OK:
+uses SysUtils, Classes,
+  CastleUtils, CastleSceneManager,
+  GameStatePlay;
+```
+
+## Use `strict private` where possible
+
+Use `strict private` whenever you can, that is: use it for private stuff that is not accessed by other classes/routines in the same unit. Use simple `private` only for private stuff that *is* accessed by other classes/routines in the same unit.
+
+This convention is not yet followed throughout the engine, because the engine started before `strict private` was available :) But Michalis finds it a useful construction (improving code readability) and wants to use it in all new code.
+
+## Do not use `strict protected`
+
+Using `strict protected` is not advised. The distinction is not very useful for readability (regardless if something is `strict protected` or just `protected`, you must think *something outside of this class accessed it*). Moreover, it is forced downward, on all descendants of this class (that must then differentiate between overriding in `strict protected` vs `protected`, which is uncomfortable because the decision whether to use `strict protected` or `protected` should be an internal (implementation) decision within the ancestor, not affecting the descendants).
+
+So, use just one `protected` section, do not bother in general splitting it into `strict protected` and `protected.
+
+# Indenting inside classes
+
+```pascal
+type
+  TMyClass = class
+  private
+    MyField: Integer;
+    procedure Foo;
+  public
+    MyPublicField: Integer;
+    procedure Bar;
+  end;
+```
+
+If you use the nested types / constants, indent the fields inside the `var` block as well. See the example below, notice that `MyField` is now indented more than in the example above. It's not perfect -- `MyField` indentation is now inconsistent with `MyPublicField`. But on the other hand, `MyField` indentation is consistent with `MyNestedConst` and `TMyNestedClass` and how you usually indent `var` block.
+
+```pascal
+type
+  TMyClass = class
+  private
     type
-      TMyClass = class
-      private
-        MyField: Integer;
-        procedure Foo;
-      public
-        MyPublicField: Integer;
-        procedure Bar;
+      TMyNestedClass = class
       end;
-    ```
+    const
+      MyNestedConst = 123;
+    var
+      MyField: Integer;
+    procedure Foo;
+  public
+    MyPublicField: Integer;
+    procedure Bar;
+  end;
+```
 
-    If you use the nested types / constants, indent the fields inside the `var` block as well. See the example below, notice that `MyField` is now indented more than in the example above. It's not perfect -- `MyField` indentation is now inconsistent with `MyPublicField`. But on the other hand, `MyField` indentation is consistent with `MyNestedConst` and `TMyNestedClass` and how you usually indent `var` block.
+## File extensions
 
-    ```
-    type
-      TMyClass = class
-      private
-        type
-          TMyNestedClass = class
-          end;
-        const
-          MyNestedConst = 123;
-        var
-          MyField: Integer;
-        procedure Foo;
-      public
-        MyPublicField: Integer;
-        procedure Bar;
-      end;
-    ```
+- `*.pas` files are units,
 
-- File extensions:
+- `*.inc` are files to be included in other Pascal source files using $I (short for $Include).
 
-    - `*.pas` files are units,
+- `*.dpr` and `*.lpr` are main program files. We will soon rename all program files to *.dpr. While Lazarus accepts either .dpr or .lpr extension for the program file, Delphi tolerates only .dpr extension. So, like it or not, we have to adjust to Delphi, and just use .dpr.
 
-    - `*.inc` are files to be included in other Pascal source files using $I (short for $Include).
+## Write reentrant routines
 
-    - `*.dpr` and `*.lpr` are main program files. We will soon rename all program files to *.dpr. While Lazarus accepts either .dpr or .lpr extension for the program file, Delphi tolerates only .dpr extension. So, like it or not, we have to adjust to Delphi, and just use .dpr.
+All the engine functions are "reentrant", which means that they are safe
+to be called recursively, even through your own callbacks.
+E.g. the TFileProc callback passed to `FindFiles` can call `FindFiles` inside
+it's own implementation.
 
+## Some naming conventions
 
-- All the engine functions are "reentrant", which means that they are safe
-  to be called recursively, even through your own callbacks.
-  E.g. the TFileProc callback passed to EnumFiles can call EnumFiles inside
-  it's own implementation.
+- If some procedure modifies it's 1st parameter then I usually end it's name with "Var" ("to variable").
 
-- Some naming conventions:
+  Often you will be able to see the same operation coming in two flavours:
 
-  - If some procedure modifies it's 1st parameter then I usually end it's name with "Var" ("to variable").
+  ~~~~
+  function DoSomething(const X: SOME-TYPE, ...): SOME-TYPE;
+  procedure DoSomethingVar(var X: SOME-TYPE,...);
+  ~~~~
 
-    Often you will be able to see the same operation coming in two flavours:
+  The 1st (functional-like) version is more flexible, but the 2nd version may be faster (especially if SOME-TYPE is large, or requires time-consuming initialization).
 
-    ~~~~
-    function DoSomething(const X: SOME-TYPE, ...): SOME-TYPE;
-    procedure DoSomethingVar(var X: SOME-TYPE,...);
-    ~~~~
+  See e.g. CastleVectors and CastleImages units.
 
-    The 1st (functional-like) version is more flexible, but the 2nd version may be faster (especially if SOME-TYPE is large, or requires time-consuming initialization).
+  This rule doesn't apply when SOME-TYPE is some class instance. It's normal that a procedure may modify the given class instance contents, no need to signify this with a "Var" suffix.
 
-    See e.g. CastleVectors and CastleImages units.
+- The term "stride" refers to a distance in bytes between memory chunks, following OpenGL conventions.
 
-    This rule doesn't apply when SOME-TYPE is some class instance. It's normal that a procedure may modify the given class instance contents, no need to signify this with a "Var" suffix.
+  If somewhere I use parameters like `V: ^SOME-TYPE` and `Stride: Integer` then it means that these parameters define a table of SOME-TYPE values. Address of 1st item is V, address of i-th is (V + i * Stride).
 
-  - The term "stride" refers to a distance in bytes between memory chunks, following OpenGL conventions.
+  Stride may be negative. Stride may also be 0, then it means that `Stride = SizeOf(SOME-TYPE)`.
 
-    If somewhere I use parameters like `V: ^SOME-TYPE` and `Stride: Integer` then it means that these parameters define a table of SOME-TYPE values. Address of 1st item is V, address of i-th is (V + i * Stride).
+## Compilation symbols
 
-    Stride may be negative. Stride may also be 0, then it means that `Stride = SizeOf(SOME-TYPE)`.
+We use standard FPC and Delphi compilation symbols: MSWINDOWS, UNIX, LINUX, CPUI386, CPUX86_64, FPC to differentiate between compiler versions, and some more.
 
-- Compilation symbols used:
+See castleconf.inc.
 
-    Standard FPC and Delphi ones: MSWINDOWS, UNIX, LINUX, CPUI386, CPUX86_64, FPC to differentiate between compiler versions, and some more.
+We also use DEBUG symbol. The build tool when compiled in debug mode (--mode=debug) defines the `DEBUG` symbol, and adds some runtime checks, like [range checking and overflow checking](https://github.com/michaliskambi/modern-pascal-introduction/wiki/What-are-range-and-overflow-checks-%28and-errors%29-in-Pascal). You can use `{$ifdef DEBUG}` in your own code to add additional things. There's also the `RELEASE` symbol, but usually we don't check for it's existence -- if DEBUG then we're in debug mode, else we're in release mode.
 
-    See castleconf.inc.
+## Exceptions' messages
 
-    We also use DEBUG symbol. The build tool when compiled in debug mode (--mode=debug) defines the `DEBUG` symbol, and adds some runtime checks, like [range checking and overflow checking](https://github.com/michaliskambi/modern-pascal-introduction/wiki/What-are-range-and-overflow-checks-%28and-errors%29-in-Pascal). You can use `{$ifdef DEBUG}` in your own code to add additional things. There's also the `RELEASE` symbol, but usually we don't check for it's existence -- if DEBUG then we're in debug mode, else we're in release mode.
+- Do not start them with 'Error: ' or anything else that just says _"we have an error"_. This is redundant, since all exceptions signal some error.
 
-- Exceptions' messages:
+- Don't end the Message with '!' character. Do not cause panic :) The exception message must look normal when presented to end-user.
 
-  - Do not start them with 'Error: ' or anything else that just says _"we have an error"_. This is redundant, since all exceptions signal some error.
+- Usually, `Message` should be a single sentence, and not end with the '.' character. But we do not follow this rule 100%, it's OK to break it for good reasons.
 
-  - Don't end the Message with '!' character. Do not cause panic :) The exception message must look normal when presented to end-user.
-
-  - Usually, `Message` should be a single sentence, and not end with the '.' character. But we do not follow this rule 100%, it's OK to break it for good reasons.
-
-  - Message should not contain any line-breaks. Reason: this doesn't look good when displayed in some situations. Especially when one Message is embedded as part of the Message of other exception.
+- Message should not contain any line-breaks. Reason: this doesn't look good when displayed in some situations. Especially when one Message is embedded as part of the Message of other exception.
 
     We do not follow this rule 100%, it's OK to break it with good reasons. We know that some information really looks much cleaner when split into multiple lines (e.g. TMatrix4.ToString output is multi-line already).
 
-  - Message should not contain any general program information like `ApplicationName`, `ExeName` etc. (The exception to this rule is when such information is really related to the error that happened, may help to explain this error etc.) In normal situation, the code that finally catched and outputs this exception should show such information.
+- Message should not contain any general program information like `ApplicationName`, `ExeName` etc. (The exception to this rule is when such information is really related to the error that happened, may help to explain this error etc.) In normal situation, the code that finally catched and outputs this exception should show such information.
 
-- Callbacks: "of object" or not?
+## Prefer to make callbacks `of object`
 
-  ObjectPascal is a hybrid OOP language and it has global function pointers and method pointers. They are incompatible, since the method pointer is actually two pointers (the class instance, and the code address). When designing a function that takes a callback, you're faced with a problem: define "a pointer to a method" or "a pointer to a global function/procedure"?
+ObjectPascal is a hybrid OOP language and it has global function pointers and method pointers. They are incompatible, since the method pointer is actually two pointers (the class instance, and the code address). When designing a function that takes a callback, you're faced with a problem: define "a pointer to a method" or "a pointer to a global function/procedure"?
 
-  In the past, I often chose to use "a pointer to a global function/procedure". With a generic "Data: Pointer" parameter, to allow passing user data. This is easier to use when you don't have a class instance (and you don't want to create a dummy class just for this), and it's always allows to add overridden version with "of object" callback (passing object instance as the Data);
+In the past, I often chose to use "a pointer to a global function/procedure". With a generic "Data: Pointer" parameter, to allow passing user data. This is easier to use when you don't have a class instance (and you don't want to create a dummy class just for this), and it's always allows to add overridden version with "of object" callback (passing object instance as the Data);
 
-  Nowadays, I usually define "of object" callbacks, assuming that all non-trivial code is usually in some class, and the "of object" is more natural to be used in OOP.
+Nowadays, I usually define "of object" callbacks, assuming that all non-trivial code is usually in some class, and the "of object" is more natural to be used in OOP.
 
-- Order of methods: place the implementation of constructors (`Create*`) first, then destructor (`Destroy`), and then the rest of methods. I do not have a precise rule about the ordering of the rest of methods -- I usually like to group related methods together.
+## Order of methods
+
+Place the implementation of constructors (`Create*`) first, then destructor (`Destroy`), and then the rest of methods. I do not have a precise rule about the ordering of the rest of methods -- I usually like to group related methods together.
 
 # Other languages
 
