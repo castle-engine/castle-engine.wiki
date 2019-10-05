@@ -107,7 +107,7 @@ Create [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] file if it
 compile
 ----
 
-Compile the project, with the syntax options and optimizations suggested for programs using our engine. Remember that this is not the only possible way to compile programs using our engine (for example, many people just compile using Lazarus, which is very fine if you simply create desktop games).
+Compile the project, with the syntax options and optimizations suggested for programs using our engine. 
 
 By default we compile for your current OS (operating system) and processor, so if you're on 32-bit Windows -> you will compile a 32-bit Windows binary, if you're on 64-bit Linux -> you will compile a 64-bit Linux binary and so on. You can use <code>--os</code> and/or <code>--cpu</code> options to cross-compile. Underneath, proper cross-compilation options will be passed to FPC.
 
@@ -140,6 +140,10 @@ You can customize what options we pass to FPC by:
 Use <code>--plugin</code> to compile a web browser plugin.
 
 Use <code>--output DIR</code> to place the output files (executable, temporary <code>castle-engine-output</code> subdirectory) in a specified directory. When not given, they are placed in the current project directory. This option is also available for other commands, like `package`, `install` and `run`. <i>This is available only since Castle Game Engine >= 6.5</i>.
+
+Compiling on Windows will also copy the necessary `.dll` files from the engine to be alongside your `.exe` file. This allows to run the executable afterwards, in any way.
+
+Note: This is not the only possible way to compile programs using our engine (for example, you can also compile and run using Lazarus, which is OK for desktop applications).
 
 package
 ----
@@ -193,9 +197,9 @@ On other platforms (e.g. standalone Windows, Linux, Mac OS X...), this simply ru
 For example, on Android you can package and install and run your application like this:
 
 ~~~~
-castle-engine package --os=android --cpu=arm
-castle-engine install --os=android --cpu=arm
-castle-engine run --os=android --cpu=arm
+castle-engine package --target=android
+castle-engine install --target=android
+castle-engine run --target=android
 ~~~~
 
 You can specify parameters to pass to the application after the special "--" parameter. For example,
