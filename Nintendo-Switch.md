@@ -19,6 +19,11 @@ Note that we cannot share various technical details, due to Nintendo restriction
 Some public information:
 
 - We are using unmodified [FPC](https://www.freepascal.org/).
+
 - All the units available on Android/Aarch64 platform are available on Nintendo Switch as well. We use a small trick to utilize FPC for Android/Aarch64 (compiler and standard library) to develop on Nintendo Switch, since FPC lacks Embedded/Aarch64 target.
+
 - You cannot access system-specific things using standard library. You have to use CGE. For example, you cannot open files using `TFileStream`, you must open files using CGE `Download` function. Even a large game can be easily recompiled for Nintendo Switch, but you need to use CGE API consistently for everything (reading files, measuring time etc.)
+
 - Other than that, everything just works. The whole CGE API works, and the FPC standard library works as well as long as you avoid system calls. E.g. you can use standard FPC units to process XML, JSON etc.
+
+If you have any questions, [please ask](https://castle-engine.io/talk.php).
