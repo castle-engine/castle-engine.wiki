@@ -125,7 +125,7 @@ Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use
 
 3. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>.
 
-4. <code>nintendo-switch</code>, which builds an application for [Nintendo Switch](https://www.nintendo.com/switch/). Refer to the _Castle Game Engine for Nintendo Switch_ documentation for details. The integration code and documentation is not public -- [contact Michalis Kamburelis](https://castle-engine.io/talk.php) if you're interested in using CGE on Nintendo Switch.
+4. <code>nintendo-switch</code>, which builds an application for [[Nintendo Switch]].
 
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
