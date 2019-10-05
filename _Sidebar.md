@@ -35,6 +35,7 @@ Other:
 * [[Coding Conventions]]
 * [[FpMake]]
 * [[FMOD]]
+* [[Nintendo Switch]]
 
 Upgrading:
 
