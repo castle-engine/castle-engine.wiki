@@ -30,23 +30,19 @@ Quick installation instructions
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
       2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
 
-3. **(Optional) Make <tt>castle-engine</tt> executable available on the environment variable $PATH**. The goal is to be able to execute <tt>castle-engine</tt> from command-line comfortably. You want to extend your `$PATH` to include <tt>..../castle_game_engine/bin/</tt> directory. If you don't know how to set the environment variable, search the Internet (e.g. <a href="https://www.computerhope.com/issues/ch000549.htm">these are quick instructions how to do it on various Windows versions</a>).
+3. **Adjust the environment variable `$PATH`**
 
-    This step is optional. If you use [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) to compile your projects, then it will find the build tool regardless of this.
+    - Add to the environment variable `$PATH` the directory where `fpc` executable is. You need to do this, to allow the _build tool_ to find FPC, which is necessary to compile applications.
+    - You may also add to `$PATH` the directory where `lazarus` and `lazbuild` are. This is only necessary for some operations (build editor with custom controls, see `castle-engine editor`, for now).
+    - You may also add to `$PATH` the directory where `castle-engine` is. This is just for your comfort, to be able to execute <tt>castle-engine</tt> easily.
+
+    If you don't know how to set the environment variable, search the Internet (e.g. <a href="https://www.computerhope.com/issues/ch000549.htm">these are quick instructions how to do it on various Windows versions</a>).
+
+    Note that if you use [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) to compile your projects, then you don't need to adjust any environment variables. So if this sounds hard for you, just use the visual [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) instead of the command-line build tool.
 
 4. **(Optional) Define environment variable `$CASTLE_ENGINE_PATH`**. To compile projects using the build tool, it must be able to find the engine.
 
-    You can define an environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications).
-
-    For example, on Unix, you could put this in your <tt>~/.bashrc</tt> file:
-
-    ~~~~
-    export CASTLE_ENGINE_PATH=$HOME/sources/castle_game_engine/
-    ~~~~
-
-    On Windows, you can define environment variable in the "Advanced" section of the system properties in the control panel. Google to find an exact instructions for your Windows version, if unsure.
-
-    This step is optional. If you use CGE &gt;= 6.5 binary release (with build tool and castle-editor in the `bin` subdirectory) the engine path will be automatically detected anyway. It is also possible to keep the precompiled CGE units anywhere on system where FPC can find them (list them in your [FPC configuration file](http://www.freepascal.org/docs-html/user/usersu10.html)).
+    You can define an environment variable `$CASTLE_ENGINE_PATH` to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications). This step is optional, since CGE &gt;= 6.5 the engine path will be automatically detected anyway if you use an official release from our webpage.
 
 Quick usage instructions
 ====
