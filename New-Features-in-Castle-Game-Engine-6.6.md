@@ -6,6 +6,7 @@ This page is a **draft** of Castle Game Engine 6.6 news annoucement.
     - Editor allows to visually design TCastleUserInterface (like TCastleButton, TCastleLabel) and TCastleTransform (like TCastleScene) hierarchies.
     - Editor also manages (creates, compiles) Castle Game Engine projects, using our <a href="https://github.com/castle-engine/castle-engine/wiki/Build-Tool">build tool</a> underneath.
     - Integrated with our tools (runs view3dscene, castle-view-image etc. when double-clicking), can preview data (models, images, sounds).
+    - Runs a configured FPC/Lazarus (in preferences).
     - Expect more improvements to editor in the future releases. My plans are on https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md --- some of these plans are implemented, some not yet. There also a huge TODO file specifically for the editor :)
 
 - Big user interface classes improvements.
@@ -23,7 +24,7 @@ This page is a **draft** of Castle Game Engine 6.6 news annoucement.
       [6](https://castle-engine.io/wp/2018/12/24/database-aware-demo-using-castle-game-engine-ui/),
       [7](https://castle-engine.io/wp/2018/04/22/engine-improvements-user-interface-horizontal-vertical-layout-groups-on-screen-keyboard-and-freetype-on-android-better-ui-scaling/).
 
-- Nintendo Switch full support from CGE. (https://castle-engine.io/wp/2019/03/23/castle-game-engine-supports-nintendo-switch/ , TODO create a wiki page about it)
+- Nintendo Switch full support from CGE. https://github.com/castle-engine/castle-engine/wiki/Nintendo-Switch
 
 - glTF 2.0 initial support.
 
@@ -34,7 +35,14 @@ This page is a **draft** of Castle Game Engine 6.6 news annoucement.
 
 - `castle-data:/` protocol (more advised than previous `ApplicationData` function). The “data” directory is documented https://castle-engine.io/manual_data_directory.php in a new manual page. It is also listed on a reworked manual page about networking, downloading and URLs https://castle-engine.io/manual_network.php.
 
-- Built-in simple profiler (TCastleProfiler, use through the Profiler singleton). See https://castle-engine.io/wp/2018/08/25/headlight-built-in-simple-profiler-more/
+- Optimizations and profiling features:
+
+    - Built-in simple profiler (TCastleProfiler, use through the Profiler singleton). See https://castle-engine.io/wp/2018/08/25/headlight-built-in-simple-profiler-more/
+    - Built-in frame profile (TCastleFrameProfiler)
+    - Integration with Nintendo profiler
+    - Large speedups, see news (TODO).
+    - Dynamic batching now available.
+    - Everything described in the updated optimization docs on https://castle-engine.io/manual_optimization.php
 
 - Rendering:
 
