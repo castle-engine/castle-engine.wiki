@@ -24,7 +24,7 @@ You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spin
 
 1. Our engine examples contain sample animations in [examples/2d_dragon_spine_android_game/data/](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game/data). You can also open example Spine projects (downloaded along with Spine installation).
 2. Just open a project exported from Spine (as a JSON file) using [view3dscene](https://castle-engine.io/view3dscene.php) *File->Open*.
-3. To run an animation, use *Animations->Named Animations* menu item in view3dscene, and choose one of the animations. You may want to check first the *Loop* menu item, otherwise Spine animations don't loop by default.
+3. To run a named animation, use *Animations* panel in view3dscene.
 
 [![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=AuI4zgmT-YQ)
 
@@ -47,7 +47,13 @@ To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastle
 
 Advanced usage notes: 
 
-- We also support multiple Spine skins. You can choose a skin at loading, by loading a filename like <tt>my_animation.json#my_skin_name</tt> instead of <tt>my_animation.json</tt>. You need to know the available skin names beforehand (you see them in Spine, and in our log console, for example you can run view3dscene with <tt>--debug-log</tt> command-line option to see them).
+- We also support multiple Spine skins. You can choose a skin at loading, by loading a filename like <tt>my_animation.json#skin:my_skin_name</tt> instead of <tt>my_animation.json</tt>. You need to know the available skin names beforehand (you see them in Spine, and in our log console, for example you can run view3dscene with <tt>--debug-log</tt> command-line option to see them).
+
+    For backward compatibility, instead of <tt>my_animation.json#skin:my_skin_name</tt> we also support <tt>my_animation.json#my_skin_name</tt>. But the latter form is deprecated.
+
+- We support "single atlas for multiple skeletons" feature of Spine. You can use it when exporting (it can be beneficial, may allow to reuse texture space better). To do this, specify atlas name explicitly, like this: <tt>my_animation.json#atlas:my_atlas_name</tt> . This will read atlas from file <tt>my_atlas_name.atlas</tt> in the same directory as <tt>my_animation.json</tt> file.
+
+    To specify both skin, and atlas name, separate them by a comma, like this: <tt>my_animation.json#skin:my_skin_name,atlas:my_atlas_name</tt> .
 
 - The differences between 2D classes (`T2DScene` and `T2DSceneManager`) and their more general ancestors (`TCastleScene` and `TCastleSceneManager`) are small. You should use the 2D classes to comfortably make 2D games, but if necessary you you may as well use directly the `TCastleSceneManager` and `TCastleScene`, and you can mix 2D and 3D models inside a single game. 
 
