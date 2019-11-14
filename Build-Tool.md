@@ -179,8 +179,6 @@ To make sure that we recompile everything in the current mode (e.g. a _release m
 
 * Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. We will not do `clean` and `compile` in this case at all. This is obviously much faster, but you need to make sure to call `compile` beforehand yourself.
 
-Yu
-
 install
 ----
 
