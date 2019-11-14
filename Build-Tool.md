@@ -44,6 +44,11 @@ Quick installation instructions
 
     You can define an environment variable `$CASTLE_ENGINE_PATH` to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications). This step is optional, since CGE &gt;= 6.5 the engine path will be automatically detected anyway if you use an official release from our webpage.
 
+<!--
+Make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
+-->
+
+
 Quick usage instructions
 ====
 
@@ -150,11 +155,17 @@ Alternatively, on some platforms (iOS), this instead creates _"something as clos
 
 Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
-* For the standalone platforms, right now we package to a simple zip / tar.gz archive containing the executable, libraries and data.
-* For the Android (when <code>--target=android</code> or <code>--os=android --cpu=arm/aarch64</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
-* For iOS (when <code>--target=ios</code>), we create an XCode project, that you can run and publish using XCode.
+What exactly is produced by this command depends on the target platform and the `--package-format` option used. 
 
-Note that the "packing" sometimes requires that the build tool can find it's <tt>data</tt> directory (for external libraries, for Android project templates and so on). If you have the engine sources, the easiest way is to define environment variable $CASTLE_ENGINE_PATH to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt>. Otherwise make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
+* `--package-format=default` (or not `--package-format=...` not specified):
+    * For the standalone platforms, we package to a simple zip / tar.gz archive containing the executable, libraries and data. For Windows, we create zip, otherwise tar.gz.
+    * For the Android (when <code>--target=android</code> or <code>--os=android --cpu=arm/aarch64</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
+    * For iOS (when <code>--target=ios</code>), we create an XCode project, that you can run and publish using XCode.
+* `--package-format=zip`: Pack files into a zip file.
+* `--package-format=tar.gz`: Pack files into a tar.gz file.
+* `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
+
+By default output file contains a version number (if `CastleEngineManifest.xml` contained the version). Sometimes this is not comfortable, use `--package-name-no-version` to avoid it.
 
 You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing.
 
@@ -167,6 +178,8 @@ To make sure that we recompile everything in the current mode (e.g. a _release m
     For the final release builds, it's more reliable to not use this option. This makes sure that we recompile 100% of your code in proper (e.g. release) mode, with proper options and such.
 
 * Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. We will not do `clean` and `compile` in this case at all. This is obviously much faster, but you need to make sure to call `compile` beforehand yourself.
+
+Yu
 
 install
 ----
@@ -213,6 +226,7 @@ Package source code, which means just to package whole project directory (cleane
 
 It creates xxx-VERSION-src.tar.gz archive, with VERSION obtained following the &lt;version&gt; element in the [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
+It accepts the `--package-format` and `--package-name-no-version` options, just like the `package` command. By default we just pack to zip (that is, `--package-format=zip` is equivalent to `--package-format=zip`).
 
 clean
 ----
