@@ -4,6 +4,8 @@ One of the ways how we keep the engine architecture maintainable is to strictly 
 
 We list the dependencies below. **They can be automatically checked** (the tool for this can be found in <code>scripts/check_units_dependencies/</code> in https://github.com/castle-engine/cge-scripts ).
 
+**TODO**: Due to the need to support some deprecated methods, right now `CastleCameras` depends on `CastleSceneManager`, which breaks the dependencies outlined below, making `3d` and `game` inter-dependent. This is an exception, and otherwise we should still follow these dependencies, and this exception will be fixed in future releases.
+
 Table of Contents
 =================
 
@@ -86,13 +88,15 @@ Parsing and executing expressions and programs in the  [[CastleScript language|h
 
 ### x3d
 
-VRML / X3D scene graph rendering, reading, writing and processing. Reading many 2D and 3D formats to X3D scene graph. This is the core of our engine rendering. Scene manager on top of 3D scenes, with special features for X3D scenes.
+VRML / X3D scene graph rendering, reading, writing and processing. Reading many 2D and 3D formats to X3D scene graph. This is the core of our engine rendering. 
 
 *Depends on*: everything above.
 
 ### game
 
-High level units implementing game mechanics common for games — creatures, items, player, levels.
+Scene manager on top of 3D scenes, with special features for X3D scenes.
+
+And high level units implementing game mechanics common for many games — creatures, items, player, levels.
 
 *Depends on*: everything above.
 
