@@ -60,8 +60,8 @@ Spine features support
 Skins
 ----
 
-* By default we choose the first (non-default) skin.
-* Use URL like <tt>my_animation.json#skin:my_skin_name</tt> to open with the specified skin.
+* You can choose a skin at loading, by loading a filename like <tt>my_animation.json#skin:my_skin_name</tt> instead of <tt>my_animation.json</tt>. 
+* By default we use the first (non-default) skin.
 * If you don't know the list of possible skins: you can see them in Spine, or in our [log](https://castle-engine.io/manual_log.php).
 * For backward compatibility, instead of <tt>my_animation.json#skin:my_skin_name</tt> we also support <tt>my_animation.json#my_skin_name</tt>. But the latter form is deprecated.
 
@@ -75,7 +75,7 @@ We fully support all Spine texture atlas options.
     To specify both skin, and atlas name, separate them by a comma, like this: <tt>my_animation.json#skin:my_skin_name,atlas:my_atlas_name</tt> .
 * You can also work without the atlas (we expect images then to be inside <tt>images/<attachment-name>.png</tt>).
 
-Other features supported
+Other features
 ----
 
 * Of course, complete rendering of skeleton with attachments, and complete playback of normal bone animations (hierarchy of translations, rotations, scaling). All animations are imported from Spine, and can be selected by `TCastleSceneCore.PlayAnimation(...)` method.
@@ -87,6 +87,10 @@ Other features supported
 * Partial support for "skinnedmesh" attachment. The skinnedmesh in setup pose is affected by bones correctly, and during animation it moves as a whole (is affected by parent bone transformation). Missing is the ability to recalculate vertexes affected by bones during animation (that is, to deform skinnedmesh during animation).
 * Spine "paths" are fully supported. Internally they are converted to `NurbsCurve` X3D nodes, fully supported by the engine -- you can render them, or query them for any purpose. They are invisible by default (`Shape.render` = false), since that is the intention of Spine paths, but you can make them visible easily if needed. From view3dscene, use _"Edit->Reveal All Hidden Shapes"_ to show them.
 * [Cross-fading between animations (Spine and otherwise) is supported since Castle Game Engine 6.5](https://castle-engine.io/wp/2018/03/21/animation-blending/)
+
+- Our implementation of Spine converts the Spine project under the hood into an X3D node graph. This means that Spine animation is a full 3D model, and uses stuff like X3D interpolators for animation. This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
+
+- Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
 
 Missing (contributions are welcome!)
 ---
