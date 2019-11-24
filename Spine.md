@@ -45,22 +45,6 @@ To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneMa
 
 To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See [the manual about playing animations](https://castle-engine.io/manual_scene.php).
 
-Advanced usage notes: 
-
-- We also support multiple Spine skins. You can choose a skin at loading, by loading a filename like <tt>my_animation.json#skin:my_skin_name</tt> instead of <tt>my_animation.json</tt>. You need to know the available skin names beforehand (you see them in Spine, and in our log console, for example you can run view3dscene with <tt>--debug-log</tt> command-line option to see them).
-
-    For backward compatibility, instead of <tt>my_animation.json#skin:my_skin_name</tt> we also support <tt>my_animation.json#my_skin_name</tt>. But the latter form is deprecated.
-
-- We support "single atlas for multiple skeletons" feature of Spine. You can use it when exporting (it can be beneficial, may allow to reuse texture space better). To do this, specify atlas name explicitly, like this: <tt>my_animation.json#atlas:my_atlas_name</tt> . This will read atlas from file <tt>my_atlas_name.atlas</tt> in the same directory as <tt>my_animation.json</tt> file.
-
-    To specify both skin, and atlas name, separate them by a comma, like this: <tt>my_animation.json#skin:my_skin_name,atlas:my_atlas_name</tt> .
-
-- The differences between 2D classes (`T2DScene` and `T2DSceneManager`) and their more general ancestors (`TCastleScene` and `TCastleSceneManager`) are small. You should use the 2D classes to comfortably make 2D games, but if necessary you you may as well use directly the `TCastleSceneManager` and `TCastleScene`, and you can mix 2D and 3D models inside a single game. 
-
-- Our implementation of Spine converts the Spine project under the hood into an X3D node graph. This means that Spine animation is a full 3D model, and uses stuff like X3D interpolators for animation. This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
-
-- Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
-
 Creating Spine models
 ====
 
@@ -68,15 +52,30 @@ Basically, just create Spine models/animations as usual, and export them to JSON
 
 You can also [export from Dragon Bones](https://castle-engine.io/creating_data_dragon_bones.php).
 
-Atlas
-----
-
-We fully support all Spine texture atlas options. It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. The default atlas creation options are Ok. Note that *Bleed* should be ON (it is necessary to avoid visible seams during rendering).
+It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. Make sure to select "Bleed" at atlas creation options (it is necessary to avoid visible seams during rendering).
 
 Spine features support
 ====
 
-Notable Spine features supported by Castle Game Engine
+Skins
+----
+
+* By default we choose the first (non-default) skin.
+* Use URL like <tt>my_animation.json#skin:my_skin_name</tt> to open with the specified skin.
+* If you don't know the list of possible skins: you can see them in Spine, or in our [log](https://castle-engine.io/manual_log.php).
+* For backward compatibility, instead of <tt>my_animation.json#skin:my_skin_name</tt> we also support <tt>my_animation.json#my_skin_name</tt>. But the latter form is deprecated.
+
+Atlases
+----
+
+We fully support all Spine texture atlas options. 
+
+* This includes handling multiple atlas pages, stripping whitespace, rotating... so you can pack your atlases really tight.
+* We also support _"single atlas for multiple skeletons"_ feature of Spine. You can use it when exporting (it can be beneficial, may allow to reuse texture space better). To do this, specify atlas name explicitly, like this: <tt>my_animation.json#atlas:my_atlas_name</tt> . This will read atlas from file <tt>my_atlas_name.atlas</tt> in the same directory as <tt>my_animation.json</tt> file.
+    To specify both skin, and atlas name, separate them by a comma, like this: <tt>my_animation.json#skin:my_skin_name,atlas:my_atlas_name</tt> .
+* You can also work without the atlas (we expect images then to be inside <tt>images/<attachment-name>.png</tt>).
+
+Other features supported
 ----
 
 * Of course, complete rendering of skeleton with attachments, and complete playback of normal bone animations (hierarchy of translations, rotations, scaling). All animations are imported from Spine, and can be selected by `TCastleSceneCore.PlayAnimation(...)` method.
@@ -84,9 +83,6 @@ Notable Spine features supported by Castle Game Engine
 * Animation of slot color and transparency.
 * Animating slot draw order (draw order timeline).
 * Bezier curves for animating parameters.﻿
-* Skin support, by default we choose the first (non-default) skin, but you can use URL like <tt>my_animation.json#my_skin_name</tt> to open with any skin.
-* Full support for atlas format generated during Spine import. This includes handling multiple atlas pages, stripping whitespace, rotating... so you can pack your atlases really tight.
-* You can also work without the atlas (we expect images then to be inside <tt>images/<attachment-name>.png</tt>).
 * Support for "mesh" attachment.
 * Partial support for "skinnedmesh" attachment. The skinnedmesh in setup pose is affected by bones correctly, and during animation it moves as a whole (is affected by parent bone transformation). Missing is the ability to recalculate vertexes affected by bones during animation (that is, to deform skinnedmesh during animation).
 * Spine "paths" are fully supported. Internally they are converted to `NurbsCurve` X3D nodes, fully supported by the engine -- you can render them, or query them for any purpose. They are invisible by default (`Shape.render` = false), since that is the intention of Spine paths, but you can make them visible easily if needed. From view3dscene, use _"Edit->Reveal All Hidden Shapes"_ to show them.
@@ -99,7 +95,7 @@ Some more exotic Spine animation features are not implemented (yet!). If you wou
 
 * Attachment type "regionsequence" (should be easy, but needs test models; in principle, this should be exactly how you can use things like "xxx@counter(4).png" in X3D MovieTexture with our engine, see <https://castle-engine.io/x3d_extensions.php#section_ext_movie_from_image_sequence> ).
 * Attachment type "boundingbox" (easy to do, convert to X3D TransformSensor; will need special code to actually use it for something).
-* Events and Event Timeline (easy to do; note that events don't do anything by themself, they just allow animator to "name" some events on the timeline; we would convert them to some sensor that can be watched (using X3D ROUTE) by user code).
+* Events and Event Timeline (easy to do; note that events don't do anything by themselves, they just allow animator to "name" some events on the timeline; we would convert them to some sensor that can be watched (using X3D ROUTE) by user code).
 * Animating vertexes of meshes using FFD. Should be easy, this is just CoordinateInterpolator in X3D.
 * Animating vertexes of skinned meshes to deform them by the bones. Should be easy, as it is already started --- skinned meshes are correctly calculated in setup pose. It remains to calculate them for all frames of related bones, and for frames where FFD changes, and use CoordinateInterpolator.
 * IK (Inverse Kinematics). Difficulty unknown, this is a new Spine feature.
