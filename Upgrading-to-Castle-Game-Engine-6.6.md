@@ -81,3 +81,5 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 * If you use [sounds XML file with importance](https://castle-engine.io/creating_data_sound.php) note that the default value of `default_importance` is now `10` (not maximum 2147483647). So sounds that had `default_importance` not explicitly specified are now treated as *less* important than e.g. `default_importance="player"`. To easily restore previous behaviour, just add `default_importance="maximum"` for sounds where you didn't specify importance.
 
     Note that this doesn't matter if you uses sounds XML file, but never specifying `default_importance`. In this case, all sounds have the same importance, and the value doesn't matter.
+
+    It also doesn't matter in practice if you never play more than 16 sounds simultaneously at once. The "importance" doesn't matter if you don't play too many sounds at once.
