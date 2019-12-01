@@ -6,6 +6,8 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 
 A number of big changes happened to our _user-interface classes_, rooted in `TCastleUserInterface` class (previously called `TUIControl`). The things you need to be aware of:
 
+* `TUIControl.RenderStyle` is removed. It was a convoluted way to specify rendering order. Now, only the position of the control among the children (when you `InsertFront`, `InsertBack` etc.) determines the rendering order.
+
 * The default `TCastleLabel` color is now `Black`, not `White`. This compatibility break seemed unavoidable, unfortunately our UI controls were inconsistent -- most assumed a modern "black colors over white background scheme" (TCastleEdit, TCastleRectangleControl, TCastleCheckbox...), but TCastleLabel was by default white. So it e.g. was invisible over default TCastleRectangleControl.
 
     If you depended that the label is by default white, then now simply adjust your code to always set `MyLabel.Color := White` after creating `MyLabel := TCastleLabel.Create(...)`. Alternatively, temporarily, you can set `Theme.DefaultLabelWhite := true` at the initialization of your game. (But beware that `Theme.DefaultLabelWhite` is only a temporary compatibility crutch. It doesn't play nicely with designs created in CGE editor, since the (de)serialization will still assume that by default label has white color.)
