@@ -167,6 +167,7 @@ This section documents the complete manifest file, with every possible attribute
 <?xml version="1.0" encoding="utf-8"?>
 <project name="my_game"
   caption="My Game Title"
+  author="My Name"
   qualified_name="org.domain.my.my_game"
   executable_name="my_game"
   standalone_source="code/my_game.lpr"
@@ -177,7 +178,9 @@ This section documents the complete manifest file, with every possible attribute
   editor_units="MyVisualComponents"
   screen_orientation="any"
   fullscreen_immersive="true"
-  author="My Name">
+  lazarus_project="code/my_game.lpi"
+  build_using_lazbuild="false"
+>
 ...
 ~~~~
 
@@ -185,6 +188,7 @@ The `<project>` attributes:
 
 * `name`: Required name of your game. It determines the names of various output files/packages of your game. It should not contain spaces or non-ASCII characters. It's best to also specify it as OnGetApplicationName inside your code.
 * `caption`: User-visible game title. Optional (by default equal to `name`). Here you can use spaces, any special characters and so on.
+* `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `qualified_name`: Unique identifier of your game for some purposes (e.g. used by various Android stores, iOS AppStore, Windows manifest). It is optional (by default equal to `name` limited to alphanumeric characters and a dot). 
     A convention is to derive this from the website address of your project. For example, for a game hosted on https://example.org/tetris , a sensible qualified name would be "org.example.tetris". But this is just a convention (no automatic mechanism will actually check is the portion of the name an existing domain name on the Internet), the only important fact is to make this string really unique.
 * `executable_name`: Binary name (without platform-specific extension, like `.exe` on Windows). Optional, by default equal to just `name`.
@@ -192,9 +196,10 @@ The `<project>` attributes:
 * _(Deprecated)_ `android_source`, `ios_source`, `plugin_source`: Main file for a specified target. Optional. Using these attributes is discouraged: it's much better to specify only `game_units`, and let the engine auto-generate the appropriate main file for you. You need to understand a little the engine internals to create a valid `xxx_source` for Android, iOS or web plugin.
 * `screen_orientation`: Desired screen orientation on devices that support it, e.g. on Android. Allowed values are `any` (default), `landscape`, `portrait`.
 * `fullscreen_immersive `: Indicates whether you want to have the status bar and navigation buttons hidden on Android and iOS . Allowed values are `true` (default), `false`.
-* `author`: Author and/or company name. Optional. Used where suitable in the metadata information in the final package or binary.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 * `editor_units`: List of the units that register custom components useful in CGE editor. See the section above for more information.
+* `lazarus_project`: TODO: If defined, the Lazarus project (`.lpi` extension) file, that can be used to open this project in Lazarus, and to compile it if `build_using_lazbuild`. By default this is calculated as `standalone_source` with extension changed to `.lpi`. 
+* `build_using_lazbuild`: TODO: If `true` then we will compile using [lazbuild](https://wiki.lazarus.freepascal.org/lazbuild) through the LPI file defined by `lazarus_project`. This is useful if your project uses Lazarus LCL, or other package distributed as Lazarus LPK file. Thanks to `lazbuild` and LPI file, these packages will be automatically correctly used. If this is `false` (default) then we use plain FPC to compile, passing special parameters to find the CGE unis and other options listed in `compiler_options`.
 
 ## Data directory
 
