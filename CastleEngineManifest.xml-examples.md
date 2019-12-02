@@ -198,8 +198,10 @@ The `<project>` attributes:
 * `fullscreen_immersive `: Indicates whether you want to have the status bar and navigation buttons hidden on Android and iOS . Allowed values are `true` (default), `false`.
 * `game_units`: List of game units. To be included in the auto-generated library or program of your application. See the section above for more information.
 * `editor_units`: List of the units that register custom components useful in CGE editor. See the section above for more information.
-* `lazarus_project`: TODO: If defined, the Lazarus project (`.lpi` extension) file, that can be used to open this project in Lazarus, and to compile it if `build_using_lazbuild`. By default this is calculated as `standalone_source` with extension changed to `.lpi`. 
-* `build_using_lazbuild`: TODO: If `true` then we will compile using [lazbuild](https://wiki.lazarus.freepascal.org/lazbuild) through the LPI file defined by `lazarus_project`. This is useful if your project uses Lazarus LCL, or other package distributed as Lazarus LPK file. Thanks to `lazbuild` and LPI file, these packages will be automatically correctly used. If this is `false` (default) then we use plain FPC to compile, passing special parameters to find the CGE unis and other options listed in `compiler_options`.
+* `lazarus_project`: TODO: The Lazarus project (`.lpi` extension) file of this project. It will be used to open this project in Lazarus. It will also be used to compile it, if `build_using_lazbuild`. By default this is calculated as `standalone_source` with extension changed to `.lpi`. 
+* `build_using_lazbuild`: TODO: 
+    * If `true` then we will compile using [lazbuild](https://wiki.lazarus.freepascal.org/lazbuild) through the LPI file defined by `lazarus_project`. This is useful if your project uses Lazarus LCL, or other package distributed as Lazarus LPK file. Thanks to `lazbuild` and LPI file, these packages will be automatically correctly used. 
+    * If this is `false` (default) then we use plain FPC to compile, passing command-line parameters to find the CGE unis and other options listed in `compiler_options`.
 
 ## Data directory
 
