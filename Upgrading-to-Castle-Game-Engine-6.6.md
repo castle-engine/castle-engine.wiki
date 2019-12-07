@@ -85,3 +85,12 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     Note that this doesn't matter if you use sounds XML file, but never specify `default_importance`. In this case, all sounds have the same importance, and it's numerical value doesn't matter.
 
     It also doesn't matter in practice if you never play more than 16 sounds simultaneously at once. The "importance" doesn't matter if you don't play too many sounds at once.
+
+* We disabled the default behavior of limiting gravity to only work within the level bounding box. It was non-obvious, and often a trap for newcomers ("why does gravity not work if I jump high?"). To restore it, you can assign `SceneManager.OnMoveAllowed` event to do something like this:
+
+```
+    { Don't let objects/camera fall outside of the box because of gravity,
+      as then they would fall into infinity. }
+    if BecauseOfGravity then
+      Allowed := Items.BoundingBox.Contains(NewPosition);
+```
