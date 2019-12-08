@@ -94,3 +94,5 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     if BecauseOfGravity then
       Allowed := Items.BoundingBox.Contains(NewPosition);
 ```
+
+* When creating resources from `CastleCreatures` and `CastleItems` units, pass `SceneManager.LevelProperties` as 1st argument, instead of `SceneManager.Items`.
