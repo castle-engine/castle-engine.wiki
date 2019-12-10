@@ -25,7 +25,11 @@ Quick installation instructions
 2. **If you get binary release of Castle Game Engine &gt;= 6.5**, then the build tool executable (called `castle-engine`) is already available in the `bin` subdirectory.
 
     **Otherwise, you can compile the build tool yourself**:
-    - By command-line: just execute the script <tt>castle_game_engine/tools/build-tool/castle-engine_compile.sh</tt>
+    - By command-line (only FPC is required for this, no need for full Lazarus): 
+        ```
+        cd .../castle_game_engine/
+        ./tools/build-tool/castle-engine_compile.sh
+        ```
     - Alternatively, by Lazarus:
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
       2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
@@ -80,7 +84,7 @@ Then you **call <tt>castle-engine</tt> from within your project's directory** (o
 
 Special file/directory names:
 
- * The <code>data</code> subdirectory of the project, if found, is used for game data. It is automatically included in the game package for all platforms. It is accessible at runtime using <code>ApplicationData('xxx.png')</code> function, it returns URL pointing to the <code>xxx.png</code> file within data.
+ * The <code>data</code> subdirectory of the project, if found, is used for game data. It is automatically included in the game package for all platforms. It is accessible at runtime using URLs like `castle-data:/xxx.png` function (see the <a href="https://castle-engine.io/manual_data_directory.php">manual about data directory</a>).
 
     We filter out some common development files like <tt>\*.xcf</tt> and <tt>\*.blend\*</tt> from the data. See also &lt;include&gt; and &lt;exclude&gt; directives (in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]) to add/remove specific files from the package. These allow to add/remove files both inside and outside of data.
 
