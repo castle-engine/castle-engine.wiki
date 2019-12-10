@@ -27,8 +27,8 @@ Quick installation instructions
     **Otherwise, you can compile the build tool yourself**:
     - By command-line (only FPC is required for this, no need for full Lazarus): 
         ```
-        cd .../castle_game_engine/
-        ./tools/build-tool/castle-engine_compile.sh
+        cd .../castle_game_engine/tools/build-tool/
+        ./castle-engine_compile.sh
         ```
     - Alternatively, by Lazarus:
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
