@@ -88,7 +88,7 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
 * We disabled the default behavior of limiting gravity to only work within the level bounding box. It was non-obvious, and often a trap for newcomers ("why does gravity not work if I jump high?"). To restore it, you can assign `SceneManager.OnMoveAllowed` event to do something like this:
 
-```
+```pascal
     { Don't let objects/camera fall outside of the box because of gravity,
       as then they would fall into infinity. }
     if BecauseOfGravity then
@@ -96,3 +96,20 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 ```
 
 * When creating resources from `CastleCreatures` and `CastleItems` units, pass `SceneManager.LevelProperties` as 1st argument, instead of `SceneManager.Items`.
+
+* `TShapeNode.Material` is now `TAbstractMaterialNode` (which allows e.g. `TTwoSidedMaterialNode` descendants), not `TMaterialInfo`.
+
+    This may affect you if you used construction like this:
+
+    ```pascal
+    Shape.Material := TMaterialNode.Create; // this still works OK
+    Shape.Material.DiffuseColor := GreenRgb; // this will not compile anymore
+    ```
+
+    Instead use local variable `Mat: TMaterialNode` and do it like this:
+
+    ```pascal
+    Mat := TMaterialNode.Create;
+    Mat.DiffuseColor := GreenRgb;
+    Shape.Material := Mat;
+    ```
