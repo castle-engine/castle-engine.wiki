@@ -97,7 +97,7 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
 * When creating resources from `CastleCreatures` and `CastleItems` units, pass `SceneManager.LevelProperties` as 1st argument, instead of `SceneManager.Items`.
 
-* `TShapeNode.Material` is now `TAbstractMaterialNode` (which allows e.g. `TTwoSidedMaterialNode` descendants), not `TMaterialInfo`.
+* Since [this commit](https://github.com/castle-engine/castle-engine/commit/42307ed4d6063da87436a3b9e4d930d2f52e61c7): `TShapeNode.Material` is now `TAbstractMaterialNode`, not a more specific `TMaterialInfo`.
 
     This may affect you if you used construction like this:
 
@@ -106,6 +106,8 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     Shape.Material.DiffuseColor := GreenRgb; // this will not compile anymore
     ```
 
+    Since `Shape.Material` is now `TAbstractMaterialNode`, and `TAbstractMaterialNode` doesn't have `DiffuseColor` property, this will not compile anymore.
+
     Instead use local variable `Mat: TMaterialNode` and do it like this:
 
     ```pascal
@@ -113,3 +115,5 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     Mat.DiffuseColor := GreenRgb;
     Shape.Material := Mat;
     ```
+
+    **Reason for breakage**: Other material descendants are possible. Already you can place there `TTwoSidedMaterialNode`. Soon you will also be able to place there `TPhysicalMaterial` to get [Physical-Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification).
