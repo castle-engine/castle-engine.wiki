@@ -118,4 +118,4 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
     **Reason for breakage**: Other material descendants are possible. Already you can place there `TTwoSidedMaterialNode`. Soon you will also be able to place there `TPhysicalMaterial` to get [Physical-Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification).
 
-* `TCastleSceneManager.OnMoveAllowed` callback is removed. Maintaining it was a bit convoluted, and instead of this you can always just set invisible colliders to limit the movement.
+* `TCastleSceneManager.OnMoveAllowed` callback is removed. Maintaining it was a bit convoluted, and instead of this you can always just set invisible colliders to limit the movement. Please report if you found this callback useful -- it could be restored (as `Viewport.Items.OnMoveAllowed`).
