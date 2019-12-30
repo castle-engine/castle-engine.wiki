@@ -1,4 +1,4 @@
-This page is a **draft** of Castle Game Engine 6.6 news annoucement.
+This page is a **draft** of Castle Game Engine 7.0 news announcement. It documents new features since the last 6.4 release.
 
 - [Castle Game Engine Editor application!](https://castle-engine.io/manual_editor.php)
 
