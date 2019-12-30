@@ -1,1 +1,1 @@
-Moved to [Upgrading to Castle Game Engine 7.0]
+Moved to [[Upgrading to Castle Game Engine 7.0]]
