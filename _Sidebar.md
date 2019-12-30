@@ -40,5 +40,5 @@ Other:
 Upgrading:
 
 * [[Upgrading to Castle Game Engine 6.4]]
-* [[Upgrading to Castle Game Engine 6.6]]
-* [[New Features in Castle Game Engine 6.6]]
+* [[Upgrading to Castle Game Engine 7.0]]
+* [[New Features in Castle Game Engine 7.0]]
