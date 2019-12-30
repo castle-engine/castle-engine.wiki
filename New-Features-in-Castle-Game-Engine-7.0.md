@@ -9,6 +9,14 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Runs a configured FPC/Lazarus (in preferences).
     - Expect more improvements to editor in the future releases. My plans are on https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md --- some of these plans are implemented, some not yet. There also a huge TODO file specifically for the editor :)
 
+- Much better API for viewports and cameras.
+
+    - To display `TCastleScene`/`TCastleTransform` hierarchy, use `TCastleViewport`, always. It is a normal user interface control, you can set it's size/position as any other UI control.
+    - The concept of _camera_ (where are you looking at) and _navigation_ (whether we handle some keys/mouse to move the camera) was split. `TCastleViewport.Camera` is always created, and corresponds 1-to-1 to the parent viewport. `TCastleViewport.Navigation` is optional, you can explicitly create an instance of `TCastleExamineNavigation` or `TCastleWalkNavigation` and assign them there.
+    - Auto-detection of camera is by default off. This way you can reliably use `Viewport.Camera.SetView(...)` or `Viewport.Camera.Position := ...`, without worrying that some auto-detection will override them. Use `Viewport.AutoCamera := true` to explicitly request this auto-detection.
+    - Auto-detection of navigation is by default off. This way you can reliably set `Viewport.Navigation := ...` (or leave it `nil` deliberately) without worrying that some auto-detection will override it. Use `Viewport.AutoNavigation := true` to explicitly request this auto-detection.
+    - See [news 1](https://castle-engine.io/wp/2019/12/29/last-refactor-before-cge-7-0-release-say-hello-to-tcastleviewport-and-tcastlewindowbase-say-goodbye-to-tcastlescenemanager-and-tcastlewindow/), [news 2](https://castle-engine.io/wp/2019/11/19/huge-camera-and-navigation-improvements-thank-you-patrons/). See [view_3d_model_basic example](https://github.com/castle-engine/castle-engine/blob/master/examples/3d_rendering_processing/view_3d_model_basic.lpr).
+
 - Big user interface classes improvements.
 
     - Easy functions to serialize / deserialize TCastleUserInterface and TCastleTransform hierarchies (see CastleComponentSerialize unit) as JSON files.
@@ -40,8 +48,9 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Built-in simple profiler (TCastleProfiler, use through the Profiler singleton). See https://castle-engine.io/wp/2018/08/25/headlight-built-in-simple-profiler-more/
     - Built-in frame profile (TCastleFrameProfiler)
     - Integration with Nintendo profiler
-    - Large speedups, see news (TODO).
+    - Large speedups, see news: https://castle-engine.io/wp/2019/10/13/numerous-optimizations-and-dynamic-batching/ .
     - Dynamic batching now available.
+    - Loading optimizations (see [here](https://castle-engine.io/wp/2019/12/15/engine-improvements-gtkglext-no-longer-used-new-tcastleinspectorcontrol-loading-optimizations-twosidedmaterial-node/)).
     - Everything described in the updated optimization docs on https://castle-engine.io/manual_optimization.php
 
 - Rendering:
@@ -83,6 +92,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 - Physics improvements:
 
     - Collision detection (TRigidBody.GetCollidingTransforms, OnCollisionEnter, OnCollisionExit).
+    - [Triggers and physics settings](https://castle-engine.io/wp/2019/11/02/triggers-detecting-collisions-and-physics-settings/)
     - And more, see https://castle-engine.io/wp/2019/06/15/physics-collision-detection-and-new-properties/
 
 - Sound improvements:
