@@ -1,4 +1,4 @@
-This page documents some compatibility-breaking changes in _Castle Game Engine_ API version 6.6, compared to the previous 6.4 release.
+This page documents some compatibility-breaking changes in _Castle Game Engine_ API version 6.5 (unstable) and 7.0 (upcoming stable release), compared to the last 6.4 release.
 
 Note that *we try to do most of our changes without breaking compatibility, merely marking old API as "deprecated"*. This way you can keep using old API, and compiler nicely warns about it (although we advise to eventually upgrade "deprecated" stuff too, as "deprecated" stuff may be removed after a couple of more releases). The page below only lists changes that *had to be done by removing/changing something previously available*, and you just have to upgrade your code along with upgrading to CGE 6.6.
 
