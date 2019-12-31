@@ -59,6 +59,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Easy mirrors on flat surfaces (see https://castle-engine.io/wp/2018/10/08/simple-water-using-castle-game-engine/ )
     - SeparateDiffuseTexture for prettier look.
     - Shadow maps, clip planes available with OpenGLES renderer (this improves all platforms using OpenGLES by default: Android, iOS and Nintendo Switch).
+    - [ASTC (Texture Compression) Support](https://castle-engine.io/wp/2019/08/11/astc-texture-compression-progress-of-engine-delphi-compatibility/)
 
 - Localization:
 
@@ -100,6 +101,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Split into multiple backends, and FMOD backend added, see https://github.com/castle-engine/castle-engine/wiki/FMOD .
     - More features for sounds XML files, like aliases and groups. See https://castle-engine.io/wp/2019/04/29/new-sound-features-alternative-backends-new-demo-aliases/
     - LoopingChannel, to easily play multiple sound tracks, ambience tracks etc.
+    - [Sound streaming](https://castle-engine.io/wp/2019/08/18/streaming-sound-tracks-fmod-linking-improved/).
 
 - Last but not least, stuff "around" CGE:
 
