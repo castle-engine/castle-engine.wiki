@@ -73,6 +73,8 @@ It's easiest to get them from the FPC:
     sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/crt1.o /usr/lib/crt1.o
     ```
 
+    TODO: submit above to FPC devs.
+
 ## Testing FPC cross-compilers
 
 Before attempting the compilation of a full program, we advise testing that your `fpc` is installed OK and supports the necessary platforms.
