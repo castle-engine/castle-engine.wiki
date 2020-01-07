@@ -67,6 +67,12 @@ It's easiest to get them from the FPC:
 - Select latest stable version (like `3.0.4` at the time of writing this)
 - Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.5.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
 
+    Note: `fpc-3.0.5.intel-macosx.cross.ios.dmg` seems to have problems with the latest XCode versions, that don't create `/usr/lib/crt1.o`. This file is required to finish the installation, by https://svn.freepascal.org/cgi-bin/viewvc.cgi/trunk/install/macosx/packaging/packages/fpc-3.0.4.intel-macosx.pkgproj?view=co&revision=1379&root=fpcbuild , otherwise the installer thinks that "XCode command-line tools" are not present. The workaround is to symlink there appropriate file, calling this in the terminal:
+
+    ```
+    sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/crt1.o /usr/lib/crt1.o
+    ```
+
 ## Testing FPC cross-compilers
 
 Before attempting the compilation of a full program, we advise testing that your `fpc` is installed OK and supports the necessary platforms.
