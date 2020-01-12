@@ -122,4 +122,4 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
 * `TCastleViewport` by default has `FullSize`, `AutoCamera`, `AutoNavigation` set to `false`. Set them to `true` to have exact behavior from previous engine versions.
 
-* The management of levels and player in `CastleLevels`, `CastlePlayer` was upgraded in a few ways. In particular, you should now *never* add `Player` instance manually to `Viewport.Items` (so do not call `Viewport.Items.Add(Player)` yourself. Also, always assign `TLevel.Player` *before* calling  `TLevel.Load`.
+* The management of levels and player in `CastleLevels`, `CastlePlayer` was upgraded in a few ways. In particular, you should now *never* add `Player` instance manually to `Viewport.Items` (so do not call `Viewport.Items.Add(Player)` yourself). Also, always assign `TLevel.Player` *before* calling  `TLevel.Load`.
