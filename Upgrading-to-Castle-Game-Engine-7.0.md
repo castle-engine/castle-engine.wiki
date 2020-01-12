@@ -121,3 +121,5 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 * `TCastleSceneManager.OnMoveAllowed` callback is removed. Maintaining it was a bit convoluted, and instead of this you can always just set invisible colliders to limit the movement. Please report if you found this callback useful -- it could be restored (as `Viewport.Items.OnMoveAllowed`).
 
 * `TCastleViewport` by default has `FullSize`, `AutoCamera`, `AutoNavigation` set to `false`. Set them to `true` to have exact behavior from previous engine versions.
+
+* The management of levels and player in `CastleLevels`, `CastlePlayer` was upgraded in a few ways. In particular, you should now *never* add `Player` instance manually to `Viewport.Items` (so do not call `Viewport.Items.Add(Player)` yourself. Also, always assign `TLevel.Player` *before* calling  `TLevel.Load`.
