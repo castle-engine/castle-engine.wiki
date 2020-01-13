@@ -144,8 +144,6 @@ This is in contrast to the Android emulator.
 3. Run *Xcode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
 4. Run the project from Xcode (*Command + R*), to see your game working in an *iPhone simulator*.
 
-    **Tip: Scale the simulator window:** You will often want to change scaling using the simulator *Window -> Scale -> xxx* menu item. Otherwise, the simulator window may be huge compared to your desktop.
-
     **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in Xcode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
     <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in Xcode"></a>
