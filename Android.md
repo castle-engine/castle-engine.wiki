@@ -79,13 +79,13 @@ Install some components of the Android _SDK Manager_:
     * Make sure that it knows the correct path to the Android SDK. You may need to _Edit_ the SDK location if you installed (or want to install) to a non-standard path.
     * On the *"SDK Platforms"* tab (1st tab) select *"Android 9.0 (Pie) - API 28"* (be sure to use this exact version). Check _"Show Package Details"_ at the bottom to see more, make sure that inside the *"Android 9.0 (Pie) - API 28"* section the *"Android SDK Platform 28"* and *"Google APIs"* subcomponents are selected.
 
-        TODO: Update screenshots below, for now they show API 23. Just use API 28 instead.
+        TODO: Screenshots below show older situation, for API 23. In new CGE 6.5, just use API 28 instead.
 
         <a href="https://castle-engine.io/images/original_size/sdk_manager_2.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_2.png" alt="Android SDK Manager 2"></a>
 
     * On the *"SDK Tools"* tab (2nd tab), select the _"Android SDK Build-tools"_ version 28.0.3 (actually any 28.0.x should be OK). Check _"Show Package Details"_ at the bottom to be able to select the exact _"Android SDK Build-tools"_ version. Be sure to install *this exact version* (not earlier, not later). You can install other versions too, they don't conflict, but you must install this exact version too. 
 
-        TODO: Update screenshots below, for now they show API 23. Just use API 28 instead.
+        TODO: Screenshots below show older situation, for API 23. In new CGE 6.5, just use API 28 instead.
 
         <a href="https://castle-engine.io/images/original_size/sdk_manager_3.png"><img src="https://castle-engine.io/images/thumb_size/sdk_manager_3.png" alt="Android SDK Manager 3"></a>
     * Also on the *"SDK Tools"* tab (2nd tab), select "NDK".
