@@ -44,7 +44,14 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
 
 * On Debian and derivatives, you can switch between installed Java versions using a command like `sudo update-java-alternatives -l; sudo update-java-alternatives -s java-1.8.0-...`.
 
-* Note that on new Debian, the Java from the official packages is only available in version 11. You need to follow the instructions from https://wiki.debian.org/Java/Sun and https://wiki.debian.org/JavaPackage to get Java 8. Yes, it's a terrible experience, and you will have to go to Oracle page in the process and register a free account to download their Java version --- blame Android SDK for requiring an ancient Java.
+* Note that on new Debian, the Java from the official packages is only available in version 11. You need to follow the instructions from https://wiki.debian.org/Java/Sun and https://wiki.debian.org/JavaPackage to get Java 8. Yes, it's a terrible experience, and you will have to go to Oracle page in the process and register a free account to download their Java version --- blame Android SDK for requiring an ancient Java. Short version:
+    - Go to https://www.oracle.com/technetwork/java/javase/downloads/java-archive-javase8u211-later-5573849.html , select "Linux x64"
+    - `sudo apt install java-package`
+    - `make-jpkg jdk-8u231-linux-x64.tar.gz`
+    - `sudo dpkg -i oracle-java8-jdk_8u231_amd64.deb`
+    - `sudo update-java-alternatives -l`
+    - `sudo update-java-alternatives -s oracle-java8-jdk-amd64`
+    - `javac -version` (should be 1.8.0...)
 
 *For Windows users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java (Java 8, which is good version for us). You will want to set `JAVA_HOME` environment variable later to something like `C:/Program Files/Android/Android Studio/jre`.
 
