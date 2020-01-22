@@ -11,7 +11,7 @@ Table of Contents
   * [in\_app\_purchases](#in_app_purchases)
   * [ogg\_vorbis](#ogg_vorbis)
   * [photo\_service](#photo_service)
-  * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/test_fairy)
+  * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/test_fairy/README.md)
 * [Common notes for services using CocoaPods](#common-notes-for-services-using-cocoapods)
 
 # How to use iOS services in Castle Game Engine projects
