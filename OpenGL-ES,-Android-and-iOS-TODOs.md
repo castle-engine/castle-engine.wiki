@@ -26,12 +26,6 @@ OpenGLES renderer
 Other missing features on Android / iOS
 ====
 
-* (*Easy*) The **FreeType library is not yet packaged automatically** with the iOS application, so loading font files from .ttf files will fail on iOS. This should be trivial to fix: just add the `freetype` as a service for iOS, to `castle-engine/tools/build-tool/data/ios/services/` . FreeType is available as CocoaPod: https://cocoapods.org/?q=freetype and this should allow adding it to the project really easy. See https://github.com/castle-engine/castle-engine/wiki/iOS-Services about iOS services.
-
-    Note: on Android, this issue is already closed in Castle Game Engine 6.5 (on GitHub) by https://github.com/castle-engine/castle-engine/pull/94 . So if you need FreeType on Android, just get the latest engine version from https://github.com/castle-engine/castle-engine .
-
-    Another alternative is to try using Pascal reimplementation of FreeType: see Lazarus sources lazarus/components/lazutils/lazfreetype.pas, and http://wiki.freepascal.org/LazFreeType . It's a pure Pascal implementation, as far as I know. You don't need to deal with compiling FreeType C code for Android then, but you will need to test it and possibly adjust CGE code that uses freetype to work with LazFreeType. You can copy LazFreeType to CastleNativeFreeType or such -- we cannot use LCL (because CGE core does not depend on LCL), but we can just copy the code (licenses are compatible).
-
 * On-screen keyboard on iOS is not available yet. On Android it's partially working since CGE 6.5 (we can show the keyboard, but we don't process keys yet).
 
 * TGLImage.GetContents is not available on OpenGLES, as it doesn't support glGetTexImage. Fixing it is a matter of implementing alternative way that draws texture to FBO and grabs using SaveScreenGL (using glReadPixels internally).
