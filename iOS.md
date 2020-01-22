@@ -142,6 +142,9 @@ This is in contrast to the Android emulator.
     castle-engine package --target=ios --fast
     ~~~~
 3. Run *Xcode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
+
+    If there's a file with `.xcworkspace` extension in that directory, open it in XCode. Otherwise, open the file with `.xcodeproj` extension (this will always be present).
+
 4. Run the project from Xcode (*Command + R*), to see your game working in an *iPhone simulator*.
 
     **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in Xcode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
