@@ -230,7 +230,13 @@ If you don't have any data files in your project, you can say it explicitly to a
 The `<version>` element declares program version. It is used when packaging for some formats (Android package, Windows executable information, iOS project). Attributes:
 
 * `value`: User-visible version name. Any string representing your version. We advise, but do not require, to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
-* `code`: Optional (by default 1) version number. This must be a positive integer number specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
+* `code`: Optional (by default 1) version number. This must be an integer 0 number &gt;= specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
+
+    Note that some platforms (notably Google Play) require that this version number starts from 1 (never 0).
+
+    On the other hand, on some platforms (like [[Nintendo Switch]]) this number sometimes must be 0. 
+
+    We allow to override this number per-platform using `<override_version>` elements.
 
 ## Icons
 
@@ -323,7 +329,11 @@ The `<ios>` element provides various extra iOS-specific information.
 
 * `override_qualified_name` overrides the qualified name (by default taken from `qualified_name`) for iOS. This allows you to use different qualified names for Android and iOS applications, in case you need it.
 
-* `<override_version>`, if specified, overrides the main `<version>` only for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it. On iOS, the version display value (`value` within `<version>` or `<override_version>`) must match the version set in iTunesConnect portal (where you release iOS applications).
+* `<override_version>`, if specified, overrides the main `<version>` only for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it. On iOS, 
+
+    * the version display value (`value` within `<version>` or `<override_version>`) must match the version set in _iTunes Connect_ website (where you release iOS applications).
+
+    * the numeric version code (`code` within `<version>` or `<override_version>`) isn't used for now.
 
 * `uses_non_exempt_encryption` says whether your application uses an encryption that requires you to do some legal things when it is distributed from U.S. This is important for distributing your application internationally from the Apple AppStore, which qualifies as _exporting your application from U.S._.
 
