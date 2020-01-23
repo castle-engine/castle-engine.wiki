@@ -305,9 +305,9 @@ The `<android>` element provides various extra Android-specific information.
   <ios 
      team="..." 
      override_qualified_name="org.example.ios.qualified.name"
-     override_version_value="1.0"
      uses_non_exempt_encryption="true|false"
   >
+    <override_version value="1.0" code="1" />
     <services>
       <service name="apple_game_center" />
     </services>
@@ -323,7 +323,7 @@ The `<ios>` element provides various extra iOS-specific information.
 
 * `override_qualified_name` overrides the qualified name (by default taken from `qualified_name`) for iOS. This allows you to use different qualified names for Android and iOS applications, in case you need it.
 
-* `override_version_value` overrides the version name (by default taken from `<version value="..." />` attribute) for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it.
+* `<override_version>`, if specified, overrides the main `<version>` only for iOS. This allows you to use different version name for iOS release than the other platforms (Android, desktop etc.), in case you need it. On iOS, the version display value (`value` within `<version>` or `<override_version>`) must match the version set in iTunesConnect portal (where you release iOS applications).
 
 * `uses_non_exempt_encryption` says whether your application uses an encryption that requires you to do some legal things when it is distributed from U.S. This is important for distributing your application internationally from the Apple AppStore, which qualifies as _exporting your application from U.S._.
 
