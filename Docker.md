@@ -108,4 +108,8 @@ You can also use command-line `fpc` or `lazbuild` to build Pascal applications. 
     - `castle-engine install --target=android`
     - `castle-engine run --target=android`
 
-    If you need these commands to work, you need to [[install Android SDK/NDK on your regular host system|Android]] and work without the Docker. As a workaround, you can also copy the APK file to your phone, and install APK by selecting it on your phone. This works, but you will not see the logs of the running application, which are quite valuable when debugging.
+    If you need these commands to work, you need to [[install Android SDK/NDK on your regular host system|Android]] and work without the Docker.
+
+    You can also copy the APK file to your phone, and install APK by selecting it on your phone. This works, but you will not see the logs of the running application, which are quite valuable when debugging.
+
+    You can also use [TestFairy integration](https://testfairy.com/) to distribute the APK. This way we can get the logs remotely, using [Android test_fairy service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/test_fairy/README.md) or [iOS test_fairy service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md). Note that this is a paid feature of TestFairy (although you get 14-day trial).
