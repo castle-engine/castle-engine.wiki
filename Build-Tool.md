@@ -161,17 +161,17 @@ Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to sp
 
 What exactly is produced by this command depends on the target platform and the `--package-format` option used. 
 
-* `--package-format=default` (or not `--package-format=...` not specified):
+* `--package-format=default` (used also when no `--package-format=...` was specified):
     * For the standalone platforms, we package to a simple zip / tar.gz archive containing the executable, libraries and data. For Windows, we create zip, otherwise tar.gz.
     * For the Android (when <code>--target=android</code> or <code>--os=android --cpu=arm/aarch64</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
-    * For iOS (when <code>--target=ios</code>), we create an Xcode project, that you can run and publish using Xcode.
+    * For iOS (when <code>--target=ios</code>), we create an Xcode project, that you can run and publish using Xcode. 
 * `--package-format=zip`: Pack files into a zip file.
 * `--package-format=tar.gz`: Pack files into a tar.gz file.
 * `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
-* iOS-specific options:
-    * `--package-format=ios-archive-ad-hoc`: (only iOS) Create an Xcode project, and *archive* it using the *ad-hoc* method, which results in an IPA file of the application, to install on designated devices.
-    * `--package-format=ios-archive-development`: (only iOS) Create an Xcode project, and *archive* it using the *development* method.
-    * `--package-format=ios-archive-app-store`: (only iOS) Create an Xcode project, and *archive* it using the *app-store* method, that distributes the application to the TestFlight and the AppStore. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what the "archive-xxx" options do.
+* Additional iOS-only options allow to not only create the Xcode project, but also *archive* it, which means that it is uploaded/packaged in various ways. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what they do.
+    * `--package-format=ios-archive-ad-hoc`: Archive using the *ad-hoc* method, which results in an IPA file of the application. To install on designated devices, upload to [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md) etc.
+    * `--package-format=ios-archive-development`: Archive using the *development* method.
+    * `--package-format=ios-archive-app-store`: Distributes the application to the TestFlight and the AppStore. 
 
 By default output file contains a version number (if `CastleEngineManifest.xml` contained the version). Sometimes this is not comfortable, use `--package-name-no-version` to avoid it.
 
