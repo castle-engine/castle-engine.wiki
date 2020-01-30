@@ -162,7 +162,7 @@ castle-engine package ---target=iOS --package-format=ios-archive-app-store
 
 This one, single command not only creates an Xcode project, but also automatically builds and uploads it to the AppStore and TestFlight. So it's really all you need to release your application on iOS. (You still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
 
-You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file and distribute it to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md).
+You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file and distribute it to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md). The resulting IPA file will be inside the `castle-engine-output/ios/build/` subdirectory.
 
 Note that these options automatically sign the application. To make it work,
 
