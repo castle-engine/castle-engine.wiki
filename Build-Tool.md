@@ -96,8 +96,8 @@ However, using the build tool is nice to automate some tasks. For example, in ca
 
 Main advantages of using the build tool:
 
-* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>"castle-engine package --target=android"</code> (in CGE <= 6.4, you have to use <code>"castle-engine package --os=android --cpu=arm"</code>). <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
-* It can trivially easy package your game for iOS. Just call <code>"castle-engine package --target=ios"</code>, and then open the created project in XCode (to run it in simulator, publish...).
+* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>castle-engine package --target=android</code>. <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
+* It can trivially easy package your game for iOS. Just call <code>castle-engine package --target=ios</code>, and then open the created project in Xcode (to run it in simulator, publish...). You can also use `--package-format=ios-archive-xxx` arguments to create IPA file or upload the application directly to AppStore and TestFlight.
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
 
@@ -155,7 +155,7 @@ package
 
 Create an installable package with your application.
 
-Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _XCode project_.
+Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _Xcode project_.
 
 Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
 
@@ -164,10 +164,13 @@ What exactly is produced by this command depends on the target platform and the 
 * `--package-format=default` (or not `--package-format=...` not specified):
     * For the standalone platforms, we package to a simple zip / tar.gz archive containing the executable, libraries and data. For Windows, we create zip, otherwise tar.gz.
     * For the Android (when <code>--target=android</code> or <code>--os=android --cpu=arm/aarch64</code>), we create a complete apk with your application, ready to be installed and uploaded to Google Play!
-    * For iOS (when <code>--target=ios</code>), we create an XCode project, that you can run and publish using XCode.
+    * For iOS (when <code>--target=ios</code>), we create an Xcode project, that you can run and publish using Xcode.
 * `--package-format=zip`: Pack files into a zip file.
 * `--package-format=tar.gz`: Pack files into a tar.gz file.
 * `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
+* `--package-format=ios-archive-ad-hoc`: (only iOS) Create an Xcode project, and *archive* it using the *ad-hoc* method, which results in an IPA file of the application, to install on designated devices.
+* `--package-format=ios-archive-development': (only iOS) Create an Xcode project, and *archive* it using the *development* method.
+* `--package-format=ios-archive-app-store': (only iOS) Create an Xcode project, and *archive* it using the *app-store* method, that distributes the application to the TestFlight and the AppStore. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what the "archive-xxx" options do.
 
 By default output file contains a version number (if `CastleEngineManifest.xml` contained the version). Sometimes this is not comfortable, use `--package-name-no-version` to avoid it.
 
