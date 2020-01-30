@@ -168,9 +168,10 @@ What exactly is produced by this command depends on the target platform and the 
 * `--package-format=zip`: Pack files into a zip file.
 * `--package-format=tar.gz`: Pack files into a tar.gz file.
 * `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
-* `--package-format=ios-archive-ad-hoc`: (only iOS) Create an Xcode project, and *archive* it using the *ad-hoc* method, which results in an IPA file of the application, to install on designated devices.
-* `--package-format=ios-archive-development': (only iOS) Create an Xcode project, and *archive* it using the *development* method.
-* `--package-format=ios-archive-app-store': (only iOS) Create an Xcode project, and *archive* it using the *app-store* method, that distributes the application to the TestFlight and the AppStore. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what the "archive-xxx" options do.
+* iOS-specific options:
+    * `--package-format=ios-archive-ad-hoc`: (only iOS) Create an Xcode project, and *archive* it using the *ad-hoc* method, which results in an IPA file of the application, to install on designated devices.
+    * `--package-format=ios-archive-development`: (only iOS) Create an Xcode project, and *archive* it using the *development* method.
+    * `--package-format=ios-archive-app-store`: (only iOS) Create an Xcode project, and *archive* it using the *app-store* method, that distributes the application to the TestFlight and the AppStore. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what the "archive-xxx" options do.
 
 By default output file contains a version number (if `CastleEngineManifest.xml` contained the version). Sometimes this is not comfortable, use `--package-name-no-version` to avoid it.
 
