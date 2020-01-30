@@ -7,6 +7,7 @@
   * [Testing FPC cross-compilers](#testing-fpc-cross-compilers)
   * [iPhone Simulator is not an iPhone emulator](#iphone-simulator-is-not-an-iphone-emulator)
   * [Using the build tool](#using-the-build-tool)
+  * [Archive (deploy on iOS)](#archive-deploy-on-ios)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
 * [Limitations](#limitations)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
@@ -150,6 +151,22 @@ This is in contrast to the Android emulator.
     **Tip: Running on a real, physical device:** It works out of the box! You only need to set the *Development Team* in Xcode, or set `<ios team="xxx" />` attribute in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]].
 
     <a href="https://castle-engine.sourceforge.io/images/original_size/xcode_select_team.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/xcode_select_team.png" alt="Selecting a team in Xcode"></a>
+
+## Archive (deploy on iOS)
+
+You can perform further automatic packaging using the command-line and CGE [[Build Tool]]. Just call
+
+```
+castle-engine package ---target=iOS --package-format=ios-archive-app-store
+``` 
+
+to not only create an Xcode project, but also automatically build and upload it to the AppStore and TestFlight. You really just have to execute only this one, single command to convert your source code into a released iOS application. (Although you still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
+
+You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file and distribute it to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md).
+
+Note that these options automatically sign the application. To make it work,
+- you need to be a registered (paid) Apple Developer,
+- if you do it through SSH (not in interactive GUI session) you may need to call `security unlock-keychain login.keychain` first. 
 
 # Debugging the Pascal Code without iOS
 
