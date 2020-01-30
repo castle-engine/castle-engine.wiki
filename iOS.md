@@ -166,7 +166,8 @@ You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file a
 
 Note that these options automatically sign the application. To make it work,
 - you need to be a registered (paid) Apple Developer,
-- if you do it through SSH (not in interactive GUI session) you may need to call `security unlock-keychain login.keychain` first. 
+- you need to place your "team ID" in the iOS section of the [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]],
+- if you do it through SSH (not in interactive GUI session) you need to call `security unlock-keychain login.keychain` before calling `castle-engine package --target=iOS --package-format=ios-archive-...`.
 
 # Debugging the Pascal Code without iOS
 
