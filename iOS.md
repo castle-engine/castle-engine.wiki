@@ -154,20 +154,31 @@ This is in contrast to the Android emulator.
 
 ## Archive (deploy on iOS)
 
-You can perform further automatic packaging using the command-line and CGE [[Build Tool]]. Just call
+You can perform further automatic packaging using the command-line and CGE [[Build Tool]]. Call this:
 
 ```
 castle-engine package ---target=iOS --package-format=ios-archive-app-store
 ``` 
 
-to not only create an Xcode project, but also automatically build and upload it to the AppStore and TestFlight. You really just have to execute only this one, single command to convert your source code into a released iOS application. (Although you still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
+This one, single command not only creates an Xcode project, but also automatically builds and uploads it to the AppStore and TestFlight. So it's really all you need to release your application on iOS. (You still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
 
 You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file and distribute it to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md).
 
 Note that these options automatically sign the application. To make it work,
-- you need to be a registered (paid) Apple Developer,
-- you need to place your "team ID" in the iOS section of the [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]],
-- if you do it through SSH (not in interactive GUI session) you need to call `security unlock-keychain login.keychain` before calling `castle-engine package --target=iOS --package-format=ios-archive-...`.
+
+1. Register as a (paid) Apple Developer,
+2. Place your "team ID" in the iOS section of the [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]],
+3. Release from Xcode *once* manually. Xcode will ask you to configure your team, store the team password in your keychain etc. Once it works, next time you can do it all automatically.
+4. If you do it through SSH (not in an interactive GUI session) you need to call 
+    ```
+    security unlock-keychain login.keychain
+    ``` 
+    or
+    ```
+    security unlock-keychain -p YOUR-PASSWORD login.keychain
+    ``` 
+    to unlock the keychain before building.
+5. And now `castle-engine package ---target=iOS --package-format=ios-archive-...` will work smoothly.
 
 # Debugging the Pascal Code without iOS
 
