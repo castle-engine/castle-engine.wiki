@@ -187,6 +187,9 @@ To make sure that we recompile everything in the current mode (e.g. a _release m
 
 * Use `--assume-compiled` to say that you already compiled the application in proper mode before calling the `package` action. We will not do `clean` and `compile` in this case at all. This is obviously much faster, but you need to make sure to call `compile` beforehand yourself.
 
+Another (independent) way to make packaging faster is to use `--update-only-code`. _For now this is meaningful only for iOS._  If specified, it means that the build tool can assume that _only the Pascal code have changed_ (so you did not change e.g. `data/` directory, or project settings in `CastleEngineManifest.xml`). We can then recompile the code (and update the relevant file in the project, like `libxxx.a`) without changing anything else. This means that the `package` command will finish much faster. It will also be more comfortable -- e.g. no need to close and reopen the project in Xcode, Visual Studio or whatever other software is used to handle the final project.
+
+
 install
 ----
 
