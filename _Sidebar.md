@@ -21,6 +21,7 @@ Other:
 * [[2D Games]] - How to Draw 2D Stuff
 * [[How to make rendering prettier?]]
 * [[Profiling Using Valgrind]]
+* [[Detecting Memory Leaks Using HeapTrc]]
 * [[Blender]] - How to Export from Blender
 * [[Curves tool]]
 * [[fpcupdeluxe]]
