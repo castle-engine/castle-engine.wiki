@@ -14,6 +14,6 @@ By default, `HeapTrc` will monitor all memory allocation and deallocation events
 
 By default, `HeapTrc` output is dumped into standard output (on *Nix systems and on console Windows applications). However, for Windows GUI applications, the `HeapTrc` output is shown as a series of modal popup windows and can be very tedious to work with in case the output is extensive.
 
-This behavior can be changed by explicitly requesting to dump `HeapTrc` output to a file by using [SetHeapTraceOutput](https://www.freepascal.org/docs-html/rtl/heaptrc/setheaptraceoutput.html) procedure. E.g. add `SetHeapTraceOutput(ApplicationConfigPath + 'heaptrc.log');` in main project source file.
+This behavior can be changed by explicitly requesting to dump `HeapTrc` output to a file by using [SetHeapTraceOutput](https://www.freepascal.org/docs-html/rtl/heaptrc/setheaptraceoutput.html) procedure. E.g. add `SetHeapTraceOutput(URLToFilenameSafe(ApplicationConfig('heaptrc.log')));` in main project source file.
 
 Note, that as this way the `HeapTrc` would not be shown explicitly after the program exits, the developer has to remember to analyze this file manually to check if there are any memory leaks.
