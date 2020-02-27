@@ -28,7 +28,9 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/test_fairy/README.md)
   * [ogg_vorbis](#ogg_vorbis)
   * [photo_service](#photo_service)
+  * [read_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/read_external_storage/README.md)
   * [vibrate](#vibrate)
+  * [write_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/write_external_storage/README.md)
 * [It's easy to add more services!](#its-easy-to-add-more-services)
 
 ## Declare project as "integrated"
