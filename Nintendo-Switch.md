@@ -1,6 +1,6 @@
 _Castle Game Engine_ supports compiling games to the [Nintendo Switch](https://www.nintendo.com/switch/) console.
 
-It is a modern, successful, indie-friendly console from Nintendo. Our friend company, _Cat-astrophe Games_, has already released games using CGE on Nintendo Switch ([Escape from the Universe](https://cat-astrophe-games.party/escape-universe/) and [The Unholy Society](https://unholy-society.com/).)
+It is a modern, successful, indie-friendly console from Nintendo. Our friend company, _Cat-astrophe Games_, has already released games using CGE on Nintendo Switch ([Escape from the Universe](https://cat-astrophe-games.party/escape-universe/) and [The Unholy Society](https://unholy-society.com/)).
 
 It is a full integration, really 100% of the engine works on Nintendo Switch. From the developer point of view, you just write cross-platform Pascal code using CGE units, and then you can recompile the application using the Castle Game Engine [[build tool]] with the `--target=nintendo-switch` parameter.
 
