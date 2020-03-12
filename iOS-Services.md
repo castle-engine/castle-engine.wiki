@@ -5,6 +5,7 @@ Table of Contents
 * [Currently supported services:](#currently-supported-services)
   * [apple\_game\_center](#apple_game_center)
   * [facebook](#facebook)
+  * [fmod](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/fmod/README.md)
   * [freetype](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/freetype/README.md)
   * [game\_analytics](#game_analytics)
   * [google\_analytics](#google_analytics)
