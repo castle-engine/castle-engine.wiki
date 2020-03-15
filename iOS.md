@@ -142,6 +142,11 @@ This is in contrast to the Android emulator.
     cd <castle-engine>/examples/2d_dragon_spine_game/
     castle-engine package --target=ios --fast
     ~~~~
+    **Tip: You can include iOS simulator support**: Simply add the `--ios-simulator` command-line option. By default this is off, as including simulator support makes build longer (2 more platforms to compile for) and often it is not necessary. Like this:
+    ~~~~
+    cd <castle-engine>/examples/2d_dragon_spine_game/
+    castle-engine package --target=ios --ios-simulator
+    ~~~~
 3. Run *Xcode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
 
     If there's a file with `.xcworkspace` extension in that directory, open it in XCode. Otherwise, open the file with `.xcodeproj` extension (this will always be present).
