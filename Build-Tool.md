@@ -128,7 +128,7 @@ Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use
 
 2. <code>android</code> (since CGE >= 6.5), which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
 
-3. <code>ios</code>, which consists of 4 combinations of OS/CPU (see [[iOS|iOS]] to learn more). Specify it like <code>--target=ios</code>.
+3. <code>ios</code>. By default this consists of 2 combinations of OS/CPU, to include 32-bit and 64-bit iOS devices. Add the `--ios-simulator` option to include 2 more combinations of OS/CPU to include also support for the iOS simulator. See [[iOS|iOS]] to learn more.
 
 4. <code>nintendo-switch</code>, which builds an application for [[Nintendo Switch]].
 
@@ -144,7 +144,7 @@ You can customize what options we pass to FPC by:
 
 Use <code>--plugin</code> to compile a web browser plugin.
 
-Use <code>--output DIR</code> to place the output files (executable, temporary <code>castle-engine-output</code> subdirectory) in a specified directory. When not given, they are placed in the current project directory. This option is also available for other commands, like `package`, `install` and `run`. <i>This is available only since Castle Game Engine >= 6.5</i>.
+Use <code>--output DIR</code> to place the output files (executable, temporary <code>castle-engine-output</code> subdirectory) in a specified directory. When not given, they are placed in the current project directory. This option is also available for other commands, like `package`, `install` and `run`.
 
 Compiling on Windows will also copy the necessary `.dll` files from the engine to be alongside your `.exe` file. This allows to run the executable afterwards, in any way.
 
@@ -157,7 +157,7 @@ Create an installable package with your application.
 
 Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _Xcode project_.
 
-Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform).
+Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform). On iOS you can also use `--ios-simulator` option to include iOS simulator support (see [[iOS|iOS]]).
 
 What exactly is produced by this command depends on the target platform and the `--package-format` option used. 
 
@@ -227,6 +227,8 @@ castle-engine run -- --debug-log
 ~~~~
 
 This will run your application with command-line parameters <code>--debug-log</code>. In your application, you can read them with the help of CastleParameters unit. The parameters are only supported by the command-line applications, they are ignored in other environments (e.g. there's no way to pass them to an Android application).
+
+On Unix desktop platforms (like Linux, FreeBSD..), we can run your game through a "wrapper script". This is useful e.g. to set `LD_LIBRARY_PATH` before running the application. The build tool simply looks for `run.sh` or `<application_name>_run.sh` script in the project directory, and executes it if found (instead of executing the compiled binary directly).
 
 package-source
 ----
