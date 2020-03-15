@@ -143,6 +143,7 @@ This is in contrast to the Android emulator.
     castle-engine package --target=ios --fast
     ~~~~
     Another way to speedup the process is to rebuild *only code*. Add the `--update-only-code` option for this.
+
     **Tip: You can include iOS simulator support**: Simply add the `--ios-simulator` command-line option. By default this is off, as including simulator support makes build longer (2 more platforms to compile for) and often it is not necessary. Like this:
     ~~~~
     cd <castle-engine>/examples/2d_dragon_spine_game/
