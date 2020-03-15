@@ -157,7 +157,7 @@ Create an installable package with your application.
 
 Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _Xcode project_.
 
-Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform). On iOS you can also use `--ios-simulator` option to include iOS simulator support (see [[iOS|iOS]]).
+Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform). When target is `iOS` you can also use `--ios-simulator` option to include iOS simulator support (see [[iOS|iOS]]).
 
 What exactly is produced by this command depends on the target platform and the `--package-format` option used. 
 
