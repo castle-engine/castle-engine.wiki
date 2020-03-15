@@ -56,7 +56,7 @@ It of course needs to be present when you run the application, both on developer
 set -e
 # Include current directory in LD_LIBRARY_PATH, to find fmod dynamic library
 export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:libraries/x86_64-linux/"
-./play_sounds # <- replace this with name of your application
+./play_sounds "$@" # <- replace this with name of your application
 ```
 
 Save this file e.g. under `run.sh` name, do `chmod +x run.sh`, and now you can execute it like `./run.sh`.
