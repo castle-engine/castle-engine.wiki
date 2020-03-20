@@ -2,7 +2,7 @@
 
 A collection of hints about using the Blender X3D exporter. They apply to the standard X3D exporter distributed with [Blender](http://blender.org/) and to our modified exporter version available from https://castle-engine.io/creating_data_blender.php .
 
-Note that most things below are relevant to the exporter state in Blender 2.7. Some of them are no longer accurate for latest Blender 2.8. With Blender 2.8, we advise exporting to glTF to have the most features.
+**Obsolete: Many notes below are relevant only to the exporter state in Blender 2.7. With Blender 2.8, the exporter is unfortunately even more limited (for now), e.g. it doesn't support textures assigned in Blender 2.8, even the base texture. With Blender 2.8, we advise exporting to glTF instead. See https://castle-engine.io/creating_data_blender.php for Blender + Castle Game Engine instructions.**
 
 Table of Contents
 =================
