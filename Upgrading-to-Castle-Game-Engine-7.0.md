@@ -116,7 +116,10 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     Shape.Material := Mat;
     ```
 
-    **Reason for breakage**: Other material descendants are possible. Already you can place there `TTwoSidedMaterialNode`. Soon you will also be able to place there `TPhysicalMaterial` to get [Physical-Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification).
+    **Reason for breakage**: Other material descendants are possible in CGE 7.0:
+        * `TUnlitMaterial`. Useful for unlit shapes, see [X3D 4.0 materials](https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4:-New-features-of-materials,-lights-and-textures).
+        * `TPhysicalMaterial`. Physically-based rendering, see [X3D 4.0 materials](https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4:-New-features-of-materials,-lights-and-textures).
+        * `TTwoSidedMaterialNode`. Acting just like one-sided material for now (`separateBackColor` is ignored, and the two-sidedness is actually determined by geometry `solid` field, following X3D spec).
 
 * `TCastleSceneManager.OnMoveAllowed` callback is removed. You can use `TCastleWalkNavigation.OnMoveAllowed` instead. Or set invisible colliders to limit the movement.
 
