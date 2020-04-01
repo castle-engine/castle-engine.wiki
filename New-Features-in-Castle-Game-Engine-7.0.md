@@ -9,6 +9,14 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Runs a configured FPC/Lazarus (in preferences).
     - Expect more improvements to editor in the future releases. My plans are on https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md --- some of these plans are implemented, some not yet. There also a huge TODO file specifically for the editor :)
 
+- glTF 2.0 full support.
+
+    - Including [Physically Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification) materials, unlit materials and textures.
+    - Animation of transformations and skin supported.
+    - See https://castle-engine.io/creating_data_model_formats.php for details of glTF 2.0 support.
+
+- Nintendo Switch full support. See https://github.com/castle-engine/castle-engine/wiki/Nintendo-Switch
+
 - Much better API for viewports and cameras.
 
     - To display `TCastleScene`/`TCastleTransform` hierarchy, use `TCastleViewport`, always. It is a normal user interface control, you can set it's size/position as any other UI control.
@@ -31,15 +39,6 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
       [5](https://castle-engine.io/wp/2018/10/21/big-user-interface-and-editor-improvements/),
       [6](https://castle-engine.io/wp/2018/12/24/database-aware-demo-using-castle-game-engine-ui/),
       [7](https://castle-engine.io/wp/2018/04/22/engine-improvements-user-interface-horizontal-vertical-layout-groups-on-screen-keyboard-and-freetype-on-android-better-ui-scaling/).
-
-- Nintendo Switch full support from CGE. https://github.com/castle-engine/castle-engine/wiki/Nintendo-Switch
-
-- glTF 2.0 initial support.
-
-    - Static textured models are supported.
-    - Animations of transformations supported.
-    - See https://castle-engine.io/creating_data_model_formats.php for details of glTF 2.0 support.
-    - Expect more work here soon: [Physical Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification), morph targets, skinned animations.
 
 - `castle-data:/` protocol (more advised than previous `ApplicationData` function). The “data” directory is documented https://castle-engine.io/manual_data_directory.php in a new manual page. It is also listed on a reworked manual page about networking, downloading and URLs https://castle-engine.io/manual_network.php.
 
