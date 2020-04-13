@@ -6,7 +6,7 @@ This page is the opposite of the manual page [How to optimize your games](https:
 
 * Use engine effects like [shadows](https://castle-engine.io/x3d_extensions_shadow_maps.php) and [screen effects](https://castle-engine.io/x3d_extensions_screen_effects.php).
 
-* Set shading to Phong. You can [set shading per-shape](http://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shading), but usually it's easier to just set `Scene.Attribtues.PhongShading := true` for the whole scene (TCastleScene instance).
+* Set shading to Phong. You can [set shading per-shape](http://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shading), but usually it's easier to just set `Scene.Attributes.PhongShading := true` for the whole scene (TCastleScene instance).
 
     Note that Phong shading is activated automatically (for a particular shape) when you use bump mapping or shadow maps or some other engine effect. So you may not need to actually request it explicitly.
 
