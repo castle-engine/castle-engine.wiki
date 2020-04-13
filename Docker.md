@@ -4,10 +4,11 @@ We have a [Docker](https://www.docker.com/) image that contains _Castle Game Eng
 
 Using the Docker image gives you a stable environment where we have:
 
+- Castle Game Engine (stable and unstable versions, depending on the Docker image tag: `cge-stable`, `cge-unstable`, `cge-none`).
 - FPC (stable and unstable versions) with cross-compilers for various platforms
 - Android SDK and NDK
-- [Texture compression tools useful with CGE](https://castle-engine.io/creating_data_auto_generated_textures.php)
-- Castle Game Engine (stable and unstable versions, depending on the Docker image tag: `cge-stable`, `cge-unstable`, `cge-none`).
+- [Texture compression tools useful with CGE](https://castle-engine.io/creating_data_auto_generated_textures.php) from NVidia and PowerVR
+- [PasDoc](https://github.com/pasdoc/pasdoc/wiki)
 
 This Docker image is used by our [Cloud Builds (Jenkins)](https://github.com/castle-engine/castle-engine/wiki/Cloud-Builds-(Jenkins)) . It can also be used on your local computer. Instead of downloading FPC, CGE, Android SDK and NDK etc., you only have to get the Docker image.
 
