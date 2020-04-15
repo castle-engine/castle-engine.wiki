@@ -26,7 +26,7 @@ castle-engine clean
 castle-engine compile --mode=valgrind
 ```
 
-Otherwise, configure your compilation options to 
+Otherwise (if you don't use our [[Build Tool]]), you have to do it more manually. Configure your compilation options to 
 
 - Make sure to use these options:
 
