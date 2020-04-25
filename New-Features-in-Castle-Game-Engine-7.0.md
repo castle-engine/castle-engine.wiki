@@ -14,6 +14,8 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Including [Physically Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification) materials, unlit materials and textures.
     - Animation of transformations and skin supported.
     - See https://castle-engine.io/creating_data_model_formats.php for details of glTF 2.0 support.
+    - See numerous news for details: [1](https://castle-engine.io/wp/2020/04/25/huge-optimizations-of-gltf-animations-pool-of-scenes-for-fps-game-limited-pbr-specular-glossiness-support/), [2](https://castle-engine.io/wp/2020/04/19/lots-of-gltf-work-new-x3d-extensions-and-conversion-improvements/), [3](https://castle-engine.io/wp/2020/04/11/fun-with-sketchfab-plugin-in-blender-testing-gltf-performance/),  [4](https://castle-engine.io/wp/2020/04/11/testing-gltf-with-models-from-sketchfab-improved-per-vertex-rendering-from-gltf/), [5](https://castle-engine.io/wp/2020/04/01/gltf-skinned-animation-in-castle-game-engine/), [6](https://castle-engine.io/wp/2020/03/22/blender-exporters-upgrades-and-fixes-gltf-unlit-support-castle-anim-frames-improvements-loading-a-series-of-models-for-animation/).
+    - See [news specific about PBR (in glTF and X3D v4)](https://castle-engine.io/wp/2020/03/07/physically-based-rendering-and-lots-of-other-lighting-materials-upgrades-in-castle-game-engine-and-x3d-4-0/)
 
 - Nintendo Switch full support. See https://github.com/castle-engine/castle-engine/wiki/Nintendo-Switch
 
@@ -72,6 +74,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Many new features related to PlayAnimation. TPlayAnimationParameters allows to specify things like StopNotification callback, playing backward etc. (see https://castle-engine.io/wp/2018/04/21/engine-improvements-rejuvenated-playanimation-method-easily-play-animations-backward-with-blending-stop-notifications/ ). Additional methods like StopAnimation, ResetAnimationState.
     - Ability to easily play simultaneous animations using TTimeSensorNode.Start/Stop.
     - See https://castle-engine.io/wp/2019/06/22/many-animations-improvements-gltf-simultaneous-anims-view3dscene-panel-optimizations/
+    - Spine [mesh deformation](https://castle-engine.io/wp/2020/01/05/animating-by-mesh-deformation-in-spine-physics-spiral-of-death-avoidance-examples-and-manual-upgrades/) animation
 
 - Notable new examples:
 
@@ -88,6 +91,18 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - New services, like facebook, apps_flyer, freetype, download_uri etc.
     - Many upgrades to build infrastructure (new Gradle version etc.)
     - AdMob upgraded, and supports TAdWatchStatus that reports *why* user did not watch the ad.
+
+
+- iOS improvements:
+
+    - [Vibrations](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/vibrate/README.md).
+    - GPU compressed textures support for square textures (Apple makes it harder to support non-square textures).
+    - Build tool has command-line options to create IPA file or even upload the build to TestFlight, see [iOS building page](https://github.com/castle-engine/castle-engine/wiki/iOS).
+    - [FreeType is supported](https://castle-engine.io/manual_text.php) so you can freely load fonts at runtime.
+
+- Other [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool) improvements:
+
+    - [Packaging of textures specific to given platform](https://castle-engine.io/creating_data_auto_generated_textures.php)
 
 - Physics improvements:
 
