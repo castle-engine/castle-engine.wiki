@@ -13,6 +13,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [admob](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/admob/README.md)
   * [apps_flyer](#apps_flyer)
   * [chartboost](#chartboost)
+  * [client_server](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/client_server/README.md)
   * [facebook](#facebook)
   * [freetype](#freetype)
   * [game_analytics](#game_analytics)
