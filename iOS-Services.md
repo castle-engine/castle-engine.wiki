@@ -3,6 +3,7 @@ Table of Contents
 
 * [How to use iOS services in Castle Game Engine projects](#how-to-use-ios-services-in-castle-game-engine-projects)
 * [Currently supported services:](#currently-supported-services)
+  * [activity\_recognition](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/activity_recognition/README.md)
   * [apple\_game\_center](#apple_game_center)
   * [facebook](#facebook)
   * [fmod](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/fmod/README.md)
