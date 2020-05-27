@@ -229,14 +229,14 @@ If you don't have any data files in your project, you can say it explicitly to a
 
 The `<version>` element declares program version. It is used when packaging for some formats (Android package, Windows executable information, iOS project). Attributes:
 
-* `value`: User-visible version name. Any string representing your version. We advise, but do not require, to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
-* `code`: Optional (by default 1) version number. This must be an integer 0 number &gt;= specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
+* `value`: User-visible version name. Any string representing your version. We advise (but do not strictly require) to use the <i>major.minor.release</i> format for version numbers, with all components being simple integer numbers.
+* `code`: Optional (by default 1) version number. This must be an integer number &gt;= 0, specifying the version as a simple number that *always grows*. This may be used by some platforms (like Android) to compare your applications versions to decide when to automatically upgrade.
 
     Note that some platforms (notably Google Play) require that this version number starts from 1 (never 0).
 
     On the other hand, on some platforms (like [[Nintendo Switch]]) this number sometimes must be 0. 
 
-    We allow to override this number per-platform using `<override_version>` elements.
+    We allow to override this number per-platform using `<override_version>` elements mentioned below. So the global `<version.../>` element is just the default version, which may be adjusted per-platform later.
 
 ## Icons
 
