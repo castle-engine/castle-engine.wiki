@@ -127,3 +127,38 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 * `TCastleViewport` by default has `FullSize`, `AutoCamera`, `AutoNavigation` set to `false`. Set them to `true` to have exact behavior from previous engine versions.
 
 * The management of levels and player in `CastleLevels`, `CastlePlayer` was upgraded in a few ways. In particular, you should now *never* add `Player` instance manually to `Viewport.Items` (so do not call `Viewport.Items.Add(Player)` yourself). Also, always assign `TLevel.Player` *before* calling  `TLevel.Load`.
+
+* `TCastleTransform.DefaultOrientation` changed from `otUpYDirectionMinusZ` to `otUpYDirectionZ`. Reason:
+
+    * First of all, this matches the default orientation made by Blender exporter to glTF and Wavefront OBJ. This way, if you create a model in Blender following Blender's conventions of views (Front / Back, Left  / Right, Top / Bottom) and then load this in CGE, then `TCastleTransform.Direction` will behave in an intuitive manner out-of-the-box.
+
+        I checked how it looks for formats exported from Blender (by default):
+
+         * Exporting to obj, bvh, fbx, gltf: changes up from +Z (Blender) into +Y, and has `axis_forward='-Z'` (which matches our `otUpYDirectionZ`)
+         * Exporting to x3d: changes up from +Z (Blender) into +Y, and has `axis_forward='Z'` (which matches our `otUpYDirectionMinusZ`)
+         * Exporting to ply, stl: makes no change (Blender's +Z remains +Z after export)
+         
+      This can be checked by searching `orientation_helper` in Blender's scripts sources (done on 2.82):
+
+      ```
+      io_scene_obj/__init__.py:52:        orientation_helper,
+      io_scene_obj/__init__.py:58:@orientation_helper(axis_forward='-Z', axis_up='Y')
+      io_scene_obj/__init__.py:328:@orientation_helper(axis_forward='-Z', axis_up='Y')
+      io_mesh_ply/__init__.py:56:    orientation_helper
+      io_mesh_ply/__init__.py:95:@orientation_helper(axis_forward='Y', axis_up='Z')
+      io_scene_x3d/__init__.py:51:        orientation_helper,
+      io_scene_x3d/__init__.py:57:@orientation_helper(axis_forward='Z', axis_up='Y')
+      io_scene_x3d/__init__.py:165:@orientation_helper(axis_forward='Z', axis_up='Y')
+      io_anim_bvh/__init__.py:53:    orientation_helper,
+      io_anim_bvh/__init__.py:58:@orientation_helper(axis_forward='-Z', axis_up='Y')
+      io_mesh_stl/__init__.py:67:    orientation_helper,
+      io_mesh_stl/__init__.py:76:@orientation_helper(axis_forward='Y', axis_up='Z')
+      io_mesh_stl/__init__.py:206:@orientation_helper(axis_forward='Y', axis_up='Z')
+      io_scene_fbx/__init__.py:57:        orientation_helper,
+      io_scene_fbx/__init__.py:63:@orientation_helper(axis_forward='-Z', axis_up='Y')
+      io_scene_fbx/__init__.py:378:@orientation_helper(axis_forward='-Z', axis_up='Y')
+      ```
+
+    So X3D is the only format where `otUpYDirectionMinusZ` made sense. And [Blender X3D exporter isn't really useful right now](https://castle-engine.io/creating_data_blender.php) and we advise using glTF.
+
+    * And exporting models like glTF makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
