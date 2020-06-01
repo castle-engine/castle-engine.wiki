@@ -159,6 +159,6 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
       io_scene_fbx/__init__.py:378:@orientation_helper(axis_forward='-Z', axis_up='Y')
       ```
 
-    So X3D is the only format where `otUpYDirectionMinusZ` made sense. And [Blender X3D exporter isn't really useful right now](https://castle-engine.io/creating_data_blender.php) and we advise using glTF.
+      So X3D is the only format where `otUpYDirectionMinusZ` made sense. And [Blender X3D exporter isn't really useful right now](https://castle-engine.io/creating_data_blender.php) and we advise using glTF.
 
     * And exporting models like glTF makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
