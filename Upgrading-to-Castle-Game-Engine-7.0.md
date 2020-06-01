@@ -161,4 +161,6 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
       So X3D is the only format where `otUpYDirectionMinusZ` made sense. And [Blender X3D exporter isn't really useful right now](https://castle-engine.io/creating_data_blender.php) and we advise using glTF.
 
-    * And exporting models like glTF makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
+    * Looking at sample glTF characters from Khronos -- they confirm this convention. So it's not a Blender+glTF convention, it's a glTF convention. (Actually, convention of all other 3D formats too, looking at above.)
+
+    * And exporting models like this makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
