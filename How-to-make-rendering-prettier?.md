@@ -1,15 +1,21 @@
 This page is the opposite of the manual page [How to optimize your games](https://castle-engine.io/manual_optimization.php) :)
 
-* Use bump mapping (by `Material.normalTexture` or `PhysicalMaterial.normalTexture`. Deprecated: by `CommonSurfaceShader.normalMap` or `Appearance.normalMap`). In general, use `Material` with various optional texture slots it offers: diffuse texture, specular texture, emissive texture, normal map etc. 
+* Use glTF, which by default does _PBR (Physical-Based Rendering)_. You can export it from [Blender](https://castle-engine.io/creating_data_blender.php) out-of-the-box.
+
+    Some information about PBR, and how it is done in X3D in a way compatible with glTF, is available here: https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification .
+
+* Use bump mapping. In Blender, just set a normalmap texture (texture that affects normal vectors) and export to glTF, it just works.
+
+    Internally: use bump mapping by `Material.normalTexture` or `PhysicalMaterial.normalTexture` X3D fields. Deprecated: it is also possible by `CommonSurfaceShader.normalMap` or `Appearance.normalMap`.
 
     Deprecated: See [ComonSurfaceShader](http://castle-engine.io/x3d_implementation_texturing_extensions.php#section_ext_common_surface_shader) documentation. Our [Blender exporter](http://castle-engine.io/creating_data_blender.php) can export X3D or castle-anim-frames files with the `CommonSurfaceShader` node set up.
 
-* Use engine effects like [shadows](https://castle-engine.io/x3d_extensions_shadow_maps.php) and [screen effects](https://castle-engine.io/x3d_extensions_screen_effects.php).
+* Use `Material` (non-PBR) or `PhysicalMaterial` (PBR) in [X3D version 4](https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4:-New-features-of-materials,-lights-and-textures) that adds various optional texture slots to affect various additional material parameters (e.g. specular texture in case of Phong, or metallic-roughness texture in case of PBR). 
 
 * Set shading to Phong. You can [set shading per-shape](http://castle-engine.io/x3d_implementation_shape_extensions.php#section_ext_shading), but usually it's easier to just set `Scene.Attributes.PhongShading := true` for the whole scene (TCastleScene instance).
 
-    Note that Phong shading is activated automatically (for a particular shape) when you use bump mapping or shadow maps or some other engine effect. So you may not need to actually request it explicitly.
+    Note that Phong shading is activated automatically (for a particular shape) when you use PBR, bump mapping or shadow maps or some other engine effect. So you may not need to actually request it explicitly.
 
 * Use post-processing, called "screen effects" in our engine: https://castle-engine.io/x3d_extensions_screen_effects.php
 
-* Coming soon: You will be able to use [physically based rendering (PBR), see my plans](https://github.com/michaliskambi/x3d-tests/wiki/Include-PhysicalMaterial-and-PhysicalEnvironmentLight-in-the-official-X3D-specification).
+* Use engine effects like [mirrors](https://castle-engine.io/x3d_extensions_mirror_plane.php) and [shadows](https://castle-engine.io/x3d_extensions_shadow_maps.php).
