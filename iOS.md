@@ -75,7 +75,7 @@ It's easiest to get them from the FPC:
     sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/dylib1.o /usr/lib/
     ```
 
-    On Mac systems with [SIP (System Integrity Protection)](https://support.apple.com/en-gb/HT204899) enabled, this is actually a bit more complicated, as the `/usr/lib` are protected.
+    On Mac systems with [SIP (System Integrity Protection)](https://support.apple.com/en-gb/HT204899) enabled (which includes 99% of Macs today, unless you use a cloud instance), this is actually a bit more complicated, as the `/usr/lib` are protected.
 
     ```
     # boot into recovery terminal
