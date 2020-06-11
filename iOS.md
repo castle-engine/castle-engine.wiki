@@ -83,6 +83,7 @@ It's easiest to get them from the FPC:
     # reboot 
 
     # Boot into recovery terminal
+    # The <Mac> part of the path below varies depending on your Mac
     cd /Volumes/<Mac>/usr/lib/
     cp ../../Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/usr/lib/crt1.* .
     csrutil enable
