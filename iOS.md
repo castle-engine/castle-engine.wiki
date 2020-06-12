@@ -68,14 +68,11 @@ It's easiest to get them from the FPC:
 - Select latest stable version (like `3.0.4` at the time of writing this)
 - Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.5.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
 
-    Note: `fpc-3.0.5.intel-macosx.cross.ios.dmg` seems to have problems with the latest XCode versions, that don't create `/usr/lib/crt1.o`. This file is required to finish the installation (and later to compile libraries), by https://svn.freepascal.org/cgi-bin/viewvc.cgi/trunk/install/macosx/packaging/packages/fpc-3.0.4.intel-macosx.pkgproj?view=co&revision=1379&root=fpcbuild , otherwise the installer thinks that "XCode command-line tools" are not present. The workaround is to symlink there appropriate file, calling this in the terminal:
+Note: `fpc-3.0.5.intel-macosx.cross.ios.dmg` seems to have problems with the latest XCode versions, that don't create `/usr/lib/crt1.o`. This file is required to finish the installation (and later to compile libraries), by https://svn.freepascal.org/cgi-bin/viewvc.cgi/trunk/install/macosx/packaging/packages/fpc-3.0.4.intel-macosx.pkgproj?view=co&revision=1379&root=fpcbuild , otherwise the installer thinks that "XCode command-line tools" are not present. The workaround:
 
-    ```
-    sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/crt1.o /usr/lib/
-    sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/dylib1.o /usr/lib/
-    ```
+1. Check whether you have [SIP (System Integrity Protection)](https://support.apple.com/en-gb/HT204899) enabled using `csrutil status`. 
 
-    On Mac systems with [SIP (System Integrity Protection)](https://support.apple.com/en-gb/HT204899) enabled (which includes 99% of Macs today, unless you use a cloud instance), this is actually a bit more complicated, as the `/usr/lib` are protected.
+2. If SIP is enabled, fix it by running these commands as `root` in the terminal:
 
     ```
     # boot into recovery terminal
@@ -90,7 +87,14 @@ It's easiest to get them from the FPC:
     reboot
     ```
 
-    TODO: submit above to FPC devs.
+3. If SIP is disabled, it's simpler:
+
+    ```
+    sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/crt1.o /usr/lib/
+    sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/dylib1.o /usr/lib/
+    ```
+
+TODO: submit this to FPC.
 
 ## Testing FPC cross-compilers
 
