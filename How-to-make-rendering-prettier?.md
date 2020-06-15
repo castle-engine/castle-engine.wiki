@@ -23,3 +23,7 @@ This page is the opposite of the manual page [How to optimize your games](https:
 * Use animation blending when appropriate. To do this, set `DefaultAnimationTransition` to non-zero on your scene, or use `PlayAnimation` with `TPlayAnimationParameters.TransitionDuration` set as non-zero.
 
 * Use [gamma correction](https://castle-engine.io/manual_gamma_correction.php). It is automatically used with  `PhysicalMaterial`, so it is automatically used with glTF models using PBR. You can set `GammaCorrection := gcAlways` to just use it always (also with Phong lighting or unlit materials).
+
+    This makes calculations more correct with respect to reality. This should be turned "on" from the begging of working on your graphic assets -- as it necessarily affects to colors of everything.
+
+* Also try and use one of the [tone mapping](https://castle-engine.io/apidoc-unstable/html/CastleRendererBaseTypes.html#ToneMapping) options if you feel they improve your colors.
