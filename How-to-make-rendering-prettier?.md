@@ -21,3 +21,5 @@ This page is the opposite of the manual page [How to optimize your games](https:
 * Use engine effects like [mirrors](https://castle-engine.io/x3d_extensions_mirror_plane.php) and [shadows](https://castle-engine.io/x3d_extensions_shadow_maps.php).
 
 * Use animation blending when appropriate. To do this, set `DefaultAnimationTransition` to non-zero on your scene, or use `PlayAnimation` with `TPlayAnimationParameters.TransitionDuration` set as non-zero.
+
+* Use [gamma correction](https://castle-engine.io/manual_gamma_correction.php). It is automatically used with  `PhysicalMaterial`, so it is automatically used with glTF models using PBR. You can set `GammaCorrection := gcAlways` to just use it always (also with Phong lighting or unlit materials).
