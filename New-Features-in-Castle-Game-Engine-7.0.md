@@ -3,19 +3,21 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 - [Castle Game Engine Editor application!](https://castle-engine.io/manual_editor.php)
 
     - Run it by simply executing "castle-editor" binary in the "bin/" subdirectory of our release zip.
+    - It comes with 4 templates for new projects: empty, 3D model viewer, 2D game, 3D FPS game. These showcase nicely editor possibilities and were designed as a good starting point for your applications.
     - Editor allows to visually design TCastleUserInterface (like TCastleButton, TCastleLabel) and TCastleTransform (like TCastleScene) hierarchies.
     - Editor also manages (creates, compiles) Castle Game Engine projects, using our <a href="https://github.com/castle-engine/castle-engine/wiki/Build-Tool">build tool</a> underneath.
     - Integrated with our tools (runs view3dscene, castle-view-image etc. when double-clicking), can preview data (models, images, sounds).
     - Runs a configured FPC/Lazarus (in preferences).
     - Expect more improvements to editor in the future releases. My plans are on https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md --- some of these plans are implemented, some not yet. There also a huge TODO file specifically for the editor :)
 
-- glTF 2.0 full support.
+- glTF 2.0 full support and realistic rendering upgrades.
 
-    - Including [Physically Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification) materials, unlit materials and textures.
+    - Including [Physically Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification) materials, unlit materials and textures. This is supported in both glTF and X3D formats.
     - Animation of transformations and skin supported.
     - See https://castle-engine.io/creating_data_model_formats.php for details of glTF 2.0 support.
-    - See numerous news for details: [1](https://castle-engine.io/wp/2020/04/25/huge-optimizations-of-gltf-animations-pool-of-scenes-for-fps-game-limited-pbr-specular-glossiness-support/), [2](https://castle-engine.io/wp/2020/04/19/lots-of-gltf-work-new-x3d-extensions-and-conversion-improvements/), [3](https://castle-engine.io/wp/2020/04/11/fun-with-sketchfab-plugin-in-blender-testing-gltf-performance/),  [4](https://castle-engine.io/wp/2020/04/11/testing-gltf-with-models-from-sketchfab-improved-per-vertex-rendering-from-gltf/), [5](https://castle-engine.io/wp/2020/04/01/gltf-skinned-animation-in-castle-game-engine/), [6](https://castle-engine.io/wp/2020/03/22/blender-exporters-upgrades-and-fixes-gltf-unlit-support-castle-anim-frames-improvements-loading-a-series-of-models-for-animation/).
+    - See numerous news for details: [1](https://castle-engine.io/wp/2020/04/25/huge-optimizations-of-gltf-animations-pool-of-scenes-for-fps-game-limited-pbr-specular-glossiness-support/), [2](https://castle-engine.io/wp/2020/04/19/lots-of-gltf-work-new-x3d-extensions-and-conversion-improvements/), [3](https://castle-engine.io/wp/2020/04/11/fun-with-sketchfab-plugin-in-blender-testing-gltf-performance/),  [4](https://castle-engine.io/wp/2020/04/11/testing-gltf-with-models-from-sketchfab-improved-per-vertex-rendering-from-gltf/), [5](https://castle-engine.io/wp/2020/04/01/gltf-skinned-animation-in-castle-game-engine/), [6](https://castle-engine.io/wp/2020/03/22/blender-exporters-upgrades-and-fixes-gltf-unlit-support-castle-anim-frames-improvements-loading-a-series-of-models-for-animation/), [lights](https://castle-engine.io/wp/2020/06/11/reading-punctual-lights-from-gltf/).
     - See [news specific about PBR (in glTF and X3D v4)](https://castle-engine.io/wp/2020/03/07/physically-based-rendering-and-lots-of-other-lighting-materials-upgrades-in-castle-game-engine-and-x3d-4-0/)
+    - [Gamma Correction and Tone Mapping](https://castle-engine.io/manual_gamma_correction.php).
 
 - Nintendo Switch full support. See https://github.com/castle-engine/castle-engine/wiki/Nintendo-Switch
 
