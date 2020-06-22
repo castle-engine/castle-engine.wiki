@@ -56,6 +56,10 @@ After installation with default paths:
 
 # Putting FPC on $PATH
 
+If you compile through our [Castle Game Engine editor](https://castle-engine.io/manual_editor.php) then you should configure the FPC and Lazarus locations in editor _Preferences_ window. You can ignore the rest of this section then :) There is no need to mess with `$PATH`. And it will make switching between different FPC/Lazarus versions easier.
+
+If you use the [[Castle Game Engine build tool|Build-Tool]] from the command-line, we need the `fpc` to be available on `$PATH` to run the FPC compiler. Follow one of the approaches described below.
+
 To use command-line FPC:
 
 - On Windows, it's inside `C:\fpcupdeluxe\fpc\bin\<os-cpu>\fpc.exe` . Where `<os-cpu>` is e.g. `i386-win32` for 32-bit compiler (often used even on 64-bit Windows).
@@ -87,8 +91,6 @@ To use command-line FPC:
  
         Warning: If you use this approach, make sure that the specified path `<full-home-path>/fpcupdeluxe/fpc/bin/<os-cpu>/fpc.cfg` always exists. Otherwise `fpc` will not find it's configuration file, and will not know the location of it's standard units (`System`, `SysUtils`...). In this case not only `fpc` will not work, even  the "bootstrapping" (installing new FPC versions using fpcupdeluxe, during which FPC is compiled with FPC) may not work.
 
-For the sake of the [[Castle Game Engine build tool|Build-Tool]], we need the `fpc` to be available on `$PATH` to run the FPC compiler. Any approach described above is good. Go ahead, compile and install the CGE [[build tool|https://github.com/castle-engine/castle-engine/wiki/Build-Tool]] now, and compile some CGE examples!
-
 # Installing Castle Game Engine using fpcupdeluxe
 
 *fpcupdeluxe* can also install various 3rd party libraries, including CGE.
@@ -99,7 +101,7 @@ The engine code is inside `<fpcupdeluxe>/ccr/castle_game_engine/` . In particula
 
 - To use the engine from FPC command-line, you need to setup things yourself. E.g. compile our [[build tool|https://github.com/castle-engine/castle-engine/wiki/Build-Tool]] from the sources you have in `<fpcupdeluxe>/ccr/castle_game_engine/tools/build-tool/`. You can set `$CASTLE_ENGINE_PATH` environment variable to `<fpcupdeluxe>/ccr/castle_game_engine/` .
 
-- The API documentation is not present in the `doc/reference/` , because we don't keep the generated docs inside the repository. That's usually not a problem, as you can [browse the Castle Game Engine API docs online](https://castle-engine.sourceforge.io/apidoc/html/). You can also get [[pasdoc|http://pasdoc.sourceforge.net/]] and generate them yourself by `make html` in `doc/pasdoc`.
+- The API documentation is not present in the `doc/reference/` , because we don't keep the generated docs inside the repository. That's usually not a problem, as you can [browse the Castle Game Engine API docs online](https://castle-engine.sourceforge.io/apidoc/html/). You can also get [[pasdoc|https://github.com/pasdoc/pasdoc/wiki]] and generate them yourself by `make html` in `doc/pasdoc`.
 
 # Cross-compilation to Android
 
