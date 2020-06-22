@@ -4,8 +4,6 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 
 [If you are unsure how to upgrade something, or why something changed, please talk with us!](https://castle-engine.io/talk.php)
 
-A number of big changes happened to our _user-interface classes_, rooted in `TCastleUserInterface` class (previously called `TUIControl`). The things you need to be aware of:
-
 * `TUIControl.RenderStyle` is removed. It was a convoluted way to specify rendering order. Now, only the position of the control among the children (when you `InsertFront`, `InsertBack` etc.) determines the rendering order.
 
 * The default `TCastleLabel` color is now `Black`, not `White`. This compatibility break seemed unavoidable, unfortunately our UI controls were inconsistent -- most assumed a modern "black colors over white background scheme" (TCastleEdit, TCastleRectangleControl, TCastleCheckbox...), but TCastleLabel was by default white. So it e.g. was invisible over default TCastleRectangleControl.
