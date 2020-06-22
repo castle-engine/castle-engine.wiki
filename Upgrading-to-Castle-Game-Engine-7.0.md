@@ -86,14 +86,18 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
 
     It also doesn't matter in practice if you never play more than 16 sounds simultaneously at once. The "importance" doesn't matter if you don't play too many sounds at once.
 
-* We disabled the default behavior of limiting gravity to only work within the level bounding box. It was non-obvious, and often a trap for newcomers ("why does gravity not work if I jump high?"). To restore it, you can assign `SceneManager.OnMoveAllowed` event to do something like this:
+* We disabled the default behavior of limiting gravity to only work within the level bounding box. It was non-obvious, and often a trap for newcomers ("why does gravity not work if I jump high?"). 
 
-```pascal
+    An improved version of it (eliminating the above "why does gravity not work if I jump high?" problem) is now available through `PreventInfiniteFallingDown`, which is by default `false` (to be safe). So if you relied on this, consider using `Viewport.PreventInfiniteFallingDown := true`.
+
+    You can also assign `SceneManager.OnMoveAllowed` event to do something like this:
+
+    ```pascal
     { Don't let objects/camera fall outside of the box because of gravity,
       as then they would fall into infinity. }
     if BecauseOfGravity then
       Allowed := Items.BoundingBox.Contains(NewPosition);
-```
+    ```
 
 * When creating resources from `CastleCreatures` and `CastleItems` units, pass `SceneManager.LevelProperties` as 1st argument, instead of `SceneManager.Items`.
 
