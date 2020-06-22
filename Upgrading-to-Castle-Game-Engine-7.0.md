@@ -164,3 +164,5 @@ A number of big changes happened to our _user-interface classes_, rooted in `TCa
     * Looking at sample glTF characters from Khronos -- they confirm this convention. So it's not a Blender+glTF convention, it's a glTF convention. (Actually, convention of all other 3D formats too, looking at above.)
 
     * And exporting models like this makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
+
+* Some `CastleCameras` properties were still in degrees (while the majority of engine used radians for angles). They were changed to be in radians. You may need to update your constants/limits. This affects `MouseLookHorizontalSensitivity`, `MouseLookVerticalSensitivity`, `RotationHorizontalSpeed`, `RotationVerticalSpeed`.
