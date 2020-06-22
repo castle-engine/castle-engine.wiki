@@ -101,7 +101,7 @@ The engine code is inside `<fpcupdeluxe>/ccr/castle_game_engine/` . In particula
 
 - To use the engine from FPC command-line, you need to setup things yourself. E.g. compile our [[build tool|https://github.com/castle-engine/castle-engine/wiki/Build-Tool]] from the sources you have in `<fpcupdeluxe>/ccr/castle_game_engine/tools/build-tool/`. You can set `$CASTLE_ENGINE_PATH` environment variable to `<fpcupdeluxe>/ccr/castle_game_engine/` .
 
-- The API documentation is not present in the `doc/reference/` , because we don't keep the generated docs inside the repository. That's usually not a problem, as you can [browse the Castle Game Engine API docs online](https://castle-engine.sourceforge.io/apidoc/html/). You can also get [[pasdoc|https://github.com/pasdoc/pasdoc/wiki]] and generate them yourself by `make html` in `doc/pasdoc`.
+- The API documentation is not present in the `doc/reference/` , because we don't keep the generated docs inside the repository. That's usually not a problem, as you can [browse the Castle Game Engine API docs online](https://castle-engine.sourceforge.io/apidoc-unstable/html/). You can also get [[pasdoc|https://github.com/pasdoc/pasdoc/wiki]] and generate them yourself by `make html` in `doc/pasdoc`.
 
 # Cross-compilation to Android
 
