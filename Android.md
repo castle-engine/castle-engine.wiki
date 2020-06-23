@@ -185,11 +185,11 @@ And then run the resulting application (it is called "GL2JNI") on your device. I
 
 ## FPC for Android
 
-You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (usually ARM)*".
+You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (32-bit `arm` or 64-bit `aarch64`)*".
 
-You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android .
+You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android . We recommend using latest stable, FPC 3.2.0.
 
-**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get FPC 3.0.4 or 3.3.1 (trunk) for Android.**
+**The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get latest FPC for Android.**
 
 As an alternative, below we describe how to manually compile latest FPC 3.3.1 for Android:
 * Make sure you have installed the latest stable FPC version (3.0.4 at the time of this writing), it is required to compile (bootstrap) new FPC version.
@@ -204,6 +204,8 @@ svn checkout http://svn.freepascal.org/svn/fpc/trunk/
 # -CfVFPV3 is necessary for hard floats, this way the engine works much faster.
 make clean crossall crossinstall OS_TARGET=android CPU_TARGET=arm CROSSOPT="-CfVFPV3" INSTALL_PREFIX=$HOME/installed/fpc/android
 
+make clean crossall crossinstall OS_TARGET=android CPU_TARGET=aarch64 INSTALL_PREFIX=$HOME/installed/fpc/android
+
 # It is also advised to compile and install a "normal" FPC binaries and units,
 # not cross-compiling,
 # for compiling to your normal OS with the same FPC version.
@@ -212,6 +214,7 @@ make clean all install INSTALL_PREFIX=$HOME/installed/fpc/android
 # On Unix (not on Windows), this is also useful for comfort:
 cd $HOME/installed/fpc/android/bin
 ln -s ../lib/fpc/3.3.1/ppcrossarm .
+ln -s ../lib/fpc/3.3.1/ppcrossa64 .
 ln -s ../lib/fpc/3.3.1/ppc386 .
 
 # On Windows, it is useful to copy some helper binaries from the last stable FPC release.
@@ -221,7 +224,7 @@ ln -s ../lib/fpc/3.3.1/ppc386 .
 ~~~~
 
 * See http://wiki.freepascal.org/Android for links to more info.
-* In the same way, you could compile FPC 3.0.4 cross-compiler for Android (start with FPC 3.0.2, previous stable version, to "bootstrap" the 3.0.4 compiler).
+* Remember to first download the last stable FPC compiler, to bootstrap the compilation.
 
 ## Add paths to NDK libraries for FPC configuration
 
@@ -272,14 +275,14 @@ You should have everything set up now. Let's try compiling and running our mobil
 3. Now compile the Android application using our [[Build Tool|Build Tool]], by caling
 
     ~~~~
-    castle-engine compile --os=android --cpu=arm
+    castle-engine compile --target=android
     ~~~~
 
     This should create `libsimple_3d_demo.so` file, using FPC for Android and Android NDK tools.
 
 4. If all is well, go one step further, create an Android package using
     ~~~~
-    castle-engine package --os=android --cpu=arm
+    castle-engine package --target=android
     ~~~~
     This recompiles a release version and creates a ready `simple_3d_demo.apk` file that you can install on your Android device.
 
@@ -289,8 +292,8 @@ You should have everything set up now. Let's try compiling and running our mobil
 
     ~~~~
     adb devices # should show your device in response
-    castle-engine install --os=android --cpu=arm
-    castle-engine run --os=android --cpu=arm
+    castle-engine install --target=android
+    castle-engine run --target=android
     ~~~~
 
     These commands install and run the application using Android SDK tools underneath. They show the log of your running application, which is very useful for testing.
