@@ -25,6 +25,7 @@ Other:
 * [[Blender]] - How to Export from Blender
 * [[Curves tool]]
 * [[fpcupdeluxe]]
+* [[glTF additional information]]
 * [[Spine]]
 * [[Units Map]]
 * [[Web Plugin]]
