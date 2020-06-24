@@ -170,7 +170,7 @@ This is in contrast to the Android emulator.
     ~~~~
 3. Run *Xcode* and open the resulting project in `<castle-engine>/examples/2d_dragon_spine_game/castle-engine-output/ios/xcode_project/`. 
 
-    If there's a file with `.xcworkspace` extension in that directory, open it in XCode. Otherwise, open the file with `.xcodeproj` extension (this will always be present).
+    Open the file with `.xcworkspace` extension in that directory. For now, all iOS projects use [CocoaPods](https://github.com/castle-engine/castle-engine/wiki/iOS-Services#common-notes-for-services-using-cocoapods) and so you need to open them through the `.xcworkspace` file, not just `.xcodeproj`. f
 
 4. Run the project from Xcode (*Command + R*), to see your game working in an *iPhone simulator*.
 
