@@ -4,6 +4,13 @@ See the [Supported model formats -> glTF](https://castle-engine.io/creating_data
 
 This page collects some miscellaneous information.
 
+Table of Contents:
+
+* [Collisions when your glTF mesh uses skinned animation](#collisions-when-your-gltf-mesh-uses-skinned-animation)
+* [Switching to Phong lighting model (for performance or just different look)](#switching-to-phong-lighting-model-for-performance-or-just-different-look)
+* [Gamma Correction](#gamma-correction)
+
+
 # Collisions when your glTF mesh uses skinned animation
 
 For speed, the shapes animated using _skinned animation_ in glTF uses bounding box for collisions. That's because the triangles would change every frame and updating the octree would have a significant cost for FPS.
