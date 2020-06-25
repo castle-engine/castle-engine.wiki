@@ -206,7 +206,7 @@ run
 
 Run the application.
 
-The log of the application (whatever you write using [WritelnLog, WritelnWarning](https://castle-engine.io/manual_log.php)) will be the output of this command. On desktops, you can also use regular `Writeln`, but to be cross-platform better stick to CGE `WritelnLog` / `WritelnWarning`.
+The log of the application (whatever you write using [WritelnLog, WritelnWarning](https://castle-engine.io/manual_log.php)) will be the output of this command. On some platforms, you can also use regular `Writeln`, but to be cross-platform better stick to CGE `WritelnLog` / `WritelnWarning`, they will work in all cases (Android, iOS, Windows GUI applications etc.).
 
 As usual, use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor. By default, we run the normal (exe) application on the current platform.
 
