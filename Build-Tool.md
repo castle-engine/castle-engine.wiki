@@ -206,13 +206,11 @@ run
 
 Run the application.
 
-As usual, use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor (by default, we run the normal (exe) application on a current standalone platform).
+The log of the application (whatever you write using [WritelnLog, WritelnWarning](https://castle-engine.io/manual_log.php)) will be the output of this command. On desktops, you can also use regular `Writeln`, but to be cross-platform better stick to CGE `WritelnLog` / `WritelnWarning`.
 
-On some platforms, it requires packaging and installing the application first. This applies to Android: we install and run on a device connected through USB. Use the "package" and "install" commands before this.
+As usual, use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor. By default, we run the normal (exe) application on the current platform.
 
-On other platforms (e.g. standalone Windows, Linux, Mac OS X...), this simply runs the last compiled application. So just "compile" the application first.
-
-For example, on Android you can package and install and run your application like this:
+On some platforms, it requires packaging and installing the application first. This applies to Android: we install and run on a device connected through USB. Use the "package" and "install" commands before this. For example, on Android you can package and install and run your application like this:
 
 ~~~~
 castle-engine package --target=android
@@ -220,13 +218,20 @@ castle-engine install --target=android
 castle-engine run --target=android
 ~~~~
 
+On other platforms (e.g. standalone Windows, Linux, Mac OS X...), this simply runs the last compiled application. So just "compile" the application first, like this:
+
+~~~~
+castle-engine compile
+castle-engine run
+~~~~
+
 You can specify parameters to pass to the application after the special "--" parameter. For example,
 
 ~~~~
-castle-engine run -- --debug-log
+castle-engine run -- --fullscreen
 ~~~~
 
-This will run your application with command-line parameters <code>--debug-log</code>. In your application, you can read them with the help of CastleParameters unit. The parameters are only supported by the command-line applications, they are ignored in other environments (e.g. there's no way to pass them to an Android application).
+This will run your application with command-line parameters <code>--fullscreen</code>. In your application, you can read command-line parameters with the help of `CastleParameters` unit. (The `--fullscreen` option, used as an example here, is actually handled automatically, if only your program calls `Application.ParseStandardParameters`.) The command-line parameters are not supported in non-desktop environments (e.g. there's no way to pass them to an Android or iOS application).
 
 On Unix desktop platforms (like Linux, FreeBSD..), we can run your game through a "wrapper script". This is useful e.g. to set `LD_LIBRARY_PATH` before running the application. The build tool simply looks for `run.sh` or `<application_name>_run.sh` script in the project directory, and executes it if found (instead of executing the compiled binary directly).
 
