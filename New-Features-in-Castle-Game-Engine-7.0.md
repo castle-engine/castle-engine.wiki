@@ -29,6 +29,8 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Auto-detection of navigation is by default off. This way you can reliably set `Viewport.Navigation := ...` (or leave it `nil` deliberately) without worrying that some auto-detection will override it. Use `Viewport.AutoNavigation := true` to explicitly request this auto-detection.
     - See [news 1](https://castle-engine.io/wp/2019/12/29/last-refactor-before-cge-7-0-release-say-hello-to-tcastleviewport-and-tcastlewindowbase-say-goodbye-to-tcastlescenemanager-and-tcastlewindow/), [news 2](https://castle-engine.io/wp/2019/11/19/huge-camera-and-navigation-improvements-thank-you-patrons/). See [view_3d_model_basic example](https://github.com/castle-engine/castle-engine/blob/master/examples/3d_rendering_processing/view_3d_model_basic.lpr).
 
+- [Third-Person Navigation (with Avatar) component](https://castle-engine.io/wp/2020/06/29/third-person-navigation-with-avatar-component-in-castle-game-engine/)
+
 - Big user interface classes improvements.
 
     - Easy functions to serialize / deserialize TCastleUserInterface and TCastleTransform hierarchies (see CastleComponentSerialize unit) as JSON files.
