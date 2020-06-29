@@ -168,3 +168,5 @@ Note that *we try to do most of our changes without breaking compatibility, mere
     * And exporting models like this makes more sense, so it's actually good that most formats follow it. It means that model front looks into +Z. So if you view it with the default camera (that has direction -Z) then you see model's front (e.g. face).
 
 * Some `CastleCameras` properties were still in degrees (while the majority of engine used radians for angles). They were changed to be in radians. You may need to update your constants/limits. This affects `MouseLookHorizontalSensitivity`, `MouseLookVerticalSensitivity`, `RotationHorizontalSpeed`, `RotationVerticalSpeed`.
+
+* `TPlayer.Navigation` is now `TCastleMouseLookNavigation` instance, not `TCastleWalkNavigation` instance. That's because `TPlayer.Navigation` is now a function, it can return either `WalkNavigation` or `ThirdPersonNavigation`. If you have code doing `Player.Navigation.Xxx` where `Xxx is some `TCastleWalkNavigation` property, just upgrade it to use `Player.WalkNavigation.Xxx` .
