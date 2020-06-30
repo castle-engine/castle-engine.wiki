@@ -6,7 +6,18 @@ While not all memory leaks result in severe consequences, they usually indicate 
 
 ## Using HeapTrc in Castle Game Engine
 
-No special actions are required to enable HeapTrc to be used with Castle Game Engine. You should not include HeapTrc in the `uses` section, but use compiler switch `-gl -gh` or `-glh` instead. You can use only `-gh` compiler switch, however, it shows less backtrace information. Note that `HeapTrc` is enabled by default in Lazarus _Debug_ mode, which can be created and set in Project Options.
+Using HeapTrc with _Castle Game Engine_ is actually the same as with any other FPC application:
+
+* Use compiler switches `-gl -gh` or (combined into one option) `-glh`. 
+* `-gh` means that `HeapTrc` is used, `-gl` means that line information is visible (very useful to see *where* was the memory leak, i.e. which allocation was not followed by deallocation).
+* Note: *do not* include HeapTrc in the `uses` section explicitly. The `-gh` will automatically use the `HeapTrc` unit correctly.
+
+There are various ways to pass these options to FPC:
+
+* If you use the [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool), you can call it like `castle-engine --compiler-option=-glh compile` to compile. 
+* Alternatively, you can add them to [compiler options in CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths). 
+* Alternatively, you can use them for *all* your programs by adding to [fpc.cfg](https://www.freepascal.org/docs-html/user/usersu10.html) file.
+* If you compile using Lazarus: Note that `HeapTrc` is enabled by default in Lazarus _Debug_ mode, which can be created and set in Project Options. 
 
 By default, `HeapTrc` will monitor all memory allocation and deallocation events during the program execution and will provide a thorough report after the execution stops in a regular way or due to an exception, unless the application process was killed by OS.
 
@@ -17,3 +28,5 @@ By default, `HeapTrc` output is dumped into standard output (on *Nix systems and
 This behavior can be changed by explicitly requesting to dump `HeapTrc` output to a file by using [SetHeapTraceOutput](https://www.freepascal.org/docs-html/rtl/heaptrc/setheaptraceoutput.html) procedure. E.g. add `SetHeapTraceOutput(URLToFilenameSafe(ApplicationConfig('heaptrc.log')));` in main project source file.
 
 Note, that as this way the `HeapTrc` would not be shown explicitly after the program exits, the developer has to remember to analyze this file manually to check if there are any memory leaks.
+
+See also https://castle-engine.io/manual_optimization.php#section_heaptrc for sample output.
