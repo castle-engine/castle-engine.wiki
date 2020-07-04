@@ -197,7 +197,7 @@ Note: You need to create a new "property" in _Google Analytics_ for tracking you
 
 ### google_in_app_purchases
 
-This service enables the _In-App Purchases_ through _Google Play_. The is the most popular way to purchase stuff on Android. Use [TInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.TInAppPurchases.html) class from the [CastleInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.html) unit to handle the purchases from your Pascal code.
+This service enables the _In-App Purchases_ through _Google Play_. This is the most popular way to purchase stuff on Android. Use [TInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.TInAppPurchases.html) class from the [CastleInAppPurchases](http://castle-engine.sourceforge.net/apidoc/html/CastleInAppPurchases.html) unit to handle the purchases from your Pascal code.
 
 ### google_play_games
 
