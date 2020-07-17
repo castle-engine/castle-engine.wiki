@@ -21,7 +21,7 @@ On the server, you can build _Castle Game Engine_ projects in an automated fashi
 
 The service is completely free for <i>public open-source projects</i>. For closed-source projects, it is available as a reward for [supporting CGE on Patreon at a higher tier](https://www.patreon.com/castleengine). We also use it internally, to test CGE itself after every commit.
 
-If you are interested in this, just [send an email to Michalis Kamburelis](mailto:michalis.kambi@gmail.com). We will set everything up.
+If you are interested in this, just [send an email to Michalis Kamburelis](mailto:michalis@castle-engine.io). We will set everything up.
 
 What it does:
 
@@ -49,7 +49,7 @@ Login to https://jenkins.castle-engine.io/ with your username/password.
 
 Notes:
 
-* For now, there is no automatic registration. Instead just [send an email to Michalis Kamburelis](mailto:michalis.kambi@gmail.com) with your desired Jenkins username, and I will create it for you. You will receive an automatically generated password (which you can later change from Jenkins yourself).
+* For now, there is no automatic registration. Instead just [send an email to Michalis Kamburelis](mailto:michalis@castle-engine.io) with your desired Jenkins username, and I will create it for you. You will receive an automatically generated password (which you can later change from Jenkins yourself).
 * It is best to configure your account such that your username matches the SVN username (if you use SVN) and/or your email matches your GIT email (if you use GIT). This way your commits will be automatically matched to you in Jenkins.
 
 TODO: For now, I will also create a project for you.
@@ -150,7 +150,9 @@ pipeline {
 
 As you can see, each build can use a different FPC version, if you want to.
 
-Note that some FPC versions do not support some targets. Right now: FPC 3.0.2 doesn't support Android/ARM.
+Note that some FPC versions do not support some targets. 
+* FPC 3.0.2 doesn't support any Android CPU (32-bit ARM or 64-bit AArch64).
+* FPC 3.0.4 doesn't support Android/AArch64. It only supports 32-bit ARM for Android.
 
 ### Email notifications
 
@@ -162,17 +164,17 @@ pipeline {
   stages { ... }
   post {
     regression {
-      mail to: 'michalis.kambi@gmail.com',
+      mail to: 'michalis@castle-engine.io',
         subject: "[jenkins] Build started failing: ${currentBuild.fullDisplayName}",
         body: "See the build details on ${env.BUILD_URL}"
     }
     failure {
-      mail to: 'michalis.kambi@gmail.com',
+      mail to: 'michalis@castle-engine.io',
         subject: "[jenkins] Build failed: ${currentBuild.fullDisplayName}",
         body: "See the build details on ${env.BUILD_URL}"
     }
     fixed {
-      mail to: 'michalis.kambi@gmail.com',
+      mail to: 'michalis@castle-engine.io',
         subject: "[jenkins] Build is again successfull: ${currentBuild.fullDisplayName}",
         body: "See the build details on ${env.BUILD_URL}"
     }
