@@ -7,13 +7,14 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
 
 **Table of contents:**
 
-* [Declare project as "integrated"](#declare-project-as-integrated)
-* [Immediate benefits of the "integrated" project type](immediate-benefits-of-the-integrated-project-type)
+* [General usage](#general-usage)
+* [Android project types](#android-project-types)
 * [Services](#services)
   * [admob](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/admob/README.md)
   * [apps_flyer](#apps_flyer)
   * [chartboost](#chartboost)
   * [client_server](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/client_server/README.md)
+  * [download_urls](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/download_urls/README.md)
   * [facebook](#facebook)
   * [freetype](#freetype)
   * [game_analytics](#game_analytics)
@@ -34,51 +35,40 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [write_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/write_external_storage/README.md)
 * [It's easy to add more services!](#its-easy-to-add-more-services)
 
-## Declare project as "integrated"
+## General usage
 
-You need to declare the project type as "integrated" to use any of the services mentioned on this page. Inside the <tt>CastleEngineManifest.xml</tt> file, add this:
-
-~~~~xml
-<android project_type="integrated">
-...
-</android>
-~~~~
-
-*Since Castle Game Engine 6.5 it is no longer necessary to specify `project_type="integrated"`, it is the default now.* Reasons: almost all real-world applications need the "integrated" type in practice, it allows to include various services, and additional libraries (like FreeType and OpenAL).
-
-Inside the <android> element you will usually add a <services> list, for example like this:
+The Android services are declared in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] like this:
 
 ~~~~xml
-<android project_type="integrated">
+<android>
   <services>
     <service name="google_play_services" />
-    <service name="google_play_games">
-      <parameter key="app_id" value="XXXX" />
-    </service>
-    <service name="chartboost" />
+    <service name="google_in_app_purchases" />
   </services>
 </android>
 ~~~~
 
-The allowed values of `project_type` are:
-* `base`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra, and it may be enough for many games. This is the default in CGE < 6.4.
-* `integrated`: We include extra Java integration code that allows to use Android project services that communicate with Object Pascal code. This opens the door for the services mentioned below. It also allows to integrate with various native-code libraries (like FreeType and OpenAL). This is the default in CGE >= 6.5.
+## Android project types
 
-## Immediate benefits of the "integrated" project type
+Using the `<android>` element, you can request a project type:
+
+* `<android project_type="base">`: No extra integration, the final project does not use any Java code at all. Rendering and inputs work 100%, since they don't require anything extra. This may be enough for some games. However _no services can work_.
+
+* `<android project_type="integrated">`: (**This is the default in CGE >= 6.5.**) We include extra Java integration code that allows to use Android project services that communicate with Object Pascal code. This opens the door for the services mentioned below. It also allows to integrate with various native-code libraries (like FreeType and OpenAL). 
 
 Merely declaring the project type as "integrated" (even without any extra services) immediately gives you:
 
 * _Immersive mode_ on newer Android devices. This is a "true" full-screen mode for games on Android, where the back/home buttons are usually hidden.
-* You can open URLs (including special `market://` URLs to send users to the _Google Play_ store, e.g. to rate your application). Use the [OpenURL](http://castle-engine.sourceforge.net/hgo/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit in Pascal.
+
+* You can open URLs in external applications using [OpenURL](https://castle-engine.io/apidoc-unstable/html/CastleOpenDocument.html#OpenURL) from [CastleOpenDocument](https://castle-engine.io/apidoc-unstable/html/CastleOpenDocument.html) unit. Hint: use special `market://` URL to send users to the _Google Play_ store, e.g. to rate your application.
+
 * You can share text and links with other applications. Use [ShareText](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#ShareText) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
+
 * You can send Android standard on-screen notification ("toast") using [OnScreenNotification](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#OnScreenNotification) from the [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit.
+
 * Some services (like `sound` and `ogg_vorbis`) will be added automatically to your project if the sound files are detected in your game data. So merely declaring your project type as "integrated" makes sound work on Android.
 
 ## Services
-
-### admob
-
-[Documentation is inside the service directory.](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/admob)
 
 ### apps_flyer
 
