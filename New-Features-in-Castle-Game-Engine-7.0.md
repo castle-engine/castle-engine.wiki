@@ -31,6 +31,8 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 
 - [Third-Person Navigation (with Avatar) component](https://castle-engine.io/wp/2020/06/29/third-person-navigation-with-avatar-component-in-castle-game-engine/)
 
+- [New TCastleDownload class, to make asynchronous (non-blocking) downloading, or even to implement full-featured asynchronous communication with a REST server](https://castle-engine.io/wp/2020/07/19/asynchronous-non-blocking-downloading-using-tcastledownload-class-and-other-http-communication-features/)
+
 - Big user interface classes improvements.
 
     - Easy functions to serialize / deserialize TCastleUserInterface and TCastleTransform hierarchies (see CastleComponentSerialize unit) as JSON files.
