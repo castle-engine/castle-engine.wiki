@@ -33,7 +33,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [read_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/read_external_storage/README.md)
   * [vibrate](#vibrate)
   * [write_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/write_external_storage/README.md)
-* [It's easy to add more services!](#its-easy-to-add-more-services)
+* [Adding new services](#adding-new-services)
 
 ## General usage
 
@@ -304,9 +304,11 @@ Use the Pascal class `TPhotoService` (use `CastlePhotoService` unit) to store yo
 
 Allows to vibrate the device. Use the [Vibrate](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html#Vibrate) procedure from [CastleOpenDocument](http://castle-engine.sourceforge.net/apidoc/html/CastleOpenDocument.html) unit to cause vibration from Object Pascal code.
 
-## It's easy to add more services!
+## Adding new services
 
-It's very easy to add your own Android services, if you need to integrate with some Android library not covered above. Simply create your service inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-services/xxx/</code> directory. The files there are copied to the final Android project, expanding macros inside. Most of the files are simply copied (but without overwriting), but some files are merged in a special way:
+### General
+
+It's easy to add your own Android services, if you need to integrate with some Android library not covered above. Simply create your service inside the <code>castle_game_engine/tools/build-tool/data/android/integrated-services/xxx/</code> directory. The files there are copied to the final Android project, expanding macros inside. Most of the files are simply copied (but avoiding overwriting), but some files are merged in a special way:
 
 * <code>AndroidManifest.xml</code> of each service is merged with the main `AndroidManifest.xml` in a smart way, only adding the new permissions and new elements/attributes inside the <application>.
 * <code>build.gradle</code> files inside the services have a special XML syntax. See the example services like `helpshift`. They are merged into the final (non-XML) <code>build.gradle</code> file in a smart way.
@@ -318,4 +320,28 @@ It's very easy to add your own Android services, if you need to integrate with s
 
 When developing new services, it's useful to inspect the generated Android project in the <code>castle-engine-output/android/project</code>. This is created by the [[Build Tool]] by merging all the services with base project template.
 
+### Communicate with Java
+
 To communicate with the services from the Object Pascal code, use the <code>CastleMessaging</code> unit. Our units like <code>CastleAds</code> or <code>CastleGameService</code> are simply thin "wrappers" using <code>CastleMessaging</code> unit under the hood --- see at their sources to know how it works! A detailed explanation is also available in this forum post: https://sourceforge.net/p/castle-engine/discussion/general/thread/2f5db061/#8c9b .
+
+This way you can write Java code and utilize any Android Java API, and communicate with Pascal.
+
+### Adding a service with dynamic library (SO)
+
+A service can be to add a dynamic library (SO, file like `libxxx.so`) to your Android project. 
+
+This should be compiled for all Android architectures, so you actually need 2 versions: 
+
+- Arm 32-bit (called just `arm` by various tools) 
+- and Arm 64-bit (called `aarch64` by various tools).
+
+In theory, only one of them can suffice, but then your application will only support one Android architecture. You would then build the application like * `castle-engine --cpu=arm --os=android` (to make 32-bit-only application) 
+* or `castle-engine --cpu=aarch64 --os=android` (to make 64-bit-only application). 
+For now, we strongly advise that you provide both SO versions, and compile your APK for both architectures using simple `castle-engine --target=android`.
+
+Example services that includes SO files see:
+
+- [ogg_vorbis](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/ogg_vorbis)
+- [freetype](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/freetype)
+
+They contain just a few trivial files, and two SO files (for Arm 32-bit and 64-bit).
