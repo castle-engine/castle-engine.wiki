@@ -34,6 +34,9 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [vibrate](#vibrate)
   * [write_external_storage](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/write_external_storage/README.md)
 * [Adding new services](#adding-new-services)
+  * [General](#general)
+  * [Communicate with Java](#communicate-with-java)
+  * [Adding a service with dynamic library (SO)](#adding-a-service-with-dynamic-library-so)
 
 ## General usage
 
