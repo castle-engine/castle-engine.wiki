@@ -1,5 +1,13 @@
 This is Michalis presentation plan for https://www.web3d.org/webinar-x3d-browsers
 
+Links:
+
+- [Castle Game Engine](https://castle-engine.io/)
+
+- [view3dscene](https://castle-engine.io/view3dscene.php)
+
+- [demo models](https://github.com/castle-engine/demo-models), also on https://castle-engine.io/demo_models.php
+
 # view3dscene
 
 - standalone
@@ -10,13 +18,7 @@ This is Michalis presentation plan for https://www.web3d.org/webinar-x3d-browser
 
   show on screen
 
-- free and open source, see webpage
-
-  webpage
-
-  https://castle-engine.io/
-
-  https://castle-engine.io/view3dscene.php
+- free and open source
 
 # underneath a game engine
 
