@@ -6,7 +6,7 @@ Links:
 
 - [view3dscene](https://castle-engine.io/view3dscene.php)
 
-- [demo models](https://github.com/castle-engine/demo-models), also on https://castle-engine.io/demo_models.php
+- [demo models](https://github.com/castle-engine/demo-models)
 
 # view3dscene
 
