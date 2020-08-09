@@ -299,6 +299,7 @@ Same advise applies for related functions:
 - Use `StrToFloatDefDot` instead of `StrToFloatDef`
 - Use `TryStrToFloatDot` instead of `TryStrToFloat`
 - Use `FormatDot` instead of `Format`
+- Use `FloatToStrDot` instead of `FloatToStr`
 
 # Other languages
 
