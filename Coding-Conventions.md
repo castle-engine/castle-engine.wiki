@@ -288,6 +288,18 @@ Nowadays, I usually define "of object" callbacks, assuming that all non-trivial 
 
 Place the implementation of constructors (`Create*`) first, then destructor (`Destroy`), and then the rest of methods. I do not have a precise rule about the ordering of the rest of methods -- I usually like to group related methods together.
 
+## Remember that StrToFloat and friends are locale-dependent. Almost always use StrToFloatDot instead.
+
+Standard `StrToFloat` in FPC and Delphi converts floats to/from Strings using locale-dependent `DecimalSeparator` value. On some systems (e.g. on Polish Windows) it is equal to comma (`,`), not a dot (`.`). This is usually not what you want: when you read/write files, or command-line arguments, you usually want to have "dot" as the only decimal separator, so that your application works regardless of user's system locale.
+
+So instead use `StrToFloatDot`. As a bonus, it is also marginally faster.
+
+Same advise applies for related functions:
+
+- Use `StrToFloatDefDot` instead of `StrToFloatDef`
+- Use `TryStrToFloatDot` instead of `TryStrToFloat`
+- Use `FormatDot` instead of `Format`
+
 # Other languages
 
 - Indent by 4 spaces in Java and Objective-C.
