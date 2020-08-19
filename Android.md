@@ -67,6 +67,8 @@ You can:
 
 * Or you can install only the _Command line tools only_ (see the bottom of the above page). The rest can be installed using the `sdkmanager` on the command-line, see our instructions below. This allows to download less, but you will have to work more with the command-line.
 
+    Make sure to unpack the tools under `cmdline-tools` subdirectory of the `$ANDROID_HOME`, so you have a file like `$ANDROID_HOME/cmdline-tools/tools/bin/sdkmanager` (see [here](https://stackoverflow.com/questions/60440509/android-command-line-tools-sdkmanager-always-shows-warning-could-not-create-se)), otherwise all invocations of `sdkmanager` will fail with `Warning: Could not create settings`.
+
 ## Adjust environment after installing SDK
 
 * Set `$ANDROID_HOME` environment variable, to point to your Android SDK directory. This is recognized by both our build tool, and some Android tools.
