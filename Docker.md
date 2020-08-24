@@ -1,3 +1,12 @@
+Table of Contents:
+
+* [Using Castle Game Engine inside a Docker image](#using-castle-game-engine-inside-a-docker-image)
+* [Getting the Docker, basic Docker concepts and links](#getting-the-docker-basic-docker-concepts-and-links)
+* [Using the Docker image](#using-the-docker-image)
+* [Using the Docker image to compile CGE applications](#using-the-docker-image-to-compile-cge-applications)
+* [Limitations](#limitations)
+* [Updating the Docker image](#updating-the-docker-image)
+
 # Using Castle Game Engine inside a Docker image
 
 We have a [Docker](https://www.docker.com/) image that contains _Castle Game Engine_ along with various tools preconfigured. The image is available on [Docker hub, the image is called "kambi/castle-engine-cloud-builds-tools"](https://hub.docker.com/r/kambi/castle-engine-cloud-builds-tools/).
