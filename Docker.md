@@ -116,3 +116,27 @@ You can also use command-line `fpc` or `lazbuild` to build Pascal applications. 
     You can also copy the APK file to your phone, and install APK by selecting it on your phone. This works, but you will not see the logs of the running application, which are quite valuable when debugging.
 
     You can also use [TestFairy integration](https://testfairy.com/) to distribute the APK. This way we can get the logs remotely, using [Android test_fairy service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/test_fairy/README.md) or [iOS test_fairy service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md). Note that this is a paid feature of TestFairy (although you get 14-day trial).
+
+# Updating the Docker image
+
+Our [Docker image `kambi/castle-engine-cloud-builds-tools:cge-unstable`](https://hub.docker.com/r/kambi/castle-engine-cloud-builds-tools/) contains the very latest "unstable" engine version. It is updated automatically after every CGE commit. Our Jenkins runs many automated engine tests (making sure everything compiles, with various FPC versions and on various platforms), then rebuilds the [engine binary release](https://github.com/castle-engine/castle-engine/releases/tag/snapshot) and then updates the `...:cge-unstable` Docker image.
+
+However, note that the Docker image on your local disk, and the containers you created based on it, are not automatically updated in any way. If you want to update your image to have the latest CGE, simply do it explicitly:
+
+```
+docker pull kambi/castle-engine-cloud-builds-tools:cge-unstable
+```
+
+After this, create a new container that starts from `kambi/castle-engine-cloud-builds-tools:cge-unstable` image, following the text above on this page.
+
+*Note:* Your previous images and containers will continue to exist, unmodified. The previous image is no longer tagged `kambi/castle-engine-cloud-builds-tools:cge-unstable`, but it is still there, on your disk. If you don't want this, you can e.g. remove the unneeded containers and images. A simple way to remove everything is:
+
+```
+docker ps -aq | xargs docker rm # remove all containers
+docker images -q | xargs docker rmi # remove all images
+```
+
+*Note 2:* If you plan to update CGE often, but would still like to use Docker image (e.g. to easily get working environment to build Android APK), then another approach is to use the Docker image `...:cge-none`. This requires a bit more to set up: you should get your own [copy of CGE source code from GitHub](https://github.com/castle-engine/castle-engine/), keep it and update outside of Docker (using `git pull`), recompile [[Build Tool]] manually after updating, and manually define `CASTLE_ENGINE_PATH` inside Docker to point to your CGE copy.
+
+This way, there is no need to update the Docker image often. The Docker image `...:cge-none` doesn't change often. So you can use this 
+Docker image just to have the Android tools, texture compression tools etc.
