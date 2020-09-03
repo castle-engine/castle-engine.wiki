@@ -175,16 +175,16 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 
 * `TCastleTransform.PointingDeviceActivate` has been removed, and replaced by 2 events `TCastleTransform.PointingDevicePress`, `TCastleTransform.PointingDeviceRelease`. They also get additional information as an argument `Pick: TRayCollisionNode` which allows you to e.g. instantly see what shape (what material etc.) was clicked, if your scene had detailed collisions (`Spatial` includes `ssDynamicCollisions`). Like this:
 
-```
-function TMyScene.PointingDevicePress(
-  const Pick: TRayCollisionNode; const Distance: Single): Boolean;
-begin
-  Result := inherited;
-  if Result then Exit;
+    ```pascal
+    function TMyScene.PointingDevicePress(
+      const Pick: TRayCollisionNode; const Distance: Single): Boolean;
+    begin
+      Result := inherited;
+      if Result then Exit;
 
-  WritelnLog('Pressed pointing device');
-  if (Pick.Triangle <> nil) and
-     (Pick.Triangle^.MaterialInfo <> nil) then
-    WritelnLog('Pressed on material ' + Pick.Triangle^.MaterialInfo.Node.X3DName);
-end;
-```
+      WritelnLog('Pressed pointing device');
+      if (Pick.Triangle <> nil) and
+         (Pick.Triangle^.MaterialInfo <> nil) then
+        WritelnLog('Pressed on material ' + Pick.Triangle^.MaterialInfo.Node.X3DName);
+    end;
+    ```
