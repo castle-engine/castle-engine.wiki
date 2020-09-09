@@ -90,6 +90,10 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - audio/play_sounds/ - Test mixing sounds.
     - localization/gettext/ - Localization example, translating resourcestrings and UI designed in CGE editor.
     - screen_effects_demo/ - New screen effects API demo.
+    - 3d_rendering_processing/anisotropic_filtering/ - Using anisotropic filtering.
+    - network/asynchronous_download/ - asynchronous, cross-platform downloading using TCastleDownload.
+    - network/remote_logging/ - remote logging, basis of communicating with REST server using TCastleDownload.
+    - third_person_camera/ - 3rd-person navigation (with avatar) demo.
 
 - Android improvements:
 
