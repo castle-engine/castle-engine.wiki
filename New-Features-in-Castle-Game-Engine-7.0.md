@@ -64,7 +64,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 
     - New screen effects API, you can now make screen effects over any UI control (just place it as child of https://castle-engine.io/apidoc-unstable/html/CastleScreenEffects.TCastleScreenEffects.html), and they are much friendlier to use. See https://castle-engine.io/wp/2018/07/29/new-screen-effects-api-and-demo-text-node-optimizations-multi-texture-modes-fixes/ .
     - Easy mirrors on flat surfaces (see https://castle-engine.io/wp/2018/10/08/simple-water-using-castle-game-engine/ )
-    - SeparateDiffuseTexture for prettier look.
+    - Aside from new _Physically-Based Rendering_ (using `PhysicalMaterial` in X3D), also unlit rendering (using `UnlitMaterial` in X3D) and Phong lighting model (using `Material` in X3D) got serious improvements. [Explicit node for unlit rendering makes some cases more natural](https://github.com/michaliskambi/x3d-tests/wiki/Why-is-UnlitMaterial-useful). [Improvements to Material allow to configure everything using separate textures naturally (diffuseTexture, specularTexture, ambientTexture etc.), and we add natural slot for occlusion maps](https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4:-New-features-of-materials,-lights-and-textures).
     - Shadow maps, clip planes available with OpenGLES renderer (this improves all platforms using OpenGLES by default: Android, iOS and Nintendo Switch).
     - [ASTC (Texture Compression) Support](https://castle-engine.io/wp/2019/08/11/astc-texture-compression-progress-of-engine-delphi-compatibility/)
 
