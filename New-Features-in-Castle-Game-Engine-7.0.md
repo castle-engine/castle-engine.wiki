@@ -1,4 +1,4 @@
-This page is a **draft** of Castle Game Engine 7.0 news announcement. It documents new features since the last 6.4 release.
+This page documents Castle Game Engine 7.0 new features (since the last 6.4 release). It's a work in progress -- as we work on making CGE 7.0 ready for release.
 
 - [Castle Game Engine Editor application!](https://castle-engine.io/manual_editor.php)
 
@@ -94,7 +94,13 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 - Android improvements:
 
     - --target=android to build both 32-bit and 64-bit binaries.
-    - New services, like facebook, apps_flyer, freetype, download_uri etc.
+    - New [Android services](https://github.com/castle-engine/castle-engine/wiki/Android-Services):
+        - facebook, 
+        - apps_flyer, 
+        - freetype, 
+        - download_urls
+        - read_external_storage
+        - write_external_storage
     - Many upgrades to build infrastructure (new Gradle version etc.)
     - AdMob upgraded, and supports TAdWatchStatus that reports *why* user did not watch the ad.
 
@@ -109,6 +115,7 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
 - Other [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool) improvements:
 
     - [Packaging of textures specific to given platform](https://castle-engine.io/creating_data_auto_generated_textures.php)
+    - Filtering of messages (better output, that avoids some unnecessary warnings from specializing generics containers, but at the same time leaves these warnings enabled for your code)
 
 - Physics improvements:
 
@@ -128,4 +135,4 @@ This page is a **draft** of Castle Game Engine 7.0 news announcement. It documen
     - Docker image with docs: https://castle-engine.io/wp/2019/02/16/using-castle-game-engine-with-docker/
     - New forum https://forum.castle-engine.io/
     - License simplified. The engine is "LGPL with static linking exception" (i.e. you can use it in commercial applications) out-of-the-box. See https://castle-engine.io/wp/2018/05/30/nurbs-simplified-license-just-lgpl-out-of-the-box/ and https://github.com/castle-engine/castle-engine/blob/master/COPYING.md for details.
-    - API searching, switching betwen stable/unstable API docs.
+    - API searching, switching between stable/unstable API docs.
