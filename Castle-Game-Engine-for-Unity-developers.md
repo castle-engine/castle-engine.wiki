@@ -1,5 +1,13 @@
 If you come with a knowledge of another game engine, like _Unity_, this page will try to explain how some concepts map to _Castle Game Engine_. If you have any questions, remember to ask on [forum](https://forum.castle-engine.io/), [Discord chat or other places](https://castle-engine.io/talk.php).
 
+Table of Contents:
+
+* [What is the equivalent of Unity GameObject?](#what-is-the-equivalent-of-unity-gameobject)
+* [How to design a level composed from multiple assets, creatures etc.?](#how-to-design-a-level-composed-from-multiple-assets-creatures-etc)
+* [Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject"?](#where-to-place-code-for-specific-actors-like-creatures-items-what-is-the-equivalent-of-adding-a-monobehaviour-to-a-gameobject)
+* [Why does editor template "3D FPS Game" show a different approach than examples/fps_game?](#why-does-editor-template-3d-fps-game-show-a-different-approach-than-examplesfps_game)
+* [Should I use TCastleWindowBase or TCastleControlBase?](#should-i-use-tcastlewindowbase-or-tcastlecontrolbase)
+
 ## What is the equivalent of Unity `GameObject`?
 
 For game objects (not user-interface), the closest equivalent of `GameObject` is the `TCastleTransform` class. Instances of `TCastleTransform` can be arranged in a hierarchy, where each element transforms (moves, rotates, scales) the children. At the bottom of such hierarchy you will usually use `TCastleScene` instances, which are descendants of `TCastleTransform` that can actually render/animate/collide a model. Simply set `TCastleScene.Url` to load your model there.
