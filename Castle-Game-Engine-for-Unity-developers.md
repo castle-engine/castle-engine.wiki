@@ -81,3 +81,27 @@ Details: The difference is outlined on https://castle-engine.io/manual_window.ph
 - TCastleWindowBase means that engine rendering is a separate window, and we're not using LCL. You can use CGE editor to design controls. So you lose access to LCL controls, but in exchange you get perfect cross-platform code (Android, iOS, Switch only with with TCastleWindowBase).
 
 In both cases, you can use Lazarus as an IDE -- to write code, debug etc. In both cases, you can use CGE editor to design CGE controls (that go inside TCastleControlBase or TCastleWindowBase).
+
+## Where is `Time.timeScale`?
+
+An equivalent of it (but only for the particular scene) is in CGE `TCastleScene.TimePlayingSpeed`.
+
+## Where is `Time.deltaTime`?
+
+In `Container.Fps.SecondsPassed`. See the https://castle-engine.sourceforge.io/manual_quick_2d_game.php for the most trivial usage example.
+
+In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value.
+
+## Unity Services
+
+Mobile services like ads, analytics, in-app purchases and more are available as [Android services](https://github.com/castle-engine/castle-engine/wiki/Android-Services) or [iOS services](https://github.com/castle-engine/castle-engine/wiki/iOS-Services). You declare them in [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) and then build the project using our [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool). These allow to integrate your code with various 3rd-party services (from Google, Apple and others) or use mobile APIs that require special permissions (like vibrations).
+
+The concepts of such "services" is cross-platform (not limited to Android or iOS of course). Other platforms may get such "services" at some point too.
+
+However, for now, integration of CGE with 3rd-party services on desktops was possible to be done by "regular" Pascal units, without the need to introduce a "service" concept on a technical level.
+
+## Shaders
+
+If you're interested in shaders, you can of course replace or enhance the shaders used by our engine. 
+
+We have [compositing shaders](https://castle-engine.io/compositing_shaders.php) which is like Unity3d "surface shaders" but on steroids :)  I'm a bit proud of this, it really allows to easily write a piece of shader code and add it to some shapes, and (compared to Unity3d "surface shaders") it has some cool new features, like the ability to combine many effects (so you can write one shader effect, maybe add another shader effect), or changing shading of lights or textures or making proceduraly generated (on GPU) textures.
