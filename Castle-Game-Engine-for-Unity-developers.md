@@ -1,5 +1,21 @@
 If you come with a knowledge of another game engine, like _Unity_, this page will try to explain how some concepts map to _Castle Game Engine_. If you have any questions, remember to ask on [forum](https://forum.castle-engine.io/), [Discord chat or other places](https://castle-engine.io/talk.php).
 
+Table of Contents:
+
+* [What is the equivalent of Unity GameObject?](#what-is-the-equivalent-of-unity-gameobject)
+* [How to design a level composed from multiple assets, creatures etc.?](#how-to-design-a-level-composed-from-multiple-assets-creatures-etc)
+* [Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?](#where-to-place-code-for-specific-actors-like-creatures-items-what-is-the-equivalent-of-adding-a-monobehaviour-to-a-gameobject-in-unity)
+* [What is the equivalent of Unity Assets subdirectory?](#what-is-the-equivalent-of-unity-assets-subdirectory)
+* [What model formats are supported?](#what-model-formats-are-supported)
+* [Do you support FBX model format?](#do-you-support-fbx-model-format)
+* [Why does editor template "3D FPS Game" show a different approach than examples/fps_game?](#why-does-editor-template-3d-fps-game-show-a-different-approach-than-examplesfps_game)
+* [Should I use TCastleWindowBase or TCastleControlBase?](#should-i-use-tcastlewindowbase-or-tcastlecontrolbase)
+* [Where is Time.timeScale?](#where-is-timetimescale)
+* [Where is Time.deltaTime?](#where-is-timedeltatime)
+* [User interface scaling](#user-interface-scaling)
+* [Unity Services](#unity-services)
+* [Shaders](#shaders)
+
 
 ## What is the equivalent of Unity `GameObject`?
 
