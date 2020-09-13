@@ -14,17 +14,25 @@ Table of Contents:
 
 ## What is the equivalent of Unity `GameObject`?
 
-For game objects (not user-interface), the closest equivalent of `GameObject` is the `TCastleTransform` class. Instances of `TCastleTransform` can be arranged in a hierarchy, where each element transforms (moves, rotates, scales) the children. At the bottom of such hierarchy you will usually use `TCastleScene` instances, which are descendants of `TCastleTransform` that can actually render/animate/collide a model. Simply set `TCastleScene.Url` to load your model there.
+`GameObject` in Unity is (simplifying) something that exists in your world, and may be visible, and may have children that are affected by a transformation.
 
-Our manual documents `TCastleScene` and `TCastleTransform` features: https://castle-engine.io/manual_load_3d.php , https://castle-engine.io/manual_scene.php .
+For game objects (not user-interface), the closest equivalent of `GameObject` in _Castle Game Engine_ is the `TCastleTransform` class. Instances of `TCastleTransform` can be arranged in a hierarchy, where each element transforms (moves, rotates, scales) the children. The most important class of CGE is the `TCastleScene`, which is a descendant of `TCastleTransform` that can actually render/animate/collide a model. Simply set `TCastleScene.Url` to load your model (like a glTF file) there.
+
+Our manual documents `TCastleScene` and `TCastleTransform` features: https://castle-engine.io/manual_load_3d.php , https://castle-engine.io/manual_scene.php . Basically you can do stuff like
+
+```pascal
+MyScene.Url := 'castle-data:/my_model.gltf';
+MyScene.Translation := Vector3(1, 2, 3);
+MyScene.PlayAnimation('run', true);
+```
 
 The `TCastleTransform` hierarchy is placed in a `TCastleViewport`, which is a 2D user-interface element (descendant of `TCastleUserInterface`).
 
-All the user-interface is comprised of descendants of `TCastleUserInterface`. It has many ancestors, like
+For objects that are user-interface elements, the most important base class is `TCastleUserInterface`. It has many descendants, like
 
-- obvious user interface controls `TCastleButton`, `TCastleLabel`, `TCastleRectangleControl`, `TCastleImageControl`...
+- obvious user interface controls: `TCastleButton`, `TCastleLabel`, `TCastleRectangleControl`, `TCastleImageControl`...
 
-- layouts `TCastleVerticalGroup`, `TCastleHorizontalGroup`,
+- layouts: `TCastleVerticalGroup`, `TCastleHorizontalGroup`,
 
 - and finally a critical UI component `TCastleViewport` which is a "gateway" to actually render a hierarchy of `TCastleTransform`.
 
@@ -38,25 +46,25 @@ Follow the template "3D FPS Game" (create it by running our editor, choose _"New
 
 TODO: I'm working right now on comfortable gizmos to move/rotate/scale TCastleTransform in the editor. Yes, it is a critical feature to make the editor fully-functional -- which is why this feature blocks the CGE 7.0 release now :)
 
-## Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject"?
+## Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?
 
 There are multiple ways how you can control CGE stuff:
 
-1. You can create class descendants from existing classes (including, but not limited to, `TCastleTransform` and `TCastleUserInterface` descendants), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to update something every frame.
+1. You can create class descendants from existing classes (including, but not limited to, `TCastleTransform` and `TCastleUserInterface` descendants), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
 
-    This is a typical OOP approach. This is like _Unreal Engine_ allowing you to define your own actors classes that override base classes.
+    This is a typical OOP approach. This is like _Unreal Engine_ that allows you to define your own actors classes that override base classes.
 
-    You can even register your custom classes to be available in the editor, see https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer .
+    You can even register your custom classes to be available in the editor, to add/configure them visually, see https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer .
 
-2. You can assing events, like `OnPress`. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant, or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
+2. You can assign events, like `OnPress`. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
 
-    This is just like UI in Lazarus LCL or Delphi VCL.
+    The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
 
-3. You can use composition to add components that handle parent behaviour. You can simply create your own descendant of `TCastleTransform` like `TEnemy` where you override `Update`, and "attach" this instance to a parent that contains your creature (e.g. parent may be `TCastleScene`). The `TEnemy` this way can process `Update` and can determine the parent transformation. The `TEnemy` can access the parent directly using `TCastleTransform.UniqueParent`, or the parent to "drive" may be specified explicitly through your own property.
+3. You can use composition to add components that handle parent behavior. You can simply create your own descendant of `TCastleTransform` like `TEnemy`. `TEnemy` would override the `Update` method of `TCastleTransform` to implement the "enemy logic". Then you can "attach" this instance to a parent that contains your creature (e.g. parent may be `TCastleScene`, if your "creature" is just one simple 3D model). The `TEnemy` this way can process `Update` and can determine the parent transformation. The `TEnemy` can access the parent e.g. using `TCastleTransform.UniqueParent` property.
 
-    This approach can be similar to Unity MonoBehaviour composition. Effectively, you have a reusable component that does something on a parent.
+    This approach results in something similar to Unity `MonoBehaviour` composition. Effectively, you have a reusable component that does something on a parent.
 
-    Our template "3D FPS Game" (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) shows exactly this approach. It defines a trivial class that defines the logic of an enemy. The `TEnemy` is a `TCastleTransform` instance, and it adds itself as `TCastleScene` child, thus it receives events like `Update`. It an analogy of a Unit MonoBehaviour being added as a component to GameObject, and thus you can use the MonoBehaviour's `Update` method.
+    Our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) shows exactly this approach. It defines a trivial class that defines the logic of an enemy. The `TEnemy` is a `TCastleTransform` instance, and it adds itself as `TCastleScene` child (thus it receives events like `Update`, and when shooting rays you can ask "did I hit a `TEnemy`?". It's an analogy of a Unity `MonoBehaviour` being added as a component to GameObject, where you can use the MonoBehaviour's `Update` method.
 
     You can attach `TEnemy` to a parent by code (see again template "3D FPS Game" for the most trivial approach to this, it just enumerates enemies by finding them by name in the loaded design). Alternatively, you could add `TEnemy` in editor, if you register it using the editor (see https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer ).
 
@@ -95,6 +103,12 @@ An equivalent of it (but only for the particular scene) is in CGE `TCastleScene.
 In `Container.Fps.SecondsPassed`. See the https://castle-engine.sourceforge.io/manual_quick_2d_game.php for the most trivial usage example.
 
 In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value.
+
+## User interface scaling
+
+We have UI scaling, to adjust to any screen size smartly, and it works similar to Unity 5 canvas scaling. It allows to design assuming a specific window size, and as long as you set sensible anchors, the design will look reasonable at various screen resolutions (even with different aspect ratio). It merely scales the coordinates -- the actual rendering is done for the final resolution, so it looks "sharp" always.
+
+The scaling is configured using [CastleSettings.xml](https://castle-engine.io/manual_castle_settings.php) file. The default CGE editor "New Project" templates set UI scaling to adjust with a reference window size of 1600x900. See also [manual about user interface](https://castle-engine.sourceforge.io/manual_user_interface_and_2d_drawing.php).
 
 ## Unity Services
 
