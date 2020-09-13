@@ -87,6 +87,18 @@ my_project/
   ...                          <- any other subdirectories and files? Up to you. Consider docs/ and README.md.
 ```
 
+## What model formats are supported?
+
+See [Supported model formats](https://castle-engine.io/creating_data_model_formats.php). In short: glTF is the best :) This documentation page also links to instructions for various authoring tools "how to export your data".
+
+Test your models with [view3dscene](https://castle-engine.io/view3dscene.php) to see what is supported. If you double-click on a model from [CGE editor](https://castle-engine.io/manual_editor.php), it will automatically launch view3dscene.
+
+## Do you support FBX model format?
+
+No, and we will probably never do. FBX is a proprietary model format by Adobe (unless indirectly through some universal conversion library). Please don't use FBX, it's proprietary, and also not that good. Use glTF.
+
+If you have existing models in FBX format you can [convert them to glTF](https://github.com/facebookincubator/FBX2glTF). If you have the source versions of your models, possibly you can just reexport them from [your authoring software](https://castle-engine.io/creating_data_export.php) to glTF. You can also use [Blender](https://www.blender.org/) or a number of [other tools](https://github.com/KhronosGroup/glTF-Generator-Registry/blob/master/dist/REGISTRY.md) to convert between model formats.
+
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
 
 The `fps_game` example shows how to use our [Utilities for typical 3D games](https://castle-engine.io/manual_3d_utlities_overview.php) that are included in `CastleCreatures`, `CastleItems` and friend units. It is an older example, not using CGE editor.
@@ -142,3 +154,4 @@ However, for now, integration of CGE with 3rd-party services on desktops was pos
 If you're interested in shaders, you can of course replace or enhance the shaders used by our engine. 
 
 We have [compositing shaders](https://castle-engine.io/compositing_shaders.php) which is like Unity3d "surface shaders" but on steroids :)  I'm a bit proud of this, it really allows to easily write a piece of shader code and add it to some shapes, and (compared to Unity3d "surface shaders") it has some cool new features, like the ability to combine many effects (so you can write one shader effect, maybe add another shader effect), or changing shading of lights or textures or making proceduraly generated (on GPU) textures.
+
