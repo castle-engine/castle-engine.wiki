@@ -61,7 +61,7 @@ There are multiple ways how you can control CGE stuff:
 
     The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
 
-## What is the equivalent of `Assets` subdirectory in project?
+## What is the equivalent of Unity `Assets` subdirectory?
 
 You should place your game data in the `data` subdirectory of the project. See [manual about the "data" directory](https://castle-engine.io/manual_data_directory.php). It will be automatically packaged and available in your games.
 
@@ -89,13 +89,13 @@ my_project/
 
 ## What model formats are supported?
 
-See [Supported model formats](https://castle-engine.io/creating_data_model_formats.php). In short: glTF is the best :) This documentation page also links to instructions for various authoring tools "how to export your data".
+See [supported model formats](https://castle-engine.io/creating_data_model_formats.php). In short: glTF is the best :) This documentation page also links to instructions for various authoring tools "how to export your data".
 
 Test your models with [view3dscene](https://castle-engine.io/view3dscene.php) to see what is supported. If you double-click on a model from [CGE editor](https://castle-engine.io/manual_editor.php), it will automatically launch view3dscene.
 
 ## Do you support FBX model format?
 
-No, and we will probably never do. FBX is a proprietary model format by Adobe (unless indirectly through some universal conversion library). Please don't use FBX, it's proprietary, and also not that good. Use glTF.
+No, and we will probably never do (unless indirectly through some universal conversion library). FBX is a proprietary model format by Adobe. Please don't use FBX, it's proprietary (closed), and also not that good. Use glTF.
 
 If you have existing models in FBX format you can [convert them to glTF](https://github.com/facebookincubator/FBX2glTF). If you have the source versions of your models, possibly you can just reexport them from [your authoring software](https://castle-engine.io/creating_data_export.php) to glTF. You can also use [Blender](https://www.blender.org/) or a number of [other tools](https://github.com/KhronosGroup/glTF-Generator-Registry/blob/master/dist/REGISTRY.md) to convert between model formats.
 
