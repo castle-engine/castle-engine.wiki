@@ -12,6 +12,7 @@ Table of Contents:
 * [Should I use TCastleWindowBase or TCastleControlBase?](#should-i-use-tcastlewindowbase-or-tcastlecontrolbase)
 * [Where is Time.timeScale?](#where-is-timetimescale)
 * [Where is Time.deltaTime?](#where-is-timedeltatime)
+* [Making components inactive](#making-components-inactive)
 * [User interface scaling](#user-interface-scaling)
 * [Unity Services](#unity-services)
 * [Shaders](#shaders)
@@ -21,7 +22,7 @@ Table of Contents:
 
 `GameObject` in Unity is (simplifying) something that exists in your world, and may be visible, and may have children that are affected by a transformation.
 
-For game objects (not user-interface), the closest equivalent of `GameObject` in _Castle Game Engine_ is the `TCastleTransform` class. Instances of `TCastleTransform` can be arranged in a hierarchy, where each element transforms (moves, rotates, scales) the children. The most important class of CGE is the `TCastleScene`, which is a descendant of `TCastleTransform` that can actually render/animate/collide a model. Simply set `TCastleScene.Url` to load your model (like a glTF file) there.
+For game objects (not user-interface), the closest equivalent of `GameObject` in _Castle Game Engine_ is the [TCastleTransform](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html) class. Instances of `TCastleTransform` can be arranged in a hierarchy, where each element transforms (moves, rotates, scales) the children. The most important class of CGE is the `TCastleScene`, which is a descendant of `TCastleTransform` that can actually render/animate/collide a model. Simply set `TCastleScene.Url` to load your model (like a glTF file) there.
 
 Our manual documents `TCastleScene` and `TCastleTransform` features: https://castle-engine.io/manual_load_3d.php , https://castle-engine.io/manual_scene.php . Basically you can do stuff like
 
@@ -150,6 +151,14 @@ An equivalent of it (but only for the particular scene) is in CGE `TCastleScene.
 In `Container.Fps.SecondsPassed`. See the https://castle-engine.sourceforge.io/manual_quick_2d_game.php for the most trivial usage example.
 
 In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value.
+
+## Making components inactive
+
+Both `TCastleTransform` and `TCastleUserInterface` have a Boolean [Exists](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#Exists) property, by default `true`. Simply set it to `false` to make everything behave as if this component was *not* part of the hierarchy. Non-existing components are not visible, do not collide, do not handle any input, do not cause any events etc. So Unity `GameObject.SetActive(xxx)` translates to CGE `TCastleTransform.Exists := xxx`.
+
+You can also override their [GetExists](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#GetExists) methods. This is quite powerful sometimes, instead of imperatively *setting* the `Exists` property, you can *define a rule* in `GetExists` that determines object's existence. It is evaluated every frame. By default the `GetExists` method just returns the `Exists` property value.
+
+You can also control the `Collides` and `Pickable` and `Visible` properties of `TCastleTransform`. These are useful to make something e.g. visible but non-collidable, or collidable but invisible. Note that when `Exists` is `false`, it "overrides" them, and non-existing object never collides and is never visible.
 
 ## User interface scaling
 
