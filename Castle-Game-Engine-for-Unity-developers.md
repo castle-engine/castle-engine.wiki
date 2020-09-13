@@ -1,17 +1,5 @@
 If you come with a knowledge of another game engine, like _Unity_, this page will try to explain how some concepts map to _Castle Game Engine_. If you have any questions, remember to ask on [forum](https://forum.castle-engine.io/), [Discord chat or other places](https://castle-engine.io/talk.php).
 
-Table of Contents:
-
-* [What is the equivalent of Unity GameObject?](#what-is-the-equivalent-of-unity-gameobject)
-* [How to design a level composed from multiple assets, creatures etc.?](#how-to-design-a-level-composed-from-multiple-assets-creatures-etc)
-* [Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?](#where-to-place-code-for-specific-actors-like-creatures-items-what-is-the-equivalent-of-adding-a-monobehaviour-to-a-gameobject-in-unity)
-* [Why does editor template "3D FPS Game" show a different approach than examples/fps_game?](#why-does-editor-template-3d-fps-game-show-a-different-approach-than-examplesfps_game)
-* [Should I use TCastleWindowBase or TCastleControlBase?](#should-i-use-tcastlewindowbase-or-tcastlecontrolbase)
-* [Where is Time.timeScale?](#where-is-timetimescale)
-* [Where is Time.deltaTime?](#where-is-timedeltatime)
-* [User interface scaling](#user-interface-scaling)
-* [Unity Services](#unity-services)
-* [Shaders](#shaders)
 
 ## What is the equivalent of Unity `GameObject`?
 
@@ -72,6 +60,27 @@ There are multiple ways how you can control CGE stuff:
 2. You can also **assign events, like `OnPress`**. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
 
     The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
+
+## What is the equivalent of `Assets` subdirectory in project?
+
+You should place your game data in the `data` subdirectory of the project. See [manual about the "data" directory](https://castle-engine.io/manual_data_directory.php). It will be automatically packaged and available in your games.
+
+Everything inside your `data` subdirectory is loadable at runtime. In this sense, it is actually similar to `Assets/Resources/` subdirectory of Unity, if you care about details.
+
+Things that are not your game data (like your source code) should *not* be placed in the `data` subdirectory. The source code should live outside of data. Only the compiler must be able to find it (you can specify your sources locations using standard Lazarus _Project Options_ and/or (for building cross-platform projects) using [`<compiler_options>` in CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples)). By convention, most CGE examples place Pascal source code in the `code` subdirectory (or in top-level project directory), but this is really only a convention.
+
+The layout of a larger CGE project may be like this:
+
+```
+my_project/
+  CastleEngineManifest.xml     <- defines the project root, can be used by CGE build tool and CGE editor
+  data/                        <- game data lives here; up to you how to organize this into subdirectories
+    CastleSettings.xml         <- defines UI scaling, default font
+    ....
+  code/                        <- Pascal game code lives here; up to you how to organize this into subdirectories
+    ...
+  ...                          <- any other subdirectories? Up to you.
+```
 
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
 
