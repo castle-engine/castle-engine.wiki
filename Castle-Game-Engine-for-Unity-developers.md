@@ -73,13 +73,18 @@ The layout of a larger CGE project may be like this:
 
 ```
 my_project/
-  CastleEngineManifest.xml     <- defines the project root, can be used by CGE build tool and CGE editor
-  data/                        <- game data lives here; up to you how to organize this into subdirectories
+  CastleEngineManifest.xml     <- the project root; manifest XML file is used by CGE build tool and CGE editor
+  data/                        <- game data lives here; up to you how to organize this
     CastleSettings.xml         <- defines UI scaling, default font
-    ....
-  code/                        <- Pascal game code lives here; up to you how to organize this into subdirectories
+    example_image.png
+    example_model.gltf
+    state_main_menu.castle-user-interface
     ...
-  ...                          <- any other subdirectories? Up to you.
+  code/                        <- Pascal game code lives here; up to you how to organize this
+    gameinitialize.pas
+    gamestatemainmenu.pas
+    ...
+  ...                          <- any other subdirectories and files? Up to you. Consider docs/ and README.md.
 ```
 
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
