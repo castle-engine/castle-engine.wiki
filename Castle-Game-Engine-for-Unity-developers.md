@@ -4,11 +4,12 @@ Table of Contents:
 
 * [What is the equivalent of Unity GameObject?](#what-is-the-equivalent-of-unity-gameobject)
 * [How to design a level composed from multiple assets, creatures etc.?](#how-to-design-a-level-composed-from-multiple-assets-creatures-etc)
-* [Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject"?](#where-to-place-code-for-specific-actors-like-creatures-items-what-is-the-equivalent-of-adding-a-monobehaviour-to-a-gameobject)
+* [Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?](#where-to-place-code-for-specific-actors-like-creatures-items-what-is-the-equivalent-of-adding-a-monobehaviour-to-a-gameobject-in-unity)
 * [Why does editor template "3D FPS Game" show a different approach than examples/fps_game?](#why-does-editor-template-3d-fps-game-show-a-different-approach-than-examplesfps_game)
 * [Should I use TCastleWindowBase or TCastleControlBase?](#should-i-use-tcastlewindowbase-or-tcastlecontrolbase)
 * [Where is Time.timeScale?](#where-is-timetimescale)
 * [Where is Time.deltaTime?](#where-is-timedeltatime)
+* [User interface scaling](#user-interface-scaling)
 * [Unity Services](#unity-services)
 * [Shaders](#shaders)
 
