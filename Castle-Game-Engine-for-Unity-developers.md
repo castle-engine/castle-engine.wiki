@@ -42,31 +42,35 @@ See https://castle-engine.io/manual_2d_user_interface.php about 2D user interfac
 
 In the simplest case, for each 3D model, you create a `TCastleScene` instance. You can do this visually, using the [CGE editor](https://castle-engine.io/manual_editor.php), or from code.
 
-Follow the template "3D FPS Game" (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point). In the resulting project, open the design `data/state_play.castle-user-interface` in the editor, to actually see what I mean (in this and previous answer).
+Follow the template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point). In the resulting project, open the design `data/state_play.castle-user-interface` in the editor, to actually see what I mean (in this and previous answer).
 
-TODO: I'm working right now on comfortable gizmos to move/rotate/scale TCastleTransform in the editor. Yes, it is a critical feature to make the editor fully-functional -- which is why this feature blocks the CGE 7.0 release now :)
+Our goal with [CGE editor](https://castle-engine.io/manual_editor.php) is to provide an experience similar to Unity and other game engine editors. So you can drop 3D models on your design, and drag them to design a level. Yes, it's a work in progress -- but we'll get there, believe me :) Look how many [big features we managed to make already](https://castle-engine.io/features.php) :)
+
+TODO: I'm working right now on comfortable gizmos to move/rotate/scale TCastleTransform in the editor. It is a critical feature to make the editor fully-functional -- which is why this feature blocks the CGE 7.0 release now.
 
 ## Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?
 
 There are multiple ways how you can control CGE stuff:
 
-1. You can create class descendants from existing classes (including, but not limited to, `TCastleTransform` and `TCastleUserInterface` descendants), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
+1. You can **create class descendants from existing classes** (including, but not limited to, `TCastleTransform` and `TCastleUserInterface` descendants), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
 
-    This is a typical OOP approach. This is like _Unreal Engine_ that allows you to define your own actors classes that override base classes.
+    1. One way to use this is to **define a class like `TMyCreature`** that descends from `TCastleTransform` and `TCastleScene`. This class would control it's own transformation (e.g. it would change it's own `Translation` to move the creature) and it would possibly load some children (more `TCastleTransform` and `TCastleScene` instances) to show and animate the creature.
 
-    You can even register your custom classes to be available in the editor, to add/configure them visually, see https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer .
+        This is a classic OOP approach. This is like _Unreal Engine_ that allows you to define your own actor classes that override the base class.
 
-2. You can assign events, like `OnPress`. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
+        You can even [register your custom classes to be available in the editor, to add/configure them visually](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer).
+
+    2. Another way to use this is to **define non-visible components that enhance parent capabilities**. In this approach, you create your own descendant of `TCastleTransform` like `TEnemy`. `TEnemy` overrides the `Update` method of `TCastleTransform` to implement the "enemy logic". Then you "attach" the `TEnemy` instance to a parent that actually contains your creature (e.g. parent may be `TCastleScene`, if your "creature" is just one simple 3D model). The `TEnemy` this way can process `Update` and it will determine the parent transformation. The `TEnemy` can move the parent e.g. using `UniqueParent.Translation := ...` assignment.
+
+        This approach results in something similar to Unity `MonoBehaviour` composition. Effectively, you have a reusable component that does something on a parent.
+
+        Our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) shows exactly this approach. It defines a trivial class that defines the logic of an enemy. The `TEnemy` is a `TCastleTransform` instance, and it adds itself as `TCastleScene` child. Aside from being able to implement `TEnemy.Update`, it also means that when shooting rays you can ask "did I hit a `TEnemy`?".
+
+        You can attach `TEnemy` to a parent by code (see again template "3D FPS Game" for the most trivial approach to this, it just enumerates enemies by finding them by name in the loaded design). Alternatively, you could add `TEnemy` in editor, if you [register it with the editor](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer).
+
+2. You can also **assign events, like `OnPress`**. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
 
     The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
-
-3. You can use composition to add components that handle parent behavior. You can simply create your own descendant of `TCastleTransform` like `TEnemy`. `TEnemy` would override the `Update` method of `TCastleTransform` to implement the "enemy logic". Then you can "attach" this instance to a parent that contains your creature (e.g. parent may be `TCastleScene`, if your "creature" is just one simple 3D model). The `TEnemy` this way can process `Update` and can determine the parent transformation. The `TEnemy` can access the parent e.g. using `TCastleTransform.UniqueParent` property.
-
-    This approach results in something similar to Unity `MonoBehaviour` composition. Effectively, you have a reusable component that does something on a parent.
-
-    Our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) shows exactly this approach. It defines a trivial class that defines the logic of an enemy. The `TEnemy` is a `TCastleTransform` instance, and it adds itself as `TCastleScene` child (thus it receives events like `Update`, and when shooting rays you can ask "did I hit a `TEnemy`?". It's an analogy of a Unity `MonoBehaviour` being added as a component to GameObject, where you can use the MonoBehaviour's `Update` method.
-
-    You can attach `TEnemy` to a parent by code (see again template "3D FPS Game" for the most trivial approach to this, it just enumerates enemies by finding them by name in the loaded design). Alternatively, you could add `TEnemy` in editor, if you register it using the editor (see https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer ).
 
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
 
