@@ -112,7 +112,7 @@ Test your models with [view3dscene](https://castle-engine.io/view3dscene.php) to
 
 ## Do you support FBX model format?
 
-No, and we will probably never do (unless indirectly through some universal conversion library). FBX is a proprietary model format by Adobe. Please don't use FBX, it's proprietary (closed), and also not that good. Use glTF.
+No, and we will probably never do (unless indirectly through some universal conversion library). FBX is a proprietary model format by Adobe. Please don't use FBX, it's proprietary (the Adobe specification of FBX is "secret" deliberately, and Adobe only sanctions using FBX through it's paid SDK), and also not that good. Use glTF.
 
 If you have existing models in FBX format you can [convert them to glTF](https://github.com/facebookincubator/FBX2glTF). If you have the source versions of your models, possibly you can just reexport them from [your authoring software](https://castle-engine.io/creating_data_export.php) to glTF. You can also use [Blender](https://www.blender.org/) or a number of [other tools](https://github.com/KhronosGroup/glTF-Generator-Registry/blob/master/dist/REGISTRY.md) to convert between model formats.
 
