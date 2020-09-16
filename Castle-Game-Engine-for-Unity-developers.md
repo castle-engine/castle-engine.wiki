@@ -78,6 +78,8 @@ There are multiple ways how you can control CGE stuff:
 
     The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
 
+3. You can also **control things from outside, e.g. control all creatures from the state instance**. You don't have to think in Unity terms where "every MonoBehaviour has to be attached to some `GameObject`". Instead, the state like `TStatePlay` (see above mentioned template _"3D FPS Game"_) has its own methods to `Update` and handle input. The state can keep references to everything you have in your world, and it can control them.
+
 ## What is the equivalent of Unity `Assets` subdirectory?
 
 You should place your game data in the `data` subdirectory of the project. See [manual about the "data" directory](https://castle-engine.io/manual_data_directory.php). It will be automatically packaged and available in your games.
