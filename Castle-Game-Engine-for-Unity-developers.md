@@ -146,7 +146,11 @@ In both cases, you can use Lazarus as an IDE -- to write code, debug etc. In bot
 
 ## Where is `Time.timeScale`?
 
-An equivalent of it (but only for the particular scene) is in CGE `TCastleScene.TimePlayingSpeed`.
+An equivalent is to set `MyViewport.Items.TimeScale`.
+
+It is specific to the given world, which is an instance of `TCastleAbstractRootTransform` available in `MyViewport.Items`. Simple games will just have one viewport, a `TCastleViewport` instance. Multiple instances of `TCastleViewport` are possible, and then can share the same world, or show a different world (just assign `Items` between).
+
+There in an additional time scaling possible by `TCastleScene.TimePlayingSpeed`. This is local in given `TCastleScene` instance.
 
 ## Where is `Time.deltaTime`?
 
