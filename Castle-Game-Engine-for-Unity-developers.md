@@ -156,7 +156,7 @@ There in an additional time scaling possible by `TCastleScene.TimePlayingSpeed`.
 
 In `Container.Fps.SecondsPassed`. See the https://castle-engine.sourceforge.io/manual_quick_2d_game.php for the most trivial usage example.
 
-In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value.
+In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value. This one is already scaled (if you used `MyViewport.Items.TimeScale` mentioned above).
 
 ## Making components inactive
 
