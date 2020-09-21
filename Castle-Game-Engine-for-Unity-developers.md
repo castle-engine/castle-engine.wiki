@@ -118,15 +118,15 @@ If you have existing models in FBX format you can [convert them to glTF](https:/
 
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
 
-The `fps_game` example shows how to use our [Utilities for typical 3D games](https://castle-engine.io/manual_3d_utlities_overview.php) that are included in `CastleCreatures`, `CastleItems` and friend units. It is an older example, not using CGE editor.
+The `examples/fps_game` example shows how to use our [Utilities for typical 3D games](https://castle-engine.io/manual_3d_utlities_overview.php) that are included in `CastleCreatures`, `CastleItems` and friend units. It is an older example, not using CGE editor.
 
 On one hand, the `examples/fps_game` approach gives you more things "out of the box" now. E.g. using this approach, you can trivially get a creature that knows how to travel in 3D space, how to approach an enemy to have a good position to shoot a missile or do a close-range attack. On the other hand, `examples/fps_game` approach doesn't map nicely to CGE editor, and is not absolulety flexible (although it may be quite enough for a typical first-person shooter, and there are many ways to customize it -- see subpages of https://castle-engine.io/manual_high_level_3d_classes.php , and see TMedKitResource and TMedKit classes in `fps_game`).
 
-So `examples/fps_game` and our template "3D FPS Game" present a *different* approach to creating an FPS game. We know about it, and it as a TODO, of course we want to remove this discrepancy. The plan to do this is mentioned at the bottom of https://castle-engine.io/manual_3d_utlities_overview.php and https://castle-engine.io/planned_features.php . Basically our API from CastleCreatures will be adjusted to easily create a "ready" TEnemy with more intelligence out of the box. IOW, we will make the approach from template "3D FPS Game" more powerful, it will be trivial to create your own `TEnemy` that has advanced intelligence.
+So `examples/fps_game` and our template "3D FPS Game" present indeed a **different** approach to creating an FPS game. We know about it, and it is a TODO, of course we want to remove this discrepancy. The plan to do this is mentioned at the bottom of https://castle-engine.io/manual_3d_utlities_overview.php and https://castle-engine.io/planned_features.php . Basically our API from CastleCreatures will be adjusted to easily create a "ready" TEnemy with more intelligence out of the box. IOW, we will make the approach from template _"3D FPS Game"_ more powerful, it will be trivial to create your own `TEnemy` that has advanced intelligence.
 
 What to do right now:
 
-- If you want to have flexibility, I would advice following "3D FPS Game" template idea, and create your own creature AI.
+- If you want to have flexibility, I would advice following _"3D FPS Game"_ template idea, and create your own creature AI. This is the better approach long-term, and it is the approach which we will focus on (extending it in the future).
 
 - Only if you want to have something close to what `examples/fps_game` presents, i.e. a typical first-person shooter, then follow `examples/fps_game` approach.
 
