@@ -52,8 +52,6 @@ Follow the template _"3D FPS Game"_ (create it by running our editor, choose _"N
 
 Our goal with [CGE editor](https://castle-engine.io/manual_editor.php) is to provide an experience similar to Unity and other game engine editors. So you can drop 3D models on your design, and drag them to design a level. Yes, it's a work in progress -- but we'll get there, believe me :) Look how many [big features we managed to make already](https://castle-engine.io/features.php) :)
 
-TODO: I'm working right now on comfortable gizmos to move/rotate/scale TCastleTransform in the editor. It is a critical feature to make the editor fully-functional -- which is why this feature blocks the CGE 7.0 release now.
-
 ## Where to place code for specific actors (like creatures, items)? What is the equivalent of "adding a MonoBehaviour to a GameObject" in Unity?
 
 There are multiple ways how you can control CGE stuff:
