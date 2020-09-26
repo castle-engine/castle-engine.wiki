@@ -21,7 +21,7 @@ On the server, you can build _Castle Game Engine_ projects in an automated fashi
 
 The service is available as a reward for [supporting CGE on Patreon at a higher tier](https://www.patreon.com/castleengine). We also use it internally, to test CGE itself after every commit.
 
-The plan is to make the service completely free for <i>public open-source projects</i>. Please [support CGE on Patreon to make it happen!](https://www.patreon.com/castleengine).
+The plan is to make the service completely free for <i>public open-source projects</i>. Please [support CGE on Patreon to make it happen!](https://www.patreon.com/castleengine)
 
 If you are interested in this, just [send an email to Michalis Kamburelis](mailto:michalis@castle-engine.io). We will set everything up.
 
