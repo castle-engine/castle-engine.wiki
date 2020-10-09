@@ -6,10 +6,14 @@ This page collects some miscellaneous information.
 
 Table of Contents:
 
+* [Attaching objects to bones](#attaching-objects-to-bones)
 * [Collisions when your glTF mesh uses skinned animation](#collisions-when-your-gltf-mesh-uses-skinned-animation)
 * [Switching to Phong lighting model (for performance or just different look)](#switching-to-phong-lighting-model-for-performance-or-just-different-look)
 * [Gamma Correction](#gamma-correction)
 
+# Attaching objects to bones
+
+This is available using `TCastleScene.ExposeTransforms`. You can "expose" a bone transformation as `TCastleTransform` child and attach there a scene. See https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/ .
 
 # Collisions when your glTF mesh uses skinned animation
 
