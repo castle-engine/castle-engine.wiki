@@ -27,3 +27,5 @@ This page is the opposite of the manual page [How to optimize your games](https:
     This makes calculations more correct with respect to reality. This should be turned "on" from the begging of working on your graphic assets -- as it necessarily affects to colors of everything.
 
 * Also try and use one of the [tone mapping](https://castle-engine.io/apidoc-unstable/html/CastleRendererBaseTypes.html#ToneMapping) options if you feel they improve your colors.
+
+* You can increase the number of allowed lights per shape using <code>Scene.Attributes.MaxLightsPerShape</code>. <a href="https://castle-engine.io/view3dscene.php">view3dscene</a> has a menu item to experiment with it (<em>"View -> Max Lights Per Shape..."</em>). A test model is in <a href="https://github.com/castle-engine/demo-models/tree/master/gltf/multiple_animated_lights">demo-models: gltf/multiple_animated_lights</a>.
