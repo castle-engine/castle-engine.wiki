@@ -188,3 +188,7 @@ Note that *we try to do most of our changes without breaking compatibility, mere
         WritelnLog('Pressed on material ' + Pick.Triangle^.MaterialInfo.Node.X3DName);
     end;
     ```
+
+* If use `RenderContext`, it has been moved to `CastleRenderContext` unit. Add it to your uses clause, if necessary.
+
+* Some enumerated types have been moved to `CastleRenderOptions`. Add it to your uses clause, if necessary.
