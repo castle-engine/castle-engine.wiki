@@ -26,23 +26,24 @@ The engine can handle transparency at each `Shape` in 3 ways:
 
 - No handling of transparency, i.e. the object is **opaque**.
 
-- Handle transparency using **alpha-testing**, which means that at each pixel, we test the shape color (which is a result of mixing material color, per-vertex colors, and texture colors). If the shape color's alpha is > 0.5 then the pixel is rendered (as if the shape was opaque at this pixel). Otherwise the pixel is not rendered (as if the shape was completely invisible at this pixel).
+- Handle transparency using **alpha-testing**, which means that at each pixel, we test the shape RGBA color (which is a result of mixing material color, per-vertex colors, and texture colors). If the shape color's alpha is > 0.5 then the pixel is rendered (as if the shape was opaque at this pixel). Otherwise the pixel is not rendered (as if the shape was completely invisible at this pixel).
 
-    While _alpha-testing_ is a less capable algorithm than _blending_ (cannot account for partial transparency), it also doesn't have various problems unavoidable with blending, and mentioned on this page. E.g. alpha-testing works without any problems with [shadow maps](https://castle-engine.io/x3d_extensions_shadow_maps.php).
+    While _alpha-testing_ is a less capable algorithm than _blending_ (as alpha-testing cannot account for partial transparency), it also doesn't have various problems unavoidable with blending, and mentioned on this page. E.g. alpha-testing works without any problems with [shadow maps](https://castle-engine.io/x3d_extensions_shadow_maps.php).
 
 - Finally, engine can handle transparency using **blending**. This means that all partially-transparent shapes are rendered _after_ all other shapes (that are opaque or use alpha-testing). Moreover,
 
-    - the partially-transparent shapes are rendered with Z-testing but without Z-writing. This means that partially-transparent shapes that are behind opaque objects are correctly hidden, but partially-transparent shapes in front of any opaque objects are always considered visible (even if they are behind other transparent objects).
-
-        The above sentence already points to some possible problems. 
-
-        1. "Sorting shapes" means that each object is a whole. We sort them using "distance to the middle of the bounding box" (which is the default, when [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) is `bs3D` and it is not overridden by `TNavigationInfoNode.BlendingSort` in the loaded model). But shapes may be concave and intertwined in various crazy ways in 3D. It is not possible to strictly say "X is in front of Y" in general for two shapes, because they may be sometimes in front, sometimes in behind each other, at each pixel of the screen. So using _blending_ requires that partially-transparent shapes stay simple, preferably convex and not mixed with each other at the same distance from camera.
-
-        2. This approach means that shape with alpha = 0.99 (partially-transparent) is very different than the shape with alpha = 1.0. Which is not intuitive, because even epsilon change in alpha has drastic change in how the shape is rendered.
+    - the partially-transparent shapes are rendered with Z-testing but without Z-writing. This means that partially-transparent shapes that are behind opaque objects are correctly hidden, but partially-transparent shapes in front of all opaque objects are always considered visible (even if they are behind other transparent objects).
 
     - when the partially-transparent pixel is rendered, it is mixed with the existing screen color using the "blending equation". By default is it `screen_color.rgb = incoming_color.rgb * incoming_color.a + screen_color.rgb * (1 - incoming_color.a)`. This equation can be configured using [Scene.Attributes.BlendingSourceFactor](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSourceFactor), [Scene.Attributes.BlendingDestinationFactor](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingDestinationFactor) and can be overridden per-shape using [Appearance.blendMode](https://castle-engine.io/x3d_extensions.php#section_ext_blending).
 
     - the partially-transparent shapes are rendered in back-to-front order (by default, see `Scene.Attributes.BlendingSort` mentioned above). That is because the default blending equation (see above) assumes such order. Some other blending equations do not require sorting, and thus `Scene.Attributes.BlendingSort` may be `bsNone`, but they look less realistic. 
+
+The "ordering shapes" stage means that each shape is treated as a whole. We sort shape using "distance to the middle of the bounding box" (which is the default, when [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) is `bs3D` and it is not overridden by `TNavigationInfoNode.BlendingSort` in the loaded model). _The possible problem:_ in some cases, shapes may be concave and intertwined in various crazy ways in 3D. It is not possible to strictly say "X is in front of Y" in general for two shapes, because they may be sometimes in front, sometimes behind each other, at each pixel of the screen. So using _blending_ requires that partially-transparent shapes stay simple, preferably convex and not mixed with each other at the same distance from camera.
+
+<!-- This is true, but imprecise:
+        2. This approach means that shape with alpha = 0.99 (partially-transparent) is very different than the shape with alpha = 1.0. Which is not intuitive, because even epsilon change in alpha has drastic change in how the shape is rendered.
+-->
+
 
 ## How does engine determine what algorithm to use
 
