@@ -24,7 +24,7 @@ While _Castle Game Engine_ tries to make it work "out of the box" correctly in u
 
 The engine can handle transparency at each `Shape` in 3 ways:
 
-- No handling is transparency, i.e. the object is **opaque**.
+- No handling of transparency, i.e. the object is **opaque**.
 
 - Handle transparency using **alpha-testing**, which means that at each pixel, we test the shape color (which is a result of mixing material color, per-vertex colors, and texture colors). If the shape color's alpha is > 0.5 then the pixel is rendered (as if the shape was opaque at this pixel). Otherwise the pixel is not rendered (as if the shape was completely invisible at this pixel).
 
