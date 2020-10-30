@@ -65,7 +65,7 @@ Within a single `TCastleScene`, the engine sorts the shapes automatically by def
 
 - As mentioned above, this is controlled by [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) which is `bs3D` by default, and can be overridden by [TNavigationInfoNode.BlendingSort](https://castle-engine.io/x3d_implementation_navigation_extensions.php#section_ext_blending_sort) in the loaded model.
 
-- You can set `Scene.Attributes.BlendingSort` to `bs2D` for 2D models. This makes their sorting faster. When importing Spine models, they automatically have `NavigationInfo.blendingSort = "2D"` so they automatically use this sorting.
+- You can set `Scene.Attributes.BlendingSort` to `bs2D` for 2D models. This makes their sorting faster. When importing [[Spine]] models, they automatically have `NavigationInfo.blendingSort = "2D"` so they automatically use this sorting.
 
 - You can set `Scene.Attributes.BlendingSort` to `bsNone`. This makes rendering faster, but assumes that you will never have more than one partially-transparent shapes visible in front of an opaque shape, or that your blending equation makes the order irrelevant.
 
