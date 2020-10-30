@@ -8,9 +8,17 @@ While _Castle Game Engine_ tries to make it work "out of the box" correctly in u
 
 ## Terminology
 
-* _Transparency_ is a value in 0..1 range, where 0 means that object is opaque, and 1 means that object is completely transparent (invisible). The X3D material nodes have a `Transparency` property, [TPhysicalMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPhysicalMaterialNode.html#Transparency), [TMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TMaterialNode.html#Transparency), [TUnlitMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TUnlitMaterialNode.html#Transparency).
+* _Transparency_ is a value in 0..1 range, where 0 means that object is opaque, and 1 means that object is completely transparent (invisible). 
 
-* _Alpha_ is "opaqueness", it is defined simply as _"1.0 - transparency"_. When you provide an RGBA color (`TCastleColor`, which is just equal to `TVector4`) then the last (4th) component is _alpha_. When you provide an RGBA texture, then it includes an alpha channel. When you provide a texture without alpha channel (like RGB or grayscale) then it is always treated like _alpha is 1.0 everywhere_, i.e. it is fully opaque.
+    The X3D material nodes have a `Transparency` property, [TPhysicalMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPhysicalMaterialNode.html#Transparency), [TMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TMaterialNode.html#Transparency), [TUnlitMaterialNode.Transparency](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TUnlitMaterialNode.html#Transparency).
+
+* _Alpha_ is "opaqueness", it is defined simply as _"1.0 - transparency"_. So alpha = 0.0 is something "completely invisible", alpha = 1.0 is "something totally opaque".
+
+    When you provide an RGBA color (`TCastleColor`, which is just equal to `TVector4`) then the last (4th) component is _alpha_. 
+
+    When you provide an RGBA texture, then it includes an alpha channel. 
+
+    When you provide a texture without alpha channel (like RGB or grayscale) then it is always treated like _alpha is 1.0 everywhere_, i.e. it is fully opaque.
 
 ## How various algorithms for transparency work
 
