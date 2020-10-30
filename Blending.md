@@ -2,7 +2,7 @@
 
 ## Introduction
 
-_Blending_ is the technique to render _partially transparent_ objects in real-time graphic APIs. _Partially transparent_ objects mean that it accounts for transparency values between `0.0` and `1.0`, i.e. `0.25` or `0.5`.
+_Blending_ is the technique to render _partially transparent_ objects in real-time graphic APIs. _Partially transparent_ objects mean that the algorithm accounts for transparency values between `0.0` and `1.0`, e.g. `0.25` or `0.5`.
 
 While _Castle Game Engine_ tries to make it work "out of the box" correctly in usual cases, there are various edge-cases that require the developer and/or graphic artist to know how the algorithm works, and tweak something.
 
