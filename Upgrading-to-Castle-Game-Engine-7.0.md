@@ -189,6 +189,8 @@ Note that *we try to do most of our changes without breaking compatibility, mere
     end;
     ```
 
-* If use `RenderContext`, it has been moved to `CastleRenderContext` unit. Add it to your uses clause, if necessary.
+* The `RenderContext` singleton and related types has been moved to `CastleRenderContext` unit. Add it to your uses clause, if necessary.
 
 * Some enumerated types have been moved to `CastleRenderOptions`. Add it to your uses clause, if necessary.
+
+* Do not use `CastleRenderer` unit anymore. It contained a lot of internal things, which are now moved to `CastleInternalRenderer`. The only important feature there were rendering attributes, now in unit `CastleRenderOptions`. The `CastleRenderer` unit is now only a skeleton for backward-compatibility.
