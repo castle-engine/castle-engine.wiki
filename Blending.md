@@ -63,7 +63,7 @@ You can explicitly override this auto-detection using [TAppearanceNode.AlphaChan
 
 ## Sorting
 
-**Within a single `TCastleScene`, the engine sorts the shapes automatically by default. **
+_Within a single `TCastleScene`, the engine sorts the shapes automatically by default._
 
 - As mentioned above, this is controlled by [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) which is `bs3D` by default, and can be overridden by [TNavigationInfoNode.BlendingSort](https://castle-engine.io/x3d_implementation_navigation_extensions.php#section_ext_blending_sort) in the loaded model.
 
@@ -79,7 +79,7 @@ NavigationInfo {
 }
 ```
 
-**The engine does not sort the list of `TCastleScene` instances by default.**
+_The engine does not sort the list of `TCastleScene` instances by default._
 
 You need to do this explicitly, using [TCastleTransform.SortBackToFront2D](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#SortBackToFront2D)  method. You should call this method always after you add a partially-transparent object, or move partially-transparent object or camera in such way that the order of rendering should change. In usual cases, you call this using `Viewport.Items.SortBackToFront2D`.
 
