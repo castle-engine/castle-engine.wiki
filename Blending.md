@@ -51,7 +51,9 @@ Engine makes the decision about blending per-shape.
 
 By default (if [TAppearanceNode.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TAppearanceNode.html#AlphaChannel) is `acAuto`) the engine looks at material `transparency` field, and the texture's alpha channel. If `transparency` is > 0, or if the texture has non-trivial alpha channel (this is detected by analyzing alpha contents, see [TEncodedImage.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/CastleImages.TEncodedImage.html#AlphaChannel) description), then we use blending.
 
-You can explicitly override this auto-detection using [TAppearanceNode.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TAppearanceNode.html#AlphaChannel) field. 
+Note that this auto-detection cannot be perfect in all cases. For example, the alpha channel detection at the image ([TEncodedImage.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/CastleImages.TEncodedImage.html#AlphaChannel)) is a heuristic, with some alpha tolerance. And what happens when multiple textures are used, with different alpha channel? Again, the engine assumes something reasonable, but it may not be what you want. Also, if you use GLSL shader code to set/modify alpha value, then the engine doesn't know about it (in general, engine never parses your GLSL code).
+
+You can explicitly override this auto-detection using [TAppearanceNode.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TAppearanceNode.html#AlphaChannel) field. This makes sense when engine  doesn't do what you expect.
 
 - It can be set by Pascal code.
 
@@ -72,3 +74,11 @@ Within a single `TCastleScene`, the engine sorts the shapes automatically by def
 The engine does not sort the list of `TCastleScene` instances by default. You need to do this explicitly, using [TCastleTransform.SortBackToFront2D](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#SortBackToFront2D)  method. You should call this method always after you add a partially-transparent object, or move partially-transparent object or camera in such way that the order of rendering should change. In usual cases, you call this using `Viewport.Items.SortBackToFront2D`.
 
 In the future engine releases, we hope to remove the need to call `Viewport.Items.SortBackToFront2D`. Everything else mentioned on this page, all these complications -- are just unavoidable when using blending (you will find them in other game engines too), so they will likely stay forever.
+
+## 2D drawing of primitives and images
+
+If you draw using [DrawPrimitive2D](https://castle-engine.io/apidoc-unstable/html/CastleGLUtils.html#DrawPrimitive2D), [DrawRectangle](https://castle-engine.io/apidoc-unstable/html/CastleGLUtils.html#DrawRectangle) etc. -- they automatically use blending when provided color has alpha < 1. They take blending factors (that determine the "blending equation" mentioned above) as explicit arguments.
+
+If you draw using [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html) then it automatically determines alpha treatment looking at image contents and the [TDrawableImage.Color](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#Color). You can override alpha treatment by [TDrawableImage.Alpha](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#Alpha) property, there are also properties to determine blending equation: [TDrawableImage.BlendingSourceFactor](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#BlendingSourceFactor), [TDrawableImage.BlendingDestinationFactor](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#BlendingDestinationFactor).
+
+The above routines are used by user interface rendering, e.g. by `TCastleButton` or `TCastleImageControl` rendering, so they follow the same alpha treatment. The [TCastleImageControl.AlphaChannel](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html#AlphaChannel] allows to control blending in case of `TCastleImageControl`, underneath it uses `TDrawabbleImage` to render.
