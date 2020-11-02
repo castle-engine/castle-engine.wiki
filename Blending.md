@@ -63,7 +63,7 @@ You can explicitly override this auto-detection using [TAppearanceNode.AlphaChan
 
 ## Sorting
 
-Within a single `TCastleScene`, the engine sorts the shapes automatically by default. 
+**Within a single `TCastleScene`, the engine sorts the shapes automatically by default. **
 
 - As mentioned above, this is controlled by [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) which is `bs3D` by default, and can be overridden by [TNavigationInfoNode.BlendingSort](https://castle-engine.io/x3d_implementation_navigation_extensions.php#section_ext_blending_sort) in the loaded model.
 
@@ -71,7 +71,17 @@ Within a single `TCastleScene`, the engine sorts the shapes automatically by def
 
 - You can set `Scene.Attributes.BlendingSort` to `bsNone`. This makes rendering faster, but assumes that you will never have more than one partially-transparent shapes visible in front of an opaque shape, or that your blending equation makes the order irrelevant.
 
-The engine does not sort the list of `TCastleScene` instances by default. You need to do this explicitly, using [TCastleTransform.SortBackToFront2D](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#SortBackToFront2D)  method. You should call this method always after you add a partially-transparent object, or move partially-transparent object or camera in such way that the order of rendering should change. In usual cases, you call this using `Viewport.Items.SortBackToFront2D`.
+You can also override sorting inside the X3D model. E.g. add this to force 2D sorting in X3D classic encoding:
+
+```
+NavigationInfo { 
+  blendingSort "2D" 
+}
+```
+
+**The engine does not sort the list of `TCastleScene` instances by default.**
+
+You need to do this explicitly, using [TCastleTransform.SortBackToFront2D](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#SortBackToFront2D)  method. You should call this method always after you add a partially-transparent object, or move partially-transparent object or camera in such way that the order of rendering should change. In usual cases, you call this using `Viewport.Items.SortBackToFront2D`.
 
 In the future engine releases, we hope to remove the need to call `Viewport.Items.SortBackToFront2D`. Everything else mentioned on this page, all these complications -- are just unavoidable when using blending (you will find them in other game engines too), so they will likely stay forever.
 
