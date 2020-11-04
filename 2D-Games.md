@@ -41,7 +41,7 @@ A similar approach is to draw your game using multiple `TCastleImageControl` ins
 
 Use `TCastleViewport`. Add `TCastleViewport` control to the window, and inside it draw things by creating `TCastleScene` instances.
 
-You should call `TCastleViewport.Setup2D` on the viewport to easily make it suitable for 2D games, and call `TCastleScene.Setup2D` to easily make it suitable for 2D games. When using [CGE editor](https://castle-engine.io/manual_editor.php), it already has in the menu components _"Viewport (Configured For 2D)"_ and (TODO) _"Scene (Configured For 2D)"_.
+You should call `TCastleViewport.Setup2D` on the viewport to easily make it suitable for 2D games, and call `TCastleScene.Setup2D` to easily make it suitable for 2D games. When using [CGE editor](https://castle-engine.io/manual_editor.php), it already has in the menu components _"Viewport (Configured For 2D)"_ and _"Scene (Optimal Blending for 2D Models)"_.
 
 - Manual:
     - https://castle-engine.io/manual_load_3d.php introduces the `TCastleScene`.
