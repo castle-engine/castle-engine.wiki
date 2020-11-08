@@ -194,3 +194,7 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 * Some enumerated types have been moved to `CastleRenderOptions`. Add it to your uses clause, if necessary.
 
 * Do not use `CastleRenderer` unit anymore. It contained a lot of internal things, which are now moved to `CastleInternalRenderer`. The only important feature there were rendering attributes, now in unit `CastleRenderOptions`. The `CastleRenderer` unit is now only a skeleton for backward-compatibility.
+
+* `NewGLUQuadric` and `CastleGluSphere` are removed. These were "thin" wrappers over libGLU quadric routines, and we no longer use libGLU. They have been marked "deprecated" since a long time, and they never worked on mobile.
+
+    To render quadrics, use TCastleScene, with various 3D and 2D primitives https://castle-engine.io/x3d_implementation_geometry3d.php , https://castle-engine.io/x3d_implementation_geometry2d.php like TSphereNode, TDisk2DNode etc.
