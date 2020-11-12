@@ -42,7 +42,7 @@ my_sprite_sheet.starling-xml#fps:10,anim-naming:strict-underscore
 
 The available parameters now are:
 
-* `fps:<integer>`
+* `fps:<float>`
 
     Frames per second, determine the default animation speed. Note that you can later adjust the time at runtime using [TimePlayingSpeed](https://castle-engine.io/apidoc-unstable/html/CastleSceneCore.TCastleSceneCore.html#TimePlayingSpeed), just like with any `TCastleScene`.
 
