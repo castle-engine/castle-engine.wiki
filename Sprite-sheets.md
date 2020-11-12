@@ -46,6 +46,8 @@ The available parameters now are:
 
     Frames per second, determine the default animation speed. Note that you can later adjust the time at runtime using [TimePlayingSpeed](https://castle-engine.io/apidoc-unstable/html/CastleSceneCore.TCastleSceneCore.html#TimePlayingSpeed), just like with any `TCastleScene`.
 
+    By default we use 4 frames per second.
+
 * `anim-naming:strict-underscore|trailing-number` (only for the _Starling_ format)
 
     Frames in Starling file can be named freely, and it is up to the loader to determine what constitutes an animation. Two values are possible:
