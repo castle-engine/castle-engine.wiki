@@ -36,6 +36,7 @@ my_sprite_sheet.starling-xml#fps:10
 
 or
 
+```
 my_sprite_sheet.starling-xml#fps:10,anim-naming:strict-underscore
 ```
 
