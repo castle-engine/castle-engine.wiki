@@ -56,6 +56,8 @@ The available parameters now are:
 
     - `trailing-number`: The consecutive animation frames do not need any character between animation name and the frame number. So e.g. `walk1` and `walk2` will work (resulting in animation name `walk`) just like `walk_1` and `walk_2` (underscore is optional, but still stripped, so it also results in animation name `walk`).
 
+Parameters are passed using an anchor separated by a comma, with a colon between the value and the next option name.
+
 # Notes for pixel-art games
 
 By default, textures have filtering applied, to make them look smooth when scaled.
