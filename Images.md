@@ -43,6 +43,7 @@ These are the parameters:
     Width of chosen rectangle (in image pixels)
 
 * `height` 	
+
     Height of chosen rectangle (in image pixels)
 
 All the parameters are integers (we have not yet found a use-case to make them floats, but please tell us if you have such use-case).
