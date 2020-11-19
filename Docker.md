@@ -6,6 +6,7 @@ Table of Contents:
 * [Using the Docker image to compile CGE applications](#using-the-docker-image-to-compile-cge-applications)
 * [Limitations](#limitations)
 * [Updating the Docker image](#updating-the-docker-image)
+* [Sources][#sources]
 
 # Using Castle Game Engine inside a Docker image
 
@@ -149,3 +150,7 @@ docker images -q | xargs docker rmi # remove all images
 
 This way, there is no need to update the Docker image often. The Docker image `...:cge-none` doesn't change often. So you can use this 
 Docker image just to have the Android tools, texture compression tools etc.
+
+# Sources
+
+The bash script, Dockerfiles, Jenkinksfiles etc. to generate these Docker images are open-source on https://github.com/castle-engine/castle-engine-cloud-builds-tools 
