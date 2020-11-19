@@ -6,7 +6,7 @@ Table of Contents:
 * [Using the Docker image to compile CGE applications](#using-the-docker-image-to-compile-cge-applications)
 * [Limitations](#limitations)
 * [Updating the Docker image](#updating-the-docker-image)
-* [Sources][#sources]
+* [Sources](#sources)
 
 # Using Castle Game Engine inside a Docker image
 
@@ -153,4 +153,4 @@ Docker image just to have the Android tools, texture compression tools etc.
 
 # Sources
 
-The bash script, Dockerfiles, Jenkinksfiles etc. to generate these Docker images are open-source on https://github.com/castle-engine/castle-engine-cloud-builds-tools 
+The bash script, Dockerfiles, Jenkinksfiles etc. to generate these Docker images are open-source on https://github.com/castle-engine/castle-engine-cloud-builds-tools .
