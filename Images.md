@@ -49,3 +49,27 @@ These are the parameters:
 All the parameters are integers (we have not yet found a use-case to make them floats, but please tell us if you have such use-case).
 
 Note that if you specify area that is too large (outside of the actual image area), the excessive pixels will show the clamped image border (the image is simply rendered as a texture with repeat=FALSE).
+
+# Image types in CGE
+
+- [TEncodedImage](https://castle-engine.io/apidoc-unstable/html/CastleImages.TEncodedImage.html) is an image loaded to a regular memory (RAM) to operate on it by Pascal code (that is, on CPU). 
+
+    Important descendant of `TEncodedImage` is [TCastleImage](https://castle-engine.io/apidoc-unstable/html/CastleImages.TCastleImage.html) which is an image that is expressed in memory as directly-accessible array of pixels. It has more descendants for grayscale, RGB, RGBA, float-based images etc. If you want to edit image on CPU, this is what you will use. E.g. create [TRGBAlphaImage](https://castle-engine.io/apidoc-unstable/html/CastleImages.TRGBAlphaImage.html) and iterate over [TRGBAlphaImage.Pixels](https://castle-engine.io/apidoc-unstable/html/CastleImages.TRGBAlphaImage.html#Pixels). There are many methods to draw lines, shapes, text to the image.
+
+    Images are usually 2D, but we also support 3D, for 3D (volumetric) textures.
+
+- [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html) holds an image (loaded from `TEncodedImage`) on GPU. It can be actually rendered on screen.
+
+     Also, you can edit this image by drawing to it on GPU, see [TDrawableImage.RenderToImageBegin](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#RenderToImageBegin). Example is in [examples/images_videos/draw_images_on_gpu.lpr](https://github.com/castle-engine/castle-engine/blob/master/examples/images_videos/draw_images_on_gpu.lpr).
+
+- [TCastleImagePersistent](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TCastleImagePersistent.html) is a container around `TCastleImage` and `TDrawableImage`, using cache to load images, configurable in the CGE editor. 
+
+    It's like a `TPicture` in VCL -- it doesn't draw the image, but it has everything else to describe *how* to load and draw the image. It's used by `TCastleImageControl.Image`, `TCastleButtom.CustomBackgroundNormal`, `TCastleButtom.CustomBackgroundPressed` etc.
+
+- [TCastleImageControl](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html) has a `TCastleImagePersistent` instance and is a trivial user-interface control to render image on screen. It can be added and configured in an editor.
+
+- There are a few [X3D nodes](https://castle-engine.io/vrml_x3d.php) to express images. The most important is [TImageTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TImageTextureNode.html) which is an image loaded from URL (set like `MyImageTexture.SetUrl(['castle-data:/my_image.png'])`) and [TPixelTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPixelTextureNode.html) which is an image defined by `TCastleImage` (set like `MyPixelTexture.FdImage.Value := MyImage`, remember that `MyImage` becomes "owned" by `TPixelTextureNode`).
+
+    These nodes are used underneath when you load image into `TCastleScene`.
+
+TODO: Yes, there are too many :) In time, I hope to hide this complexity more.
