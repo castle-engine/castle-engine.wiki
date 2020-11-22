@@ -62,7 +62,7 @@ Note that if you specify area that is too large (outside of the actual image are
 
      Also, you can edit this image by drawing to it on GPU, see [TDrawableImage.RenderToImageBegin](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#RenderToImageBegin). Example is in [examples/images_videos/draw_images_on_gpu.lpr](https://github.com/castle-engine/castle-engine/blob/master/examples/images_videos/draw_images_on_gpu.lpr).
 
-- [TCastleImagePersistent](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TCastleImagePersistent.html) is a container around `TCastleImage` and `TDrawableImage`, using cache to load images, configurable in the CGE editor. 
+- [TCastleImagePersistent](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TCastleImagePersistent.html) is a container around `TCastleImage` and `TDrawableImage`. It is using cache to load images. It is visually configurable in the CGE editor. 
 
     It's like a `TPicture` in VCL -- it doesn't draw the image, but it has everything else to describe *how* to load and draw the image. It's used by `TCastleImageControl.Image`, `TCastleButtom.CustomBackgroundNormal`, `TCastleButtom.CustomBackgroundPressed` etc.
 
