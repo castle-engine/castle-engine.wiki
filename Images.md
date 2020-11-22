@@ -58,7 +58,7 @@ Note that if you specify area that is too large (outside of the actual image are
 
     Images are usually 2D, but we also support 3D, for 3D (volumetric) textures.
 
-- [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html) holds an image (loaded from `TEncodedImage`) on GPU. It can be actually rendered on screen.
+- [TDrawableImage](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html) holds an image (loaded from `TEncodedImage`) on GPU. It can be actually rendered on the screen.
 
      Also, you can edit this image by drawing to it on GPU, see [TDrawableImage.RenderToImageBegin](https://castle-engine.io/apidoc-unstable/html/CastleGLImages.TDrawableImage.html#RenderToImageBegin). Example is in [examples/images_videos/draw_images_on_gpu.lpr](https://github.com/castle-engine/castle-engine/blob/master/examples/images_videos/draw_images_on_gpu.lpr).
 
