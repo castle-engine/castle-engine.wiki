@@ -1,3 +1,11 @@
+Table of Contents
+
+* [Display images](#display-images)
+* [Parameters when loading image to TCastleScene](#parameters-when-loading-image-to-tcastlescene)
+* [Image types in CGE](#image-types-in-cge)
+
+# Display images
+
 There are a few ways to display an image using _Castle Game Engine_.
 
 1. When the image is part of a 2D user-interface, use [TCastleImageControl](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html). Set the `TCastleImageControl.URL` to load the image.
