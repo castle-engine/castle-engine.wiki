@@ -68,7 +68,11 @@ Note that if you specify area that is too large (outside of the actual image are
 
 - [TCastleImageControl](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html) has a `TCastleImagePersistent` instance and is a trivial user-interface control to render image on the screen. It can be added and configured in the editor.
 
-- There are a few [X3D nodes](https://castle-engine.io/vrml_x3d.php) to express images. The most important is [TImageTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TImageTextureNode.html) which is an image loaded from URL (set like `MyImageTexture.SetUrl(['castle-data:/my_image.png'])`) and [TPixelTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPixelTextureNode.html) which is an image defined by `TCastleImage` (set like `MyPixelTexture.FdImage.Value := MyImage`, remember that `MyImage` becomes "owned" by `TPixelTextureNode`).
+- There are a few [X3D nodes](https://castle-engine.io/vrml_x3d.php) to express images. The most important are 
+
+    - [TImageTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TImageTextureNode.html) which is an image loaded from URL (set like `MyImageTexture.SetUrl(['castle-data:/my_image.png'])`)
+
+    -  [TPixelTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPixelTextureNode.html) which is an image defined by `TCastleImage` (set like `MyPixelTexture.FdImage.Value := MyImage`, remember that `MyImage` becomes "owned" by `TPixelTextureNode`).
 
     These nodes are used underneath when you load image into `TCastleScene`.
 
