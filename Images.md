@@ -66,7 +66,7 @@ Note that if you specify area that is too large (outside of the actual image are
 
     It's like a `TPicture` in VCL -- it doesn't draw the image, but it has everything else to describe *how* to load and draw the image. It's used by `TCastleImageControl.Image`, `TCastleButtom.CustomBackgroundNormal`, `TCastleButtom.CustomBackgroundPressed` etc.
 
-- [TCastleImageControl](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html) has a `TCastleImagePersistent` instance and is a trivial user-interface control to render image on screen. It can be added and configured in an editor.
+- [TCastleImageControl](https://castle-engine.io/apidoc-unstable/html/CastleControls.TCastleImageControl.html) has a `TCastleImagePersistent` instance and is a trivial user-interface control to render image on the screen. It can be added and configured in the editor.
 
 - There are a few [X3D nodes](https://castle-engine.io/vrml_x3d.php) to express images. The most important is [TImageTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TImageTextureNode.html) which is an image loaded from URL (set like `MyImageTexture.SetUrl(['castle-data:/my_image.png'])`) and [TPixelTextureNode](https://castle-engine.io/apidoc-unstable/html/X3DNodes.TPixelTextureNode.html) which is an image defined by `TCastleImage` (set like `MyPixelTexture.FdImage.Value := MyImage`, remember that `MyImage` becomes "owned" by `TPixelTextureNode`).
 
