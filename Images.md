@@ -1,5 +1,4 @@
-Table of Contents
-
+Table of Contents:
 * [Display images](#display-images)
 * [Parameters when loading image to TCastleScene](#parameters-when-loading-image-to-tcastlescene)
 * [Image types in CGE](#image-types-in-cge)
