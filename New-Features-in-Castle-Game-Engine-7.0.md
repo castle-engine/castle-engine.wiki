@@ -33,6 +33,9 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
 
 - [New TCastleDownload class, to make asynchronous (non-blocking) downloading, or even to implement full-featured asynchronous communication with a REST server](https://castle-engine.io/wp/2020/07/19/asynchronous-non-blocking-downloading-using-tcastledownload-class-and-other-http-communication-features/)
 
+- 2D games:
+    - Load sprite sheets and images to TCastleScene. See [news](https://castle-engine.io/wp/2020/11/28/new-comfortable-way-of-using-sprite-sheets-and-images-in-viewports/), [[Sprite sheets]], [[Images]].
+
 - Big user interface classes improvements.
 
     - Easy functions to serialize / deserialize TCastleUserInterface and TCastleTransform hierarchies (see CastleComponentSerialize unit) as JSON files.
