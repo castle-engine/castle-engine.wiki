@@ -55,9 +55,13 @@ You should call `TCastleViewport.Setup2D` on the viewport to easily make it suit
 
 - To construct your own scene (not loaded from external file), you need to create a graph of X3D nodes. Various examples showing it are around the engine, the simpler is http://castle-engine.io/x3d_implementation_geometry2d.php . It instantiates a `TRectangle2DNode`. One could instead instantiate also `TIndexedFaceSetNode` which represents a free mesh, with custom texture coordinates and anything else you may need.
 
-- You can render sprites by constructing your own `TIndexedFaceSetNode` instances and changing texture coordinates. Or you can use existing utility `tools/sprite-sheet-to-x3d/` that converts sprite sheets in various formats to an X3D model. Such model can then be easily loaded to `TCastleScene`, you can play it's animation (using `Scene.PlayAnimation` method, test with view3dscene menu "Animations -> Names Animations -> ..."). You can look at the X3D file using a text editor to see how the "sprite" is really just an `IndexedFaceSet` node with animated texture coordinates.
+- To render sprites you can [[load sprite sheets from Starling/Cocos2d formats to TCastleScene|Sprite sheets]]. You can play it's animation just like any other scene (use `Scene.PlayAnimation` method, test with view3dscene panel "Animations").
+
+    If you want to do it manually, you can also construct your own `TIndexedFaceSetNode` instances and change texture coordinates. 
 
 - To render pixel-art, set texture filtering to "nearest". It's easiest to do this by setting `Scene.Attributes.MagnificationFilter := magNearest`. Alternatively, you could control this on a particular shape using `TTexturePropertiesNode`, links on http://castle-engine.io/x3d_implementation_texturing.php .
+
+- You can also [[load image as a TCastleScene|Images]].
 
 - To have fixed resolution (regardless of the actual window size in pixels), set `TCastleViewport.Camera.Orthoraphic.Width` and/or `TCastleViewport.Camera.Orthoraphic.Height`. By default they are both zero (which means they follow window size), but if you set them then you explicitly specify the size. Set exactly one of them to non-zero to make the other one automatically adjusted to follow aspect ratio. 
 
