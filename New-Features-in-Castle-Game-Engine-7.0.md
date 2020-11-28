@@ -35,6 +35,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
 
 - 2D games:
     - Load sprite sheets and images to TCastleScene. See [news](https://castle-engine.io/wp/2020/11/28/new-comfortable-way-of-using-sprite-sheets-and-images-in-viewports/), [[Sprite sheets]], [[Images]].
+    - [Weighted mesh (skinned mesh animation) in Spine](https://castle-engine.io/wp/2020/08/18/weighted-mesh-skinned-mesh-animation-in-spine/)
 
 - Big user interface classes improvements.
 
@@ -65,11 +66,12 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
 
 - Rendering:
 
-    - New screen effects API, you can now make screen effects over any UI control (just place it as child of https://castle-engine.io/apidoc-unstable/html/CastleScreenEffects.TCastleScreenEffects.html), and they are much friendlier to use. See https://castle-engine.io/wp/2018/07/29/new-screen-effects-api-and-demo-text-node-optimizations-multi-texture-modes-fixes/ .
+    - New screen effects API, you can now make screen effects over any UI control (just place it as child of https://castle-engine.io/apidoc-unstable/html/CastleScreenEffects.TCastleScreenEffects.html), and they are much friendlier to use. See https://castle-engine.io/wp/2018/07/29/new-screen-effects-api-and-demo-text-node-optimizations-multi-texture-modes-fixes/ . Also [new GLSL screen-effects functions](https://castle-engine.io/x3d_extensions_screen_effects.php). See also [news about screen-space reflections](https://castle-engine.io/wp/2020/11/07/screen-space-reflections-effect-enhancements-to-glsl-api-for-effects/).
     - Easy mirrors on flat surfaces (see https://castle-engine.io/wp/2018/10/08/simple-water-using-castle-game-engine/ )
     - Aside from new _Physically-Based Rendering_ (using `PhysicalMaterial` in X3D), also unlit rendering (using `UnlitMaterial` in X3D) and Phong lighting model (using `Material` in X3D) got serious improvements. [Explicit node for unlit rendering makes some cases more natural](https://github.com/michaliskambi/x3d-tests/wiki/Why-is-UnlitMaterial-useful). [Improvements to Material allow to configure everything using separate textures naturally (diffuseTexture, specularTexture, ambientTexture etc.), and we add natural slot for occlusion maps](https://github.com/michaliskambi/x3d-tests/wiki/X3D-version-4:-New-features-of-materials,-lights-and-textures).
     - Shadow maps, clip planes available with OpenGLES renderer (this improves all platforms using OpenGLES by default: Android, iOS and Nintendo Switch).
     - [ASTC (Texture Compression) Support](https://castle-engine.io/wp/2019/08/11/astc-texture-compression-progress-of-engine-delphi-compatibility/)
+    - [Easily attaching an object to an animated bones, by ExposeTransforms](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/)
 
 - Localization:
 
@@ -97,6 +99,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - network/asynchronous_download/ - asynchronous, cross-platform downloading using TCastleDownload.
     - network/remote_logging/ - remote logging, basis of communicating with REST server using TCastleDownload.
     - third_person_camera/ - 3rd-person navigation (with avatar) demo.
+    - [animations/expose_transformations_to_animate_children](https://github.com/castle-engine/castle-engine/tree/master/examples/animations/expose_transformations_to_animate_children)
 
 - Android improvements:
 
@@ -143,3 +146,4 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - New forum https://forum.castle-engine.io/
     - License simplified. The engine is "LGPL with static linking exception" (i.e. you can use it in commercial applications) out-of-the-box. See https://castle-engine.io/wp/2018/05/30/nurbs-simplified-license-just-lgpl-out-of-the-box/ and https://github.com/castle-engine/castle-engine/blob/master/COPYING.md for details.
     - API searching, switching between stable/unstable API docs.
+    - [New Patreon rewards and goals](https://castle-engine.io/wp/2020/09/27/new-patreon-rewards-and-goals-since-october-including-plans-for-training-videos-conferencegamejam-occulus-port/) including conferences, Occulus port and more :)
