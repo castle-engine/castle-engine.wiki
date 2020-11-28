@@ -21,6 +21,7 @@ Other:
 * [[Castle Game Engine for Unity developers]]
 * [[2D Games]] - How to Draw 2D Stuff
 * [[How to make rendering prettier?]]
+* [[Images]]
 * [[Profiling Using Valgrind]]
 * [[Detecting Memory Leaks Using HeapTrc]]
 * [[Blender]] - How to Export from Blender
@@ -28,6 +29,7 @@ Other:
 * [[fpcupdeluxe]]
 * [[glTF additional information]]
 * [[Spine]]
+* [[Sprite sheets]]
 * [[Units Map]]
 * [[Web Plugin]]
 * [[CastleWindow backends]]
