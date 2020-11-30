@@ -180,7 +180,7 @@ However, for now, integration of CGE with 3rd-party services on desktops was pos
 
 ## Shaders
 
-If you're interested in shaders, you can of course replace or enhance the shaders used by our engine. 
+You can of course replace or enhance the shaders used by our engine. 
 
 We have [compositing shaders](https://castle-engine.io/compositing_shaders.php) which is like Unity3d "surface shaders" but on steroids :)  I'm quite proud of this, it really allows to easily write a piece of shader code and add it to some shapes, and (compared to Unity3d "surface shaders") it has some cool new features, like the ability to combine many effects (so you can write one shader effect, maybe add another shader effect), or changing shading of lights or textures or making proceduraly generated (on GPU) textures.
 
