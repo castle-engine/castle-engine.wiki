@@ -182,6 +182,10 @@ However, for now, integration of CGE with 3rd-party services on desktops was pos
 
 If you're interested in shaders, you can of course replace or enhance the shaders used by our engine. 
 
-We have [compositing shaders](https://castle-engine.io/compositing_shaders.php) which is like Unity3d "surface shaders" but on steroids :)  I'm a bit proud of this, it really allows to easily write a piece of shader code and add it to some shapes, and (compared to Unity3d "surface shaders") it has some cool new features, like the ability to combine many effects (so you can write one shader effect, maybe add another shader effect), or changing shading of lights or textures or making proceduraly generated (on GPU) textures.
+We have [compositing shaders](https://castle-engine.io/compositing_shaders.php) which is like Unity3d "surface shaders" but on steroids :)  I'm quite proud of this, it really allows to easily write a piece of shader code and add it to some shapes, and (compared to Unity3d "surface shaders") it has some cool new features, like the ability to combine many effects (so you can write one shader effect, maybe add another shader effect), or changing shading of lights or textures or making proceduraly generated (on GPU) textures.
 
-See https://github.com/castle-engine/castle-engine/tree/master/examples/3d_rendering_processing/shader_effects demo.
+See [examples/3d_rendering_processing/shader_effects](https://github.com/castle-engine/castle-engine/tree/master/examples/3d_rendering_processing/shader_effects) for simple demo in Pascal that attaches an effect, coded in GLSL, to a scene loaded from glTF. The shader uniform variable can be set at runtime from Pascal of course, and thus you can configure the shader at runtime with zero cost.
+
+See https://github.com/castle-engine/demo-models, subdirectory [compositing_shaders](https://github.com/castle-engine/demo-models/tree/master/compositing_shaders) for demos of `Effect` nodes in pure X3D (you can load them all from CGE; it's just that these demos create `Effect` node by X3D code, not by Pascal code).
+
+The [compositing shaders documentation](https://castle-engine.io/compositing_shaders.php), in particular [this document](https://castle-engine.io/compositing_shaders_doc/html/), describe how these shader effects work.
