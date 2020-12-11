@@ -63,7 +63,7 @@ You can explicitly override this auto-detection using [TAppearanceNode.AlphaChan
 
 ## Sorting
 
-_Within a single `TCastleScene`, the engine sorts the shapes automatically by default._
+### Within a single `TCastleScene`, the engine sorts the shapes automatically by default
 
 - As mentioned above, this is controlled by [Scene.Attributes.BlendingSort](https://castle-engine.io/apidoc-unstable/html/CastleScene.TSceneRenderingAttributes.html#BlendingSort) which is `bs3D` by default, and can be overridden by [TNavigationInfoNode.BlendingSort](https://castle-engine.io/x3d_implementation_navigation_extensions.php#section_ext_blending_sort) in the loaded model.
 
@@ -79,7 +79,9 @@ NavigationInfo {
 }
 ```
 
-_The engine does not sort the list of `TCastleScene` instances by default._
+To request correct blending sorting in 2D, you should set `MyScene.RenderOptions.BlendingSort := bs2D` (or call `MyScene.Setup2D` which is just a shortcut for it). Note that you actually don't need to do this when loading Spine (where we include proper `NavigationInfo` inside model) or for sprite sheets and images (where there is only 1 layer, so blending sorting doesn't matter). So actually you only need to care about this when you use "general (3D or 2D)" model format for 2D animation, e.g. you use glTF or X3D to define a 2D animation with layers.
+
+### However, the engine does not sort the list of `TCastleScene` instances by default
 
 You need to do this explicitly, using [TCastleTransform.SortBackToFront2D](https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#SortBackToFront2D)  method. You should call this method always after you add a partially-transparent object, or move partially-transparent object or camera in such way that the order of rendering should change. In usual cases, you call this using `Viewport.Items.SortBackToFront2D`.
 
