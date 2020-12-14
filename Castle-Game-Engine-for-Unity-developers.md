@@ -214,8 +214,8 @@ In short, in Unity "viewport" and "camera" and "UI" are just things inside your 
 
 In effect, 
 
-- In CGE the "viewport" can be positioned/sized just like any other 2D control. See `examples/3d_rendering_processing/multiple_viewports.lpr` for an examples that shows 4 viewports. 
+- In CGE the "viewport" can be positioned/sized just like any other 2D control. See `examples/3d_rendering_processing/multiple_viewports.lpr` for an example that shows 4 viewports. 
 
-- Also the Z-order (what is in front/behind) of the viewport in CGE is straightforward, it works just like all other 2D controls. You can easily place other 2D controls in front or behind a viewport (the latter is useful if the viewport has `Transparent` background).
+- The Z-order (what is in front/behind) of the viewport in CGE is straightforward, it works just like all other 2D controls. You can easily place other 2D controls in front or behind a viewport (the latter is useful if the viewport has `Transparent` background).
 
 - In CGE each "viewport" may show a completely different, unrelated, 3D world. The viewports can also share the world (show the same world from different cameras), simply set them the same `Viewport.Items` value.
