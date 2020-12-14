@@ -174,7 +174,13 @@ The scaling is configured using [CastleSettings.xml](https://castle-engine.io/ma
 
 Mobile services like ads, analytics, in-app purchases and more are available as [Android services](https://github.com/castle-engine/castle-engine/wiki/Android-Services) or [iOS services](https://github.com/castle-engine/castle-engine/wiki/iOS-Services). You declare them in [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) and then build the project using our [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool). These allow to integrate your code with various 3rd-party services (from Google, Apple and others) or use mobile APIs that require special permissions (like vibrations).
 
-Note that for now, our "services" are only available on _Android_ and _iOS_. That is because on other platforms (like desktops, i.e. regular Windows, Linux...) we didn't need them so far. Integration of CGE with 3rd-party services on desktops was always possible to be done by normal Pascal units, without the need to introduce a "service" concept on a technical level. For mobile devices "service" is "a part of the project, in binary or source code, added during the build stage". That may change one day, as needed.
+The _"service"_ means _"a part of the project, in binary or source code, added during the build stage"_. 
+
+* Android services may contain Java code, precompiled libraries for Android, Gragle configuration and more. 
+
+* iOS services may contain Objective-C code, precompiled libraries for iOS, [CocoaPods](https://cocoapods.org/) configuration and more.
+
+* On other platforms, so far we didn't need a similar concept. E.g. integration of CGE with 3rd-party services on desktops is always possible by normal Pascal units that expose e.g. FMOD or Steam API. That said, it is possible that we will add "services" for other platforms some day.
 
 ## Shaders
 
