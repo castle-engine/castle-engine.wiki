@@ -204,7 +204,7 @@ In Unity, your typical world is a hierarchy of 3D `GameObject`s.
 
 - Somewhere in this world, you have a canvas that acts as a place for 2D controls like buttons and images.
 
-In CGE, it is a bit different: 
+In CGE, it is a bit different. Viewport (`TCastleViewport`) is a 2D control, and it can render 3D world inside.
 
 - You design a hierarchy of `TCastleUserInterface` components. They all have the same properties to control position and size, using anchors, using `FullSize` (fill the parent etc.).
 
