@@ -194,13 +194,15 @@ The [compositing shaders documentation](https://castle-engine.io/compositing_sha
 
 In Unity, your typical world is a hierarchy of 3D `GameObject`s. 
 
-- Somewhere in this world, you have a `Camera` component, that determines the camera parameters (like projection) and viewport sizes. You can have multiple `Camera` components on different GameObjects to have different viewports.
+- Somewhere in this world, you have a `Camera` component, that determines the camera parameters (like projection) and viewport sizes. The transformation of the associated `GameObject` determines the camera position and rotation.
+
+- You can have multiple `Camera` components on different GameObjects to have multiple viewports.
 
 - Somewhere in this world, you have a canvas that acts as a place for 2D controls like buttons and images.
 
 In CGE, it is a bit different. The below describes the typical design as seen in editor templates, e.g. create a "New Project" using the template _"3D FPS Game"_ and open the design `data/state_play.castle-user-interface` in the editor.
 
-- Your design a hierarchy of `TCastleUserInterface` components. They all have the same properties to control position and size, using anchors, using `FullSize` (fill the parent etc.).
+- You design a hierarchy of `TCastleUserInterface` components. They all have the same properties to control position and size, using anchors, using `FullSize` (fill the parent etc.).
 
 - There are numerous `TCastleUserInterface` descendants, like buttons, images, and viewports.
 
