@@ -174,9 +174,7 @@ The scaling is configured using [CastleSettings.xml](https://castle-engine.io/ma
 
 Mobile services like ads, analytics, in-app purchases and more are available as [Android services](https://github.com/castle-engine/castle-engine/wiki/Android-Services) or [iOS services](https://github.com/castle-engine/castle-engine/wiki/iOS-Services). You declare them in [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples) and then build the project using our [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool). These allow to integrate your code with various 3rd-party services (from Google, Apple and others) or use mobile APIs that require special permissions (like vibrations).
 
-The concepts of such "services" is cross-platform (not limited to Android or iOS of course). Other platforms may get such "services" at some point too.
-
-However, for now, integration of CGE with 3rd-party services on desktops was possible to be done by "regular" Pascal units, without the need to introduce a "service" concept on a technical level.
+Note that for now, our "services" are only available on _Android_ and _iOS_. That is because on other platforms (like desktops, i.e. regular Windows, Linux...) we didn't need them so far. Integration of CGE with 3rd-party services on desktops was always possible to be done by normal Pascal units, without the need to introduce a "service" concept on a technical level. For mobile devices "service" is "a part of the project, in binary or source code, added during the build stage". That may change one day, as needed.
 
 ## Shaders
 
