@@ -16,7 +16,7 @@ Table of Contents:
 * [User interface scaling](#user-interface-scaling)
 * [Unity Services](#unity-services)
 * [Shaders](#shaders)
-
+* [Viewports](#viewports)
 
 ## What is the equivalent of Unity `GameObject`?
 
@@ -189,3 +189,29 @@ See [examples/3d_rendering_processing/shader_effects](https://github.com/castle-
 See https://github.com/castle-engine/demo-models, subdirectory [compositing_shaders](https://github.com/castle-engine/demo-models/tree/master/compositing_shaders) for demos of `Effect` nodes in pure X3D (you can load them all from CGE; it's just that these demos create `Effect` node by X3D code, not by Pascal code).
 
 The [compositing shaders documentation](https://castle-engine.io/compositing_shaders.php), in particular [this document](https://castle-engine.io/compositing_shaders_doc/html/), describe how these shader effects work.
+
+## Viewports
+
+In Unity, your typical world is a hierarchy of 3D `GameObject`s. 
+
+- Somewhere in this world, you have a `Camera` component, that determines the camera parameters (like projection) and viewport sizes. You can have multiple `Camera` components on different GameObjects to have different viewports.
+
+- Somewhere in this world, you have a canvas that acts as a place for 2D controls like buttons and images.
+
+In CGE, it is a bit different. The below describes the typical design as seen in editor templates, e.g. create a "New Project" using the template _"3D FPS Game"_ and open the design `data/state_play.castle-user-interface` in the editor.
+
+- Your design a hierarchy of `TCastleUserInterface` components. They all have the same properties to control position and size, using anchors, using `FullSize` (fill the parent etc.).
+
+- There are numerous `TCastleUserInterface` descendants, like buttons, images, and viewports.
+
+- Within a viewport (`TCastleViewport`) instance, you place your 3D world (in `Viewport.Items`).
+
+- A viewport is also connected 1-to-1 with exactly one camera in `Viewport.Camera`. This camera determines projection settings and position, rotation of the viewer.
+
+In short, in Unity "viewport" and "camera" and "UI" are just things inside your 3D world. In CGE, "viewport" (and the corresponding "camera") contains your 3D world, and "viewport" is part of your UI.
+
+In effect, 
+
+- In CGE the "viewport" can be positioned/sized just like any other 2D control. See `examples/3d_rendering_processing/multiple_viewports.lpr` for an examples that shows 4 viewports.
+
+- In CGE each "viewport" may show a completely different, unrelated, 3D world. The viewports can also share the world (show the same world from different cameras), simply set them the same `Viewport.Items` value.
