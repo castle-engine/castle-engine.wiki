@@ -212,7 +212,7 @@ In CGE, it is a bit different. Viewport (`TCastleViewport`) is a 2D control, and
 
 - Within a viewport (`TCastleViewport`) instance, you place your 3D world (in `Viewport.Items`).
 
-- A viewport is also connected 1-to-1 with exactly one camera in `Viewport.Camera`. This camera determines projection settings and position, rotation of the viewer.
+- A viewport is always connected with exactly one camera in `Viewport.Camera`. This camera determines projection settings and position, rotation of the viewer.
 
 The above describes the typical design as seen in editor templates. To see it in action, create a _"New Project"_ in the editor, using the template like _"3D FPS Game"_, and open the design `data/state_play.castle-user-interface` in the editor.
 
