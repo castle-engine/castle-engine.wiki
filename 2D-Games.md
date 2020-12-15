@@ -63,7 +63,7 @@ You should call `TCastleViewport.Setup2D` on the viewport to easily make it suit
 
 - You can also [[load image as a TCastleScene|Images]].
 
-- To have fixed resolution (regardless of the actual window size in pixels), set `TCastleViewport.Camera.Orthoraphic.Width` and/or `TCastleViewport.Camera.Orthoraphic.Height`. By default they are both zero (which means they follow window size), but if you set them then you explicitly specify the size. Set exactly one of them to non-zero to make the other one automatically adjusted to follow aspect ratio. 
+- To have fixed resolution (regardless of the actual window size in pixels), set `TCastleViewport.Camera.Orthographic.Width` and/or `TCastleViewport.Camera.Orthographic.Height`. By default they are both zero (which means they follow window size), but if you set them then you explicitly specify the size. Set exactly one of them to non-zero to make the other one automatically adjusted to follow aspect ratio. 
 
     See the `2d_dragon_spine_game` example. 
 
