@@ -17,7 +17,7 @@ Table of Contents:
 * [Unity Services](#unity-services)
 * [Shaders](#shaders)
 * [Viewports](#viewports)
-* [Prefabs](#prefab)
+* [Prefabs](#prefabs)
 
 ## What is the equivalent of Unity `GameObject`?
 
