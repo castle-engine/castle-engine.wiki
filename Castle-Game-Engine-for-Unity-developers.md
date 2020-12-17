@@ -47,7 +47,9 @@ See https://castle-engine.io/manual_2d_user_interface.php about 2D user interfac
 
 ## How to design a level composed from multiple assets, creatures etc.?
 
-In the simplest case, for each 3D model, you create a `TCastleScene` instance. You can do this visually, using the [CGE editor](https://castle-engine.io/manual_editor.php), or from code.
+In the simplest case, for each 3D model, you create a `TCastleScene` instance. You can do this visually, using the [CGE editor](https://castle-engine.io/manual_editor.php), or from code. 
+
+To group (and transform as a group) a number of `TCastleScene` instances you can use additional `TCastleTransform` instances. The `TCastleScene` is also a `TCastleTransform` descendant, so it can have children too.
 
 Follow the template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point). In the resulting project, open the design `data/state_play.castle-user-interface` in the editor, to actually see what I mean (in this and previous answer).
 
