@@ -17,6 +17,7 @@ Table of Contents:
 * [Unity Services](#unity-services)
 * [Shaders](#shaders)
 * [Viewports](#viewports)
+* [Prefabs](#prefab)
 
 ## What is the equivalent of Unity `GameObject`?
 
@@ -225,3 +226,11 @@ In effect,
 - The Z-order (what is in front/behind) of the viewport in CGE is straightforward, it works just like all other 2D controls. You can easily place other 2D controls in front or behind a viewport (the latter is useful if the viewport has `Transparent` background).
 
 - In CGE each "viewport" may show a completely different, unrelated, 3D world. The viewports can also share the world (show the same world from different cameras), simply set them the same `Viewport.Items` value.
+
+## Prefabs
+
+_Prefabs_ are a way to store _GameObject_ hierarchy, with Unity components attached, in a file.
+
+The usual equivalent in CGE is to create a `xxx.castle-transform` file where you create a design with a root being `TCastleTransform` or `TCastleScene`. This allows you to compose a transformation hierarchy of `TCastleTransform` / `TCastleScene` instances. You can then load this `xxx.castle-transform` multiple times, as a single thing. See the [examples/advanced_editor](https://github.com/castle-engine/castle-engine/tree/master/examples/advanced_editor), the file `data/soldier_with_cape.castle-transform` there is a simplest example of this approach.
+
+The equivalent of prefabs for Unity UI elements is a UI design file, `xxx.castle-user-interface`, already mentioned above.
