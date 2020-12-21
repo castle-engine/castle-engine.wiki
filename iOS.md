@@ -105,13 +105,13 @@ Before attempting the compilation of a full program, we advise testing that your
 *First, test that you can compile for the necessary CPUs*. The cross-compiler for each CPU is actually a different FPC executable, so the lines below will make an error immediately if you cannot cross-compile to the given CPU. The desired result is that they should answer _No source file name in command line_.
 
 ~~~~
-fpc -Pi386    -l # maybe add -V3.0.5
-fpc -Px86_64  -l # maybe add -V3.0.5
+fpc -Pi386    -l # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
+fpc -Px86_64  -l # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
 fpc -Parm     -l 
 fpc -Paarch64 -l 
 ~~~~
 
-Note: Add `-V3.0.5` to the lines marked above, if you use the official "FPC for iOS" installed from `fpc-3.0.5.intel-macosx.cross.ios.dmg` file. See the `Getting Started - iOS.rtf` file inside for explanation.
+Note: Add `-V3.0.5` to the lines marked above, if you use the official "FPC for iOS" installed from `fpc-3.0.5.intel-macosx.cross.ios.dmg` file. See the `Getting Started - iOS.rtf` file inside for explanation. This is no longer needed for FPC 3.2.0.
 
 <!-- You can add `-it` to see the list of supported OSes for each one. -->
 
@@ -122,8 +122,8 @@ cd /tmp/
 echo 'library test_compilation; begin end.' > test_compilation.lpr
 
 SIMULATOR_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk'
-fpc -Pi386    -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.5
-fpc -Px86_64  -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # maybe add -V3.0.5
+fpc -Pi386    -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
+fpc -Px86_64  -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
 
 DEVICE_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk'
 fpc -Parm     -Tdarwin    -WP5.1 -Cfvfpv3 -Cparmv7 -XR${DEVICE_SDK} test_compilation.lpr
