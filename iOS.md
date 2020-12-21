@@ -185,7 +185,7 @@ This is in contrast to the Android emulator.
 You can perform further automatic packaging using the command-line and CGE [[Build Tool]]. Call this:
 
 ```
-castle-engine package ---target=iOS --package-format=ios-archive-app-store
+castle-engine package --target=iOS --package-format=ios-archive-app-store
 ``` 
 
 This one, single command not only creates an Xcode project, but also automatically builds and uploads it to the AppStore and TestFlight. So it's really all you need to release your application on iOS. (You still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
@@ -206,7 +206,7 @@ Note that these options automatically sign the application. To make it work,
     security unlock-keychain -p YOUR-PASSWORD login.keychain
     ``` 
     to unlock the keychain before building.
-5. And now `castle-engine package ---target=iOS --package-format=ios-archive-...` will work smoothly.
+5. And now `castle-engine package --target=iOS --package-format=ios-archive-...` will work smoothly.
 
 # Debugging the Pascal Code without iOS
 
