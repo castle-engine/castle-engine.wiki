@@ -232,9 +232,9 @@ Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Obje
 
 Instead of using the stable FPC, you can try using the latest FPC trunk version (3.3.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
 
-1. arm / darwin # not possible since FPC 3.2
+1. arm / darwin `# not possible since FPC 3.2 with fpcupdeluxe, it seems`
 2. aarch64 / darwin
-3. iPhoneSimulator / i386 # not possible since FPC 3.2
+3. iPhoneSimulator / i386 `# not possible since FPC 3.2 with fpcupdeluxe, it seems`
 4. iPhoneSimulator / x86_64
 
 An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. Notes:
@@ -264,4 +264,3 @@ Target OS: Darwin for ARM
 Target OS: Darwin for AArch64
 ```
 
-TODO: Uh, right now FPC 3.1.1 seems to crash when compiling our engine for Darwin/AArch64 (other combinations work OK). That's an FPC 3.1.1 bug (not reported yet, as we have not yet identified the exact cause or distilled a testcase to submit -- if you want to help, it would be much appreciated).
