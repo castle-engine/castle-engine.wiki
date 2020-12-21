@@ -48,8 +48,8 @@ Note: If you browse the documentation on http://wiki.freepascal.org/iPhone/iPod_
 You will need to install this before installing the cross-compiler.
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
-- Select latest stable version (like `3.0.4` at the time of writing this)
-- Download the regular compiler (for macOS) from there (like `fpc-3.0.4.intel-macosx.dmg` at the time of writing this).
+- Select latest stable version (like `3.2.0` at the time of writing this)
+- Download the regular compiler (for macOS) from there (like `fpc-3.2.0.intel-macosx.dmg` at the time of writing this).
 
 The FPC compiler needs the "Xcode command-line developer tools" installed. In short, open */Applications/Utilities/Terminal* and execute `xcode-select --install`.
 
@@ -65,10 +65,10 @@ You will need to have FPC cross-compilers able to create these OS/CPU combinatio
 It's easiest to get them from the FPC:
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
-- Select latest stable version (like `3.0.4` at the time of writing this)
-- Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.0.5.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
+- Select latest stable version (like `3.2.0` at the time of writing this)
+- Download the cross-compiler for iOS from there, `xxx-macosx.cross.ios.dmg` from there (like `fpc-3.2.0.intel-macosx.cross.ios.dmg` at the time of writing this). Install this.
 
-Note: `fpc-3.0.5.intel-macosx.cross.ios.dmg` seems to have problems with the latest XCode versions, that don't create `/usr/lib/crt1.o`. This file is required to finish the installation (and later to compile libraries), by https://svn.freepascal.org/cgi-bin/viewvc.cgi/trunk/install/macosx/packaging/packages/fpc-3.0.4.intel-macosx.pkgproj?view=co&revision=1379&root=fpcbuild , otherwise the installer thinks that "XCode command-line tools" are not present. The workaround:
+**Old note for FPC 3.0.4/3.0.5**: `fpc-3.0.5.intel-macosx.cross.ios.dmg` seems to have problems with the latest XCode versions, that don't create `/usr/lib/crt1.o`. This file is required to finish the installation (and later to compile libraries), by https://svn.freepascal.org/cgi-bin/viewvc.cgi/trunk/install/macosx/packaging/packages/fpc-3.0.4.intel-macosx.pkgproj?view=co&revision=1379&root=fpcbuild , otherwise the installer thinks that "XCode command-line tools" are not present. The workaround:
 
 1. Check whether you have [SIP (System Integrity Protection)](https://support.apple.com/en-gb/HT204899) enabled using `csrutil status`. 
 
@@ -230,7 +230,7 @@ Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Obje
 
 # Alternative: Using FPC trunk (unstable)
 
-Instead of using the stable FPC (3.0.4 / 3.0.5 now), you can try using the latest FPC trunk version (3.1.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
+Instead of using the stable FPC, you can try using the latest FPC trunk version (3.3.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
 
 1. arm / darwin
 2. aarch64 / darwin
