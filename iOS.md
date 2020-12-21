@@ -232,9 +232,9 @@ Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Obje
 
 Instead of using the stable FPC, you can try using the latest FPC trunk version (3.3.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
 
-1. arm / darwin
+1. arm / darwin # not possible since FPC 3.2
 2. aarch64 / darwin
-3. iPhoneSimulator / i386
+3. iPhoneSimulator / i386 # not possible since FPC 3.2
 4. iPhoneSimulator / x86_64
 
 An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. Notes:
