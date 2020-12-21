@@ -239,6 +239,8 @@ Instead of using the stable FPC, you can try using the latest FPC trunk version 
 3. iPhoneSimulator / i386 `# not possible since FPC 3.2 with fpcupdeluxe, it seems`
 4. iPhoneSimulator / x86_64
 
+**TODO: As of FPC 3.3.1 and 3.2.0, it doesn't seem reliable to get iOS cross-compilers using fpcupdeluxe. Use official FPC 3.2.0 downloads linked above.**
+
 An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. Notes:
 
 * iPhoneSimulator is called _i-sim_ in the fpcupdeluxe UI.
