@@ -43,6 +43,8 @@ You will need any Mac computer with Xcode installed (available in Mac App Store,
 
 Note: If you browse the documentation on http://wiki.freepascal.org/iPhone/iPod_development , it will talk about Xcode templates and proprietary iOS SDK headers. For the sake of developing games using Castle Game Engine, this can be ignored -- we don't need these headers or templates (since our entire GUI is drawn using GLES through Castle Game Engine).
 
+Install also [CocoaPods](https://github.com/castle-engine/castle-engine/wiki/iOS-Services#common-notes-for-services-using-cocoapods) by `sudo gem install cocoapods` in the terminal.
+
 ## Install FPC for macOS
 
 You will need to install this before installing the cross-compiler.
