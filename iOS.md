@@ -94,7 +94,7 @@ It's easiest to get them from the FPC:
     sudo ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/dylib1.o /usr/lib/
     ```
 
-TODO: submit this to FPC.
+With FPC 3.2.0, these seem to affect only iphonesim/x86_64 combination (the rest works fine). You can ignore this problem if you don't want to compile for iPhone simulator.
 
 ## Testing FPC cross-compilers
 
