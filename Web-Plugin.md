@@ -8,7 +8,6 @@ If you'd like to try the web plugin (NPAPI) support in our engine anyway, go ahe
 * [Supported browsers](#supported-browsers)
 * [FAQ](#faq)
   * [What about WebGL?](#what-about-webgl)
-  * [Why choosing NPAPI technology?](#why-choosing-npapi-technology)
   * [Do we install a single plugin, handling all games developed using CGE, or is every game a separate plugin?](#do-we-install-a-single-plugin-handling-all-games-developed-using-cge-or-is-every-game-a-separate-plugin)
 
 Test it NOW
@@ -26,7 +25,9 @@ Supported browsers
 ====
 The plugin works on Windows and Linux (and other Unix systems using X11). Supported browsers are Firefox and Google Chrome. For Google Chrome, you now need to enable *the NPAPI flag* (see the bottom of see the instructions at the bottom of https://support.google.com/chrome/answer/6213033?hl=en).
 
-The plugin should work in any browser supporting NPAPI plugins. As for the operating systems, it can be made to work on any system supported by our engine --- in particular it can be adjusted to Mac OS X with relative ease (you just need to implement CastleWindow backend for Cocoa, see http://castle-engine.sourceforge.net/macosx_requirements.php).
+The plugin should work in any browser supporting NPAPI plugins. As for the operating systems, it can be made to work on any system supported by our engine --- in particular it can be adjusted to macOS (you just need to implement CastleWindow backend for Cocoa, see http://castle-engine.sourceforge.net/macosx_requirements.php).
+
+As the NPAPI technology goes away, we don't plan to work on it more at this point.
 
 FAQ
 ====
@@ -34,34 +35,14 @@ FAQ
 What about WebGL?
 ----
 
-"WebGL" means compiling code to JavaScript (asm.js) and then using WebGL (OpenGL-like API for JavaScript) for rendering.
+"WebGL" means compiling code to JavaScript (asm.js) or using WebAssembly (which is similar to JavaScript in functionality, but is a binary set of  instructions, doesn't need to be parsed) and then using WebGL (OpenGL(ES)-like API for JavaScript) for rendering.
 
-**Yes, we plan to have WebGL support in the engine**. But it depends on support from the compiler (FPC) to compile to LLVM. Once it's ready, we could use Emscripten to compile our code to asm.js (with LLVM in the middle). Good news is, *LLVM generator in FPC is in progress (search fpc-pascal and fpc-devel mailing lists for details)*!
+This is the future of having CGE running in a web browser.
 
-Alternatively, a *direct translation of Pascal to JavaScript* would also do the trick. This project is also in progress, as part of FPC project, using fcl-passrc as far as I know. Although it's unsure whether it will be suitable for converting a large project like CGE --- but we'll watch it closely of course!
+- One option is using pas2js, and we already experimented with it and it should be cool already: https://castle-engine.io/wp/2020/07/20/pas2js-with-generics-rocks-and-makes-castle-game-engine-for-webgl-possible/
+- Another option is to wait for FPC to support WebAssembly output. Or support LLVM output at level that it can be used with Emscripten to compile our code to asm.js.
 
-Once we have that (Pascal -> LLVM or Pascal -> direct JS) compilation, finishing the job on our (engine) side should be easy. WebGL API is like OpenGL ES, and we already have it implemented perfectly:)
-
-Why choosing NPAPI technology?
-----
-
-In short: For web browser integration, it's the only technology available for us, **right now**. This will dramatically change when LLVM or some other way to compile to JavaScript will be possible. Also, *it seems that NPAPI is quite alive*, used by a lot of applications (see various technologies used for games on Facebook Canvas, see FireBreath, see Unity WebPlayer...).
-
-More in-depth analysis:
-
-1. **One alternative is PPAPI**. But it's not supported by anything except Google Chrome (well, and other browsers based on WebKit, like latest Opera it seems), so it's not a cross-browser solution anyway.
-
-  Also, it's not possible for us without FPC compilation to LLVM (to work with NaCL, as far as I understand).
-
-  So, PPAPI is not possible for now, and it's doubful whether it would be a sensible choice anyway. 
-
-  * Maybe it would be fast (NaCL promises quite good speed, rumouredly almost native),
-  * for sure it would be secure, 
-  * but when only one browser (Chrome) is devoted to it, it's not really a long-term solution.
-
-2. **Another alternative is to compile to JS (like asm.js), and use WebGL** for rendering. See the above question "*What about WebGL*" --- it short, we want it, but it waits for FPC LLVM generator. It's clearly the way of the future. Even if there's still some work to be done on the browser side to make asm.js really performing nicely (and reliably) for large codebases. I dream that JavaScript gets replaced with some sensible "browser assembler" language at some point, and it seems that WebAssembly may achieve exactly this.
-
-  So, WebGL is not possible for now, it would loose some performance, but it is a way of the future --- something I will keep my eye on.
+Finishing the job on our (engine) side should be easy. WebGL API is like OpenGL ES, and we already have it implemented perfectly:)  We want to explore this after CGE 7.0 release.
 
 Do we install a single plugin, handling all games developed using CGE, or is every game a separate plugin?
 ----
