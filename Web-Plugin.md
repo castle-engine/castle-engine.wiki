@@ -1,6 +1,6 @@
-You can create web browser plugin (NPAPI) to run your game inside a web browser. Besides making your game visually a part of the web page, it also allows to integrate with the webpage environment --- for example, your game can communicate with Facebook, when being run inside a Facebook game canvas.
+**DEPRECATED.** As the NPAPI support is removed from all the major browsers (Google Chrome, Firefox...), so this is no longer a viable technology. The support will be removed from CGE at some point in early 2021. The future for CGE in web browser lies in pas2js, see [[this CGE news post|https://castle-engine.io/wp/2020/07/20/pas2js-with-generics-rocks-and-makes-castle-game-engine-for-webgl-possible/]], and we will go for it in 2021. An alternative venue may also appear if FPC will support WebAssembly (directly or by LLVM).
 
-**Note that the NPAPI support is removed, or planned to be removed soon, from all the major browsers**: Google Chrome, Firefox, even Internet Explorer. So, unfortunately, you should not depend on this technology for new projects. We're all waiting impatiently for JS or WebAssembly compilation from FPC (maybe through LLVM) to port our engine to HTML5 and WebGL:)
+You can create web browser plugin (NPAPI) to run your game inside a web browser. Besides making your game visually a part of the web page, it also allows to integrate with the webpage environment --- for example, your game can communicate with Facebook, when being run inside a Facebook game canvas.
 
 If you'd like to try the web plugin (NPAPI) support in our engine anyway, go ahead:
 
@@ -13,14 +13,14 @@ If you'd like to try the web plugin (NPAPI) support in our engine anyway, go ahe
 
 Test it NOW
 ====
-1.  **Get the latest engine sources** from SVN or GitHub (links on http://castle-engine.sourceforge.net/engine.php).
-2. **Compile the latest castle-engine "build tool"** https://sourceforge.net/p/castle-engine/wiki/Build%20tool/ . This adds a --plugin command-line option, and support for plugin_source in CastleEngineManifest.xml, in the build tool.
-3. Enter the castle_game_engine/examples/plugin/cge_3d_viewer/ directory.
-4. **Compile the plugin** with "castle-engine compile --plugin" command. Add "--mode=debug" if you want:) This creates a DLL (Windows) or SO (Linux) file with plugin code. You don't need to install any special tools to build a plugin, a standard FPC installation is cool!
+
+1. **Get the latest engine** (binary from https://castle-engine.io/ or sources from https://github.com/castle-engine/castle-engine/ )
+2. Enter the castle_game_engine/examples/plugin/cge_3d_viewer/ directory.
+3. **Compile the plugin** with "castle-engine compile --plugin" command. Add "--mode=debug" if you want:) This creates a DLL (Windows) or SO (Linux) file with plugin code. You don't need to install any special tools to build a plugin, a standard FPC installation is cool!
   (In case of compilation problems in CastleWindow, just "make clean" inside castle_game_engine/ directory to force recomplation of CastleWindow for the plugin. The need for this will disappear soon.)
-5. **Install the plugin** (useful command to continously compile + test) by "castle-engine install --plugin". On Windows, this installs by adding appropriate registry keys. On Linux, the plugin is installed by simply copying it to $HOME/.mozilla/plugins/ .
+4. **Install the plugin** (useful command to continously compile + test) by "castle-engine install --plugin". On Windows, this installs by adding appropriate registry keys. On Linux, the plugin is installed by simply copying it to $HOME/.mozilla/plugins/ .
   You can now **confirm that it's installed OK** by looking at "about:config" (Firefox) or chrome://plugnis (Google Chrome). On Google Chrome, remember to turn on NPAPI flag (see the instructions at the bottom of https://support.google.com/chrome/answer/6213033?hl=en ).
-6. Finally, see the plugin in action! Simply **open the file ...examples/plugin/cge_3d_viewer/index.html** in your browser.
+5. Finally, see the plugin in action! Simply **open the file ...examples/plugin/cge_3d_viewer/index.html** in your browser.
 
 Supported browsers
 ====
