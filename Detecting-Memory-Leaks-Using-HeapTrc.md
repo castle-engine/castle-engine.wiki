@@ -1,3 +1,11 @@
+Table of Contents:
+* [Intro](#intro)
+* [Using HeapTrc in Castle Game Engine](#using-heaptrc-in-castle-game-engine)
+* [Interpreting the results](#interpreting-the-results)
+* [Caveat: Ignore output when Halt occurred](#caveat-ignore-output-when-halt-occurred)
+* [Caveat: Windows GUI output is bothersome](#caveat-windows-gui-output-is-bothersome)
+* [Advanced: Routing HeapTrc output to a file](#advanced-routing-heaptrc-output-to-a-file)
+
 ## Intro
 
 "Memory leak" means that you allocated a memory for something, but didn't deallocate it.
