@@ -40,9 +40,9 @@ First of all, see our simple 2D game example [2d_dragon_spine_game](https://gith
 Overview of Spine and 2D usage in the engine
 ----
 
-See our [engine tutorial](https://castle-engine.io/tutorial_intro.php) for an overview how to use the engine and what is a scene manager.
+See our [engine documentation](https://castle-engine.io/documentation.php) for an overview how to use the engine.
 
-To easily use Spine animations in a 2D world, use a 2D scene manager (T2DSceneManager) and scene instance (T2DScene) from Castle2DSceneManager unit.
+When you run our [editor](https://castle-engine.io/manual_editor.php), create a _"New Project"_ and use template _"2D Game"_. This shows a viewport with mutliple Spine scenes. A Spine scene is just a `TCastleScene` instance and you add it to `TCastleViewport` to make it visible, animated etc.
 
 To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See [the manual about playing animations](https://castle-engine.io/manual_scene.php).
 
