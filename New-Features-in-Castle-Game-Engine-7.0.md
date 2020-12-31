@@ -91,7 +91,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
 
     - tiled/strategy_game_demo/ - Complete working strategy game, with maps designed using Tiled, working equally well with hexagonal/orthogonal/isometric maps (thanks to new Tiled API), user interface designed using Castle Game Engine Editor and TUIState. See also https://castle-engine.io/wp/2019/01/06/strategy-game-demo-using-cge-and-tiled/ , https://castle-engine.io/wp/2018/12/28/tiled-maps-improvements/ .
     - tiled/map_viewer/ - Simple viewer for Tiled maps. You can pan and zoom maps, and load any Tiled map.
-    - headlight_test/ - Shows new TCastleSceneManager.UseHeadlight property.
+    - headlight_test/ - Shows new `Viewport.Items.UseHeadlight` property.
     - audio/play_sounds/ - Test mixing sounds.
     - localization/gettext/ - Localization example, translating resourcestrings and UI designed in CGE editor.
     - screen_effects_demo/ - New screen effects API demo.
@@ -99,7 +99,8 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - network/asynchronous_download/ - asynchronous, cross-platform downloading using TCastleDownload.
     - network/remote_logging/ - remote logging, basis of communicating with REST server using TCastleDownload.
     - third_person_camera/ - 3rd-person navigation (with avatar) demo.
-    - [animations/expose_transformations_to_animate_children](https://github.com/castle-engine/castle-engine/tree/master/examples/animations/expose_transformations_to_animate_children)
+    - [animations/expose_transformations_to_animate_children](https://github.com/castle-engine/castle-engine/tree/master/examples/animations/expose_transformations_to_animate_children) - attach objects to animated bones, e.g. attach a weapon (switch at runtime between a sword, axe, nothing...) to character's hand.
+    - [advanced_editor](https://github.com/castle-engine/castle-engine/tree/master/examples/advanced_editor) - advanced usage of UI designs (`xxx.castle-user-interface`), transformation designs (`xxx.castle-transform`, like prefabs in Unity), and creating and registering custom editor components. See news: https://castle-engine.io/wp/2020/12/20/new-tcastletransformdesign-component-like-prefab-for-tcastletransform-example-advanced_editor-showing-advanced-usage-of-designs-and-custom-components/ .
 
 - Android improvements:
 
