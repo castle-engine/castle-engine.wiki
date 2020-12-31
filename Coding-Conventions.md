@@ -174,13 +174,13 @@ uses SysUtils, Classes,
 
 Use `strict private` whenever you can, that is: use it for private stuff that is not accessed by other classes/routines in the same unit. Use simple `private` only for private stuff that *is* accessed by other classes/routines in the same unit.
 
-This convention is not yet followed throughout the engine, because the engine started before `strict private` was available :) But Michalis finds it a useful construction (improving code readability) and wants to use it in all new code.
+This improves code readability in case of large units, that feature more than just a single class.
 
 ## Do not use `strict protected`
 
-Using `strict protected` is not advised. The distinction is not very useful for readability (regardless if something is `strict protected` or just `protected`, you must think *something outside of this class accessed it*). Moreover, it is forced downward, on all descendants of this class (that must then differentiate between overriding in `strict protected` vs `protected`, which is uncomfortable because the decision whether to use `strict protected` or `protected` should be an internal (implementation) decision within the ancestor, not affecting the descendants).
+Using `strict protected` is not advised in CGE. The distinction between `strict protected` and `protected` is not very useful for readability (regardless if something is `strict protected` or just `protected`, you must think *something outside of this class accessed it*). Moreover, it is forced downward, on all descendants of this class (that must then differentiate between overriding in `strict protected` vs `protected`, which is uncomfortable because the decision whether to use `strict protected` or `protected` should be an internal (implementation) decision within the ancestor, not affecting the descendants).
 
-So, use just one `protected` section, do not bother in general splitting it into `strict protected` and `protected.
+So, use just one `protected` section, do not bother splitting it into `strict protected` and `protected`.
 
 # Indenting inside classes
 
@@ -235,7 +235,7 @@ it's own implementation.
 
 - If some procedure modifies it's 1st parameter then I usually end it's name with "Var" ("to variable").
 
-  Often you will be able to see the same operation coming in two flavours:
+  Often you will be able to see the same operation coming in two flavors:
 
   ~~~~
   function DoSomething(const X: SOME-TYPE, ...): SOME-TYPE;
@@ -266,9 +266,9 @@ We also use DEBUG symbol. The build tool when compiled in debug mode (--mode=deb
 
 - Do not start them with 'Error: ' or anything else that just says _"we have an error"_. This is redundant, since all exceptions signal some error.
 
-- Don't end the Message with '!' character. Do not cause panic :) The exception message must look normal when presented to end-user.
+- Don't end the Message with '!' character. Do not cause panic :) The exception message must look normal when presented to end-user. If something should not occur (and signals a bug) then use `EInternalError` exception class to mark this.
 
-- Usually, `Message` should be a single sentence, and not end with the '.' character. But we do not follow this rule 100%, it's OK to break it for good reasons.
+- Usually, `Message` should be a single sentence, and not end with the '.' character. But we do not follow this rule 100%, it's OK to break it for good reasons -- sometimes a multi-line sentence message is useful.
 
 - Message should not contain any line-breaks. Reason: this doesn't look good when displayed in some situations. Especially when one Message is embedded as part of the Message of other exception.
 
