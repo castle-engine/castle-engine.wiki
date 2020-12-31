@@ -32,11 +32,6 @@ You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spin
 How to use Spine animations in your own games
 ====
 
-Try 2d_dragon_spine_android_game example
-----
-
-First of all, see our simple 2D game example [2d_dragon_spine_game](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game). It's part of the *Castle Game Engine* examples. The source code is really simple, we just load the game and let the character move. The main code is inside [game.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas) unit. The demo can be compiled for all CGE platforms (desktop, mobile).
-
 Overview of Spine and 2D usage in the engine
 ----
 
@@ -45,6 +40,11 @@ See our [engine documentation](https://castle-engine.io/documentation.php) for a
 When you run our [editor](https://castle-engine.io/manual_editor.php), create a _"New Project"_ and use template _"2D Game"_. This shows a viewport with mutliple Spine scenes. A Spine scene is just a `TCastleScene` instance and you add it to `TCastleViewport` to make it visible, animated etc.
 
 To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See [the manual about playing animations](https://castle-engine.io/manual_scene.php).
+
+Try 2d_dragon_spine_android_game example
+----
+
+See our [2d_dragon_spine_game example](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game). It's part of the *Castle Game Engine* examples. The demo can be compiled for all CGE platforms.
 
 Creating Spine models
 ====
