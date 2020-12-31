@@ -166,7 +166,7 @@ Each part should start from a newline.
 ```pascal
 // THIS IS OK:
 uses SysUtils, Classes,
-  CastleUtils, CastleSceneManager,
+  CastleUtils, CastleViewport,
   GameStatePlay;
 ```
 
