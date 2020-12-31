@@ -88,13 +88,15 @@ Parsing and executing expressions and programs in the  [[CastleScript language|h
 
 ### x3d
 
-VRML / X3D scene graph rendering, reading, writing and processing. Reading many 2D and 3D formats to X3D scene graph. This is the core of our engine rendering. 
+This is the core of our engine rendering and processing:
+
+- Scene, which means a graph of X3D nodes: rendering, reading, writing and processing (animating, collisions..). Reading many 2D and 3D formats to X3D scene graph. 
+
+- Viewport to display 2D and 3D scenes.
 
 *Depends on*: everything above.
 
 ### game
-
-Scene manager on top of 3D scenes, with special features for X3D scenes.
 
 And high level units implementing game mechanics common for many games — creatures, items, player, levels.
 
