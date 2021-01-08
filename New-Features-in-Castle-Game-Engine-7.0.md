@@ -148,3 +148,31 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - License simplified. The engine is "LGPL with static linking exception" (i.e. you can use it in commercial applications) out-of-the-box. See https://castle-engine.io/wp/2018/05/30/nurbs-simplified-license-just-lgpl-out-of-the-box/ and https://github.com/castle-engine/castle-engine/blob/master/COPYING.md for details.
     - API searching, switching between stable/unstable API docs.
     - [New Patreon rewards and goals](https://castle-engine.io/wp/2020/09/27/new-patreon-rewards-and-goals-since-october-including-plans-for-training-videos-conferencegamejam-occulus-port/) including conferences, Occulus port and more :)
+
+## Advise for upgrading: Upgrade your pipeline from X3D to glTF
+
+While X3D is still our <i>scene graph format</i> (which means that everything you render is composed from X3D nodes in memory, which practically means: Pascal classes <code>TXxxNode</code>), our main <i>file format</i> is now glTF, not X3D (which means that we advise to export from Blender to glTF, not to X3D).
+
+The reason for that is practical. glTF is just better now, as a file format:
+
+- Although X3D offers a lot of features, but the existing Blender -> X3D exporter is extremely poor. It doesn't support many features (e.g. it cannot export animations, or even textures in the latest version).
+
+- Moreover, the existing Blender -> X3D exporter doesn't support features which are CGE extensions or are only in X3D 4.0, like PBR or normalmaps. We had an extended CGE exporter (to X3D) for older Blender, but it was too much burden to maintain. We also had castle-anim-frames exporter, but castle-anim-frames is a poor solution compared to proper glTF skinned animation.
+
+- Existing Blender -> glTF is actively maintained (by Khronos together with Blender), and supports all the features we like. In particular PBR, all possible textures and normalmaps, unlit materials, animations by transformations, animations by skinning, by morphing, metadata (from Blender custom properties).
+
+- glTF ecosystem is more active. By this I mean that great quality glTF models can be found e.g. on Sketchfab.
+
+So it seems reasonable to "just switch to glTF". I can now rely on Khronos to work on Blender -> glTF exporter.
+
+We advise you to use glTF for all your future games, instead of X3D, now.
+
+You can, although you don't have to, switch your existing games to use glTF too. Of course we continue to support X3D model format in 100%, so you don't have to. Things to watch out for:
+
+- In case of Blender, both the X3D exporter and glTF exporters convert (by default) "up" from +Z to +Y. However, they do it in a little different way. In effect, if you design a creature following Blender "front" convention, then it will look toward -Z direction after being exported to X3D, but in +Z direction after being exported to glTF. To be precise, X3D output is rotated 180 degrees around (0,1,0) compared to X3D output.
+
+    - For games using X3D exporter for creatures, call "TCastleTransform.DefaultOrientation := otUpYDirectionMinusZ". This was the default in CGE 6.4, but in CGE 7.0 the default is matching glTF convention, which is "TCastleTransform.DefaultOrientation := otUpYDirectionZ".
+
+    - If you switch your level models from X3D to glTF, remember to adjust any position you manually define (e.g. in code). Adjust it by rotating 180 degrees around (0,1,0). (For positions, you can just negate X and Z coordinates to achieve this.) E.g. camera or lights positions, if you ever define them in code.
+
+- The glTF exporter will create materials using PBR (physically-based rendering). If you prefer to use Phong lighting model (because it is faster, or because it just looks better in your specific case) then you can define GltfForcePhongMaterials (global variable in CastleLoadGltf unit) before doing any loading. If you don't -> remember that materials will just look different, and you need to manually adjust them (automatic conversion is not possible, as there are just different equations underneath).
