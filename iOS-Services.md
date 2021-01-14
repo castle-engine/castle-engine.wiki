@@ -153,3 +153,15 @@ In order to use such sevices:
     The build tool will internally use `pod` to download and install service dependencies. This happens completely automatically. If you never used CocoaPods before, be aware that the 1st run may take a while (even a couple of minutes) as a large CocoaPods repository is downloaded.
 
 2. You should no longer open the project using `my_project_name.xcodeproj` file. This will not work, as the `libPods...` library will not be built in this case. Instead, open and run in Xcode the `my_project_name.xcworkspace` file (it is in the same directory as `my_project_name.xcodeproj`). Using this will correctly build and run the project with dependencies.
+
+# Adding new services
+
+While we don't yet have a dedicated page outlining the process for iOS services, everything is deliberately very consistent with creating new services for Android, documented on [[Adding New Android Services]]. 
+
+- In case of iOS you write code using Objective-C. 
+
+- Similarly to Android, we have a base class in Objective-C `ServiceAbstract` with methods you can override, that correspond to typical iOS application lifecycle.
+
+- See existing service code `build-tool/data/ios/services` for examples.
+
+- Same as on Android, you can use `CastleMessaging` to communicate with Pascal code asynchronously.
