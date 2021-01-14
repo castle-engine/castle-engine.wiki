@@ -17,6 +17,7 @@ Available backends:
 * [Library backend (CASTLE_WINDOW_LIBRARY)](#library-backend-castle_window_library)
 * [Obsolete: DispmanX backend (CASTLE_WINDOW_DISPMANX)](#obsolete-dispmanx-backend-castle_window_dispmanx)
 * [Template (CASTLE_WINDOW_TEMPLATE)](#template-castle_window_template)
+* [Making new backend](#making-new-backend)
 
 # WinAPI backend (CASTLE_WINDOW_WINAPI)
 
