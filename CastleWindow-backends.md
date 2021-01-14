@@ -1,9 +1,9 @@
 When [creating a window for Castle Game Engine rendering](https://castle-engine.io/manual_window.php) you can use:
 
-* [TCastleControl](https://castle-engine.io/apidoc/html/CastleControl.TCastleControl.html) component, which is a regular visual component you drop on a Lazarus/Delphi form.
-* Or [TCastleWindow](https://castle-engine.io/apidoc/html/CastleWindow.TCastleWindow.html) class, which is our own independent class to show a window with an OpenGL(ES) context suitable for *Castle Game Engine* rendering.
+* [TCastleControlBase](https://castle-engine.io/apidoc-unstable/html/CastleControl.TCastleControlBase.html) component, which is a regular visual component you drop on a Lazarus/Delphi form.
+* Or [TCastleWindowBase](https://castle-engine.io/apidoc-unstable/html/CastleWindow.TCastleWindowBase.html) class, which is our own independent class to show a window with an OpenGL(ES) context suitable for *Castle Game Engine* rendering.
 
-The `TCastleWindow` has a number of alternative *backends*, using different libraries underneath to manage the window and OpenGL(ES) context properties. By default, we use a backend that is considered "best" for the current operating system you're compiling to, but you can override this choice by defining a symbol `CASTLE_WINDOW_xxx` at the compilation time. You can define this symbol in various places, e.g. [in CastleEngineManifest.xml file](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths).
+The `TCastleWindowBase` has a number of alternative *backends*, using different libraries underneath to manage the window and OpenGL(ES) context properties. By default, we use a backend that is considered "best" for the current operating system you're compiling to, but you can override this choice by defining a symbol `CASTLE_WINDOW_xxx` at the compilation time. You can define this symbol in various places, e.g. [in CastleEngineManifest.xml file](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths).
 
 Right now, we always use exactly one "backend", which is determined at the compile-time when you compile your application. In the future, we want to rework the CastleWindow infrastructure to enable you to use multiple backends, each backend in a separate unit, and (optionally) allow you to select the best backend at runtime.
 
@@ -26,7 +26,7 @@ By default it uses `wgl` to initialize OpenGL context. Can be also used (when sy
 
 # GTK backend (CASTLE_WINDOW_GTK_2)
 
-The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2* and *GtkGlExt* underneath.
+The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2* combined with `glX` or `EGL` (depending on whether you need OpenGLES).
 
 At some point, this will be also available under `CASTLE_WINDOW_GTK` symbol. At some further point, we will add backend `CASTLE_WINDOW_GTK_3` and when it's stable, `CASTLE_WINDOW_GTK` will be equivalent to `CASTLE_WINDOW_GTK_3`.
 
@@ -48,9 +48,11 @@ Backend using Android NDK cooperating with *Castle Game Engine* Android activity
 
 Backend to place *Castle Game Engine* rendering in a shared library. Useful for various cases, e.g. to "drive" Castle Game Engine rendering from another programming language. See `examples/library/`. Also, this is the only backend to use [Castle Game Engine on iOS](https://github.com/castle-engine/castle-engine/wiki/iOS).
 
-# DispmanX backend (CASTLE_WINDOW_DISPMANX)
+# Obsolete: DispmanX backend (CASTLE_WINDOW_DISPMANX)
 
 Use the Castle Game Engine on the Raspberry Pi under Linux (tested with Raspbian) without X or Wayland.
+
+Obsolete: This is only available in a fork, and no longer maintained.
 
 See [[DispmanX backend]] for details.
 
