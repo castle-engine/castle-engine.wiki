@@ -77,7 +77,7 @@ Advantages compared to `CASTLE_WINDOW_GTK` (which supports similar platforms):
 
 - `Application.TryVideoChange` works.
 
-- Supports both OpenGL (by `glX`) and OpenGLES (by `EGL`) contexts.
+- Supports both OpenGL (by `glX`) and OpenGLES (by `EGL`) contexts. By default it uses `glX` to initialize OpenGL context. But when symbol `OpenGLES` is defined, it uses EGL to initialize OpenGLES context. This way, you can test OpenGLES renderer on desktop Unix systems.
 
 Known problems:
 
@@ -86,8 +86,6 @@ Known problems:
 - Doesn't provide nicely-looking dialog boxes (`TCastleWindowBase.FileDialog`). The dialog boxes are implemented using simple modal boxes in `CastleMessages` instead, which works OK but doesn't look pretty.
 
 - Full-screen (`TCastleWindowBase.FullScreen`) is realized using an obsolete method ("override_redirect") that doesn't allow to switch applications with Alt+Tab from a fullscreen window.
-
-By default it uses `glX` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Unix systems.
 
 # Lazarus LCL backend (CASTLE_WINDOW_LCL)
 
