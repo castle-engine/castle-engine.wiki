@@ -17,6 +17,7 @@ Table of Contents
   * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/test_fairy/README.md)
   * [vibrate](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/vibrate/README.md)
 * [Common notes for services using CocoaPods](#common-notes-for-services-using-cocoapods)
+* [Adding new services](#adding-new-services)
 
 # How to use iOS services in Castle Game Engine projects
 
