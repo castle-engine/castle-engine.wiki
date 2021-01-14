@@ -1,3 +1,5 @@
+**Obsolete: unfortunately, this backend was not merged, and it is not maintained anymore. It is recommended to use regular Linux backends (like X or GTK) on Raspberry Pi instead.**
+
 A new [[CastleWindow backend|CastleWindow backends]], right now available only in the fork https://github.com/JPGygax68/castle-engine . It allows to use Castle Game Engine on the Raspberry Pi without X or Wayland.
 
 THIS BACKEND IS EXPERIMENTAL!
