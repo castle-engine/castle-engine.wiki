@@ -2,6 +2,13 @@ _Castle Game Engine_ defines a number of useful [[Android Services]] and [[iOS S
 
 This page documents how you can add new services.
 
+Table of Contents:
+* [Be sure to use Android project_type "integrated" (this is the default now)](#be-sure-to-use-android-project_type-integrated-this-is-the-default-now)
+* [Adding new service](#adding-new-service)
+* [Java code of a service](#java-code-of-a-service)
+* [Communicate with Java](#communicate-with-java)
+* [Adding a service with dynamic library (SO)](#adding-a-service-with-dynamic-library-so)
+
 ### Be sure to use Android project_type "integrated" (this is the default now)
 
 All the Android services require that you have an `integrated` Android project type (default now), not `base`. With the `integrated` project type, our final Android project has it's own activity class (`MainActivity`, descendant of `NativeActivity`, in `tools/build-tool/data/android/integrated/app/src/main/java/net/sourceforge/castleengine/MainActivity.java`), and it has Java code that is "summed" by adding all the files from
