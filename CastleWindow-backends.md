@@ -15,7 +15,7 @@ Available backends:
 * [Lazarus LCL backend (CASTLE_WINDOW_LCL)](#lazarus-lcl-backend-castle_window_lcl)
 * [Android backend (CASTLE_WINDOW_ANDROID)](#android-backend-castle_window_android)
 * [Library backend (CASTLE_WINDOW_LIBRARY)](#library-backend-castle_window_library)
-* [DispmanX backend (CASTLE_WINDOW_DISPMANX)](#dispmanx-backend-castle_window_dispmanx)
+* [Obsolete: DispmanX backend (CASTLE_WINDOW_DISPMANX)](#obsolete-dispmanx-backend-castle_window_dispmanx)
 * [Template (CASTLE_WINDOW_TEMPLATE)](#template-castle_window_template)
 
 # WinAPI backend (CASTLE_WINDOW_WINAPI)
