@@ -1,6 +1,6 @@
 _Castle Game Engine_ defines a number of useful [[Android Services]] and [[iOS Services]] to integrate with various 3rd-party libraries, SDKs to provide additional functionality to your application.
 
-This page documents how you can add new services. Note: while this description is targeted at Android, adding new [[iOS Services]] is quite similar.
+This page documents how you can add new services for Android. (Adding new [[iOS Services]] is quite similar, except you use Objectice-C instead of Java.)
 
 Table of Contents:
 * [Be sure to use Android project_type "integrated" (this is the default now)](#be-sure-to-use-android-project_type-integrated-this-is-the-default-now)
