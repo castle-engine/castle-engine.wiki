@@ -156,7 +156,7 @@ In order to use such sevices:
 
 # Adding new services
 
-While we don't yet have a dedicated page outlining the process for iOS services, everything is deliberately very consistent with creating new services for Android, documented on [[Adding New Android Services]]. 
+Adding new iOS service is deliberately very consistent with creating new service for Android, which is documented on [[Adding New Android Services]]. 
 
 - In case of iOS you write code using Objective-C. 
 
