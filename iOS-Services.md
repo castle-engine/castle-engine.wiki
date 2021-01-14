@@ -169,4 +169,4 @@ Adding new iOS service is deliberately very consistent with creating new service
 
 - On iOS, use static libraries `libxxx.a` (instead of dynamic `libxxx.so`).
 
-- Note that [CocoaPods](https://cocoapods.org/) has a lot of common libraries available, and adding more is a simple matter of referencing proper "pod" from a CGE service. See e.g. `freetype` service on iOS for an example.
+- Note that [CocoaPods](https://cocoapods.org/) has a lot of common libraries available. You can trivially use `Podfile` inside a service to reference any library from CocoaPods. See e.g. [freetype service on iOS](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/freetype) for an example.
