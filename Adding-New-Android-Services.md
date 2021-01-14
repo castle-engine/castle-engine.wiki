@@ -53,9 +53,9 @@ See e.g. Google Play Games handling:
 
 - the Java part is in `tools/build-tool/data/android/integrated-services/google_play_games/src/net/sourceforge/castleengine/ServiceGooglePlayGames.java` .
 
-The Java code of this particular component is no longer straightforward (it has a lot of functionality by now...), but it shows how to pass messages back and forth.
+The Java code of this particular service is no longer straightforward (it has a lot of functionality by now...), but it shows how to pass messages back and forth.
 
-For something simpler, see the "vibrate" component:
+For something simpler, see the "vibrate" service:
 
 - the Java side is in `build-tool/data/android/integrated-services/vibrate/` .
 
@@ -63,7 +63,7 @@ For something simpler, see the "vibrate" component:
 
 Note that `CastleMessaging` is not supposed to be an "API for all communication", but in practice it works very well in all existing services --- since it's natural for asynchronous processing (where many things are done in some thread, and/or wait for network or user input before returning any result).
 
-The exact messages are not documented anywhere, since they are the "internal" API between Pascal and Java code. You should just cross-reference the `castlegameservices.pas` and `ComponentGooglePlayGames.java` and see that what one sends -- the other receives:) When creating new component, you just invent your own messages, using any non-conflicting names.
+The exact messages are not documented anywhere, since they are the "internal" API between Pascal and Java code. You should just cross-reference the `castlegameservices.pas` and `ServiceGooglePlayGames.java` and see that what one sends -- the other receives:) When creating new service, you just invent your own messages, using any non-conflicting names.
 
 In the Java part, you use the full power of Java APIs on Android, that are necessary to access various Android stuff. On the Pascal side, you create a thin wrappers that merely send/receive messages. Final games should use the Pascal API, without being aware of any "messages" underneath, e.g. see how `castle-engine/examples/2d_dragon_spine_android_game/` uses the `TGameService` class.
 
