@@ -26,9 +26,11 @@ By default it uses `wgl` to initialize OpenGL context. Can be also used (when sy
 
 # GTK backend (CASTLE_WINDOW_GTK_2)
 
-The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2* combined with `glX` or `EGL` (depending on whether you need OpenGLES).
+The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2* combined with Xlib + `glX` or `EGL` (depending on whether you need OpenGLES).
 
 At some point, this will be also available under `CASTLE_WINDOW_GTK` symbol. At some further point, we will add backend `CASTLE_WINDOW_GTK_3` and when it's stable, `CASTLE_WINDOW_GTK` will be equivalent to `CASTLE_WINDOW_GTK_3`.
+
+History: at some point this was using GtkGlExt, and was portable to any system using GTK (even to Windows). This dependency was dropped however, this way our dependencies are simpler (not every system has GtkGlExt), and there was not practical usage of this backend outside of GTK+Xlib anyway.
 
 # Xlib (X11) backend (CASTLE_WINDOW_XLIB)
 
