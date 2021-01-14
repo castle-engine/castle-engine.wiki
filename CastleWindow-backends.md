@@ -22,25 +22,85 @@ Available backends:
 
 The default backend on Windows. Looks native and supports everything.
 
+Uses Windows API (WinAPI), and thus of course it only works on Windows.
+
 By default it uses `wgl` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Windows systems.
+
+`TCastleWindowBase.MainMenu` is implemented as actual Windows menu bar, so it looks good and native.
+
+Dialog windows like `TCastleWindowBase.FileDialog` are implemented using standard Windows dialog boxes, so again they look nice and native.
 
 # GTK backend (CASTLE_WINDOW_GTK_2)
 
-The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2* combined with Xlib + `glX` or `EGL` (depending on whether you need OpenGLES).
+The default backend on most Unix systems, like Linux. Looks native and supports everything (except changing screen resolution, see below). Uses *GTK 2*. Initializes OpenGL(ES) context using Xlib + glX (for OpenGL) or EGL (for OpenGLES).
 
 At some point, this will be also available under `CASTLE_WINDOW_GTK` symbol. At some further point, we will add backend `CASTLE_WINDOW_GTK_3` and when it's stable, `CASTLE_WINDOW_GTK` will be equivalent to `CASTLE_WINDOW_GTK_3`.
 
-History: at some point this was using GtkGlExt, and was portable to any system using GTK (even to Windows). This dependency was dropped however, this way our dependencies are simpler (not every system has GtkGlExt), and there was not practical usage of this backend outside of GTK+Xlib anyway.
+`TCastleWindowBase.MainMenu` is implemented using GTK menu bar. Dialog windows like `TCastleWindowBase.FileDialog` are implemented using GTK dialogs. So they look good and native.
+
+Works on any OS where GTK + glX / EGL works. Currently tested under Linux, FreeBSD, macOS.
+
+Known problems:
+
+- `Tab` key cannot work as menu item shortcut (it's always only for switching focus). This is an issue with GTK 2.
+
+- `Application.TryVideoChange` (to change screen resolution at runtime) is not finished, i.e. always returns false. See TODOs near `CASTLE_WINDOW_USE_XF86VMODE` definition.
+
+History: at some point this was using GtkGlExt, and was portable to any system using GTK (even to Windows). This has changed because:
+
+- This way our dependencies are simpler (not every system has GtkGlExt),
+
+- there was not practical usage of this backend outside of GTK+Xlib anyway.
 
 # Xlib (X11) backend (CASTLE_WINDOW_XLIB)
 
-An alternative backend useful on most Unix systems, like Linux. Doesn't depend on GTK, but in exchange doesn't provide nicely-looking menu bar and dialog boxes (but then, most games don't need them), and it's full-screen is realized using an obsolete method that doesn't allow to even switch applications with Alt+Tab. It's main strength is that it allows to optionally change screen resolution when starting the game, which is not possible with the GTK backend.
+A backend useful on most Unix systems, like Linux, that use X11.
+
+Advantages compared to `CASTLE_WINDOW_GTK` (which supports similar platforms):
+
+- Doesn't depend on GTK (one less dependency of your application).
+
+- `Application.TryVideoChange` works.
+
+Known problems:
+
+- Doesn't provide nicely-looking menu bar (`TCastleWindowBase.MainMenu`). Menu bar is not visible.
+
+- Doesn't provide nicely-looking dialog boxes (`TCastleWindowBase.FileDialog`). The dialog boxes are implemented using simple modal boxes in `CastleMessages` instead, which works OK but doesn't look pretty.
+
+- Full-screen (`TCastleWindowBase.FullScreen`) is realized using an obsolete method ("override_redirect") that doesn't allow to switch applications with Alt+Tab from a fullscreen window.
 
 By default it uses `glX` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Unix systems.
 
 # Lazarus LCL backend (CASTLE_WINDOW_LCL)
 
-Backend that uses Lazarus LCL to create a window. In turn, Lazarus LCL may use various widgetsets, like GTK, WinAPI, Cocoa, Carbon any many others. In practice, various things don't work perfectly using this backend, usually due to small problems/unfinished features in LCL. While this backend can work on any system supported by LCL, in practice this backend is most useful on macOS, to get a native-looking application through LCL Cocoa or (more stable) Carbon widgetsets. See [CGE on macOS notes](https://castle-engine.io/macosx_requirements.php).
+Backend that uses Lazarus LCL to create a window. We use Lazarus TForm (with menu, dialogs and so on) and TOpenGLControl. This wraps Lazarus form and TOpenGLControl inside a `TCastleWindowBase` instance. In turn, Lazarus LCL may use various widgetsets, like GTK, Qt, WinAPI, Cocoa and others.
+
+To use this:
+
+- Define `CASTLE_WINDOW_LCL`
+
+- Add `castle_components` package to the requirements of the `castle_window` Lazarus package. 
+
+      It will also automatically add `LazOpenGLContext` package as dependency, which is good. We need `castle_components` package for LCL helpers (like converting mouse/keys between LCL and CastleKeysMouse), and we need `LazOpenGLContext` package for TOpenGLControl.
+
+- Or you can use `alternative_castle_window_based_on_lcl.lpk` instead of `castle_window.lpk` in the project. This should take care of above 2 things.
+
+- Usually you should compile programs using Lazarus then (IDE or `lazbuild`), to automatically have correct LCL paths used. If you use our [[Build Tool]] or [CGE editor](https://castle-engine.io/manual_editor.php), set `build_using_lazbuild="true"` in [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples).
+
+Advantages:
+
+- Can use any LCL backend, in particular it allows to use Cocoa on macOS. This is the only way for now to have `TCastleWindowBase` have a native look on macOS. See [CGE on macOS notes](https://castle-engine.io/macosx_requirements.php).
+
+- Depends on LCL for all the things, like `TCastleWindowBase.MainMenu` or `TCastleWindowBase.FileDialog` or `TCastleWindowBase.FullScreen`.
+
+Known problems:
+
+- Various. Various small things don't work perfectly using this backend, due to small problems/unfinished features in LCL. In practice, it isn't really useful except on macOS, although it works on all platforms.
+
+- Screen resizing (`Application.TryVideoChange`) is not implemented, as LCL doesn't implement it.
+
+- Message loop may stutter in case of a lot of mouse movement (may be visible in case of "mouse look" navigation).
 
 # Android backend (CASTLE_WINDOW_ANDROID)
 
@@ -48,7 +108,9 @@ Backend using Android NDK cooperating with *Castle Game Engine* Android activity
 
 # Library backend (CASTLE_WINDOW_LIBRARY)
 
-Backend to place *Castle Game Engine* rendering in a shared library. Useful for various cases, e.g. to "drive" Castle Game Engine rendering from another programming language. See `examples/library/`. Also, this is the only backend to use [Castle Game Engine on iOS](https://github.com/castle-engine/castle-engine/wiki/iOS).
+Use existing OpenGL(ES) context. This is useful when the engine is used as a library, and an external code initializes OpenGL(ES) context, merely informing CGE about it. Useful for various cases, e.g. to "drive" Castle Game Engine rendering from another programming language. See `examples/library/` for an example of wrapping CGE in a library.
+
+Also, this is the only possible backend to use CGE on [[iOS]] or [[Nintendo Switch]] and it is automatically used there.
 
 # Obsolete: DispmanX backend (CASTLE_WINDOW_DISPMANX)
 
@@ -61,3 +123,19 @@ See [[DispmanX backend]] for details.
 # Template (CASTLE_WINDOW_TEMPLATE)
 
 A dummy backend that does nothing, but compiles. Can be used as a starting point when developing new CastleWindow backends.
+
+# Making new backend
+
+- Invent a symbol `CASTLE_WINDOW_FOO` for a new backend, document it in the "available backends list" above.
+
+- Create a file `castlewindow_foo.inc` with contents from  `castlewindow_backend_template.inc` and conditionally include it from `castlewindow_backend.inc`.
+
+- Adjust defining `CASTLE_WINDOW_HAS_VIDEO_CHANGE` and `CASTLE_WINDOW_USE_PRIVATE_MODIFIERS_DOWN`  for your backend.
+
+- Implement all methods in `castlewindow_foo.inc`. 
+
+- Call `TCastleWindowBase.DoXxx` functions at appropriate places from your backend. You can call all `DoUpdate` and `DoTimer` for all `Application.OpenWindows` using `Application.FOpenWindows.DoUpdate/Timer`.
+
+- Call `TCastleApplication.DoApplicationUpdate` and `DoApplicationTimer` when appropriate.  Remember that you can always assume that the ONLY existing instance of `TCastleApplication` is `Application`.
+
+- Remember that probably you will have to call `ReleaseAllKeysAndMouse` when user switches to another window or activates MainMenu.
