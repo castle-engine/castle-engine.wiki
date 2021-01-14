@@ -11,6 +11,7 @@ Mobile devices:
 * [[Android]] - Basic Instructions
 * [[Android FAQ]]
 * [[Android Services]] - Google Play Games, In-App Payments and more.
+* [[Adding New Android Services]]
 * [[Android SDK and NDK troubleshooting]]
 * [[iOS]] - Basic Instructions
 * [[iOS Services]] - Apple Game Center and more.
