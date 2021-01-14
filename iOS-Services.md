@@ -166,3 +166,7 @@ Adding new iOS service is deliberately very consistent with creating new service
 - See existing service code `build-tool/data/ios/services` for examples.
 
 - Same as on Android, you can use `CastleMessaging` to communicate with Pascal code asynchronously.
+
+- On iOS, use static libraries `libxxx.a` (instead of dynamic `libxxx.so`).
+
+- Note that [CocoaPods](https://cocoapods.org/) has a lot of common libraries available, and adding more is a simple matter of referencing proper "pod" from a CGE service. See e.g. `freetype` service on iOS for an example.
