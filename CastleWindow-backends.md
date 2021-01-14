@@ -23,13 +23,19 @@ Available backends:
 
 The default backend on Windows. Looks native and supports everything.
 
-Uses Windows API (WinAPI), and thus of course it only works on Windows.
+Uses Windows API (WinAPI). By default it uses `wgl` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Windows systems.
 
-By default it uses `wgl` to initialize OpenGL context. Can be also used (when symbol `OpenGLES` is defined) to initialize OpenGLES context using EGL. This way, you can test OpenGLES rendered on desktop Windows systems.
+Supported platforms:
 
-`TCastleWindowBase.MainMenu` is implemented as actual Windows menu bar, so it looks good and native.
+* Windows only.
 
-Dialog windows like `TCastleWindowBase.FileDialog` are implemented using standard Windows dialog boxes, so again they look nice and native.
+Advantages:
+
+- `TCastleWindowBase.MainMenu` is implemented as actual Windows menu bar, so it looks good and native.
+
+- Dialog windows like `TCastleWindowBase.FileDialog` are implemented using standard Windows dialog boxes, so again they look nice and native.
+
+- Supports both OpenGL (by `wgl`) and OpenGLES (by `EGL`) contexts.
 
 # GTK backend (CASTLE_WINDOW_GTK_2)
 
@@ -37,9 +43,17 @@ The default backend on most Unix systems, like Linux. Looks native and supports 
 
 At some point, this will be also available under `CASTLE_WINDOW_GTK` symbol. At some further point, we will add backend `CASTLE_WINDOW_GTK_3` and when it's stable, `CASTLE_WINDOW_GTK` will be equivalent to `CASTLE_WINDOW_GTK_3`.
 
-`TCastleWindowBase.MainMenu` is implemented using GTK menu bar. Dialog windows like `TCastleWindowBase.FileDialog` are implemented using GTK dialogs. So they look good and native.
+Supported platforms: 
 
-Works on any OS where GTK + glX / EGL works. Currently tested under Linux, FreeBSD, macOS.
+* Works on any OS where GTK + glX / EGL works. Currently tested under Linux, FreeBSD, macOS.
+
+Advantages: 
+
+- `TCastleWindowBase.MainMenu` is implemented using GTK menu bar. 
+
+- Dialog windows like `TCastleWindowBase.FileDialog` are implemented using GTK dialogs. So they look good and native.
+
+- Supports both OpenGL (by `glX`) and OpenGLES (by `EGL`) contexts.
 
 Known problems:
 
@@ -62,6 +76,8 @@ Advantages compared to `CASTLE_WINDOW_GTK` (which supports similar platforms):
 - Doesn't depend on GTK (one less dependency of your application).
 
 - `Application.TryVideoChange` works.
+
+- Supports both OpenGL (by `glX`) and OpenGLES (by `EGL`) contexts.
 
 Known problems:
 
@@ -89,6 +105,8 @@ To use this:
 
 - Usually you should compile programs using Lazarus then (IDE or `lazbuild`), to automatically have correct LCL paths used. If you use our [[Build Tool]] or [CGE editor](https://castle-engine.io/manual_editor.php), set `build_using_lazbuild="true"` in [CastleEngineManifest.xml](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples).
 
+Supported platforms: everywhere where LCL runs. (But in practice this backend is only useful on macOS.)
+
 Advantages:
 
 - Can use any LCL backend, in particular it allows to use Cocoa on macOS. This is the only way for now to have `TCastleWindowBase` have a native look on macOS. See [CGE on macOS notes](https://castle-engine.io/macosx_requirements.php).
@@ -103,6 +121,8 @@ Known problems:
 
 - Message loop may stutter in case of a lot of mouse movement (may be visible in case of "mouse look" navigation).
 
+- Doesn't support OpenGLES, as underlying `TOpenGLControl` doesn't support it.
+
 # Android backend (CASTLE_WINDOW_ANDROID)
 
 Backend using Android NDK cooperating with *Castle Game Engine* Android activity code. Used when you compile for Android, which you should always do using our [build tool](https://github.com/castle-engine/castle-engine/wiki/Build-Tool).
@@ -112,6 +132,8 @@ Backend using Android NDK cooperating with *Castle Game Engine* Android activity
 Use existing OpenGL(ES) context. This is useful when the engine is used as a library, and an external code initializes OpenGL(ES) context, merely informing CGE about it. Useful for various cases, e.g. to "drive" Castle Game Engine rendering from another programming language. See `examples/library/` for an example of wrapping CGE in a library.
 
 Also, this is the only possible backend to use CGE on [[iOS]] or [[Nintendo Switch]] and it is automatically used there.
+
+Supported platforms: All platforms. But note that using this backend requires additional "outside" code to manage our library. In case of [[iOS]] and [[Nintendo Switch]], this is automatically provided when building using our [[Build Tool]].
 
 # Obsolete: DispmanX backend (CASTLE_WINDOW_DISPMANX)
 
@@ -124,6 +146,8 @@ See [[DispmanX backend]] for details.
 # Template (CASTLE_WINDOW_TEMPLATE)
 
 A dummy backend that does nothing, but compiles. Can be used as a starting point when developing new CastleWindow backends.
+
+Supported platforms: All platforms.
 
 # Making new backend
 
