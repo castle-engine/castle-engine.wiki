@@ -198,3 +198,7 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 * `NewGLUQuadric` and `CastleGluSphere` are removed. These were "thin" wrappers over libGLU quadric routines, and we no longer use libGLU. They have been marked "deprecated" since a long time, and they never worked on mobile.
 
     To render quadrics, use TCastleScene, with various 3D and 2D primitives https://castle-engine.io/x3d_implementation_geometry3d.php , https://castle-engine.io/x3d_implementation_geometry2d.php like TSphereNode, TDisk2DNode etc.
+
+* <p><a href="https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#Press">TCastleTransform.Press</a>, <a href="https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#Release">TCastleTransform.Release</a> are now only called when <a href="https://castle-engine.io/apidoc-unstable/html/CastleTransform.TCastleTransform.html#ListenPressRelease">TCastleTransform.ListenPressRelease</a> is <code>true</code>. 
+
+    <p>The need to process keys in TCastleTransform is very seldom (we only had 2 use-cases for it in the engine, one is in soon-to-be-deprecated <code>CastlePlayer</code>, the other was for <a href="https://castle-engine.io/x3d_implementation_keydevicesensor.php">X3D key sensors</a> which are not very useful to normal engine usage).
