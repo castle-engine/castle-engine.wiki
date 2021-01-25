@@ -5,7 +5,7 @@
 
 It is a standard 2D animation technique for pixel-art games.
 
-Note that it is not the only way to make 2D animations. In _Castle Game Engine_ you can also create smooth 2D animations, using bones or even bones+skinning, by creating 2D animations in [[Spine]] or even [Blender](https://castle-engine.io/creating_data_blender.php) or many other typically-3D authoring software. Creating spite sheets has a different workflow and achieves a different result. For sprite sheet, you need to create a large set of still frames, which is sometimes easier / sometimes harder than creating an animation in Spine/Blender. Ultimately it results in an animation where you control every pixel of every frame.
+Note that it is not the only way to make 2D animations. In _Castle Game Engine_ you can also create smooth 2D animations, using bones or even bones+skinning, by creating 2D animations in [[Spine]] or even [Blender](https://castle-engine.io/creating_data_blender.php) or many other typically-3D authoring software. Creating sprite sheets has a different workflow and achieves a different result. For sprite sheet, you need to create a large set of still frames, which is sometimes easier / sometimes harder than creating an animation in Spine/Blender. Ultimately it results in an animation where you control every pixel of every frame.
 
 Table of Contents:
 * [Using sprites](#using-sprites)
