@@ -59,27 +59,45 @@ Our goal with [CGE editor](https://castle-engine.io/manual_editor.php) is to pro
 
 There are multiple ways how you can control CGE stuff:
 
-1. You can **create class descendants from existing classes** (including, but not limited to, `TCastleTransform` and `TCastleUserInterface` descendants), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
+1. The equivalent of `MonoBehaviour` is `TCastleBehavior` class. So you can **define a class descending from `TCastleBehavior`, and add an instance of it to `TCastleTransform`**. Like
 
-    1. One way to use this is to **define a class like `TMyCreature`** that descends from `TCastleTransform` and `TCastleScene`. This class would control it's own transformation (e.g. it would change it's own `Translation` to move the creature) and it would possibly load some children (more `TCastleTransform` and `TCastleScene` instances) to show and animate the creature.
+     ```pascal
+     type
+       TMyBehaviorClass = class(TCastleBehavior)
+       public
+         procedure Update(const SecondsPassed: Single; var RemoveMe: TRemoveType); override;
+       end;
+     ```
+    
+     Then add such behavior instance from code:
 
-        This is a classic OOP approach. This is like _Unreal Engine_ that allows you to define your own actor classes that override the base class.
+     ```pascal
+     var
+       MyBehavior: TMyBehaviorClass;
+     begin
+       MyBehavior := TMyBehaviorClass.Create(SomOwner);
+       MyBehavior.Xxx := ...; // configure necessary parameters
+       MyTransform.AddBehavior(MyBehavior);
+     end;
+     ```
 
-        You can even [register your custom classes to be available in the editor, to add/configure them visually](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer).
+     See our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) that shows exactly this approach. It defines a trivial `TEnemy` class that defines the logic of an enemy, and is a `TCastleBehavior` descendant. It controls the enemy movement. It also allows to check (e.g. when shooting ray) "did I hit an enemy" by checking `SomeTransform.FindBehavior(TEnemy) <> nil`.
 
-    2. Another way to use this is to **define non-visible components that enhance parent capabilities**. In this approach, you create your own descendant of `TCastleTransform` like `TEnemy`. `TEnemy` overrides the `Update` method of `TCastleTransform` to implement the "enemy logic". Then you "attach" the `TEnemy` instance to a parent that actually contains your creature (e.g. parent may be `TCastleScene`, if your "creature" is just one simple 3D model). The `TEnemy` this way can process `Update` and it will determine the parent transformation. The `TEnemy` can move the parent e.g. using `UniqueParent.Translation := ...` assignment.
+     While the above examples show attaching a behavior using code, you could also add `TEnemy` in editor, if you [register it with the editor](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer). This requires to restart editor within the project with menu option _"Project -> Restart Editor (With Custom Components)"_ first -- admittedly it's a bit cumbersome when developing game-specific behaviors, so in simple cases we often just do it by code.   
 
-        This approach results in something similar to Unity `MonoBehaviour` composition. Effectively, you have a reusable component that does something on a parent.
+2. Another way to control things in CGE is to **create class descendants from existing classes**. In CGE you can create descendants from almost all classes (including important `TCastleTransform` and `TCastleUserInterface`), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
 
-        Our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) shows exactly this approach. It defines a trivial class that defines the logic of an enemy. The `TEnemy` is a `TCastleTransform` instance, and it adds itself as `TCastleScene` child. Aside from being able to implement `TEnemy.Update`, it also means that when shooting rays you can ask "did I hit a `TEnemy`?".
+    So you could **define a class like `TMyCreature`** that descends from `TCastleTransform` or `TCastleScene`. This class would control it's own transformation (e.g. it would change it's own `Translation` to move the creature) and it would possibly load some children (more `TCastleTransform` and `TCastleScene` instances) to show and animate the creature.
 
-        You can attach `TEnemy` to a parent by code (see again template "3D FPS Game" for the most trivial approach to this, it just enumerates enemies by finding them by name in the loaded design). Alternatively, you could add `TEnemy` in editor, if you [register it with the editor](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer).
+    This is a classic OOP approach. This is like _Unreal Engine_ that allows you to define your own actor classes that override the base class.
 
-2. You can also **assign events, like `OnPress`**. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class like `TCreatureHandler` to handle each different creature, different item).
+    You can even [register your custom classes to be available in the editor, to add/configure them visually](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer).
+
+3. You can also **assign events, like `OnPress`**. Most UI controls expose obvious events, like `TCastleButton.OnClick`. You are free to handle these events at one central place (like an LCL `TForm` descendant (only if you use `TCastleControlBase`), or CGE `TUIState` descendant) or decentralized (e.g. create a different instance of your own class to handle events of each different creature, different item).
 
     The approach to use events is similar to using UI in Lazarus LCL or Delphi VCL.
 
-3. You can also **control things from outside, e.g. control all creatures from the state instance**. You don't have to think in Unity terms where "every MonoBehaviour has to be attached to some `GameObject`". Instead, the state like `TStatePlay` (see above mentioned template _"3D FPS Game"_) has its own methods to `Update` and handle input. The state can keep references to everything you have in your world, and it can control them.
+4. You can also **control things from outside, e.g. control all creatures from the state instance**. The state like `TStatePlay` (see above mentioned template _"3D FPS Game"_) has its own methods to `Update` and handle input. The state can keep references to everything you have in your world, and it can control them.
 
 ## What is the equivalent of Unity `Assets` subdirectory?
 
