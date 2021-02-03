@@ -99,7 +99,7 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 
 * When creating resources from `CastleCreatures` and `CastleItems` units, pass `SceneManager.LevelProperties` as 1st argument, instead of `SceneManager.Items`.
 
-* Since [this commit](https://github.com/castle-engine/castle-engine/commit/42307ed4d6063da87436a3b9e4d930d2f52e61c7): `TShapeNode.Material` is now `TAbstractMaterialNode`, not a more specific `TMaterialInfo`.
+* Since [this commit](https://github.com/castle-engine/castle-engine/commit/42307ed4d6063da87436a3b9e4d930d2f52e61c7): `TShapeNode.Material` is now `TAbstractMaterialNode`, not a more specific `TMaterialNode`.
 
     This may affect you if you used construction like this:
 
