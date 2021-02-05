@@ -76,6 +76,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - Shadow maps, clip planes available with OpenGLES renderer (this improves all platforms using OpenGLES by default: Android, iOS and Nintendo Switch).
     - [ASTC (Texture Compression) Support](https://castle-engine.io/wp/2019/08/11/astc-texture-compression-progress-of-engine-delphi-compatibility/)
     - [Easily attaching an object to an animated bones, by ExposeTransforms](https://castle-engine.io/wp/2020/10/09/attach-objects-to-animated-bones-like-weapon-in-characters-hand-by-exposetransforms/)
+    - [TCastleScene.RenderOptions, configurable by editor too](https://castle-engine.io/wp/2020/11/07/render-options-configurable-in-editor/)
 
 - Localization:
 
