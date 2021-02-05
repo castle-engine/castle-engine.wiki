@@ -139,6 +139,8 @@ If you have existing models in FBX format you can [convert them to glTF](https:/
 
 ## Why does editor template "3D FPS Game" show a different approach than `examples/fps_game`?
 
+**TODO: We work on removing the inconsistency documented below, by introducing new, editor-friendly API for creature behaviors.**
+
 The `examples/fps_game` example shows how to use our [Utilities for typical 3D games](https://castle-engine.io/manual_3d_utlities_overview.php) that are included in `CastleCreatures`, `CastleItems` and friend units. It is an older example, not using CGE editor.
 
 On one hand, the `examples/fps_game` approach gives you more things "out of the box" now. E.g. using this approach, you can trivially get a creature that knows how to travel in 3D space, how to approach an enemy to have a good position to shoot a missile or do a close-range attack. On the other hand, `examples/fps_game` approach doesn't map nicely to CGE editor, and is not absolulety flexible (although it may be quite enough for a typical first-person shooter, and there are many ways to customize it -- see subpages of https://castle-engine.io/manual_high_level_3d_classes.php , and see TMedKitResource and TMedKit classes in `fps_game`).
