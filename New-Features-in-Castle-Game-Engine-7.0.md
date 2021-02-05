@@ -8,12 +8,12 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - Editor also manages (creates, compiles) Castle Game Engine projects, using our <a href="https://github.com/castle-engine/castle-engine/wiki/Build-Tool">build tool</a> underneath.
     - Integrated with our tools (runs view3dscene, castle-view-image etc. when double-clicking), can preview data (models, images, sounds).
     - Runs a configured FPC/Lazarus (in preferences).
-    - Expect more improvements to editor in the future releases. My plans are on https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md --- some of these plans are implemented, some not yet. There also a huge TODO file specifically for the editor :)
 
 - glTF 2.0 full support and realistic rendering upgrades.
 
-    - Including [Physically Based Rendering](https://github.com/michaliskambi/x3d-tests/wiki/Include-PBR-%28PhysicalMaterial-and-related-concepts%29-in-the-official-X3D-specification) materials, unlit materials and textures. This is supported in both glTF and X3D formats.
-    - Animation of transformations and skin supported.
+    - Including _Physically Based Rendering_ materials, unlit materials and textures. This is supported in both glTF and X3D formats. The X3D nodes follow new X3D 4.0 standard.
+    - Animation of transformations and skin.
+    - Metadata support (e.g. from Blender custom properties), can also be used to set colliders.
     - See https://castle-engine.io/creating_data_model_formats.php for details of glTF 2.0 support.
     - See numerous news for details: [1](https://castle-engine.io/wp/2020/04/25/huge-optimizations-of-gltf-animations-pool-of-scenes-for-fps-game-limited-pbr-specular-glossiness-support/), [2](https://castle-engine.io/wp/2020/04/19/lots-of-gltf-work-new-x3d-extensions-and-conversion-improvements/), [3](https://castle-engine.io/wp/2020/04/11/fun-with-sketchfab-plugin-in-blender-testing-gltf-performance/),  [4](https://castle-engine.io/wp/2020/04/11/testing-gltf-with-models-from-sketchfab-improved-per-vertex-rendering-from-gltf/), [5](https://castle-engine.io/wp/2020/04/01/gltf-skinned-animation-in-castle-game-engine/), [6](https://castle-engine.io/wp/2020/03/22/blender-exporters-upgrades-and-fixes-gltf-unlit-support-castle-anim-frames-improvements-loading-a-series-of-models-for-animation/), [lights](https://castle-engine.io/wp/2020/06/11/reading-punctual-lights-from-gltf/).
     - See [news specific about PBR (in glTF and X3D v4)](https://castle-engine.io/wp/2020/03/07/physically-based-rendering-and-lots-of-other-lighting-materials-upgrades-in-castle-game-engine-and-x3d-4-0/)
@@ -40,7 +40,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
 - Big user interface classes improvements.
 
     - Easy functions to serialize / deserialize TCastleUserInterface and TCastleTransform hierarchies (see CastleComponentSerialize unit) as JSON files.
-    - CastleSettings.xml file to easily define scaling and default font.
+    - [CastleSettings.xml file support](https://castle-engine.io/manual_castle_settings.php) to easily define scaling and default font.
     - New controls: TCastleCheckbox, TCastleDesign, TCastleHorizontalGroup, TCastleVerticalGroup.
     - Float positions / sizes for everything.
     - *All* existing controls significantly reworked and improved. So many improvements to our user interface hierarchy happened that it's impossible to list it in short -- see news
@@ -53,6 +53,10 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
       [7](https://castle-engine.io/wp/2018/04/22/engine-improvements-user-interface-horizontal-vertical-layout-groups-on-screen-keyboard-and-freetype-on-android-better-ui-scaling/).
 
 - `castle-data:/` protocol (more advised than previous `ApplicationData` function). The “data” directory is documented https://castle-engine.io/manual_data_directory.php in a new manual page. It is also listed on a reworked manual page about networking, downloading and URLs https://castle-engine.io/manual_network.php.
+
+- `TCastleTransformDesign` to refer to a designed `xxx.castle-transform` file, which can be used similar to Unity prefabs,
+
+- `TCastleBehavior` to enhance `TCastleTransform` functionality by behaviors like `TCastleBillboard` or `TCastleSoundSource`. See `examples/creature_behaviors/`. See also [[Castle Game Engine for Unity developers]].
 
 - Optimizations and profiling features:
 
@@ -101,6 +105,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - third_person_camera/ - 3rd-person navigation (with avatar) demo.
     - [animations/expose_transformations_to_animate_children](https://github.com/castle-engine/castle-engine/tree/master/examples/animations/expose_transformations_to_animate_children) - attach objects to animated bones, e.g. attach a weapon (switch at runtime between a sword, axe, nothing...) to character's hand.
     - [advanced_editor](https://github.com/castle-engine/castle-engine/tree/master/examples/advanced_editor) - advanced usage of UI designs (`xxx.castle-user-interface`), transformation designs (`xxx.castle-transform`, like prefabs in Unity), and creating and registering custom editor components. See news: https://castle-engine.io/wp/2020/12/20/new-tcastletransformdesign-component-like-prefab-for-tcastletransform-example-advanced_editor-showing-advanced-usage-of-designs-and-custom-components/ .
+    - [collisions](https://github.com/castle-engine/castle-engine/tree/master/examples/3d_rendering_processing/collisions) - demo of using our collision routines.
 
 - Android improvements:
 
@@ -114,7 +119,6 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
         - write_external_storage
     - Many upgrades to build infrastructure (new Gradle version etc.)
     - AdMob upgraded, and supports TAdWatchStatus that reports *why* user did not watch the ad.
-
 
 - iOS improvements:
 
@@ -140,6 +144,7 @@ This page documents Castle Game Engine 7.0 new features (since the last 6.4 rele
     - More features for sounds XML files, like aliases and groups. See https://castle-engine.io/wp/2019/04/29/new-sound-features-alternative-backends-new-demo-aliases/
     - LoopingChannel, to easily play multiple sound tracks, ambience tracks etc.
     - [Sound streaming](https://castle-engine.io/wp/2019/08/18/streaming-sound-tracks-fmod-linking-improved/).
+    - New way to play sounds by `TCastleSound` and `TCastleSoundSource` (TODO: in progress to make it clickable in CGE editor)
 
 - Last but not least, stuff "around" CGE:
 
