@@ -1,4 +1,4 @@
-Ideas for students that wish to contribute to [Castle Game Engine](https://castle-engine.io/) within the [Google Summer ofCode](https://summerofcode.withgoogle.com/):
+Ideas for students that wish to contribute to [Castle Game Engine](https://castle-engine.io/) within the [Google Summer of Code](https://summerofcode.withgoogle.com/):
 
 1. **Demo games**. While our engine features numerous examples (over 100), we need demos that look more impressive. We want things that look more like a working game (even if using ready assets from the Internet) than a simple technological example of using this-or-that API method.
 
