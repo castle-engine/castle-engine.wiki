@@ -94,7 +94,7 @@ Be sure to also install an OpenGL ES library (with EGL). Unlike normal OpenGL, i
 
     * Angle. [Official usage and download instructions are here](https://github.com/Microsoft/angle/wiki), but it may be easiest to just copy `libEGL.dll` and `libGLESv2.dll` from your [Google Chrome](https://www.google.com/chrome/browser/desktop/index.html) installation, like `C:\Program Files (x86)\Google\Chrome\Application\64.0.3282.119`. Just copy these two DLL files to the directory of your game .exe.
 
-        Note that you will need to compile your application for the same architecture as _Google Chrome_, which is most probably 64-bit Windows, not 32-bit. So make sure to choose 64-bit Windows and CPU as target (e.g. in Lazarus project compilation options, or using CGE build tool like `castle-engine.exe compile --os=win64 --cpu=x86_64`).
+        Note that you will need to compile your application for the same architecture as _Google Chrome_, which is most probably 64-bit Windows, not 32-bit. So make sure to choose 64-bit Windows and CPU as target (e.g. in Lazarus project compilation options, or using CGE build tool like `castle-engine compile --os=win64 --cpu=x86_64`).
 
     * Also this post has useful links: http://www.g-truc.net/post-0457.html .
 
@@ -105,14 +105,14 @@ If you use our [[build tool|Build tool]] for compilation, the debug apk is alrea
 1. Create a debug Android package:
 
     ~~~~
-    castle-engine package --os=android --cpu=arm --mode=debug
+    castle-engine package --target=android --mode=debug
     ~~~~
 
     Install the apk and run it using any way you like, for example by
 
     ~~~~
-    castle-engine install --os=android --cpu=arm
-    castle-engine run --os=android --cpu=arm
+    castle-engine install --target=android
+    castle-engine run --target=android
     ~~~~
 
 2. Run ndk-gdb by
@@ -162,14 +162,14 @@ Similar to the above instructions for <code>ndk-gdb</code>, you should compile y
 1. Create a debug Android package:
 
     ~~~~
-    castle-engine package --os=android --cpu=arm --mode=debug
+    castle-engine package --target=android --mode=debug
     ~~~~
 
     Install the apk and run it using any way you like, for example by
 
     ~~~~
-    castle-engine install --os=android --cpu=arm
-    castle-engine run --os=android --cpu=arm
+    castle-engine install --target=android
+    castle-engine run --target=android
     ~~~~
 
 2. Run the live logs from your device, and filter them through <code>ndk-stack</code> like this:
