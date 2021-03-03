@@ -38,14 +38,14 @@ The above approach makes your code 100% working on both Android and standalone p
 In an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like `file:///sdcard/my_texture.png`. However, it's not a proper way to distribute your game read-only data. The game data should be placed as the "assets" inside the apk file, and opened using special Android functions. We support it seamlessly in the Castle Game Engine:
 
 * Our build tool automatically packs files inside the `data/` subdirectory as Android "assets".
-* Our file-reading routines (the `Download` function, and [everything opening files/URLs built on top of it](http://castle-engine.sourceforge.net/tutorial_network.php)) support a special protocol `assets:/` to access Android assets. So you can open URL like `assets:/my_texture.png`. Usage of `assets:/` protocol in URL to mark Android assets is [consistent at least with Qt](http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system).
+* Our file-reading routines (the `Download` function, and [everything opening files/URLs built on top of it](https://castle-engine.io/manual_network.php)) support a special protocol `assets:/` to access Android assets. So you can open URL like `assets:/my_texture.png`. Usage of `assets:/` protocol in URL to mark Android assets is [consistent at least with Qt](http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system).
 * Finally, the `ApplicationData` function returns a path under `assets:/` on Android.
 
 In effect, when you use the build tool and the `ApplicationData` on Android, you seamlessly read data from your apk "assets".
 
 # Saving user preferences and savegames
 
-Simply use the global `UserConfig` (in CastleConfig unit) to load/save your settings. See http://castle-engine.sourceforge.net/tutorial_user_prefs.php . The same mechanism works for saving preferences with standalone (desktop) applications.
+Simply use the global `UserConfig` (in CastleConfig unit) to load/save your settings. See https://castle-engine.io/manual_user_prefs.php . The same mechanism works for saving preferences with standalone (desktop) applications.
 
 Just like with standalone code, you have to explicitly call `UserConfig.Load` and `UserConfig.Save` when necessary. You will usually call `UserConfig.Load` in your `Application.OnInitialize` handler, to load user preferences at the beginning of your application. You will usually call `UserConfig.Save` when user confirms the preferences change, or simply immediately --- the exact moment depends on the game UI flow. Don't wait too long before saving the user preferences --- on Android, your application may be killed at any moment.
 
@@ -66,7 +66,7 @@ This will allow you to create release apk files (our [[build tool|Build tool]] w
 
 # Logging
 
-* Use our `CastleLog` unit (see http://castle-engine.sourceforge.net/tutorial_log.php). 
+* Use our `CastleLog` unit (see https://castle-engine.io/manual_log.php ). 
 
 * Call `InitializeLog` as early as possible but after setting the `ApplicationProperties.ApplicationName`. You should set it to the exact same value as project `name` in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]], this makes log filtering done by `castle-engine run --target=android` correct.
 
@@ -206,7 +206,7 @@ Our engine includes and correctly initializes manager from CastleAndroidCWString
 
 The compiler flag -CfVFPV3 is necessary to enable hardware floats, this way the engine works much faster. Our [build Tool](Build Tool) automatically uses it when compiling your project. You should also have FPC standard units compiled with this option (following our [Android](Android) wiki page).
 
-It is possible to compile and use our engine without -CfVFPV3 (in which case make sure you use FPC standard units also compiled without -CfVFPV3), things will work, they will just be much slower. E.g. in [Darkest Before the Dawn](http://castle-engine.sourceforge.net/darkest_before_dawn.php) loading time drops from 6 (hard floats) to 36 (no hard floats) seconds, and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
+It is possible to compile and use our engine without -CfVFPV3 (in which case make sure you use FPC standard units also compiled without -CfVFPV3), things will work, they will just be much slower. E.g. in [Darkest Before the Dawn](https://castle-engine.io/darkest_before_dawn.php) loading time drops from 6 (hard floats) to 36 (no hard floats) seconds, and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
 
 To summarize: you don't *have* to, but we really strongly advice using hard floats (-CfVFPV3). Be sure to compile both FPC standard units and engine units with -CfVFPV3 turned on.
 
