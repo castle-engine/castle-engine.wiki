@@ -66,9 +66,15 @@ This will allow you to create release apk files (our [[build tool|Build tool]] w
 
 # Logging
 
-Use our `CastleLog` unit (see http://castle-engine.sourceforge.net/tutorial_log.php). Be sure to call `InitializeLog` as early as possible but after setting the `OnGetApplicationName`. Later use `WritelnLog` or `WritelnWarning` from your code. This is shown in http://castle-engine.sourceforge.net/tutorial_mobile.php example, and in engine examples like `examples/portable_game_skeleton/game.pas`.
+* Use our `CastleLog` unit (see http://castle-engine.sourceforge.net/tutorial_log.php). 
 
-On Android, these logs are send to the standard Android logging API. The logs are visible as part of "logcat", visible using many tools, e.g. command-line "adb logcat". It's usually comfortable to filter by your program name, e.g. "adb logcat | grep androiddemo" (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name).
+* Call `InitializeLog` as early as possible but after setting the `ApplicationProperties.ApplicationName`. You should set it to the exact same value as project `name` in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]], this makes log filtering done by `castle-engine run --target=android` correct.
+
+* Use `WritelnLog` or `WritelnWarning` from your code.
+
+See e.g. in https://castle-engine.io/manual_cross_platform.php example, and in engine examples like `examples/portable_game_skeleton/gameinitialize.pas`.
+
+On Android, these logs are send to the standard Android logging API. The logs are visible as part of "logcat", visible using many tools, e.g. command-line `adb logcat`. It's usually comfortable to filter by your program name, e.g. `adb logcat | grep androiddemo` (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name). Our `castle-engine run --target=android` does a proper filtering (using `logcat` feature) automatically.
 
 # Is it possible to test our games using Android emulator from SDK?
 
