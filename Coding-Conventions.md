@@ -182,6 +182,14 @@ Using `strict protected` is not advised in CGE. The distinction between `strict 
 
 So, use just one `protected` section, do not bother splitting it into `strict protected` and `protected`.
 
+## Write abbreviations using CamelCase
+
+This means `Url`, `Http` etc. in Pascal identifiers. Because it looks much better in long identifiers, like `GetHttpResponse` is much more readable than `GetHTTPResponse`.
+
+Note that in the comments, when you talk about e.g. _"HTTP protocol does something"_, still use English conventions when talking about these general concepts (i.e. not Pascal identiiers). So write _"HTTP protocol does something"_ as shown, with HTTP uppercase.
+
+In case of `Url`, we have additional complication: in some places we use the term `URI` instead of `URL` and it is not entirely consistent. It is explained in https://castle-engine.io/manual_network.php#section_terminology , but was not consistently applied. So all future code should just use `Url`, and internally we knon that "most URLs actually accept URI".
+
 # Indenting inside classes
 
 ```pascal
