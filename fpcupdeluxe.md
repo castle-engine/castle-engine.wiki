@@ -10,11 +10,10 @@
   * [Installing Castle Game Engine using fpcupdeluxe](#installing-castle-game-engine-using-fpcupdeluxe)
   * [Cross-compilation to Android](#cross-compilation-to-android)
   * [More information about fpcupdeluxe](#more-information-about-fpcupdeluxe)
-  * [Troubleshooting](#troubleshooting)
 
 # Features
 
-- *fpcupdeluxe* easily installs various versions of FPC (stable, trunk, [NewPascal](http://newpascal.org/)...) and Lazarus.
+- *fpcupdeluxe* easily installs various versions of FPC (stable, trunk) and Lazarus.
 - With cross-compilers (e.g. to compile from desktop to [[Android|Android]] or [[iOS|iOS]]).
 - With various 3rd-party open-source libraries.
 - The installed FPC/Lazarus environment is separated. This means that you can have several environments (e.g. one for FPC trunk, one for FPC stable).
@@ -24,7 +23,7 @@ Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castl
 
 # Usage instructions
 
-- Download from https://github.com/newpascal/fpcupdeluxe/releases/latest . 
+- Download from https://github.com/LongDirtyAnimAlf/fpcupdeluxe/releases/latest . 
 - Run.
 - Select "Default" FPC version, "Default" Lazarus version.
 - Press big button "Install/update FPC+Laz" in bottom-left.
