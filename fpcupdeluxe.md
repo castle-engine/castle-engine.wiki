@@ -123,8 +123,8 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
     1. You can copy them from your Android NDK:
 
-        - From `android-ndk-XXX/toolchains/arm-linux-androideabi-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/arm-android`.
-        - From `android-ndk-XXX/platforms/android-16/arch-arm/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `android-16` as this is the mininal Android platform we use by default. See `min_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
+        - From `<android-sdk>/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/arm-android`.
+        - From `<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/arm-linux-androideabi/16/` copy all the files to `<fpcupdeluxe>/cross/lib/arm-android`. We choose `16` as this is the mininal Android platform we use by default. See `min_sdk_version` default value in [[CastleEngineManifest.xml|https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples]].
         - [This process is also described in fpcup docs](http://wiki.lazarus.freepascal.org/fpcup#Android_ARM_crosscompiler).
 
     2. Alternatively, you can rename `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` to something like `<fpcupdeluxe>/cross/bin/arm-android-unused` and `<fpcupdeluxe>/cross/lib/arm-android-unused`. Then add to your $PATH the path to the necessary Android NDK tools, and manually add to your fpc.cfg the paths (`-Fl...`) to the Android libraries from `android-16` platform. This is described in our [[Android]] docs.
@@ -143,31 +143,19 @@ The workflow is analogous:
 
     1. Override the fpcupdeluxe files:
 
-        - From `android-ndk-XXX/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
+        - From `<android-sdk>/ndk-bundle/toolchains/aarch64-linux-android-4.9/prebuilt/<os-cpu>/bin` copy all the executables to `<fpcupdeluxe>/cross/bin/aarch64-android`. 
 
         - Edit shell scripts `aarch64-linux-android-gcc` and `aarch64-linux-android-g++`. They use relative path in `dirname $0`, you want to replace it with the absolute path.
 
-        - From `android-ndk-XXX/platforms/android-21/arch-arm64/usr/lib/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`.  We choose `android-21` as the earliest platform that features 64-bit support.
+        - From `<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/21/` copy all the files to `<fpcupdeluxe>/cross/lib/aarch64-android`.  We choose `21` as the earliest platform that features 64-bit support.
 
     2. Alternatively, rename the directories `<fpcupdeluxe>/cross/bin/aarch64-android` and `<fpcupdeluxe>/cross/lib/aarch64-android` to add to their names suffix like `-unused`. And follow [[Android]] docs to put the latest Android NDK on $PATH, and manually add the paths to NDK libraries (from `android-21`) as `-Fl...` to fpc.cfg.
 
 3. Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects.
 
-Note that you need to use FPC trunk (3.3.1) for this. FPC 3.0.x doesn't support building for Android/Aarch64.
+Note that you need to use FPC >= 3.2.0 for this. FPC 3.0.x doesn't support building for Android/Aarch64.
 
 # More information about fpcupdeluxe
 
 * http://wiki.lazarus.freepascal.org/fpcupdeluxe
-* https://github.com/newpascal/fpcupdeluxe
-
-# Troubleshooting
-
-- The error *"TUniversalInstaller: package DateTimeCtrlsDsgn.lpk not found ... skipping."* can be simply ignored, as far as I know. It seems to occur only the first time you get Lazarus using fpcupdeluxe.
-
-- In case of *"Fatal error: can't create .../fpc300bootstrap/rtl/units/x86_64-linux/cprt0.o"* on Linux/x86_64: see if [Michalis workaround from this thread helps](http://forum.lazarus.freepascal.org/index.php?topic=35223.0).
-
-- When switching between different versions (e.g. FPC stable vs FPC trunk vs NewPascal...), you get an error *"repository URL in local directory and remote repository don't match"*. To solve, just remove the `<fpcupdeluxe>/fpcsrc/` and `<fpcupdeluxe>/lazarus/` directories and rerun. Or choose a different directory, to have various FPC/Lazarus versions installed in parallel.
-
-- If you get something from a GIT repository, you will see *"fatal: Not a git repository (or any of the parent directories): .git"* in the output 3x times. Just ignore these errors, and wait for the `git clone` to complete (see the last console line: `Cloning into ...`).
-
-- If you experience crashes (SIGSEGV, "access violation"), try to uncheck the *Verbose* option. The component used to display the terminal output is sometimes unstable (esp. with a huge amount of colored text it gets when *Verbose*  is *On*).
+* https://github.com/LongDirtyAnimAlf/fpcupdeluxe
