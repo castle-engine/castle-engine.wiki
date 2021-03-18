@@ -128,7 +128,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
     2. Alternatively, you can rename `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` to something like `<fpcupdeluxe>/cross/bin/arm-android-unused` and `<fpcupdeluxe>/cross/lib/arm-android-unused`. Then add to your $PATH the path to the necessary Android NDK tools, and manually add to your fpc.cfg the paths (`-Fl...`) to the Android libraries from `android-16` platform. This is described in our [[Android]] docs.
 
-3. Now you can use `castle-engine package --os=android --cpu=arm` in your projects.
+3. Now you can use `castle-engine package --os=android --cpu=arm` in your projects. Or just use `castle-engine package --target=android` to build for both Android architectures.
 
 That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable (3.0.4 now).
 
@@ -150,7 +150,7 @@ The workflow is analogous:
 
     2. Alternatively, rename the directories `<fpcupdeluxe>/cross/bin/aarch64-android` and `<fpcupdeluxe>/cross/lib/aarch64-android` to add to their names suffix like `-unused`. And follow [[Android]] docs to put the latest Android NDK on $PATH, and manually add the paths to NDK libraries (from `android-21`) as `-Fl...` to fpc.cfg.
 
-3. Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects.
+3. Now you can use `castle-engine package --os=android --cpu=aarch64` in your projects. Or just use `castle-engine package --target=android` to build for both Android architectures.
 
 Note that you need to use FPC >= 3.2.0 for this. FPC 3.0.x doesn't support building for Android/Aarch64.
 
