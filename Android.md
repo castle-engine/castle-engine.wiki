@@ -237,18 +237,18 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 
   # 32-bit Android CPUs
   #ifdef CPUARM
-  -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-arm/usr/lib/
+  -Fl<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/arm-linux-androideabi/16/
   #endif
   #ifdef CPU386
-  -Fl<android-sdk>/ndk-bundle/platforms/android-16/arch-x86/usr/lib/
+  -Fl<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/i686-linux-android/16/
   #endif
 
   # 64-bit Android CPUs
   #ifdef CPUAARCH64
-  -Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-arm64/usr/lib/
+  -Fl<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/21/
   #endif
   #ifdef CPUX86_64
-  -Fl<android-sdk>/ndk-bundle/platforms/android-21/arch-x86_64/usr/lib/
+  -Fl<android-sdk>/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/21/
   #endif
 
 #endif
@@ -256,11 +256,11 @@ Add paths to NDK dirs to your ~/.fpc.cfg (see http://www.freepascal.org/docs-htm
 
 Also, double check that your FPC config does not contain any weird -XP option. FPC can correctly determine it at runtime, and having it set in config file does more harm than good --- unless you know what it does and why you use it.
 
-Note that the lines above point to `android-16` (for 32-bit CPUs). Yes, use exactly this version. This is the NDK platform version, and it should correspond to the `min_sdk_version` in [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]]. It is a *different* number than the `compile_sdk_version` (and the SDK platform version you installed).
+Note that the lines above point to NDK platform version `16` (for 32-bit CPUs). Yes, use exactly this version. This is the NDK platform version, and it should correspond to the `min_sdk_version` in [[CastleEngineManifest.xml|CastleEngineManifest.xml-examples]]. It is a *different* number than the `compile_sdk_version` (and the SDK platform version you installed).
 
-For 64-bit CPUs, these lines point to `android-21`, earliest version with 64-bit CPU support.
+For 64-bit CPUs, these lines point to NDK platform version `21`, earliest version with 64-bit CPU support.
 
-If you use [[fpcupdeluxe|fpcupdeluxe]], it is safest to remove/rename it's `<fpcupdeluxe>/cross/lib/arm-android/` and `<fpcupdeluxe>/cross/lib/arch64-android/`. This way we make sure to use `android-16` (32-bit) / `android-21` (64-bit).
+If you use [[fpcupdeluxe|fpcupdeluxe]], it is safest to remove/rename it's `<fpcupdeluxe>/cross/lib/arm-android/` and `<fpcupdeluxe>/cross/lib/arch64-android/`. This way we make sure to use NDK platform version `16` (32-bit) / `21` (64-bit).
 
 ## Test compiling and running mobile demo
 
