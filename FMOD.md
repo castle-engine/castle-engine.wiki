@@ -81,8 +81,8 @@ The details are in the Nintendo Switch README inside CGE version for Nintendo Sw
 
 Both iOS and Android include a service called `fmod` to easily link with FMOD:
 
-* [iOS fmod service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/fmod/README.md)
-* [Android fmod service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/fmod/README.md)
+* [iOS FMOD service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/fmod/README.md)
+* [Android FMOD service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/fmod/README.md)
 
 # Limitations
 
