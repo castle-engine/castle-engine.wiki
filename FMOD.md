@@ -7,6 +7,7 @@ Table of Contents
   * [On Windows](#on-windows)
   * [On Linux](#on-linux)
   * [On Nintendo Switch](#on-nintendo-switch)
+  * [On iOS and Android](#on-ios-and-android)
 * [Limitations](#limitations)
 
 # Introduction
@@ -75,6 +76,13 @@ You also have to distribute FMOD library, and `run.sh` with your application. Ad
 ## On Nintendo Switch
 
 The details are in the Nintendo Switch README inside CGE version for Nintendo Switch.
+
+## On iOS and Android
+
+Both iOS and Android include a service called `fmod` to easily link with FMOD:
+
+* [iOS fmod service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/fmod/README.md)
+* [Android fmod service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/fmod/README.md)
 
 # Limitations
 
