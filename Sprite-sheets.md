@@ -17,15 +17,26 @@ Table of Contents:
 
 The most advised way to use sprite sheets is to express them in a file:
 
-* In the _Starling sprite sheet format_ (traditionally with `.xml` extension, in CGE we require you rename them to `.starling-xml`) 
+* In the _Castle Game Engine format_ (`.castle-sprite-sheet` extension).
+
+* In the _Starling sprite sheet format_ (traditionally with `.xml` extension, in CGE we require you rename them to `.starling-xml`).
 
 * or in the _Cocos2D sprite sheet format_ (traditionally with `.plist` extension, in CGE we advise (but do not require yet) to use `.cocos2d-plist`).
 
-If you have a choice, use the _Starling_ format, as it is nicer (looks like a proper XML dedicated to express sprites; the Cocos2d format is based on plist, a serialization format within the Apple ecosystem, so it shares some historical weirdness of plist).
+We feature a dedicated _Sprite Sheet Editor_ as part of [our CGE editor](https://castle-engine.io/manual_editor.php). Just right-click within the _"Files"_ browser at the bottom and use _New Sprite Sheet_ command, or double-click on an existing `.castle-sprite-sheet` file.
 
-The sprite sheet file (`.starling-xml` or `.cocos2d-plist`):
+Our `.castle-sprite-sheet` is an extended version of the Starling XML format, adding features like FPS value that is saved inside `.castle-sprite-sheet` file, and can vary for each animation.
+
+You can create sprite sheet animations in a number of ways:
+
+- compose animations from a series of images,
+- import a ready image atlas,
+- import a ready sprite sheet in Starling XML format.
+
+The sprite sheet file (regardless of the format):
 
 1. points to a texture atlas (which can be any 2D image that _Castle Game Engine_ can read, like PNG or JPG; see [castle-view-image](https://castle-engine.io/castle-view-image.php) docs for the full list)
+
 2. and describes frames within the file, and how they compose the final animation.
 
 Once you have it, simply load it to [TCastleScene](https://castle-engine.io/apidoc-unstable/html/CastleScene.TCastleScene.html), using the `TCastleScene.Load` method (or by setting `TCastleScene.URL`), play animation by `TCastleScene.PlayAnimation` (or setting `TCastleScene.AutoAnimation` and `TCastleScene.AutoAnimationLoop`) and generally use all the `TCastleScene` API. See CGE manual about loading and playing scenes and animations: [loading, displaying a scene](https://castle-engine.io/manual_load_3d.php), [transform, animate etc. a scene](https://castle-engine.io/manual_scene.php).
@@ -48,7 +59,7 @@ my_sprite_sheet.starling-xml#fps:10,anim-naming:strict-underscore
 
 The available parameters now are:
 
-* `fps:<float>`
+* `fps:<float>` (only for the _Starling_ and _Cocos2d_ formats)
 
     Frames per second, determine the default animation speed. Note that you can later adjust the time at runtime using [TimePlayingSpeed](https://castle-engine.io/apidoc-unstable/html/CastleSceneCore.TCastleSceneCore.html#TimePlayingSpeed), just like with any `TCastleScene`.
 
@@ -81,4 +92,4 @@ Scene.RenderOptions.MagnificationFilter := magNearest;
 
 You can also use `TSprite` class in CGE to load a sprite, in which case you will have to draw it explicitly. See [[2D Games]].
 
-We do not advise this approach and it will be deprecated soon. Using sprite sheets inside `TCastleScene` is much more powerful, and also it allows to have simpler CGE API (since you just use `TCastleScene` for all animations, sprite sheet or not).
+We do not advise this approach and it is deprecated now. Using sprite sheets inside `TCastleScene` is much more powerful, and also it allows to have simpler CGE API (since you just use `TCastleScene` for all animations, sprite sheet or not).
