@@ -169,7 +169,7 @@ The reason for that is practical. glTF is just better now, as a file format:
 
 - glTF ecosystem is more active. By this I mean that great quality glTF models can be found e.g. on Sketchfab.
 
-- glTF is much smarter about "binary data vs text data", which results in it being both simpler and more efficient. glTF uses a binary stream for data that should be uploaded to GPU (in particular everything per-vertex), and it uses JSON stream for other things. This makes glTF files much faster to load. In contrast, X3D text files encode 100% things in text (and thus are often huge and slow to load), unless one uses X3D binary encoding (which is not implemented in CGE, and probably will not be -- as it is still poor compared to glTF, as it only speeds up parsing but data still needs to be repacked for GPU).
+- glTF is much smarter about "binary data vs text data", which results in it being both simpler and more efficient. glTF uses a binary stream for data that should be uploaded to GPU (in particular everything per-vertex), and it uses JSON stream for other things. This makes glTF files much faster to load. In contrast, X3D text files encode 100% things in text (and thus are often huge and slow to load), unless one uses X3D binary encoding (which is not implemented in CGE, and probably will never be -- as it is still poor compared to glTF, as it only speeds up parsing but data still needs to be repacked for GPU).
 
 So it seems reasonable to "just switch to glTF". I can now rely on Khronos to work on Blender -> glTF exporter.
 
