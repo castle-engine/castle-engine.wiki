@@ -72,8 +72,6 @@ This will allow you to create release apk files (our [[build tool|Build tool]] w
 
 * Use `WritelnLog` or `WritelnWarning` from your code.
 
-See e.g. in https://castle-engine.io/manual_cross_platform.php example, and in engine examples like `examples/portable_game_skeleton/gameinitialize.pas`.
-
 On Android, these logs are send to the standard Android logging API. The logs are visible as part of "logcat", visible using many tools, e.g. command-line `adb logcat`. It's usually comfortable to filter by your program name, e.g. `adb logcat | grep androiddemo` (although, in case of mysterious crashes at startup, take a look at the full log, not filtered; some important startup info may not be marked with application name). Our `castle-engine run --target=android` does a proper filtering (using `logcat` feature) automatically.
 
 # Is it possible to test our games using Android emulator from SDK?
