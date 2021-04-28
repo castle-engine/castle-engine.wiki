@@ -9,7 +9,7 @@ Note that it is not the only way to make 2D animations. In _Castle Game Engine_ 
 
 Table of Contents:
 * [Using sprites](#using-sprites)
-* [Parameters](#parameters)
+* [URL Parameters (for Starling and Cocos2d formats)](#url-parameters-for-starling-and-cocos2d-formats)
 * [Notes for pixel-art games](#notes-for-pixel-art-games)
 * [Deprecated approach](#deprecated-approach)
 
@@ -43,7 +43,7 @@ Once you have it, simply load it to [TCastleScene](https://castle-engine.io/apid
 
 This also allows you to load sprite sheets within the [editor](https://castle-engine.io/manual_editor.php). Simply create a `TCastleScene` inside `TCastleViewport` and assign it's `URL`, `AutoAnimation` etc.
 
-# Parameters
+# URL Parameters (for Starling and Cocos2d formats)
 
 When you load a sprite sheet, you can use a special URL syntax to indicate additional parameters. Instead of loading just `my_sprite_sheet.starling-xml` you can use URLs like this:
 
