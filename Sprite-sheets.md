@@ -65,6 +65,10 @@ The available parameters now are:
 
     By default we use 8 frames per second (see [DefaultSpriteSheetFramesPerSecond](https://castle-engine.io/apidoc-unstable/html/CastleTextureImages.html#DefaultSpriteSheetFramesPerSecond)).
 
+    Note that this feature is not available for `.castle-sprite-sheet` files, as there the FPS is stored in the file (and can even be different for each animation). So there's no point in specifying FPS by an URL.
+
+    Note that, regardless of the sprite sheet format, you can always scale time by adjusting `MyScene.TimePLayingSpeed`.
+
 * `anim-naming:strict-underscore|trailing-number` (only for the _Starling_ format)
 
     Frames in Starling file can be named freely, and it is up to the loader to determine what constitutes an animation. Two values are possible:
