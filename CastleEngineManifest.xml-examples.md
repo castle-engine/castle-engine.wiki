@@ -489,7 +489,11 @@ The inclusion and exclusion compare _paths_ of _files_. The directories themselv
 
 The `<compiler_options>` element contains optional configuration for the compiler (FPC):
 
-* `<search_paths>` provide additional source code locations. These are used to search for units and include files by FPC (correspond to `-Fi`, `-Fu` options of FPC). By default, all of the source code is assumed to be placed in the same directory as main program file (indicated by `standalone_source` or other `xxx_source` attribute, or just in the main project directory if you don't specify the `xxx_source` attribute for your platform).
+* `<search_paths>` define additional locations for the source code (units and include files). These are used to search for units and include files (correspond to `-Fi`, `-Fu` options of FPC). 
+
+    These should be relative paths, like `code/` or `../../some-shared-code` (it is OK to point to parent directories) or `.` (root project directory).
+
+    Note that the directory of the main program/library file is automatically searched for units/include files. This means that, if you specify `standalone_source`, then on standalone platform we will automatically search for units/include files in the same directory as the main program, even if it is not listed on `<search_paths>`.
 
 * `<custom_options>` are custom compiler options, passed directly to the compiler (FPC).
 
