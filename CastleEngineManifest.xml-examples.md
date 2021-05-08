@@ -491,9 +491,13 @@ The `<compiler_options>` element contains optional configuration for the compile
 
 * `<search_paths>` define additional locations for the source code (units and include files). These are used to search for units and include files (correspond to `-Fi`, `-Fu` options of FPC). 
 
-    These should be relative paths, like `code/` or `../../some-shared-code` (it is OK to point to parent directories) or `.` (root project directory).
+    These should be relative paths, like `code/` or `../../some-shared-code` (it is OK to point to parent directories).
 
-    Note that the directory of the main program/library file is automatically searched for units/include files. This means that, if you specify `standalone_source`, then on standalone platform we will automatically search for units/include files in the same directory as the main program, even if it is not listed on `<search_paths>`.
+    Note that the main project directory (the one where `CastleEngineManifest.xml` is located) is always searched, regardless of the `<search_paths>`.
+
+<!-- True, but we don' guarantee it now:
+    Note that the directory of the main program/library file is automatically searched for units/include files. This means that, if you specify `standalone_source`, then on standalone platform we will automatically search for units/include files in the same directory as the main program, even if it is not listed on .
+-->
 
 * `<custom_options>` are custom compiler options, passed directly to the compiler (FPC).
 
