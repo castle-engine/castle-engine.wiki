@@ -426,12 +426,15 @@ An example usage:
 
 The `<package>` element allows to fine-tune what files to include in the _package_. Package is created using the `castle-engine package` command of the build tool.
 
-By default, the build tool includes only the `data/` subdirectory. And it excludes some files known to be useful only for development, like `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications). To be precise, the defaults are equivalent to:
+By default, the build tool includes the `data/` subdirectory, the executable file and (on Windows) necessary DLLs. And it excludes some files known to be useful only for development, like `*.xcf` (GIMP), `*.blend*` (Blender), `*~` (backup files from various applications). To be precise, the defaults are like this:
 
 ~~~~xml
 ...
   <package>
+    <include path="my_executable[.exe]" executable_permission="True" />
+    <include path="some_necessary_library.dll" />
     <include path="data/*" recursive="True" />
+
     <exclude path="*.xcf" />
     <exclude path="*.blend*" />
     <exclude path="*~" />
@@ -449,6 +452,8 @@ The important fact to understand _how the inclusion/exclusion masks work_ is tha
 
     For example: 
     * `<include path="gfx/textures/*.psd" recursive="True" />` adds files matching `*.psd` that are found inside the subdirectory `gfx/textures/` (or any of it's subdirectories).
+
+    You can request to set Unix executable bit (like `chmod +x ...`) on the packaged file using `executable_permission` (default `false`). The executable bit will be set, or unset, regardless of the executable bit of the original file.
 
 * `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). 
 
