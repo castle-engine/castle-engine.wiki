@@ -453,7 +453,7 @@ The important fact to understand _how the inclusion/exclusion masks work_ is tha
     For example: 
     * `<include path="gfx/textures/*.psd" recursive="True" />` adds files matching `*.psd` that are found inside the subdirectory `gfx/textures/` (or any of it's subdirectories).
 
-    You can request to set Unix executable bit (like `chmod +x ...`) on the packaged file using `executable_permission` (default `false`). The executable bit will be set, or unset, regardless of the executable bit of the original file.
+    You can request to set Unix executable bit (like `chmod +x ...`) on the packaged file using `<include ... executable_permission="true" />` (default `false`). The executable bit will be set, or unset, regardless of the executable bit of the original file.
 
 * `<exclude>`: Exclude files whose whole path (relative to project directory) matches given mask. You can use wildcards * and ?, where * matches any number of any characters, including slash (directory separator). 
 
