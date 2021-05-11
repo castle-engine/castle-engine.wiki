@@ -30,6 +30,8 @@ Do not leave "trailing whitespace" at the end of lines. In the long run, it caus
 
 - Including type names. Even the type names that are Pascal keywords (so write `String` / `Boolean` instead of `string` / `boolean`). Note: this rule was changed during CGE 6.5 development. So you will find a lot of code using lowercase `string` now in engine sources, but new code should use `String`.
 
+## `true` and `false` are lowercase, not `True` and `False`
+
 ## Put `begin` on a new line, indentation of `begin` and `end` should match
 
 Do *not* mimic C "K & R" style (https://en.wikipedia.org/wiki/Indent_style#K.26R) in Pascal:
@@ -190,7 +192,7 @@ Note that in the comments, when you talk about e.g. _"HTTP protocol does somethi
 
 In case of `Url`, we have additional complication: in some places we use the term `URI` instead of `URL` and it is not entirely consistent. It is explained in https://castle-engine.io/manual_network.php#section_terminology , but was not consistently applied. So all future code should just use `Url`, and internally we knon that "most URLs actually accept URI".
 
-# Indenting inside classes
+## Indenting inside classes
 
 ```pascal
 type
