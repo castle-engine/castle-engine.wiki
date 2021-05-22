@@ -61,8 +61,11 @@ Note: we recommend using `cge-unstable` (CGE 7.0-alpha.snapshot), not `cge-stabl
 Next time, enter this container like this:
 
 ```
-docker start my-cge-container # make container running
-docker attach my-cge-container # attach to the new "bash" process inside
+docker start my-cge-container --attach --interactive
+
+# The above command is basically a shortcut for:
+#docker start my-cge-container # make container running
+#docker attach my-cge-container # attach to the new "bash" process inside
 ```
 
 To remove the container from your system:
