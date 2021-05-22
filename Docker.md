@@ -56,7 +56,7 @@ docker run --name my-cge-container --volume="${HOME}":/home/sharedhome/ -it kamb
 
 You can play around in the resulting shell, end by Ctrl + D (or `exit` and Enter).
 
-Note: we recommend using `cge-unstable` (CGE 6.5), not `cge-stable` (6.4) right now. We work intensively on making this the new stable, see [[New Features in Castle Game Engine 7.0]].
+Note: we recommend using `cge-unstable` (CGE 7.0-alpha.snapshot), not `cge-stable` (6.4) right now. We work intensively on making this the new stable, see [[New Features in Castle Game Engine 7.0]].
 
 Next time, enter this container like this:
 
