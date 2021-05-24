@@ -206,3 +206,7 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 * `TLevelLogic` is now `TCastleBehavior` descendant. Overriding `TLevelLogic.Create` and `TLevelLogic.Update` still has the same effect though, so you may not notice much difference. Note that `TLevelLogic` instance is not yet part of the world when `TLevelLogic.Create` happens (override `TLevelLogic.ParentChanged` to do something once it's part of level; we may introduce event like `WorldChanged` if necessary too).
 
 * The speed of movement in case of `TCastleExamineNavigation` with orthographic projection and standard dir/up (+Z/+Y) is now more natural. You can revert to previous behavior by setting `TCastleExamineNavigation.ExactMovement` to `false`.
+
+* `TCastleFont` is now `TCastleAbstractFont`, and `TTextureFont` is now `TCastleFont`. If you use `TCastleFont` class name explicitly, this affects you. Now:
+    - `TCastleFont` is the (non-abstract) font class that allows to load font from file (ttf, otf)
+    - `TCastleAbstractFont` is the abstract ancestor for all font classes (TCastleFont, TCastleBitmapFont, TCastleFontFamily etc.)
