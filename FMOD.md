@@ -8,7 +8,7 @@ Table of Contents
   * [On Linux](#on-linux)
   * [On Nintendo Switch](#on-nintendo-switch)
   * [On iOS and Android](#on-ios-and-android)
-* [Limitations](#limitations)
+* [TODO](#todo)
 
 # Introduction
 
@@ -29,8 +29,6 @@ The `UseFMODSoundBackend` will switch to FMOD backend only if the FMOD library (
 To get FMOD libraries create an account on https://www.fmod.com/ , and download "FMOD Studio API". This should include "FMOD Studio API and FMOD Core API" (we actually use only "FMOD Core API" now).
 
 Below we give detailed instructions for some popular platforms. See [FMOD platform-specific documentation](https://www.fmod.com/resources/documentation-api?version=2.0&page=platforms.html) for more information.
-
-TODO: We want to simplify the Windows/Linux instructions below in the future. We will support `<service>` in `CastleEngineManifest.xml` for desktop platforms as well (right now the "services" are only for Android and iOS), allowing you to easily request _fmod service_ on Windows/Linux and point it to the FMOD installation. In general a desktop service will be able to specify OS/CPU specific libraries (`aaa.dll` on Windows, `libaaa.so` on Linux etc., in subdirectories named like `libraries/${CPU}-${OS}/`) and let the CGE build tool automatically do everything that is necessary to use them. For now, follow the steps below for Windows and Linux.
 
 ## On Windows
 
@@ -84,8 +82,8 @@ Both iOS and Android include a service called `fmod` to easily link with FMOD:
 * [iOS FMOD service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/fmod/README.md)
 * [Android FMOD service](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/android/integrated-services/fmod/README.md)
 
-# Limitations
+# TODO
 
-For now, we only support 2D sounds using FMOD. Sound spatialization with FMOD is not implemented yet (although it could be, FMOD is powerful -- requests and pull requests are most welcome).
+* For now, we use "FMOD Core API", which means that we use FMOD as a general sound loading and playback library, which you can use with regular sound files (wav, OggVorbis and many other formats supported by FMOD). You cannot yet use FMOD Studio to design "sound events" that could be played by CGE.
 
-For now, we use "FMOD Core API", which means that we use FMOD as a general sound loading and playback library, which you can use with regular sound files (wav, OggVorbis and many other formats supported by FMOD). You cannot yet use FMOD Studio to design "sound events" that could be played by CGE.
+* We want to simplify the Windows/Linux instructions above. We will support `<service>` in `CastleEngineManifest.xml` for desktop platforms (right now the "services" are only for Android and iOS), allowing you to easily request _fmod service_ on Windows/Linux and point it to the FMOD installation. In general a desktop service will be able to specify OS/CPU specific libraries (`aaa.dll` on Windows, `libaaa.so` on Linux etc., in subdirectories named like `libraries/${CPU}-${OS}/`) and let the CGE build tool automatically do everything that is necessary to use them.
