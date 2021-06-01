@@ -30,7 +30,7 @@ To get FMOD libraries create an account on https://www.fmod.com/ , and download 
 
 Below we give detailed instructions for some popular platforms. See [FMOD platform-specific documentation](https://www.fmod.com/resources/documentation-api?version=2.0&page=platforms.html) for more information.
 
-TODO: We want to simplify the instructions below in the future. The plan is to support `<libraries path="..." />` element in `CastleEngineManifest.xml`, which would allow to specify OS/CPU specific libraries in your project (`aaa.dll` on Windows, `libaaa.so` on Linux etc., in subdirectories named like `${CPU}-${OS}`) and let the CGE build tool automatically do everything that is necessary. For now, follow the steps below for Windows and Linux.
+TODO: We want to simplify the Windows/Linux instructions below in the future. We will support `<service>` in `CastleEngineManifest.xml` for desktop platforms as well (right now the "services" are only for Android and iOS), allowing you to easily request _fmod service_ on Windows/Linux and point it to the FMOD installation. In general a desktop service will be able to specify OS/CPU specific libraries (`aaa.dll` on Windows, `libaaa.so` on Linux etc., in subdirectories named like `libraries/${CPU}-${OS}/`) and let the CGE build tool automatically do everything that is necessary to use them. For now, follow the steps below for Windows and Linux.
 
 ## On Windows
 
