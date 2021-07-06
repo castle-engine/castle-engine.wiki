@@ -3,6 +3,7 @@ Table of Contents
 
 * [Pascal Coding Conventions](#pascal-coding-conventions)
 * [Other languages](#other-languages)
+* [Guidelines (how to write good code)](#optimization-guidelines)
 * [Optimization guidelines](#optimization-guidelines)
 * [Submitting your code contributions](#submitting-your-code-contributions)
 
@@ -319,7 +320,19 @@ Same advise applies for related functions:
 
 - Follow the standard coding conventions for that language.
 
-# Optimization guidelines
+# Guidelines (how to write good code)
+
+## Prefer declarative API (classes with independent properties) over imperative (methods, esp. with complicated usage scenarios)
+
+The classes that expose properties are simpler, more obvious to use.
+
+Properties should work independently. Property value should not be "automatically" set by setting another unrelated property (e.g. setting `TCastleUserInterface.HeightFraction` does not set also `TCastleUserInterface.Height`) or by doing something  (e.g. adding a control does not  set its `TCastleUserInterface.Height`; it represents "the desired height", and programmer should instead read `EffectiveHeight` to know the resulting height). You want getting/setting properties to work naturally, regardless of the order in which it happens (this is good for programmer, and also for reliable deserialization).
+
+Properties should work "like you would expect a variable works". E.g. reading a property right after setting it should result in the same value. Setting property multiple times to the same value should have no effect. See the Pascal guidelines on https://castle-engine.io/modern_pascal_introduction.html#_properties : _...it’s a good convention to design properties to behave more-or-less like fields:..._.
+
+Classes with such properties are simple to use -- both from CGE editor (that exposes any published properties of `TComponent` descendants), and from code (code that sets a few properties is obvious to follow).
+
+## Optimize smartly: profile, optimize where it matters (and not where it doesn't), think about smarter algorithms and moving CPU work to GPU to get big benefits
 
 If you want to suggest some optimization (of speed, of memory usage) to the engine, especially if it:
 
@@ -343,9 +356,9 @@ Bottom line:
 
 As you can see, I put more emphasis on thinking about code quality than optimization. That is because I see some of us often making the mistake of not caring about code quality enough, and instead rushing to make an optimization (that lowers code quality for little-to-no gain to the final applications).
 
-Of course, this does not mean we don't want to optimize. It just means that we require justification for each optimization, the optimization must have a noticeable effect on some real-world use-case. We want the code to be fast and use little memory -- there are various ways to achieve this, often using smart algoriths on CPU, and/or thinking about how the CPU cache is used, and/or delivering data in better chunks to GPU. Low-level optimization of some local routine is not always the most effective approach.
+Of course, this does not mean we don't want to optimize. It just means that we require justification for each optimization, the optimization must have a noticeable effect on some real-world use-case. We want the code to be fast and use little memory -- there are various ways to achieve this, often using smart algorithms on CPU, and/or thinking about how the CPU cache is used, and/or delivering data in better chunks to GPU. Low-level optimization of some local routine is not always the most effective approach.
 
-There is also a dreaded "death by 1000 cuts" that we want to avoid, which is sometimes caused by missing a number of small optimizations that *would* have a noticeable effect overall. E.g. that's why we use "Single" throughout the engine code, not Double or Extended. (except some special code where we have testcases that "Single" precision is not enough). Using "Double" everywhere would have a noticeable negative effect on the speed (yes, I tested it long time ago). But e.g. paranoidally avoiding calling "Sqrt" in the engine... proved to be usually a useless optimization, causing various bugs and not achieving any speed gain.
+There is also a dreaded "death by 1000 cuts" that we want to avoid, which is sometimes caused by missing a number of small optimizations that *would* have a noticeable effect overall. E.g. that's why we use "Single" throughout the engine code, not Double or Extended. (except some special code where we have testcases that "Single" precision is not enough). Using "Double" everywhere would have a noticeable negative effect on the speed (yes, I tested it long time ago). But e.g. paranoidally avoiding calling `Sqrt` in the engine... proved to be usually a useless optimization, causing various bugs and not achieving any speed gain.
 
 So, there *are* cases to be made for some low-level optimizations. But don't fall into the trap of implementing lots of useless low-level optimizations blindly.
 
