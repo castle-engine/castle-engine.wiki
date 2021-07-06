@@ -6,7 +6,7 @@ Table of Contents
   * [Indent by 2 spaces](#indent-by-2-spaces)
   * [Do not use tabs or trailing whitespace](#do-not-use-tabs-or-trailing-whitespace)
   * [Use CamelCase for everything](#use-camelcase-for-everything)
-  * [true and <code>false</code> are lowercase, not <code>True</code> and <code>False</code>](#true-and-false-are-lowercase-not-true-and-false)
+  * [`true` and <code>false</code> are lowercase, not <code>True</code> and <code>False</code>](#true-and-false-are-lowercase-not-true-and-false)
   * [Put begin on a new line, indentation of <code>begin</code> and <code>end</code> should match](#put-begin-on-a-new-line-indentation-of-begin-and-end-should-match)
   * [Put else on a new line, unless it's right after <code>end</code>](#put-else-on-a-new-line-unless-its-right-after-end)
   * [Do not use with](#do-not-use-with)
