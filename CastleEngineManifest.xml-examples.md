@@ -178,7 +178,7 @@ This section documents the complete manifest file, with every possible attribute
   editor_units="MyVisualComponents"
   screen_orientation="any"
   fullscreen_immersive="true"
-  lazarus_project="code/my_game.lpi"
+  lazarus_project="my_game.lpi"
   build_using_lazbuild="false"
 >
 ...
