@@ -28,7 +28,7 @@ Note that the *fpcupdeluxe* (and related *fpcup*) is not connected to the *Castl
 - Select "Default" FPC version, "Default" Lazarus version.
 - Press big button "Install/update FPC+Laz" in bottom-left.
 
-Watch the installation movie (on Linux) on https://youtu.be/crAhaR_X3-k .
+Watch the installation movie (on Linux) on https://www.youtube.com/watch?v=Snf0xgdREOQ .
 
 <!--
 Commented out, as fpcupdeluxe includes SVN / GIT on Windows, and devs on Linux probably already have it... So this is probably too much information.
