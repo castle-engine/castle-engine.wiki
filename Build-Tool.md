@@ -22,9 +22,10 @@ Quick installation instructions
 
 1. **Download** [Castle Game Engine](https://castle-engine.io/)
 
-2. **If you get binary release of Castle Game Engine &gt;= 6.5**, then the build tool executable (called `castle-engine`) is already available in the `bin` subdirectory.
+2. **It is simplest to just download the binary release of Castle Game Engine**, then the build tool executable (called `castle-engine`) is already available in the `bin` subdirectory. There's nothing left to do -- it will be automatically used by the CGE editor, just open (or create new) any CGE project and build.
 
-    **Otherwise, you can compile the build tool yourself**:
+3. **If you get Castle Game Engine as only source code (e.g. from GitHub)** then compile the build tool yourself:
+
     - By command-line (only FPC is required for this, no need for full Lazarus): 
         ```
         cd .../castle_game_engine/tools/build-tool/
@@ -34,7 +35,7 @@ Quick installation instructions
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
       2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
 
-3. **Adjust the environment variable `$PATH`**
+4. **(Optional) Adjust the environment variable `$PATH` (only necessary for compilation without CGE editor)**
 
     - Add to the environment variable `$PATH` the directory where `fpc` executable is. You need to do this, to allow the _build tool_ to find FPC, which is necessary to compile applications.
     - You may also add to `$PATH` the directory where `lazarus` and `lazbuild` are. This is only necessary for some operations (build editor with custom controls, see `castle-engine editor`, for now).
@@ -44,9 +45,9 @@ Quick installation instructions
 
     Note that if you use [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) to compile your projects, then you don't need to adjust any environment variables. So if this sounds hard for you, just use the visual [Castle Game Engine Editor](https://castle-engine.io/manual_editor.php) instead of the command-line build tool.
 
-4. **(Optional) Define environment variable `$CASTLE_ENGINE_PATH`**. To compile projects using the build tool, it must be able to find the engine.
+4. **(Optional) Define environment variable `$CASTLE_ENGINE_PATH` (only necessary for compilation without CGE editor)**. To compile projects using the build tool, it must be able to find the engine.
 
-    You can define an environment variable `$CASTLE_ENGINE_PATH` to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications). This step is optional, since CGE &gt;= 6.5 the engine path will be automatically detected anyway if you use an official release from our webpage.
+    You can define an environment variable `$CASTLE_ENGINE_PATH` to indicate a directory that contains <tt>castle_game_engine</tt> or <tt>castle-engine</tt> directory (with engine sources). This way sources of our engine will be automatically used (and recompiled when necessary, which is also cool for developing engine modifications). This step is optional, the engine path will be automatically detected anyway if you use an official release from our webpage.
 
 <!--
 Make sure that the build tool "data" is installed correctly --- on Windows is should be alongside the castle-engine.exe file, on Unix is can be in system-wide location <tt>/usr/local/share/castle-engine</tt> or <tt>/usr/share/castle-engine</tt> .
@@ -126,7 +127,7 @@ Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use
 
 1. <code>custom</code> (the default target), which means that we look at <code>--os</code> and/or <code>--cpu</code> options, and compile for this single OS/CPU.
 
-2. <code>android</code> (since CGE >= 6.5), which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
+2. <code>android</code>, which consists of 2 combinations of OS/CPU: Android on ARM (32-bit devices) and Android on Aarch64 (64-bit devices, only if your FPC is capable of compiling to Android/Aarch64 -- FPC 3.3.1 is necessary).
 
 3. <code>ios</code>. By default this consists of 2 combinations of OS/CPU, to include 32-bit and 64-bit iOS devices. Add the `--ios-simulator` option to include 2 more combinations of OS/CPU to include also support for the iOS simulator. See [[iOS|iOS]] to learn more.
 
