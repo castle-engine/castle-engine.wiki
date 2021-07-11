@@ -11,6 +11,8 @@ OpenGLES renderer
     1. fix [castleshapeinternalrendershadowvolumes.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castleshapeinternalrendershadowvolumes.pas) to use VBOs and shaders (right now it uses old fixed-function for rendering). It should be changed to use VBOs and `simplest.vs` / `simplest.fs` shaders, I advice looking at [castlesceneinternalocclusion.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castlesceneinternalocclusion.pas) that does this correctly now.
     2. later, you may also fix TGLRenderToTexture to honour PackedStencilDepth for OpenGLES (to be able to use FBO with stencil, for screen effects and cubemap mirrors).
 
+    In progress now: https://github.com/castle-engine/castle-engine/pull/312
+
 1. (*Very easy*) **3D textures**. They are part of OpenGLES 3.0 standard, but are also available on some OpenGLES 2.0 devices through extension. The existing OpenGL code for them should work, just some constants need to be adjusted and tested. A demos of 3D textures can be found in [demo-models/texturing_advanced](https://github.com/castle-engine/demo-models/tree/master/texturing_advanced).
 
 1. (*Very easy*) **Occlusion query**. The implementation in [castlesceneinternalocclusion.pas](https://github.com/castle-engine/castle-engine/blob/master/src/x3d/opengl/castlesceneinternalocclusion.pas) is mostly valid for OpenGLES already: it uses VBOs and shaders for rendering. However, it needs fixing to use triangles instead of quads (OpenGLES does not support GL_QUAD primitive). Also, we should use [EXT_occlusion_query_boolean](https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_occlusion_query_boolean.txt) that has a chance to exist on OpenGLES.
