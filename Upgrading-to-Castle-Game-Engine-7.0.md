@@ -210,3 +210,36 @@ Note that *we try to do most of our changes without breaking compatibility, mere
 * `TCastleFont` is now `TCastleAbstractFont`, and `TTextureFont` is now `TCastleFont`. If you use `TCastleFont` class name explicitly, this affects you. Now:
     - `TCastleFont` is the (non-abstract) font class that allows to load font from file (ttf, otf)
     - `TCastleAbstractFont` is the abstract ancestor for all font classes (TCastleFont, TCastleBitmapFont, TCastleFontFamily etc.)
+
+* We used to support randomization in [sounds XML file](https://castle-engine.io/creating_data_sound.php):
+
+    An alias could have more than one target, which means that actual sound will be randomly chosen from the available options
+each time you play this alias.
+
+    ```
+    <?xml version="1.0"?>
+    <sounds>
+      <alias name="random_test_sound">
+        <target name="test_sound_1" />
+        <target name="test_sound_2" />
+        <target name="test_sound_3" />
+      </alias>
+    </sounds>
+    ```
+
+    This no longer works, and it will not work. As we move away from sounds XML file (in favor of settings sounds in file like `all_sounds.castle-component`) and keeping this functionality would require some hoops (`SoundFromName` would have to return something else than `TCastleSound`, making it cumbersone for more typical usage). That is, defining a "random" sound name (that, each time you play it, randomly chooses one actual sound from a list) in the sounds XML file no longer works. It will now randomize only once (at "SoundFromName" call, i.e. when you resolve String -> TCastleSound), and later use this sound each time you play it.
+
+    If you want to have such random sounds, now we advise you implement this on top of CGE. Just define a few TCastleSound instances, and choose a random one yourself, like
+
+    ```pascal
+    function BulletSound: TCastleSound;
+    begin
+      case Random(3) of
+        0: Result := SoundBullet1;
+        1: Result := SoundBullet2;
+        2: Result := SoundBullet3;
+      end;
+    end;
+    ```
+
+    Another possibility, temporary, to resolve it is to just use `SoundFromName` each time before playing such sound. So do not store the `SoundFromName` result for a longer time, instead play it like `SoundEngine.Sound(SoundFromName('xxx'))`.
