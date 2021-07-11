@@ -83,7 +83,9 @@ There are multiple ways how you can control CGE stuff:
 
      See our template _"3D FPS Game"_ (create it by running our editor, choose _"New Project"_ and then choose _"3D FPS Game"_ as a starting point) that shows exactly this approach. It defines a trivial `TEnemy` class that defines the logic of an enemy, and is a `TCastleBehavior` descendant. It controls the enemy movement. It also allows to check (e.g. when shooting ray) "did I hit an enemy" by checking `SomeTransform.FindBehavior(TEnemy) <> nil`.
 
-     While the above examples show attaching a behavior using code, you could also add `TEnemy` in editor, if you [register it with the editor](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer). This requires to restart editor within the project with menu option _"Project -> Restart Editor (With Custom Components)"_ first -- although admittedly it's a bit cumbersome, so for your game-specific behaviors in simple cases you may find it more straightforward we to just add them by code. The engine comes with a few standard behaviors too (like `TCastleSoundSource`) and these are definitely comfortable to add and configure from the editor. (TODO: We're finishing now TCastleBehavior in editor integration.)
+     While the above examples show attaching a behavior using code, you could also add `TEnemy` in editor, if you [register it with the editor](https://github.com/castle-engine/castle-engine/blob/master/tools/castle-editor/README.md#include-custom-project-specific-components-in-the-visual-designer). This requires to restart editor within the project with menu option _"Project -> Restart Editor (With Custom Components)"_ first -- although admittedly it's a bit cumbersome, so for your game-specific behaviors in simple cases you may find it more straightforward we to just add them by code.
+
+    The engine comes with a few standard behaviors too (like [TCastleBillboard](https://castle-engine.io/apidoc-unstable/html/CastleBehaviors.TCastleBillboard.html), [TCastleSoundSource](https://castle-engine.io/apidoc-unstable/html/CastleBehaviors.TCastleSoundSource.html)) and these are comfortable to add and configure from the editor.
 
 2. Another way to control things in CGE is to **create class descendants from existing classes**. In CGE you can create descendants from almost all classes (including important `TCastleTransform` and `TCastleUserInterface`), and override virtual methods there. E.g. you can override `TCastleTransform.Update` to perform something every frame.
 
@@ -256,3 +258,11 @@ _Prefabs_ are a way to store _GameObject_ hierarchy, with Unity components attac
 The usual equivalent in CGE is to create a `xxx.castle-transform` file where you create a design with a root being `TCastleTransform` or `TCastleScene`. This allows you to compose a transformation hierarchy of `TCastleTransform` / `TCastleScene` instances. You can then load this `xxx.castle-transform` multiple times, as a single thing. See the [examples/advanced_editor](https://github.com/castle-engine/castle-engine/tree/master/examples/advanced_editor), the file `data/soldier_with_cape.castle-transform` there is a simplest example of this approach.
 
 The equivalent of prefabs for Unity UI elements is a UI design file, `xxx.castle-user-interface`, already mentioned above.
+
+## Playing sounds
+
+The equivalent of Unity [AudioSource](https://docs.unity3d.com/Manual/class-AudioSource.html) is our [TCastleSoundSource](https://castle-engine.io/apidoc-unstable/html/CastleBehaviors.TCastleSoundSource.html). It is a behavior, you attach it to a parent `TCastleTransform` and it can play spatialized sound. Note that for non-spatial sounds, you can also just call [SoundEngine.Play](https://castle-engine.io/apidoc-unstable/html/CastleSoundEngine.TSoundEngine.html#Play), this is simpler and there's no need for a `TCastleSoundSource` instances.
+
+The equivalent of Unity [AudioClip](https://docs.unity3d.com/Manual/class-AudioClip.html) is our [TCastleSound](https://castle-engine.io/apidoc-unstable/html/CastleSoundEngine.TCastleSound.html).
+
+See [manual chapter about sound](https://castle-engine.io/manual_sound.php) for information how to use sound in CGE.
