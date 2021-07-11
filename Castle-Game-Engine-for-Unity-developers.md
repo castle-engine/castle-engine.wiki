@@ -18,6 +18,7 @@ Table of Contents:
 * [Shaders](#shaders)
 * [Viewports](#viewports)
 * [Prefabs](#prefabs)
+* [Playing sounds](#playing-sounds)
 
 ## What is the equivalent of Unity `GameObject`?
 
