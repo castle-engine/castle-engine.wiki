@@ -93,11 +93,11 @@ Special file/directory names:
 
 Note that *using the build tool is optional*. The [Castle Game Engine](https://castle-engine.io/) is just a set of Object Pascal units. You can use them in your programs, and compile/package the final program/library however you like. You can directly use Lazarus or command-line FPC to compile your game, and it's a sufficient approach when you develop a standalone game --- since the compiler generates a working executable that you simply run. And you can distribute it however you like.
 
-However, using the build tool is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk, you only provide your Pascal source code**.
+However, using the build tool is nice to automate some tasks. For example, in case of Android and iOS, "building and packaging" is not a trivial process --- after compiling there are some steps you have to follow to get a final package that you can distribute to install/run your program. The build tool does it for you automatically, **for example it can create fully-working Android apk/aab, you only provide your Pascal source code**.
 
 Main advantages of using the build tool:
 
-* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready xxx.apk file (that you can distribute freely, e.g. upload on Google Play) is trivial, just call <code>castle-engine package --target=android</code>. <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
+* It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready file (APK or AAB bundle) file (that you can distribute freely, e.g. upload on Google Play) is trivial. Just call <code>castle-engine package --target=android</code>. <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
 * It can trivially easy package your game for iOS. Just call <code>castle-engine package --target=ios</code>, and then open the created project in Xcode (to run it in simulator, publish...). You can also use `--package-format=ios-archive-xxx` arguments to create IPA file or upload the application directly to AppStore and TestFlight.
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
@@ -169,6 +169,10 @@ What exactly is produced by this command depends on the target platform and the 
 * `--package-format=zip`: Pack files into a zip file.
 * `--package-format=tar.gz`: Pack files into a tar.gz file.
 * `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
+* Additional Android-only options:
+    * `--package-format=android-apk`: Create an APK file. This is right now the equivalent to `--package-format=default` and it is just the default behavior when target/OS is Android. It's the standard way to build applications for Android.
+    * `--package-format=android-app-bundle`: Create an [Android App Bundle (AAB)](https://developer.android.com/platform/technology/app-bundle). This is a new, more efficient format advised now by Google. It only works with _Google Play_ store now.
+Tested and also properly signs the AAB file.
 * Additional iOS-only options allow to not only create the Xcode project, but also *archive* it, which means that it is uploaded/packaged in various ways. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what they do.
     * `--package-format=ios-archive-ad-hoc`: Archive using the *ad-hoc* method, which results in an IPA file of the application. To install on designated devices, upload to [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md) etc.
     * `--package-format=ios-archive-development`: Archive using the *development* method.
@@ -178,7 +182,7 @@ By default output file contains a version number (if `CastleEngineManifest.xml` 
 
 You can use <code>--mode=xxx</code> option when packaging, just like when compiling. Use <code>--mode=debug</code> or <code>--mode=release</code> for a specific compilation mode. By default, it is "release". You can use <code>--mode=debug</code> to package a debug release, which may be useful to distribute to users interested in beta-testing.
 
-In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is marked as "debuggable" (using ndk-gdb). Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidSigningProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
+In some cases, the <code>--mode</code> also affects the packaging wrapper. For example, on Android, a *debug apk* is generated. Also, only a *debug apk* may use a debug signing key (our build tool will automatically fallback from *release apk* to *debug apk* if you did not provide a [release key in AndroidSigningProperties.txt](https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#signing-a-release-apk)).
 
 To make sure that we recompile everything in the current mode (e.g. a _release mode_), this does `clean`, and then `compile`, and only then actually packages the result. You can change this behavior:
 
