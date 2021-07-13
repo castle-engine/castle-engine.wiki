@@ -169,10 +169,11 @@ What exactly is produced by this command depends on the target platform and the 
 * `--package-format=zip`: Pack files into a zip file.
 * `--package-format=tar.gz`: Pack files into a tar.gz file.
 * `--package-format=directory`: Put files into a directory. This is useful if you plan to further process this directory, e.g. pack it with your own scripts.
+
 * Additional Android-only options:
     * `--package-format=android-apk`: Create an APK file. This is right now the equivalent to `--package-format=default` and it is just the default behavior when target/OS is Android. It's the standard way to build applications for Android.
     * `--package-format=android-app-bundle`: Create an [Android App Bundle (AAB)](https://developer.android.com/platform/technology/app-bundle). This is a new, more efficient format advised now by Google. It only works with _Google Play_ store now.
-Tested and also properly signs the AAB file.
+
 * Additional iOS-only options allow to not only create the Xcode project, but also *archive* it, which means that it is uploaded/packaged in various ways. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what they do.
     * `--package-format=ios-archive-ad-hoc`: Archive using the *ad-hoc* method, which results in an IPA file of the application. To install on designated devices, upload to [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md) etc.
     * `--package-format=ios-archive-development`: Archive using the *development* method.
