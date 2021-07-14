@@ -178,9 +178,9 @@ There in an additional time scaling possible by `TCastleScene.TimePlayingSpeed`.
 
 ## Where is `Time.deltaTime`?
 
-In `Container.Fps.SecondsPassed`. See the https://castle-engine.sourceforge.io/manual_quick_2d_game.php for the most trivial usage example.
+In `Container.Fps.SecondsPassed`. See the https://castle-engine.io/manual_state_events.php for the most trivial usage example.
 
-In you override the `TCastleTransform.Update` method, then you also have an explicit argument `SecondsPassed` that contains this value. This one is already scaled (if you used `MyViewport.Items.TimeScale` mentioned above).
+In you override the `TCastleUserInterface.Update` (including `TUIState.Update`) or `TCastleTransform.Update` method, then you also have an explicit parameter `SecondsPassed` that contains this value. In `TCastleTransform.Update` the time is already scaled (if you used `MyViewport.Items.TimeScale` mentioned above).
 
 ## Making components inactive
 
