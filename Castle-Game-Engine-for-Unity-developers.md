@@ -160,7 +160,7 @@ What to do right now:
 
 A short summary of the answer: Use TCastleWindowBase. If all you want is a cross-platform game, where everything is rendered using Castle Game Engine. If you come here and want to "just make a game using CGE", use `TCastleWindowBase`.
 
-Details: The difference is outlined on https://castle-engine.io/manual_window.php :
+Details: The difference is outlined on https://castle-engine.io/manual_lazarus_control.php :
 
 - TCastleControlBase means that engine rendering is inside Lazarus form. That is, TCastleControlBase is a regular Lazarus control that can be placed on a larger form. You can use Lazarus designer to place LCL controls, and you can use CGE editor to design CGE controls (within TCastleControlBase).
 
