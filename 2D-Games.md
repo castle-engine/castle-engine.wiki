@@ -15,7 +15,7 @@ Use `TDrawableImage` as your main way to draw. In this approach, you create `TDr
 A similar approach is to draw your game using multiple `TCastleImageControl` instances. `TCastleImageControl` is a simple user-interface control that draws images, using `TDrawableImage` under the hood, exposing mostly the same features.
 
 - Manual: 
-    - http://castle-engine.io/manual_quick_2d_game.php contains some very basic demo of TDrawableImage usage.
+    - https://castle-engine.io/manual_state_events.php contains some very basic demo of image drawing.
     - http://castle-engine.io/manual_2d_user_interface.php talks about our user-interface.
     - http://castle-engine.io/manual_2d_ui_custom_drawn.php shows the "core" of this approach: new `TCastleUserInterface` descendant with your own `Render` implementation, in which we call `TDrawableImage.Draw`.
 
