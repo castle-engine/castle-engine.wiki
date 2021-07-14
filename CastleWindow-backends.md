@@ -1,7 +1,6 @@
-When [creating a window for Castle Game Engine rendering](https://castle-engine.io/manual_window.php) you can use:
+[TCastleWindowBase](https://castle-engine.io/apidoc-unstable/html/CastleWindow.TCastleWindowBase.html) class represents a window suitable for *Castle Game Engine* rendering.
 
-* [TCastleControlBase](https://castle-engine.io/apidoc-unstable/html/CastleControl.TCastleControlBase.html) component, which is a regular visual component you drop on a Lazarus/Delphi form.
-* Or [TCastleWindowBase](https://castle-engine.io/apidoc-unstable/html/CastleWindow.TCastleWindowBase.html) class, which is our own independent class to show a window with an OpenGL(ES) context suitable for *Castle Game Engine* rendering.
+Most CGE applications use this class (although there is an alternative [TCastleControlBase](https://castle-engine.io/manual_lazarus_control.php), but we advise `TCastleWindowBase` for most cases).
 
 The `TCastleWindowBase` has a number of alternative *backends*, using different libraries underneath to manage the window and OpenGL(ES) context properties. By default, we use a backend that is considered "best" for the current operating system you're compiling to, but you can override this choice by defining a symbol `CASTLE_WINDOW_xxx` at the compilation time. You can define this symbol in various places, e.g. [in CastleEngineManifest.xml file](https://github.com/castle-engine/castle-engine/wiki/CastleEngineManifest.xml-examples#compiler-options-and-paths).
 
