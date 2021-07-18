@@ -53,7 +53,9 @@ Java is required by the Android SDK. Install Java *JDK (Java Development Kit)*.
     - `sudo update-java-alternatives -s oracle-java8-jdk-amd64`
     - `javac -version` (should be 1.8.0...)
 
-*For Windows users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java (Java 8, which is good version for us). You will want to set `JAVA_HOME` environment variable later to something like `C:/Program Files/Android/Android Studio/jre`.
+*For users who install full Android Studio*: You do not need to install Java separately. The complete _Android Studio_ will already include Java version suitable for Android SDK. You will want to set `JAVA_HOME` environment variable later to something like
+- `C:/Program Files/Android/Android Studio/jre` on Windows
+- `<wherever-you-unpacked-android-studio-targz>/jre` on Linux
 
 ## Install Android SDK
 
