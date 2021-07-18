@@ -126,7 +126,7 @@ ${ANDROID_HOME}platform-tools/:\
 ${ANDROID_NDK_HOME}:\
 ${ANDROID_NDK_HOME}toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/:\
 ${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/"
-export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"
+export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/"
 ```
 
 ## Test Android SDK + NDK before going further!
