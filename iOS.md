@@ -238,19 +238,17 @@ Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Obje
 
 Instead of using the stable FPC, you can try using the latest FPC trunk version (3.3.1 now). You need to install 4 cross-compilers, for all 4 platforms that are included in the _"iOS target"_:
 
-1. arm / darwin `# not possible since FPC 3.2 with fpcupdeluxe, it seems`
-2. aarch64 / darwin
-3. iPhoneSimulator / i386 `# not possible since FPC 3.2 with fpcupdeluxe, it seems`
+1. arm / darwin `# use iOS instead of darwin with FPC >= 3.2.2`
+2. aarch64 / darwin `# use iOS instead of darwin with FPC >= 3.2.2`
+3. iPhoneSimulator / i386
 4. iPhoneSimulator / x86_64
-
-**TODO: As of FPC 3.3.1 and 3.2.0, it doesn't seem reliable to get iOS cross-compilers using fpcupdeluxe. Use official FPC 3.2.0 downloads linked above.**
 
 An easy way to install cross-compilers is to use [[fpcupdeluxe|fpcupdeluxe]]. Notes:
 
 * iPhoneSimulator is called _i-sim_ in the fpcupdeluxe UI.
 * Our build tool uses the `fpc` binary available on your `$PATH` environment variable. Make sure you create an appropriate symlink to make it call the FPC installed by [[fpcupdeluxe (this wiki page describes this)|fpcupdeluxe]].
 
-When you compiled your own FPC version, you will want to use `--fpc-version-iphone-simulator ""` on the command-line to the build tool. Otherwise the build tool will try to call FPC 3.0.5 for iPhone Simulator target (because the standard FPC 3.0.4 / 3.0.5 mix requires this). So you will usually call this in your project:
+When you compiled your own FPC version, you will want to use `--fpc-version-iphone-simulator ""` on the command-line to the build tool. Otherwise the build tool may try to call FPC for iPhone Simulator target with a different FPC version (because the standard FPC 3.0.4 / 3.0.5 mix requires this). So you will usually call this in your project:
 
 ```
 $ fpc -v
