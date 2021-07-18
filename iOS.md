@@ -50,7 +50,7 @@ Install also [CocoaPods](https://github.com/castle-engine/castle-engine/wiki/iOS
 You will need to install this before installing the cross-compiler.
 
 - Go to https://sourceforge.net/projects/freepascal/files/Mac%20OS%20X/
-- Select latest stable version (like `3.2.0` at the time of writing this)
+- Select 3.2.0. (Usually we suggest here using the latest stable version, which is 3.2.2 now, but right now 3.2.2 has no precompiled cross-compiler for iOS.)
 - Download the regular compiler (for macOS) from there (like `fpc-3.2.0.intel-macosx.dmg` at the time of writing this).
 
 The FPC compiler needs the "Xcode command-line developer tools" installed. In short, open */Applications/Utilities/Terminal* and execute `xcode-select --install`.
