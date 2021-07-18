@@ -16,7 +16,7 @@
 Supported iOS Devices
 =====================
 
-The engine should work with all devices running iOS 4.2 or newer. It was successfully tested with iOS 5.1, 7, 10, and the most recent iOS 11. The engine runs flawlessly on iPhone Simulator as well.
+The engine should work with all devices running iOS 4.2 or newer. It was successfully tested with iOS 5.1, 7, 10, 11, 13, 14. The engine runs flawlessly on iPhone Simulator as well.
 
 Overview and Examples
 =====================
@@ -122,13 +122,13 @@ cd /tmp/
 echo 'library test_compilation; begin end.' > test_compilation.lpr
 
 SIMULATOR_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk'
-fpc -Pi386    -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
-fpc -Px86_64  -Tiphonesim -WP5.1 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
+fpc -Pi386    -Tiphonesim -WP7.0 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
+fpc -Px86_64  -Tiphonesim -WP7.0 -XR${SIMULATOR_SDK} test_compilation.lpr # old note: maybe add -V3.0.5, if you use FPC 3.0.4/3.0.5 combination
 
 DEVICE_SDK='/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk'
 # Use below -TiOS instead of -Tdarwin with FPC >= 3.2.2.
-fpc -Parm     -Tdarwin    -WP5.1 -Cfvfpv3 -Cparmv7 -XR${DEVICE_SDK} test_compilation.lpr
-fpc -Paarch64 -Tdarwin    -WP5.1                   -XR${DEVICE_SDK} test_compilation.lpr
+fpc -Parm     -Tdarwin    -WP7.0 -Cfvfpv3 -Cparmv7 -XR${DEVICE_SDK} test_compilation.lpr
+fpc -Paarch64 -Tdarwin    -WP7.0                   -XR${DEVICE_SDK} test_compilation.lpr
 ~~~~
 
 Note that in FPC 3.2.2 the iOS targets should be called with `-TiOS`, not `-Tdarwin`. See [FPC 3.2.2 new features](https://wiki.freepascal.org/FPC_New_Features_3.2.2#Support_for_macOS.2FAArch64), [FPC 3.2.2 user changes](https://wiki.freepascal.org/User_Changes_3.2.2#The_Darwin_targets_corresponding_to_iOS_have_been_renamed_to_iOS).
@@ -140,7 +140,8 @@ The reasons behind some of these compiler options:
     - iphonesim/i386 error: Undefined symbols for architecture i386: "___keymgr_dwarf2_register_sections", referenced from:
     - iphonesim/x86_64 error: Undefined symbols for architecture x86_64: "___keymgr_dwarf2_register_sections"
     - darwin/arm error: Undefined symbols for architecture armv7: "start"
-- We use -WP5.1, otherwise the `darwin/arm` fails at linking (error: *symbol dyld_stub_binding_helper not found, normally in crt1.o/dylib1.o/bundle1.o for architecture armv7*).
+- We use -WP5.1, otherwise the `darwin/arm` fails at linking (error: *symbol dyld_stub_binding_helper not found, normally in crt1.o/dylib1.o/bundle1.o for architecture armv7*). 
+- Actually we use later `-WP7.0`, corresponding to what CGE uses now.
 - The additional parameters (the -XRxxx, and -Cfvfpv3 -Cparmv7) come from the `Getting Started - iOS.rtf` file from the FPC for iOS package.
 
 ## iPhone Simulator is not an iPhone emulator
