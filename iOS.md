@@ -218,7 +218,7 @@ Note that these options automatically sign the application. To make it work,
 
 Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Android|https://github.com/castle-engine/castle-engine/wiki/Android-FAQ#testing-mobile-opengl-es-rendering-without-an-android]] apply here too, as the Pascal code is platform independent.
 
-# Limitations
+# Known problems
 
 - When compiling with FPC 3.2.2, there is a lot of warnings
 
