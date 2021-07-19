@@ -53,6 +53,14 @@ Just like with standalone code, you have to explicitly call `UserConfig.Load` an
 
 To create a "release" apk (one that you can distribute, e.g. through WWW or by uploading it to Google Play) you need to create your private key, and use it to sign your packages. See Android signing documentation http://developer.android.com/tools/publishing/app-signing.html for description how to create and manage your key store.
 
+There is also a way to create a key store without using Android Studio and Play Store or interacting with Google altogether by using [Java keytool](https://docs.oracle.com/en/java/javase/12/tools/keytool.html). In a simple case it most likely will be enough to:
+
+~~~
+keytool -genkey -v -keystore my_keystore_name.keystore -alias my_alias -keyalg RSA -keysize 2048 -validity 10000
+~~~
+
+and filling in an interactive questionnaire to provide the passwords and fill in the certificate details. Be sure to save and keep the generated keystore file and passwords secure.
+
 Once you have your keys, you need to tell our [[build tool|Build tool]] to use them. You do this by creating <tt>AndroidSigningProperties.txt</tt> file at the top of your project (along the <tt>CastleEngineManifest.xml</tt> file). Add there these lines:
 
 ~~~~
