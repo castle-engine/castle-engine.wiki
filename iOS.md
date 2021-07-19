@@ -9,7 +9,7 @@
   * [Using the build tool](#using-the-build-tool)
   * [Archive (deploy on iOS)](#archive-deploy-on-ios)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
-* [Limitations](#limitations)
+* [Known problems](#known-problems)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
 * [Alternative: Using FPC trunk (unstable)](#alternative-using-fpc-trunk-unstable)
 
@@ -220,14 +220,22 @@ Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Andro
 
 # Limitations
 
-The event loop on iOS must be controlled by the main program in Objective-C, not in Pascal. This means that `Application.ProcessMessages` does not work. The library cannot force the main process to handle some events, and wait for something to happen. This means that you cannot use `Application.ProcessMessages`, or things depending on them: 
+- When compiling with FPC 3.2.2, there is a lot of warnings
 
-* `CastleMessages` (functions in this unit make modal windows, running a message loop inside and only returning when user exits --- similar to `ShowMessage` in Lazarus LCL / Delphi VCL),
-* `CastleWindowProgress` (it processes messages to redraw the screen inside `Progress.Step`).
+    ```
+    clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
+    ```
 
-To make modal windows on iOS, use [CastleDialogStates](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/CastleDialogStates.html) unit with modal windows using `TUIState` class. You can also set [MessageOKPushesState](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/CastleMessages.html#MessageOKPushesState) to `true`. To show progress bar, use `TCastleProgressBar` control, which you will need to continuously update yourself, for example in your `Window.OnUpdate` event.
+    They can be ignored. We link with proper iOS libraries, don't worry. We don't yet know how to avoid this warning.
 
-Also, on iOS, the OpenGL(ES) context is created and destroyed solely by the Objective-C code, not Pascal. You also cannot use the `Window.Open` and `Window.Close` from the Pascal code to force recreating OpenGL context.
+- The event loop on iOS must be controlled by the main program in Objective-C, not in Pascal. This means that `Application.ProcessMessages` does not work. The library cannot force the main process to handle some events, and wait for something to happen. This means that you cannot use `Application.ProcessMessages`, or things depending on them: 
+
+    * `CastleMessages` (functions in this unit make modal windows, running a message loop inside and only returning when user exits --- similar to `ShowMessage` in Lazarus LCL / Delphi VCL),
+    * `CastleWindowProgress` (it processes messages to redraw the screen inside `Progress.Step`).
+
+    To make modal windows on iOS, use [CastleDialogStates](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/CastleDialogStates.html) unit with modal windows using `TUIState` class. You can also set [MessageOKPushesState](https://michalis.ii.uni.wroc.pl/cge-www-preview/apidoc/html/CastleMessages.html#MessageOKPushesState) to `true`. To show progress bar, use `TCastleProgressBar` control, which you will need to continuously update yourself, for example in your `Window.OnUpdate` event.
+
+- On iOS, the OpenGL(ES) context is created and destroyed solely by the Objective-C code, not Pascal. You cannot use the `Window.Open` and `Window.Close` from the Pascal code to force recreating OpenGL context. This follows our [cross-platform code guidelines](https://castle-engine.io/manual_cross_platform.php).
 
 # More information about FPC and iOS
 
