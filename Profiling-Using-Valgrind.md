@@ -113,6 +113,12 @@ For example:
 
 * You can measure the memory usage of your textures using [TextureMemoryProfiler](https://castle-engine.io/apidoc/html/CastleGLImages.html#TextureMemoryProfiler). It measures the memory usage on GPU, so it's actually something very different than what `massif` measures, and it makes sense independently if you use `massif` or not.
 
+* **On Windows** there is a [Very Sleepy](http://www.codersnotes.com/sleepy/) profiler (can also save profiles in the same format as Valgrind).
+
+* **On [[Nintendo Switch]]** there is a special profiler (see Nintendo Switch closed docs for details).
+
+* On Linux there's also [gprof](http://www.gnu.org/software/binutils/manual/gprof-2.9.1/html_mono/gprof.html) although the results are much harder to follow than Valgrind output.
+
 * See the [manual about optimization](https://castle-engine.io/manual_optimization.php) for more ideas.
 
 As a general rule, avoid judging the speed "by a hunch". Our intuitions about "what is fast / what is slow" are often wrong, it's always better to actually measure the thing you want to optimize. And optimized code is usually harder to read/maintain, so you will do wisely by optimizing only what is really necessary.
