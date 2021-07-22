@@ -245,3 +245,5 @@ each time you play this alias.
     A complete example how to realize this approach, in a way as-backward-compatible-as-possible, is on https://gist.github.com/michaliskambi/5f9e8df6021434a0dd47508a3cac1ec3 .
 
     Another possibility, temporary, to resolve it is to just use `SoundFromName` each time before playing such sound. So do not store the `SoundFromName` result for a longer time, instead play it like `SoundEngine.Sound(SoundFromName('xxx'))`.
+
+* `LocalToScreenPosition` was removed, as both the word "local" (was actually implemented as meaning "parent coordinate system", not local) and "screen" (was actually meaning "container") were confusing. Use `LocalToContainerPosition`, `Parent.LocalToContainerPosition`, `ContainerToLocalPosition`, `Parent.ContainerToLocalPosition` depending on needs.
