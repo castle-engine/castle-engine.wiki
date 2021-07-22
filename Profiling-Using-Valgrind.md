@@ -113,11 +113,11 @@ For example:
 
 * You can measure the memory usage of your textures using [TextureMemoryProfiler](https://castle-engine.io/apidoc/html/CastleGLImages.html#TextureMemoryProfiler). It measures the memory usage on GPU, so it's actually something very different than what `massif` measures, and it makes sense independently if you use `massif` or not.
 
-* **On Windows** there is a [Very Sleepy](http://www.codersnotes.com/sleepy/) profiler (can also save profiles in the same format as Valgrind).
+* On Windows: There is a [Very Sleepy](http://www.codersnotes.com/sleepy/) profiler (can also save profiles in the same format as Valgrind).
 
-* **On [[Nintendo Switch]]** there is a special profiler (see Nintendo Switch closed docs for details).
+* On [[Nintendo Switch]]: There is a special profiler (see Nintendo Switch closed docs for details).
 
-* On Linux there's also [gprof](http://www.gnu.org/software/binutils/manual/gprof-2.9.1/html_mono/gprof.html) although the results are much harder to follow than Valgrind output.
+* On Linux: Aside from Valgrind, there's also [gprof](http://www.gnu.org/software/binutils/manual/gprof-2.9.1/html_mono/gprof.html). But its text output is much harder to follow than Valgrind output with kcachegrind visualization.
 
 * See the [manual about optimization](https://castle-engine.io/manual_optimization.php) for more ideas.
 
