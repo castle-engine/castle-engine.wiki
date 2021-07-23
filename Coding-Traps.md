@@ -6,7 +6,7 @@ Using
 Scene.Translation.Z := Scene.Translation.Z + 0.1;
 ```
 
-is unfortunately a mistake, and compiler doesn't warn about it. As `Scene.Translation` is an advanced record (`TVector3`), `Scene.Translation` may return just a temporary copy of it. So then you change the `Z` parameter of this temporary copy, and the effect gets ignored.
+is unfortunately a mistake, and compiler doesn't warn about it. As `Scene.Translation` is an advanced record (`TVector3`), using `Scene.Translation` may return just a temporary copy of it (just as if you would call a method `Scene.GetTranslation`). So then you change the `Z` parameter of this temporary copy, and the effect gets ignored.
 
 The solution is to only modify the record fields (like `Z` of a `TVector3`) when you know that it is a simple field, or variable in your code. To apply this solution above, you should make a temporary variable and change it:
 
