@@ -19,6 +19,7 @@ Table of Contents:
 * [Viewports](#viewports)
 * [Prefabs](#prefabs)
 * [Playing sounds](#playing-sounds)
+* [What 
 
 ## What is the equivalent of Unity `GameObject`?
 
@@ -267,3 +268,11 @@ The equivalent of Unity [AudioSource](https://docs.unity3d.com/Manual/class-Audi
 The equivalent of Unity [AudioClip](https://docs.unity3d.com/Manual/class-AudioClip.html) is our [TCastleSound](https://castle-engine.io/apidoc-unstable/html/CastleSoundEngine.TCastleSound.html).
 
 See [manual chapter about sound](https://castle-engine.io/manual_sound.php) for information how to use sound in CGE.
+
+## What is the difference between `Owner` and `Parent` in CGE?
+
+- `Owner` comes from from the standard `TComponent`. See https://castle-engine.io/modern_pascal_introduction.html#_manual_and_automatic_freeing . It manages memory (owner will free the owned instance, when the owner is freed before the owned).
+
+- `Parent` is a visual parent. CGE  UI has `TCastleUserInterface.Parent`. CGE transformatons have `TCastleTransform.UniqueParent` (a more complicated name to signal that sometimes, `TCastleTransform` has multiple parents, see https://castle-engine.io/manual_scene.php#section_many_instances ). 
+
+So `Parent` and `Owner` are separate things, declared in different classes. They nay sometimes be set to the same instance, but these 2 things just perform 2 separate functions. In CGE editor, owner of everything in the design is always one central `DesignOwner` component. When you load the design yourself, you provide the `Owner` instance explicitly (as a parameter to `UserInterfaceLoad`, `TransformLoad`, `ComponentLoad`) and then you specify parent yourself but adding the design to the hierarchy (e.g. `MyStart.InsertFront(MyRootUi)`).
