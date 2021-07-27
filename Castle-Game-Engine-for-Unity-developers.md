@@ -19,7 +19,7 @@ Table of Contents:
 * [Viewports](#viewports)
 * [Prefabs](#prefabs)
 * [Playing sounds](#playing-sounds)
-* [What 
+* [What is the difference between Owner and <code>Parent</code> in CGE?](#what-is-the-difference-between-owner-and-parent-in-cge)
 
 ## What is the equivalent of Unity `GameObject`?
 
