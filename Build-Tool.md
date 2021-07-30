@@ -33,7 +33,7 @@ Quick installation instructions
         ```
     - Alternatively, by Lazarus:
       1. Open in Lazarus the package <tt>castle_game_engine/packages/castle_base.lpk</tt> and press "Compile" button in the package window.
-      2. Then open in Lazarus the project <tt>castle_game_engine/tools/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
+      2. Then open in Lazarus the project <tt>castle_game_engine/tools/build-tool/castle-engine.lpi</tt> and use "Compile" command (in the "Run" menu).
 
 4. **(Optional) Adjust the environment variable `$PATH` (only necessary for compilation without CGE editor)**
 
