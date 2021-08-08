@@ -14,6 +14,7 @@ Table of Contents
   * [in\_app\_purchases](#in_app_purchases)
   * [ogg\_vorbis](#ogg_vorbis)
   * [photo\_service](#photo_service)
+  * [tenjin](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/tenjin/README.md)
   * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/test_fairy/README.md)
   * [vibrate](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/ios/services/vibrate/README.md)
 * [Common notes for services using CocoaPods](#common-notes-for-services-using-cocoapods)
