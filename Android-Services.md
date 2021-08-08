@@ -27,6 +27,7 @@ When you use our [[build tool|Build tool]] to package your game for Android, you
   * [heyzap](#heyzap)
   * [sound](#sound)
   * [startapp](#startapp)
+  * [tenjin](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/tenjin/README.md)
   * [test_fairy](https://github.com/castle-engine/castle-engine/tree/master/tools/build-tool/data/android/integrated-services/test_fairy/README.md)
   * [ogg_vorbis](#ogg_vorbis)
   * [photo_service](#photo_service)
