@@ -37,9 +37,9 @@ You need to add a "service" to include the necessary integration code  on Androi
     InAppPurchases := TGameInAppPurchases.Create(Application);
     ```
 
-3. Call `SetAvailableProducts`.  Usually just from `TGameInAppPurchases.Create`.
+3. Call [SetAvailableProducts](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#SetAvailableProducts).  Usually just from `TGameInAppPurchases.Create`.
 
-4. On iOS, call `RefreshPurchases` early. Usually just from `TGameInAppPurchases.Create`.
+4. On iOS, call [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) early. Usually just from `TGameInAppPurchases.Create`.
 
     This requires user to login on iOS, so we require to do this explicitly, you may want to do it later.
 
@@ -68,7 +68,7 @@ You need to add a "service" to include the necessary integration code  on Androi
 
     This way you can use `InAppPurchases.Xxx` instead of `InAppPurchases.Product('xxx')` later. This minimizes the chance of possible typos in the product name.
 
-6. Override `TGameInAppPurchases.RefreshPrices` virtual method, or wait for `OnRefreshedPrices` event, to know the prices of your products (in user's local currency).
+6. Override [RefreshPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPrices) virtual method, or wait for [OnRefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#OnRefreshedPrices) event, to know the prices of your products (in user's local currency).
 
     Use these prices to update the UI of your game. Like this:
 
@@ -90,9 +90,9 @@ You need to add a "service" to include the necessary integration code  on Androi
     // remember to also call UpdatePrices from TStateBuyItems.Start
     ```
 
-7. Buy products by calling `Purchase`, like `InAppPurchases.Purchase(InAppPurchases.Xxx)`.
+7. Buy products by calling [Purchase](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#Purchase), like `InAppPurchases.Purchase(InAppPurchases.Xxx)`.
 
-    - For non-consumable items (that user buys once, for lifetime, e.g. _"act 2 of the game"_, _"no ads"_, _"badge in user profile"_) override the `Owns` to react to user buying this item. Like this:
+    - For non-consumable items (that user buys once, for lifetime, e.g. _"act 2 of the game"_, _"no ads"_, _"badge in user profile"_) override the [Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#Owns) to react to user buying this item. Like this:
 
         ```pascal
         procedure TGameInAppPurchases.Owns(const AProduct: TInAppProduct);
@@ -107,7 +107,7 @@ You need to add a "service" to include the necessary integration code  on Androi
         end;
         ```
 
-    -  For consumable items (that user can buy multiple times, like _"add 100 gold coins"_), override the `Owns` to react to user buying this item by calling `Consume`.  Then override `SuccessfullyConsumed` to react to this consumption:
+    -  For consumable items (that user can buy multiple times, like _"add 100 gold coins"_), override the [Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#Owns) to react to user buying this item by calling [Consume](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#Consume).  Then override [SuccessfullyConsumed](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#SuccessfullyConsumed) to react to this consumption:
 
         ```pascal
         procedure TGameInAppPurchases.Owns(const AProduct: TInAppProduct);
