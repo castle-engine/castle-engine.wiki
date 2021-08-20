@@ -68,7 +68,7 @@ You need to add a "service" to include the necessary integration code  on Androi
 
     This way you can use `InAppPurchases.Xxx` instead of `InAppPurchases.Product('xxx')` later. This minimizes the chance of possible typos in the product name.
 
-6. Override [RefreshPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPrices) virtual method, or wait for [OnRefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#OnRefreshedPrices) event, to know the prices of your products (in user's local currency).
+6. Override [RefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshedPrices) virtual method, or wait for [OnRefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#OnRefreshedPrices) event, to know the prices of your products (in user's local currency).
 
     Use these prices to update the UI of your game. Like this:
 
