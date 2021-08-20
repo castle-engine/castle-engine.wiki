@@ -43,6 +43,20 @@ You need to add a "service" to include the necessary integration code  on Androi
 
     This requires user to login on iOS, so we require to do this explicitly, you may want to do it later.
 
+    In the simplest case, the typical implementation of `TGameInAppPurchases` constructor may look like this:
+
+    ```pascal
+    constructor TGameInAppPurchases.Create(AOwner: TComponent);
+    begin
+      inherited;
+      SetAvailableProducts(['xxx']);
+      // DebugMockupBuying := true; // for debugging, to fake purchases
+      {$ifdef CASTLE_IOS}
+      RefreshPurchases;
+      {$endif}
+    end;
+    ```
+
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
     ```pascal
