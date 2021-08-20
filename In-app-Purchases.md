@@ -130,4 +130,8 @@ You need to add a "service" to include the necessary integration code  on Androi
 
 # Testing Notes
 
-- In case of AppStore, note that they will "approve" your in-app purchase product only when reviewing the first application version. But you can test in the sandbox even unapproved in-app purchases, see https://stackoverflow.com/questions/17846662/in-app-purchase-and-apple-review .
+- In case of AppStore, note that they will "approve" your in-app purchase product only when reviewing the first application version. But you can test in the sandbox even unapproved in-app purchases. See
+
+    - [App Store Connect docs](https://developer.apple.com/support/app-store-connect/)
+    - [Create a sandbox tester account](https://help.apple.com/app-store-connect/#/dev8b997bee1)
+    - [related stackoverflow post](https://stackoverflow.com/questions/17846662/in-app-purchase-and-apple-review)
