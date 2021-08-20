@@ -16,6 +16,7 @@ Mobile devices:
 * [[iOS]] - Basic Instructions
 * [[iOS Services]] - Apple Game Center and more.
 * [[iOS+Android on Mac]] - Setting Everything Up on a Single Mac Computer
+* [[In app Purchases]]
 * [[OpenGL ES, Android and iOS TODOs]]
 
 Other:
