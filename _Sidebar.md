@@ -41,6 +41,7 @@ Other:
 * [[Docker]]
 * [[Coding Conventions]]
 * [[Coding Traps]]
+* [[Custom Components]]
 * [[FpMake]]
 * [[FMOD]]
 * [[Nintendo Switch]]
