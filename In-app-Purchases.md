@@ -52,7 +52,13 @@ You need to add a "service" to include the necessary integration code  on Androi
 
 4. On iOS, you need to call manually [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) to refresh the prices for items. This asks user to login to the AppStore, so we require to do this explicitly.
 
-    You can add it to `TGameInAppPurchases.Create` implementation, if you're OK with asking user to login to AppStore immediately when application starts. But often you can do this later (e.g. only once a shop window opens).
+    You can add it to `TGameInAppPurchases.Create` implementation, if you're OK with asking user to login to AppStore immediately when application starts. But often you can do this later (e.g. only once a shop window opens). So add somewhere a call:
+
+    ```pascal
+    {$ifdef CASTLE_IOS}
+    RefreshPurchases;
+    {$endif}
+    ```
 
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
