@@ -49,7 +49,7 @@ To use this, you will need to configure your application integration with _Game 
     <a href="https://castle-engine.sourceforge.io/images/original_size/app_id_gamekit.png"><img src="https://castle-engine.sourceforge.io/images/thumb_size/app_id_gamekit.png" alt="Add GameKit to App Id"></a>
 * Login to https://itunesconnect.apple.com/ and configure the achievements, leaderboars in the _Game Center_ section of _iTunes Connect_. [See the Apple documentation for the details](https://developer.apple.com/library/content/documentation/LanguagesUtilities/Conceptual/iTunesConnectGameCenter_Guide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40013726).
 
-Then from your Pascal code, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the `examples/2d_dragon_spine_game/` example, in particular the [Game.pas unit source code](https://github.com/castle-engine/castle-engine/blob/master/examples/2d_dragon_spine_game/code/game.pas).
+Then from your Pascal code, you can use `TGameService` class from the `CastleGameService` unit to send achievements and more using the _Apple Game Center_. See the [examples/mobile/achievements](https://github.com/castle-engine/castle-engine/tree/master/examples/mobile/achievements) example, in particular the code inside [code/gameachievements.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/mobile/achievements/code/gameachievements.pas) and [code/gamestateplay.pas](https://github.com/castle-engine/castle-engine/blob/master/examples/mobile/achievements/code/gamestateplay.pas).
 
 **Savegames in the cloud** work too. Use simple methods `TGameService.SaveGameSave`, `TGameService.SaveGameLoad` from Pascal code. Notes:
 
