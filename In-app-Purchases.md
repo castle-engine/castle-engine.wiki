@@ -55,10 +55,10 @@ You need to add a "service" to include the necessary integration code  on Androi
     You can add it to `TGameInAppPurchases.Create` implementation, if you're OK with asking user to login to AppStore immediately when application starts. But often you can do this later (e.g. only once a shop window opens). So add somewhere a call:
 
     ```pascal
-    {$ifdef CASTLE_IOS}
-    RefreshPurchases;
-    {$endif}
+    InAppPurchases.RefreshPurchases;
     ```
+
+    Note that, although it's really needed only on iOS, we advise to *not* surround it with `{$ifdef CASTLE_IOS}`. It is harmless on other platforms too, and this way you have one code for all platforms, and there are less chances that you make some iOS-specific error.
 
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
