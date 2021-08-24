@@ -39,10 +39,6 @@ You need to add a "service" to include the necessary integration code  on Androi
 
 3. Call [SetAvailableProducts](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#SetAvailableProducts).  Usually just from `TGameInAppPurchases.Create`.
 
-4. On iOS, call [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) early. Usually just from `TGameInAppPurchases.Create`.
-
-    This requires user to login on iOS, so we require to do this explicitly, you may want to do it later.
-
     In the simplest case, the typical implementation of `TGameInAppPurchases` constructor may look like this:
 
     ```pascal
@@ -51,11 +47,12 @@ You need to add a "service" to include the necessary integration code  on Androi
       inherited;
       SetAvailableProducts(['xxx']);
       // DebugMockupBuying := true; // for debugging, to fake purchases
-      {$ifdef CASTLE_IOS}
-      RefreshPurchases;
-      {$endif}
     end;
     ```
+
+4. On iOS, you need to call manually [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) to refresh the prices for items. This asks user to login to the AppStore, so we require to do this explicitly.
+
+    You can add it to `TGameInAppPurchases.Create` implementation, if you're OK with asking user to login to AppStore immediately when application starts. But often you can do this later (e.g. only once a shop window opens).
 
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
