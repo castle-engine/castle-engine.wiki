@@ -50,15 +50,17 @@ You need to add a "service" to include the necessary integration code  on Androi
     end;
     ```
 
-4. On iOS, you need to call manually [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) to refresh the prices for items. This asks user to login to the AppStore, so we require to do this explicitly.
+4. Note: On iOS, the state of items currently owned is not automatically available.
 
-    You can add it to `TGameInAppPurchases.Create` implementation, if you're OK with asking user to login to AppStore immediately when application starts. But often you can do this later (e.g. only once a shop window opens). So add somewhere a call:
+    If you need to know whether user owns some non-consumable product, according to the AppStore, then you need to call [RefreshPurchases](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#RefreshPurchases) explicitly. Like
 
     ```pascal
     InAppPurchases.RefreshPurchases;
     ```
 
-    Note that, although it's really needed only on iOS, we advise to *not* surround it with `{$ifdef CASTLE_IOS}`. It is harmless on other platforms too, and this way you have one code for all platforms, and there are less chances that you make some iOS-specific error.
+    In return, it will ask user to login to the AppStore, and if all is successful, it will set [TInAppProduct.Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppProduct.html#Owns) of all products and call [OnRefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#OnRefreshedPrices).
+
+    Often you can avoid calling `RefreshPurchases` at all. This way user will be asked to login only once user decides to make a purchase, not earlier. If you need to know whether user owns some non-consumable, just store the successful purchase in `UserConfig`, like `UserConfig.SetValue('owns_some_product', true);`, and do not depend on [TInAppProduct.Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppProduct.html#Owns) being up-to-date.
 
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
