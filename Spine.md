@@ -3,7 +3,6 @@ Castle Game Engine <https://castle-engine.io/> has an advanced support for Spine
 * [Intro](#intro)
 * [How to use Spine animations in your own games](#how-to-use-spine-animations-in-your-own-games)
    * [Overview of Spine and 2D usage in the engine](#overview-of-spine-and-2d-usage-in-the-engine)
-   * [Try 2d_dragon_spine_android_game example](#try-2d_dragon_spine_android_game-example)
 * [Creating Spine models](#creating-spine-models)
 * [Spine features support](#spine-features-support)
    * [Skins](#skins)
@@ -21,10 +20,12 @@ Spine is a great software to design 2D animations for games, using modern techni
 * you can change attachments during animation,
 * and more (see Spine website for exhaustive list :).
 
-You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spine animations, so **try it now**!
+You can use [view3dscene](https://castle-engine.io/view3dscene.php) to open Spine animations.
 
-1. Our engine examples contain sample animations in [examples/2d_dragon_spine_android_game/data/](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game/data). You can also open example Spine projects (downloaded along with Spine installation).
-2. Just open a project exported from Spine (as a JSON file) using [view3dscene](https://castle-engine.io/view3dscene.php) *File->Open*.
+You can also add Spine animations using the [editor](https://castle-engine.io/manual_editor.php), just add a `TCastleScene` and set the scene `URL` to point to the JSON file.
+
+1. Some sample Spine animations are in [demo models](https://github.com/castle-engine/demo-models) in subdirectory [spine](https://github.com/castle-engine/demo-models/tree/master/spine). They are also used by some examples, like [examples/animations/play_animation](https://github.com/castle-engine/castle-engine/tree/master/examples/animations/play_animation) and by our "New Project" -> "2D game" template.
+2. Just open a project exported from Spine (as a JSON file) using [view3dscene](https://castle-engine.io/view3dscene.php) *File->Open* .
 3. To run a named animation, use *Animations* panel in view3dscene.
 
 [![Dragon Spine - Castle Game Engine demo](http://img.youtube.com/vi/AuI4zgmT-YQ/0.jpg)](http://www.youtube.com/watch?v=AuI4zgmT-YQ)
@@ -40,11 +41,6 @@ See our [engine documentation](https://castle-engine.io/documentation.php) for a
 When you run our [editor](https://castle-engine.io/manual_editor.php), create a _"New Project"_ and use template _"2D Game"_. This shows a viewport with mutliple Spine scenes. A Spine scene is just a `TCastleScene` instance and you add it to `TCastleViewport` to make it visible, animated etc.
 
 To play a Spine animation, use `TCastleScene.PlayAnimation` method. Use `TCastleScene.Animations` to list named animations. These are called "named animations" in our engine, and you can actually use them with any 3D model, not only Spine. See [the manual about playing animations](https://castle-engine.io/manual_scene.php).
-
-Try 2d_dragon_spine_android_game example
-----
-
-See our [2d_dragon_spine_game example](https://github.com/castle-engine/castle-engine/tree/master/examples/2d_dragon_spine_game). It's part of the *Castle Game Engine* examples. The demo can be compiled for all CGE platforms.
 
 Creating Spine models
 ====
@@ -79,6 +75,7 @@ We fully support all Spine texture atlas options.
 Other features
 ----
 
+* Support for all Spine versions, JSONs exported by Spine 3.x and 4.x are tested.
 * Of course, complete rendering of skeleton with attachments, and complete playback of normal bone animations (hierarchy of translations, rotations, scaling). All animations are imported from Spine, and can be selected by `TCastleSceneCore.PlayAnimation(...)` method.
 * Animation of slot timeline attachment, this allows to change the attachment during animation, e.g. to make something appear/disappear or for frame-by-frame animations.
 * Animation of slot color and transparency.
@@ -91,7 +88,7 @@ Other features
 
 - Our implementation of Spine converts the Spine project under the hood into an X3D node graph. This means that Spine animation is a full 3D model, and uses stuff like X3D interpolators for animation. This also means that you can use all existing X3D rendering/processing tools to extend the Spine animation (for example, you can use sensors, texture settings, screen effects, you can cast shadows!, you can use shaders etc.).
 
-- Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. The example 2d_dragon_spine_android_game shows this too. This allows to combine multiple 2D and 3D models already at data level.
+- Note that you could also create an X3D file with your 2D world, where you insert multiple Spine animations with X3D <tt>Inline</tt> node. This allows to combine multiple 2D and 3D models already at data level.
 
 Missing (contributions are welcome!)
 ---
