@@ -201,11 +201,15 @@ install
 
 Install the application created by previous "package" call.
 
-Use <code>--os</code>, <code>--cpu</code> or <code>--target</code> options to specify target operating system/processor (by default, we install for current standalone platform).
-
 * This is useful when OS is "android", it installs and runs the apk package created by previous "package" call for Android. Useful for quick testing of your app on a device connected through USB. Note: it's best to first test do you see your device using SDK tools, for example execute <tt>adb devices</tt> and see is your device listed.
 
 * Use --plugin to install a web browser plugin. We install the compiled plugin such that it should be visible by all web browsers supporting NPAPI. (On Windows, this means installing proper registry entries. On Unix, it means copying the library to special directory.)
+
+Pass also additional options reflecting the OS/architecture, mode and package name format. In general, pass to `install` *exactly* the same values as you used for `package`, so that we know which package to install:
+
+- Use <code>--os</code>, <code>--cpu</code> or <code>--target</code> to specify target operating system/processor (by default, we install for the current standalone platform). 
+- Use `--mode=xxx` to specify debug or release package. 
+- Use `--package-name-no-version` to specify if package name contains the version number.
 
 run
 ----
