@@ -209,7 +209,7 @@ Pass also additional options reflecting the OS/architecture, mode and package na
 
 - Use <code>--os</code>, <code>--cpu</code> or <code>--target</code> to specify target operating system/processor (by default, we install for the current standalone platform). 
 - Use `--mode=xxx` to specify debug or release package. 
-- Use `--package-name-no-version` to specify if package name contains the version number.
+- Use `--package-format`, `--package-name-no-version` to determine the package name.
 
 run
 ----
