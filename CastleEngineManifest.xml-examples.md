@@ -265,7 +265,7 @@ For now, Windows will use the .ico version, and Android and iOS will use any ver
     <storyboard 
       path="launch-image.png" 
       scale="1.0" 
-      background_color="FFFFFF"
+      background_color="000000"
     /> <!-- If set, the "storyboard" will be used on all devices since iOS 8, in all orientations -->
   </launch_images>
 ...
@@ -289,9 +289,9 @@ There are 2 ways to customize it (and you can use both):
 
     - `path` is the filename inside CGE project of the launch image. Must be PNG. It doesn't need to be in `data` subdirectory, it can be anywhere in the project (we will copy it anyway to proper Xcode project place). The image can use partial transparency (alpha channel), in which case `background_color` will be visible underneath.
 
-    - `scale` determines the scale of the image. This is relative to the default set in CGE, which is to fit the image within 256x256 frame, and allow Xcode storyboard algorithm to scale it to adjust to various devices. The Xcode scaling algorithm *does not* match CGE UI scaling algorithm. In practice, you just have to experiment if you want a particular size.
+    - `scale` (default 1.0) determines the scale of the image. This is relative to the default set in CGE, which is to fit the image within 256x256 frame, and allow Xcode storyboard algorithm to scale it to adjust to various devices. The Xcode scaling algorithm *does not* match CGE UI scaling algorithm. In practice, you just have to experiment if you want a particular size.
 
-    - `background_color` is the background color visible around and (if image uses transparency) under the image. This is in hexadecimal notation (as accepted by `HexToColor` CGE function). You can use pretty much any graphic application to pick a color and copy its value in hexadecimal form (6 or 8 hex digits).
+    - `background_color` (default black, i.e. `000000`) is the background color visible around and (if image uses transparency) under the image. This is in hexadecimal notation (as accepted by `HexToColor` CGE function), e.g. use `FFFFFF` for white, use `FF0000` for pure red). You can use pretty much any graphic application to pick a color and copy its value in hexadecimal form (6 or 8 hex digits).
 
 ## Android information
 
