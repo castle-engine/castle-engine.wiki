@@ -266,7 +266,7 @@ For now, Windows will use the .ico version, and Android and iOS will use any ver
       path="launch-image.png" 
       scale="1.0" 
       background_color="FFFFFF"
-    /> <!-- If set, this will be used on all devices since iOS 8, in all orientations -->
+    /> <!-- If set, the "storyboard" will be used on all devices since iOS 8, in all orientations -->
   </launch_images>
 ...
 ~~~~
