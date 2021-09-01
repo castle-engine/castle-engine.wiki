@@ -262,15 +262,36 @@ For now, Windows will use the .ico version, and Android and iOS will use any ver
     <image path="launch-image-640x1136.png" /> <!-- Will be used on iPhone (Portrait) -->
     <image path="launch-image-1536x2048.png" /> <!-- Will be used on iPad (Portrait) -->
     <image path="launch-image-2048x1536.png" /> <!-- Will be used on iPad (Landscape) -->
+    <storyboard 
+      path="launch-image.png" 
+      scale="1.0" 
+      background_color="FFFFFF"
+    /> <!-- If set, this will be used on all devices since iOS 8, in all orientations -->
   </launch_images>
 ...
 ~~~~
 
-Some platforms enable to show a launch image (aka "splash screen") when the application starts. This is shown before the actual application has a chance to draw *anything*. To enable you to customize this, we will use the images defined as `<launch_images>`. As the platform (like iOS) may require a couple of image sizes, with various aspect ratios, we will scan the list of your `<launch_images>` and choose the one with closest aspect ratio (_width / height_ proportion), and use it (eventually resizing if needed). Only if you don't define any `<launch_images>`, we will use a default one.
+iOS shows a _launch image_ when the application starts. Launch image is shown very early, before any CGE code can run and render anything. So it is displayed even before [CGE loading image](https://castle-engine.io/manual_2d_user_interface.php#section_loading_image) shows. The point of the launch image is to communicate to the user that the application is, well, launching.
 
-_Right now, this is only used for iOS applications_. The suggested sizes, and their usage, is shown in the example above. Note that there's no _iPhone Landscape_ launch image (for some reason, Apple doesn't want it).
+To enable you to customize this, we will use the images defined as `<launch_images>`. 
 
-Note: if you want to adjust the loading image displayed by your application (this feature is used on all platforms), then you're not interested in this setting. Instead, adjust the `tiLoading` image in the `Theme` defined by `CastleControls` units. [Adjusting the theme images is documented in the manual](https://castle-engine.io/manual_2d_user_interface.php#section_theme).
+There are 2 ways to customize it (and you can use both):
+
+- Provide a set of `<image>` elements inside `<launch_images>`. This works on all iOS devices.
+
+    This approach requires a couple of image sizes, with various aspect ratios, to cover all possibilities. We will scan the list of your `<launch_images>` and choose the one with closest aspect ratio (_width / height_ proportion), and use it (eventually resizing if needed). Only if you don't define any `<launch_images>`, we will use a default one. The suggested sizes, and their usage, is shown in the example above. 
+
+    Note that there's no _iPhone Landscape_ launch image. For some reason, Apple doesn't want it, and in landscape iPhone applications it will show the launch image in portrait orientation. To overcome this, you need to use the `<storyboard>` described below.
+
+- Provide a single `<storyboard>` element inside `<launch_images>`. This works on iOS 8 and newer devices.
+
+    This approach requires you to provide just one launch image, that will be centered on the background of solid color. 
+
+    - `path` is the filename inside CGE project of the launch image. Must be PNG. It doesn't need to be in `data` subdirectory, it can be anywhere in the project (we will copy it anyway to proper Xcode project place). The image can use partial transparency (alpha channel), in which case `background_color` will be visible underneath.
+
+    - `scale` determines the scale of the image. This is relative to the default set in CGE, which is to fit the image within 256x256 frame, and allow Xcode storyboard algorithm to scale it to adjust to various devices. The Xcode scaling algorithm *does not* match CGE UI scaling algorithm. In practice, you just have to experiment if you want a particular size.
+
+    - `background_color` is the background color visible around and (if image uses transparency) under the image. This is in hexadecimal notation (as accepted by `HexToColor` CGE function). You can use pretty much any graphic application to pick a color and copy its value in hexadecimal form (6 or 8 hex digits).
 
 ## Android information
 
