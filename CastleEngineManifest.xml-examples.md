@@ -293,6 +293,8 @@ There are 2 ways to customize it (and you can use both):
 
     - `background_color` (default black, i.e. `000000`) is the background color visible around and (if image uses transparency) under the image. This is in hexadecimal notation (as accepted by `HexToColor` CGE function), e.g. use `FFFFFF` for white, use `FF0000` for pure red). You can use pretty much any graphic application to pick a color and copy its value in hexadecimal form (6 or 8 hex digits).
 
+    Notes for testing: iOS really aggressively caches these launch images. If you change the `launch_image.png`, but the application seems to stubbornly show the same old version (even after you're sure you installed the updated version!), then you may need to use an ugly workaround: uinstall the app *and* reboot the iOS device before installing the app again. This will show new launch image. Note that doing only one of these things (only reboot, or only uninstall + reinstall) is not enough. See https://github.com/expo/expo/issues/1918 , https://github.com/facebook/react-native/issues/28389 .
+
 ## Android information
 
 ~~~~xml
