@@ -237,6 +237,16 @@ Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Andro
 
 - On iOS, the OpenGL(ES) context is created and destroyed solely by the Objective-C code, not Pascal. You cannot use the `Window.Open` and `Window.Close` from the Pascal code to force recreating OpenGL context. This follows our [cross-platform code guidelines](https://castle-engine.io/manual_cross_platform.php).
 
+- The [touchesEnded](https://developer.apple.com/documentation/uikit/uiresponder/1621084-touchesended?language=objc) / [touchesCancelled](https://developer.apple.com/documentation/uikit/uiresponder/1621116-touchescancelled?language=objc) events on iOS (that in turn determine CGE events like `TUIState.Release`, `TCastleWindowBase.OnRelease`) have poor behavior.
+
+    It seems to be implemented like "report that touch ends, or is cancelled, when the finger position doesn't change for the 0.36 seconds". It seems to be done regardless of **when** did the user actually released the finger, and **if** the user actually released the finger. You can test this unfortunate behavior even with simple CGE example `examples/user_interface/test_all_state_events/` . As a result:
+
+    - If you press and release the finger, you will notice that CGE `Release` event is reported with small (0.36 sec) delay instead of being instant. This tiny delay sometimes matter -- you will e.g. see `buttonLeft in Container.MousePressed` for some short time, even after user released the finger.
+
+    - If you keep pressing your finger, but without any movement, then the CGE `Release` event will be reported (and the touch will no longer be tracked). Even if you keep holding the finger down.
+
+    There's no reliable solution, it seems to be just the way iOS behaves. Trying various, even crazy, things (like not calling `super` in `touchXxx` events, or `touchesCancelled`) in `OpenGLController.m` code doesn't help. Your appplication simply must be ready for this -- the CGE `Release` event may happen too early, or too soon, in case user presses the screen quickly, or presses and holds without moving.
+
 # More information about FPC and iOS
 
 * http://wiki.freepascal.org/iPhone/iPod_development
