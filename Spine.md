@@ -49,7 +49,11 @@ Basically, just create Spine models/animations as usual, and export them to JSON
 
 You can also [export from Dragon Bones](https://castle-engine.io/creating_data_dragon_bones.php).
 
-It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. Make sure to select "Bleed" at atlas creation options (it is necessary to avoid visible seams during rendering).
+It is advised (although not required) to create an atlas when you export to JSON, as rendering with atlas will be more efficient. Atlas options:
+
+- Make sure to select "Bleed" at atlas creation options (it is necessary to avoid visible seams during rendering).
+
+- It is simpler to use "Atlas Per Skeleton", although we also support "Single Atlas For All Skeletons". The latter is more efficient when multiple skeletons share the images, but requires loading by a special URL like <tt>my_animation.json#atlas:my_atlas_name</tt> (see below).
 
 Spine features support
 ====
