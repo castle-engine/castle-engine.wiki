@@ -1,3 +1,5 @@
+Table of Contents:
+
 * [Supported iOS Devices](#supported-ios-devices)
 * [Overview and Examples](#overview-and-examples)
 * [Building the App](#building-the-app)
@@ -8,6 +10,7 @@
   * [iPhone Simulator is not an iPhone emulator](#iphone-simulator-is-not-an-iphone-emulator)
   * [Using the build tool](#using-the-build-tool)
   * [Archive (deploy on iOS)](#archive-deploy-on-ios)
+  * [Upload to TestFlight and AppStore](#upload-to-testflight-and-appstore)
 * [Debugging the Pascal Code without iOS](#debugging-the-pascal-code-without-ios)
 * [Known problems](#known-problems)
 * [More information about FPC and iOS](#more-information-about-fpc-and-ios)
