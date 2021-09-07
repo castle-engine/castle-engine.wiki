@@ -188,15 +188,18 @@ This is in contrast to the Android emulator.
 
 ## Archive (deploy on iOS)
 
-You can perform further automatic packaging using the command-line and CGE [[Build Tool]]. Call this:
+You can perform further automatic packaging using the command-line CGE [[Build Tool]]. Call this:
 
 ```
-castle-engine package --target=iOS --package-format=ios-archive-app-store
+castle-engine package --target=iOS --package-format=ios-archive-ad-hoc
 ``` 
 
-This one, single command not only creates an Xcode project, but also automatically builds and uploads it to the AppStore and TestFlight. So it's really all you need to release your application on iOS. (You still need to set up the application on the Apple https://itunesconnect.apple.com/ .)
+This generates an IPA file which you can distribute to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md). The resulting IPA file will be inside the `castle-engine-output/ios/build/` subdirectory. It is somewhat similar to Android APK, although distributing IPA to testers is more cumbersome (their devices need to be registered in your Apple developer account, and Xcode must know them at build-time to sign IPA for them).
 
-You can also use `--package-format=ios-archive-ad-hoc` to generate an IPA file and distribute it to your testers e.g. using [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md). The resulting IPA file will be inside the `castle-engine-output/ios/build/` subdirectory.
+Other options are available: 
+
+- `ios-archive-development`
+- `ios-archive-app-store`. Note that this *does not* upload to the AppStore (although we'd like to extend this someday to do it, but it's unsure whether it is actually possible). In effect et is not that useful in practice, and you *do not* need to use this to release your iOS application on the TestFlight / AppStore. 
 
 Note that these options automatically sign the application. To make it work,
 
@@ -213,6 +216,16 @@ Note that these options automatically sign the application. To make it work,
     ``` 
     to unlock the keychain before building.
 5. And now `castle-engine package --target=iOS --package-format=ios-archive-...` will work smoothly.
+
+## Upload to TestFlight and AppStore
+
+To upload the application to the AppStore:
+
+- Create and configure your iOS application on https://appstoreconnect.apple.com/ . You will link there the uploaded build number later.
+
+- Package project for iOS (any `--package-format=`, including default `--package-format=ios-xcode-project`, is OK).
+
+- Open resulting project in `castle-engine-output/ios/` in Xcode. Switch target to _"Any device"_, press _"Archive"_. In the resulting window (once archive is done) press _"Distribute"_ selecting the option to upload to the store.
 
 # Debugging the Pascal Code without iOS
 
