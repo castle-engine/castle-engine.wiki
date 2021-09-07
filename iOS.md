@@ -236,7 +236,7 @@ Same instructions as for [[Testing mobile (OpenGL ES) rendering without an Andro
 
 # Known problems
 
-- When compiling with FPC 3.2.2, there is a lot of warnings
+- When compiling with FPC 3.2.2, there are a lot of warnings
 
     ```
     clang: warning: using sysroot for 'MacOSX' but targeting 'iPhone' [-Wincompatible-sysroot]
