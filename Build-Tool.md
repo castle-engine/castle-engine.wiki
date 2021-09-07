@@ -98,7 +98,7 @@ However, using the build tool is nice to automate some tasks. For example, in ca
 Main advantages of using the build tool:
 
 * It can trivially easy package your game for Android. Once your code compiles for Android, packaging it to a production-ready file (APK or AAB) file (that you can distribute freely, e.g. upload on Google Play) is trivial. Just call <code>castle-engine package --target=android</code>. <!-- It can also package to a debuggable apk, that can be inspected with debuggers based on "gdb". Commented out, ndk-gdb is not 100% reliable anymore. -->
-* It can trivially easy package your game for iOS. Just call <code>castle-engine package --target=ios</code>, and then open the created project in Xcode (to run it in simulator, publish...). You can also use `--package-format=ios-archive-xxx` arguments to create IPA file or upload the application directly to AppStore and TestFlight.
+* It can trivially easy package your game for iOS. Just call <code>castle-engine package --target=ios</code>, and then open the created project in Xcode (to run it in simulator, publish...). You can also use `--package-format=ios-archive-xxx` arguments to create IPA file.
 * It also takes care of resources (with icon, version information, manifest) on Windows.
 * It can also compile and package your game for desktop operating systems like Linux and Windows. This is comfortable, making sure that the same compilation options and the same packaging rules (what to include / what to exclude) are used when packaging your game for all targets.
 
@@ -174,10 +174,11 @@ What exactly is produced by this command depends on the target platform and the 
     * `--package-format=android-apk`: Create an APK file. This is right now the equivalent to `--package-format=default` and it is just the default behavior when target/OS is Android. It's the standard way to build applications for Android. It also allows you to manually install the app on your Android device.
     * `--package-format=android-app-bundle`: Create an [Android App Bundle (AAB)](https://developer.android.com/platform/technology/app-bundle). This is a new format recommended for submitting a release to Google Play Store. Android App Bundle may contain multiple precompiled versions of the app and assets, and Google Play Store internally generates an installable APK for every specific user depending on user device configuration (such as Android version or screen resolution). AAB format is strictly required to upload a project larger than 100Mb to Play Store.
 
-* Additional iOS-only options allow to not only create the Xcode project, but also *archive* it, which means that it is uploaded/packaged in various ways. See the Xcode documentation (and try these options from Xcode interactively) to fully understand what they do.
-    * `--package-format=ios-archive-ad-hoc`: Archive using the *ad-hoc* method, which results in an IPA file of the application. To install on designated devices, upload to [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md) etc.
-    * `--package-format=ios-archive-development`: Archive using the *development* method.
-    * `--package-format=ios-archive-app-store`: Distributes the application to the TestFlight and the AppStore. 
+* Additional iOS-only options:
+    * `--package-format=ios-xcode-project`: Create the Xcode project. This is the default package method for iOS.
+    * `--package-format=ios-archive-ad-hoc`: Archive and export using the *ad-hoc* method, which results in an IPA file of the application. To install on designated devices, upload to [TestFairy](https://github.com/castle-engine/castle-engine/blob/master/tools/build-tool/data/ios/services/test_fairy/README.md) etc.
+    * `--package-format=ios-archive-development`: Archive and export using the *development* method. See the Xcode documentation (and try these options from Xcode interactively) for details.
+    * `--package-format=ios-archive-app-store`: Archive and export for the TestFlight and the AppStore. See the Xcode documentation (and try these options from Xcode interactively) for details. Note that this does not upload to the TestFlight / AppStore (although we'd like to extend this someday to do it).
 
 By default output file contains a version number (if `CastleEngineManifest.xml` contained the version). Sometimes this is not comfortable, use `--package-name-no-version` to avoid it.
 
