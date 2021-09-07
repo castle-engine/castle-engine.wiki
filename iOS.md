@@ -199,7 +199,7 @@ This generates an IPA file which you can distribute to your testers e.g. using [
 Other options are available: 
 
 - `ios-archive-development`
-- `ios-archive-app-store`. Note that this *does not* upload to the AppStore (although we'd like to extend this someday to do it, but it's unsure whether it is actually possible). In effect et is not that useful in practice, and you *do not* need to use this to release your iOS application on the TestFlight / AppStore. 
+- `ios-archive-app-store`. Note that this *does not* upload to the AppStore (although we'd like to extend this someday to do it, but it's unsure whether it is actually possible). In effect is not that useful in practice, and you *do not* need to use this to release your iOS application on the TestFlight / AppStore. 
 
 Note that these options automatically sign the application. To make it work,
 
