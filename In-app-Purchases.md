@@ -60,9 +60,9 @@ You need to add a "service" to include the necessary integration code  on Androi
 
     In return, it will ask user to login to the AppStore, and if all is successful, it will set [TInAppProduct.Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppProduct.html#Owns) of all products and call [OnRefreshedPrices](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppPurchases.html#OnRefreshedPrices).
 
-    During the normal course of action, you can avoid calling `RefreshPurchases` at all. This way user will be asked to login only once user decides to make a purchase, not earlier. If you need to know whether user owns some non-consumable, just store the successful purchase in `UserConfig`, like `UserConfig.SetValue('owns_some_product', true);`, and do not depend on [TInAppProduct.Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppProduct.html#Owns) always reflecting the actual ownership.
+    Usually you don't need to call `RefreshPurchases` at all. This way user will be asked to login only once user decides to make a purchase, not earlier. If you need to know whether user owns some non-consumable, just store the successful purchase in `UserConfig`, like `UserConfig.SetValue('owns_some_product', true);`, and do not depend on [TInAppProduct.Owns](https://castle-engine.io/apidoc-unstable/html/CastleInAppPurchases.TInAppProduct.html#Owns) always reflecting the actual ownership.
 
-    That said, you should provide an explicit _"Restore Purchases"_ button, in case user wants to restore purchases made on another device. To implement such button, call the `InAppPurchases.RefreshPurchases`.
+    But you should also provide an explicit _"Restore Purchases"_ button, in case user wants to restore purchases made on another device. To implement such button, call the `InAppPurchases.RefreshPurchases`.
 
 5. It is usually comfortable to define shortcuts for your in-app purchases products, like this:
 
