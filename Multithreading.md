@@ -12,7 +12,9 @@ Future:
 
 - This requires renderer capable of multi-threading, like Vulkan.
 
-- We prefer exposing asynchronous calls instead of just "allowing to use CGE from multiple threads". So you will still be required to call all CGE from main thread, however we will expose methods like `PrepareResourcesAsynchronously` that call some callback in main thread when the loading finished. This is a more limited approach, but also easier to implement (greater flexibility for the implementation, because we know that only specific things are done in the background -- not that potentially everything is in different thread). It is also in practice better for some users -- using threads is *hard* to do 100% correctly (without making any mistakes in data access, that result in very-rare-but-possible-and-painful-to-debug crashes).
+- We prefer exposing asynchronous calls instead of just "allowing to use CGE from multiple threads". So you will still be required to call all CGE from main thread, however we will expose methods like `TCastleScene.PrepareResourcesAsynchronously` that call some callback in main thread when the loading finished. This is a more limited approach, but also easier to implement (greater flexibility for the implementation, because we know that only specific things are done in the background -- not that potentially everything is in different thread). It is also in practice better for some users -- using threads is *hard* to do 100% correctly (without making any mistakes in data access, that result in very-rare-but-possible-and-painful-to-debug crashes).
+
+    Also `TCastleScene.LoadAsync(..., OnFinish: TNotifyEvent)`. As with `TCastleDownload`, it would internally use threads or not -- this fact would be hidden from users.  This approach gives simple API, allows engine to do it internally in various ways, and doesn't force users to deal with dangers of multi-threading (similar to Unity async loading).
 
 Notes about parallelism already possible/done in CGE:
 
