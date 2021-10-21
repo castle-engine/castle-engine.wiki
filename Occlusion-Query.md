@@ -16,7 +16,9 @@ For every shape within `TCastleScene` (where you set `MyScene.RenderOptions.Occl
 
 2. If the shape was not visible in the previous frame, we render merely the bounding box of the shape (but this box is not actually visible in the color buffer -- we render it only for the "occlusion query").
 
-In both cases (rendering actual shape, rendering bounding box) we surround the shape with a special OpenGL(ES) calls such that the visibility flag in updated based on whether the shape (or it's bounding box) is visible.
+In both cases (rendering actual shape, rendering bounding box) we surround the render call with a special OpenGL(ES) calls such that the visibility flag in updated based on whether the shape (or it's bounding box) is visible.
+
+Note that this algorithm happens after the _frustum culling_ has eliminated shapes that are definitely not visible because they are not within the _viewing frustum_. That is, _frustum culling_ (that we do both per-scene and per-shape, by default) works as it did, and it remains a very useful algorithm -- eliminating things earlier, with less hassle. The _occlusion query_ optimization only helps to eliminate shapes that *are* within the frustum, but are obscured by something else.
 
 # Why (and when) does this make the rendering faster
 
@@ -60,6 +62,8 @@ end;
 ```
 
 - As the visibility information is associated with shapes, this algorithm doesn't work correctly when you instantiate the scene many times. While in general we allow to [use the same instance of TCastleScene or TCastleTransform multiple times within one viewport](https://castle-engine.io/manual_scene.php#section_many_instances), but the occlusion query has to be turned off on such scene.
+
+- The algorithm should handle OK shapes that are partially transparent (using blending). Such shapes do not obscure other things, but they can be obscured by other (opaque) shapes -- this works correctly with the algorithm.
 
 # Problems
 
