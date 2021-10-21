@@ -69,7 +69,11 @@ end;
 
 The biggest problem: 
 
-- Sometimes you may see a lag of 1 frame when the object is not rendered, but it should be. This happens when the shape (or even it's bounding box) was not visible in the previous frame, but now it is visible. If your game runs at 60 FPS, it means that 3D shapes may appear with a delay of 1/60 of the second. This is often not really noticeable.
+- Sometimes you may see a lag of 1 frame when the object is not rendered, but it should be. This happens when the shape (or even it's bounding box) was not visible in the previous frame, but now it is visible. If your game runs at 60 FPS, it means that 3D shapes may appear with a delay of 1/60 of the second. 
+
+    Depending on the use-case, it may be ignorable problem, or it may be very noticeable problem. 
+
+    If you have small shapes (that are sometimes obscured) and the potentially-obscuring object is animated, it may result in the nasty flickering of shapes.
 
 Minor problems:
 
