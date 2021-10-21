@@ -16,6 +16,14 @@ For every shape within `TCastleScene` (where you set `MyScene.RenderOptions.Occl
 
 In both cases (rendering actual shape, rendering bounding box) we surround the shape with a special OpenGL(ES) calls such that the visibility flag in updated based on whether the shape (or it's bounding box) is visible.
 
+# Why (and when) does this make the rendering faster
+
+- The only overhead we add is making the "occlusion query" (updating the visibility flag), which is done using hardware-accelerated `ARB_occlusion_query`.
+
+- On the plus side, the gain is that often we can render merely the bounding box (instead of the actual shape). This is a big gain, if you have lots of "heavy" shapes, that are typically obscured.
+
+This often results in a performance gain.
+
 # What it means for your scenes and shapes?
 
 - Visibility of each shape is considered separately. So the "granularity" of how you split your scene into shapes matters.
@@ -50,14 +58,6 @@ end;
 ```
 
 - As the visibility information is associated with shapes, this algorithm doesn't work correctly when you instantiate the scene many times. While in general we allow to [use the same instance of TCastleScene or TCastleTransform multiple times within one viewport](https://castle-engine.io/manual_scene.php#section_many_instances), but the occlusion query has to be turned off on such scene.
-
-# Why this makes sense? What do we gain?
-
-- The only overhead we add is making the "occlusion query" (updating the visibility flag), which is done using hardware-accelerated `ARB_occlusion_query`.
-
-- On the plus side, the gain is that often we can render merely the bounding box (instead of the actual shape). This is a big gain, if you have lots of "heavy" shapes, that are typically obscured.
-
-This often results in a performance gain.
 
 # Problems
 
