@@ -36,7 +36,6 @@ Other:
 * [[Web Plugin]]
 * [[CastleWindow backends]]
     * [[DispmanX backend]]
-* [[Multithreading]]
 * [[Cloud Builds (Jenkins)]]
 * [[Docker]]
 * [[Coding Conventions]]
@@ -44,7 +43,9 @@ Other:
 * [[Custom Components]]
 * [[FpMake]]
 * [[FMOD]]
+* [[Multithreading]]
 * [[Nintendo Switch]]
+* [[Occlusion Query]]
 
 Upgrading:
 
