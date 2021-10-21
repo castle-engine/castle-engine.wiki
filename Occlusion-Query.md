@@ -4,7 +4,9 @@ _Castle Game Engine_ can utilize **GPU occlusion query** to avoid rendering thin
 
 A typical scenario is when you move in a city with tall buildings, and camera is at a ground level. E.g. a game when you walk in a city, ride a car/tank/whatever in a city. In a typical view in such game, your viewing _frustum_ includes many 3D things -- but most of them are actually obscured by the building in front of you. See the [really old news](https://castle-engine.io/old_news.php?id=2009-05-05) when this was implemented for a [screenshot](https://castle-engine.io/images/original_size/oq_demo.png).
 
-It is really trivial to turn it on: just set on any `TCastleScene` the property [MyScene.RenderOptions.OcclusionQuery](https://castle-engine.io/apidoc-unstable/html/CastleRenderOptions.TCastleRenderOptions.html#OcclusionQuery) to `true`. Measure FPS (see https://castle-engine.io/manual_optimization.php ) to see how effective it is.
+It is really trivial to use it: just set on `TCastleScene` the [MyScene.RenderOptions.OcclusionQuery](https://castle-engine.io/apidoc-unstable/html/CastleRenderOptions.TCastleRenderOptions.html#OcclusionQuery) to `true`. You can do this at runtime (and change at any moment), you can also set it in the CGE editor. 
+
+Be sure to measure FPS (see https://castle-engine.io/manual_optimization.php ) to see how effective it is.
 
 # How it works
 
