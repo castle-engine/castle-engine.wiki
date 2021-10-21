@@ -49,6 +49,8 @@ begin
 end;
 ```
 
+- As the visibility information is associated with shapes, this algorithm doesn't work correctly when you instantiate the scene many times. While in general we allow to [use the same instance of TCastleScene or TCastleTransform multiple times within one viewport](https://castle-engine.io/manual_scene.php#section_many_instances), but the occlusion query has to be turned off on such scene.
+
 # Why this makes sense? What do we gain?
 
 - The only overhead we add is making the "occlusion query" (updating the visibility flag), which is done using hardware-accelerated `ARB_occlusion_query`.
