@@ -84,7 +84,7 @@ Minor problems:
 
 - The algorithm, in its current form, is incompatible with doing [DynamicBatching](https://castle-engine.io/apidoc-unstable/html/CastleScene.html#DynamicBatching). so we just disable _dynamic batching_ optimization on scenes where the occlusion query is active. Why?
 
-    - Dynamic batching merges many shapes into one. This means that, at the very least, it would make the occlusion query less effective -- only the "large" (marged) shapes are tested.
+    - Dynamic batching merges many shapes into one. This means that, at the very least, it would make the occlusion query less effective -- only the "large" (merged) shapes are tested.
 
     - The implementation would need to be extended, to propagate visibility test results from the merged shape -> into original shapes. This makes complicated code, for a small gain.
 
