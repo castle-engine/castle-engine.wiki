@@ -71,9 +71,11 @@ The biggest problem:
 
 - Sometimes you may see a lag of 1 frame when the object is not rendered, but it should be. This happens when the shape (or even it's bounding box) was not visible in the previous frame, but now it is visible. If your game runs at 60 FPS, it means that 3D shapes may appear with a delay of 1/60 of the second. 
 
-    Depending on the use-case, it may be ignorable problem, or it may be very noticeable problem. 
-
-    If you have small shapes (that are sometimes obscured) and the potentially-obscuring object is animated, it may result in the nasty flickering of shapes.
+    This is usually not noticeable. If need be, we have ideas how to enable some tweaking to fight with this problem on a per-scene basis:
+    - `RenderOptions.OcclusionQueryAlwaysCheckBox: Boolean`
+    - `RenderOptions.OcclusionQueryEnlargeBox: Single`
+    - maybe even `RenderOptions.OcclusionQueryFramesToHide: Integer`
+    Neither of these are implemented for now. You're welcome to report if you see this problem (1 frame lag) in a practical use-case, we can implement these tweaks then.
 
 Minor problems:
 
