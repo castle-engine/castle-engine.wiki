@@ -75,7 +75,8 @@ The biggest problem:
     - `RenderOptions.OcclusionQueryAlwaysCheckBox: Boolean`
     - `RenderOptions.OcclusionQueryEnlargeBox: Single`
     - maybe even `RenderOptions.OcclusionQueryFramesToHide: Integer`
-    Neither of these are implemented for now. You're welcome to report if you see this problem (1 frame lag) in a practical use-case, we can implement these tweaks then.
+
+    Neither of the proposed properties above are implemented for now. You're welcome to report if you see this problem (1 frame lag) in a practical use-case, we can implement them then.
 
 Minor problems:
 
