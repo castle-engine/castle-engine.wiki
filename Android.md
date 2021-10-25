@@ -144,9 +144,15 @@ For example compile and install (on an Android device, typically connected throu
     ~~~~
     git clone https://github.com/googlesamples/android-ndk android-ndk-samples
     ~~~~
+
+<!--
+No longer useful info, they are downloaded automatically by Gradle:
+
 * Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside [android-ndk-samples/hello-gl2/app/build.gradle](https://github.com/googlesamples/android-ndk/blob/master/hello-gl2/app/build.gradle) file:
     * Line like <code>compileSdkVersion = 25</code> means that you need to install Android *"SDK Platform"* in version 25 (not earlier, not later). Along with *"Android SDK Build-tools"* with the same major version.
     * Install them using the Android SDK tool, if needed, just like described above in the *"Install Android SDK components"* section.
+-->
+
 * Compile the example code by this command-line:
 
     ~~~~
@@ -175,20 +181,21 @@ And then run the resulting application (it is called "GL2JNI") on your device. I
 
 ## FPC for Android
 
-You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, MacOSX...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (32-bit `arm` or 64-bit `aarch64`)*".
+You need a special version of FPC (Free Pascal Compiler, http://freepascal.org/): a cross-compiler to Android. This means that FPC can run on your normal OS/processor (Linux, Windows, macOS...) and can produce binaries for Android. "Android" more precisely means "*Android OS (based on Linux) + Android processor (32-bit `arm` or 64-bit `aarch64`, for emulators also `x64_64` is useful)*".
 
-You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android . We recommend using latest stable, FPC 3.2.0.
+You need to use **FPC >= 3.0.2** for Android compilation. *Reasons*: The *PIC support* for Android libraries is not implemented in earlier FPC versions, and it's required when using Android SDK >= 23, see http://wiki.freepascal.org/Android . We recommend using latest stable, FPC 3.2.2.
 
 **The easiest way to get a cross-compiler for Android is to use [[fpcupdeluxe|fpcupdeluxe]]. I advise it, instead of the manual process described below. Use [[fpcupdeluxe|fpcupdeluxe]] to get latest FPC for Android.**
 
 As an alternative, below we describe how to manually compile latest FPC 3.3.1 for Android:
-* Make sure you have installed the latest stable FPC version (3.0.4 at the time of this writing), it is required to compile (bootstrap) new FPC version.
-* Get and compile FPC from SVN.
+* Make sure you have installed the latest stable FPC version (3.2.2 at the time of this writing), it is required to compile (bootstrap) new FPC version.
+* Get and compile FPC from GitLab.
 
 Here'a an example how to do it from the command-line.
 
 ~~~~
-svn checkout http://svn.freepascal.org/svn/fpc/trunk/
+git clone https://gitlab.com/freepascal.org/fpc/source fpcsrc
+cd fpcsrc/
 
 # Of course adjust INSTALL_PREFIX below.
 # -CfVFPV3 is necessary for hard floats, this way the engine works much faster.
