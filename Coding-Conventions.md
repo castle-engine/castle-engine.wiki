@@ -23,6 +23,7 @@ Table of Contents
   * [Prefer to make callbacks of object](#prefer-to-make-callbacks-of-object)
   * [Order of methods](#order-of-methods)
   * [Remember that StrToFloat and friends are locale-dependent. Almost always use StrToFloatDot instead.](#remember-that-strtofloat-and-friends-are-locale-dependent-almost-always-use-strtofloatdot-instead)
+  * [Do not use LongInt / LongWord. Use Int32/UInt32, Int64/UInt64, Integer/Cardinal.](#do-not-use-longint--longword-use-int32uint32-int64uint64-integercardinal)
 * [Other languages](#other-languages)
 * [Guidelines (how to write good code)](#guidelines-how-to-write-good-code)
   * [Declarative API (classes with independent properties) is simple to use](#declarative-api-classes-with-independent-properties-is-simple-to-use)
@@ -333,6 +334,32 @@ Same advise applies for related functions:
 - Use `TryStrToFloatDot` instead of `TryStrToFloat`
 - Use `FormatDot` instead of `Format`
 - Use `FloatToStrDot` instead of `FloatToStr`
+
+## Do not use LongInt / LongWord. Use Int32/UInt32, Int64/UInt64, Integer/Cardinal.
+
+Embarcadero decided to make things weird: https://docwiki.embarcadero.com/RADStudio/Sydney/en/Simple_Types_(Delphi) . The `LongInt` / `LongWord` are 
+
+* 32-bit on *32-bit platforms, and on 64-bit Windows*. 
+
+* They are 64-bit on *64-bit OSes that are not Windows (like Linux, Android, iOS)*.
+
+This is 
+
+* Completely weird (why did you make it inconsistent across platforms???). 
+
+* And contrary to older Pascal documentation statements, that suggested that `LongInt` / `LongWord` have 32-bit always. It was the `Integer` / `Cardinal` that were supposed to be (maybe) system-dependent! (though they remain in practice 32-bit always, in both FPC and Delphi.)
+
+* Incompatible with FPC.
+
+So just don't use these types in CGE code. 
+
+* Use our `Int32` / `UInt32` when you want to have integers of guaranteed 32-bit size. Our names are consistent with `Int64` / `UInt64`.
+
+* Use standard `Int64` / `UInt64` when you want to have integers of guaranteed 64-bit size. The `QWord` (FPC name for `UInt64`) is also good.
+
+- Use `Integer` / `Cardinal` when you don't care much about the bit size. In practice they are always 32-bit on all platforms (with both FPC / Lazarus), although long time ago they were supposed to be platform-dependent.
+
+- Use `PtrInt` / `PtrUInt` when you want to have integers of guaranteed pointer-size.
 
 # Other languages
 
