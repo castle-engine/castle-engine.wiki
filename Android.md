@@ -111,10 +111,17 @@ The Android NDK should already be installed under the `ndk-bundle` subdirectory 
 
 ## Adjust environment after installing NDK
 
-* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. Do this even if it's inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out (testing `$ANDROID_HOME/ndk-bundle`), but Google tools really need `$ANDROID_NDK_HOME`.
-* To `$PATH` add the NDK subdirectory containing arm-linux-androideabi-as for your platform, for example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary. The goal is to have programs like <code>arm-linux-androideabi-ld</code> available on your $PATH. 
-* In the same way as above, to `$PATH` add the NDK subdirectory with aarch64 binutils. This is like `${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/`.
-* Consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
+* Set `$ANDROID_NDK_HOME` environment variable, to indicate the directory of NDK. It should be just inside the `<android-sdk>/ndk-bundle` directory. Our build tool can figure it out automatically (testing `$ANDROID_HOME/ndk-bundle`), but Google tools really need `$ANDROID_NDK_HOME`. 
+
+* To `$PATH` add:
+
+    * The NDK subdirectory containing Android/Arm binutils (like `arm-linux-androideabi-as`, `arm-linux-androideabi-ld`) suitable for your source platform. For example <code>&lt;android-sdk&gt;/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin</code> . Where "<code>arm-linux-androideabi-4.9</code>" is the Android platform version, just choose latest "<code>arm-linux-androideabi-XXX</code>". And the "<code>prebuilt/linux-x86_64</code>" corresponds to the real OS where you are now (you probably have only one subdirectory inside "<code>prebuilt/</code>" anyway, the one for which you downloaded NDK). Use "<code>linux-x86_64</code>" if you work on Linux 64-bit, adjust for other systems as necessary.
+
+    * The NDK subdirectory containing Android/Aarch64 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/`.
+
+    * The NDK subdirectory containing Android/x86_64 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/`.
+
+    * Also consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
 
 For example, when compiling Android application from Linux/x86_64, the environment variables as below make sense:
 
@@ -126,6 +133,7 @@ export PATH="${PATH}:\
 ${ANDROID_HOME}platform-tools/:\
 ${ANDROID_NDK_HOME}:\
 ${ANDROID_NDK_HOME}toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/:\
+${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/:\
 ${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/"
 export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/"
 ```
@@ -203,6 +211,8 @@ make clean crossall crossinstall OS_TARGET=android CPU_TARGET=arm CROSSOPT="-CfV
 
 make clean crossall crossinstall OS_TARGET=android CPU_TARGET=aarch64 INSTALL_PREFIX=$HOME/installed/fpc/android
 
+make clean crossall crossinstall OS_TARGET=android CPU_TARGET=x86_64 INSTALL_PREFIX=$HOME/installed/fpc/android
+
 # It is also advised to compile and install a "normal" FPC binaries and units,
 # not cross-compiling,
 # for compiling to your normal OS with the same FPC version.
@@ -212,7 +222,8 @@ make clean all install INSTALL_PREFIX=$HOME/installed/fpc/android
 cd $HOME/installed/fpc/android/bin
 ln -s ../lib/fpc/3.3.1/ppcrossarm .
 ln -s ../lib/fpc/3.3.1/ppcrossa64 .
-ln -s ../lib/fpc/3.3.1/ppc386 .
+ln -s ../lib/fpc/3.3.1/ppcrossx64 . # this is only relevant if your main FPC is 32-bit
+ln -s ../lib/fpc/3.3.1/ppc386     . # this is only relevant if your main FPC is 32-bit
 
 # On Windows, it is useful to copy some helper binaries from the last stable FPC release.
 # These include:
