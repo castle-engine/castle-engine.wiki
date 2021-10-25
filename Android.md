@@ -92,7 +92,8 @@ Install some components of the Android _SDK Manager_:
 
 * If you prefer to <b>use the command-line</b>, you can alternatively download only _Android SDK command-line tools_. Set `$ANDROID_HOME` environment variable, and then execute
     ```
-    tools/bin/sdkmanager --install \
+    cd $ANDROID_HOME
+    ./cmdline-tools/latest/bin/sdkmanager --install \
       'platform-tools' \
       'platforms;android-29' \
       'extras;google;google_play_services' \
