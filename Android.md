@@ -119,7 +119,9 @@ The Android NDK should already be installed under the `ndk-bundle` subdirectory 
 
     * The NDK subdirectory containing Android/Aarch64 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/`.
 
-    * The NDK subdirectory containing Android/x86_64 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/`.
+    * (Optional, mostly useful if you want to use x86_64 emulators/virtual machines.) The NDK subdirectory containing Android/x86_64 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/`.
+
+    * (Optional, as above.) The NDK subdirectory containing Android/x86 binutils. Similar to above, e.g. `${ANDROID_NDK_HOME}toolchains/x86-4.9/prebuilt/linux-x86_64/bin/`.
 
     * Also consider adding to `$PATH` the main NDK directory (with `ndk-build` and `ndk-gdb` tools inside). In Castle Game Engine > 6.0.2, this is not necessary (the engine build tool doesn't need it), but it may be comfortable for you anyway (if you plan to use command-line `ndk-gdb`).
 
@@ -133,8 +135,9 @@ export PATH="${PATH}:\
 ${ANDROID_HOME}platform-tools/:\
 ${ANDROID_NDK_HOME}:\
 ${ANDROID_NDK_HOME}toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/:\
-${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/:\
 ${ANDROID_NDK_HOME}toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/"
+${ANDROID_NDK_HOME}toolchains/x86-4.9/prebuilt/linux-x86_64/bin/:\
+${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/:\
 export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/"
 ```
 
@@ -208,9 +211,11 @@ cd fpcsrc/
 # Of course adjust INSTALL_PREFIX below.
 # -CfVFPV3 is necessary for hard floats, this way the engine works much faster.
 make clean crossall crossinstall OS_TARGET=android CPU_TARGET=arm CROSSOPT="-CfVFPV3" INSTALL_PREFIX=$HOME/installed/fpc/android
-
 make clean crossall crossinstall OS_TARGET=android CPU_TARGET=aarch64 INSTALL_PREFIX=$HOME/installed/fpc/android
 
+# 2 commands below are optional, 
+# as x86 Android versions are practically useful in Android emulators/virtual machines and not required otherwise.
+make clean crossall crossinstall OS_TARGET=android CPU_TARGET=x86 INSTALL_PREFIX=$HOME/installed/fpc/android
 make clean crossall crossinstall OS_TARGET=android CPU_TARGET=x86_64 INSTALL_PREFIX=$HOME/installed/fpc/android
 
 # It is also advised to compile and install a "normal" FPC binaries and units,
