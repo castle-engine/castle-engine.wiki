@@ -88,11 +88,21 @@ Alternatively, you can use any other Android tool, e.g. command-line `adb logcat
 
 # Is it possible to test our games using Android emulator from SDK?
 
-Yes! (But it will be really slow...)
+Yes! 
 
-With new versions of Android emulator it is possible to run OpenGL ES applications (see http://android-developers.blogspot.com/2012/04/faster-emulator-with-better-hardware.html , emulator can now handle apps using OpenGL ES 2.0 and hard floats). Although the applications run very slow in the emulator, but that's a general problem with Android emulator.
+With latest versions of Android emulator it is possible to run OpenGL ES applications (see http://android-developers.blogspot.com/2012/04/faster-emulator-with-better-hardware.html , emulator can now handle apps using OpenGL ES 2.0 and hard floats). 
 
 Note: you will need to check "*Use Host GPU*" in emulator options. Otherwise the app will stop and in the log (Android logcat) you will see a message "*Emulator without GPU emulation detected*.".  Also, make sure your device is created with sufficient space (on *Internal storage* or *SD Card*).
+
+Note: You *can* run emulator of the normal Android CPU (32-bit Arm or 64-bit Aarch64), running the "final" CGE application for the same CPU. But it is faster to use emulator/virtual machine of Android running 32-bit x86 or 64-bit x86_64 CPU and compile CGE applications for this CPU.
+
+To do this, compile your application like this:
+
+```
+castle-engine package --os=android --cpu=x86_64
+```
+
+and transfer the resulting APK into the emulator/virtual machine. The Android SDK includes ready machines. You can also use virtual machines made from images on https://www.android-x86.org/ .
 
 # Testing mobile (OpenGL ES) rendering without an Android
 
