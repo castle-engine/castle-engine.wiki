@@ -8,7 +8,7 @@ You can create games (and other applications) for Android using our Castle Game 
   * [Install Android SDK components](#install-android-sdk-components)
   * [Install Android NDK](#install-android-ndk)
   * [Adjust environment after installing NDK](#adjust-environment-after-installing-ndk)
-  * [Test Android SDK   NDK before going further!](#test-android-sdk--ndk-before-going-further)
+  * [Test Android SDK + NDK independently of Pascal and CGE](#test-android-sdk--ndk-independently-of-pascal-and-cge)
   * [FPC for Android](#fpc-for-android)
   * [Add paths to NDK libraries for FPC configuration](#add-paths-to-ndk-libraries-for-fpc-configuration)
   * [Test compiling and running mobile demo](#test-compiling-and-running-mobile-demo)
@@ -141,28 +141,22 @@ ${ANDROID_NDK_HOME}toolchains/x86_64-4.9/prebuilt/linux-x86_64/bin/:\
 export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/"
 ```
 
-## Test Android SDK + NDK before going further!
+## Test Android SDK + NDK independently of Pascal and CGE
 
-It is a good idea at this point to test compiling (and deploying to your actual Android device) some example code from the Android NDK. This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android.
+*While this step is optional, it is often a good idea to try, especially when troubleshooting problems:*
 
-**Please do not skip this step.** It is easy to make a mistake in the installation procedure above (very possible if you have never used Android SDK or NDK before). Sometimes, there's also a real bug / problem in the Android SDK or NDK (google usually has the solution). **Detecting (and fixing) these problems here (not later) will save you a lot headaches!**
+Test compiling (and deploying to your actual Android device) some example code from the Android NDK. 
 
-If you run into trouble, consult [[Android SDK and NDK troubleshooting]].
+* This allows to make sure that you configured everything correctly, before you start playing with combining Object Pascal code + Android. This allows to detect problems in your setup (or in the latest Android SDK/NDK -- these things happen) that are not related to FPC or CGE.
 
-For example compile and install (on an Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
+* If you run into trouble, consult [[Android SDK and NDK troubleshooting]].
+
+For this, you can compile and install (on a real Android device, typically connected through USB) the "hello-gl2" demo from Android NDK. 
 
 * Download it from GitHub, like this:
     ~~~~
     git clone https://github.com/googlesamples/android-ndk android-ndk-samples
     ~~~~
-
-<!--
-No longer useful info, they are downloaded automatically by Gradle:
-
-* Make sure you have installed the Android *"SDK Platform"* and *"Android SDK Build-tools"* required by hello-gl2 sample. To find what versions are necessary, look inside [android-ndk-samples/hello-gl2/app/build.gradle](https://github.com/googlesamples/android-ndk/blob/master/hello-gl2/app/build.gradle) file:
-    * Line like <code>compileSdkVersion = 25</code> means that you need to install Android *"SDK Platform"* in version 25 (not earlier, not later). Along with *"Android SDK Build-tools"* with the same major version.
-    * Install them using the Android SDK tool, if needed, just like described above in the *"Install Android SDK components"* section.
--->
 
 * Compile the example code by this command-line:
 
@@ -188,7 +182,7 @@ No longer useful info, they are downloaded automatically by Gradle:
     ./gradlew installDebug
     ~~~~
 
-And then run the resulting application (it is called "GL2JNI") on your device. It will work equally well on a real Android device, or in the Android emulator.
+And then run the resulting application (it is called "GL2JNI") on your device. It should work equally well on a real Android device, or in the Android emulator.
 
 ## FPC for Android
 
