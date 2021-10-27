@@ -136,7 +136,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 3. Now you can use `castle-engine package --os=android --cpu=arm` in your projects. Or just use `castle-engine package --target=android` to build for both Android architectures.
 
-That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable (3.0.4 now).
+That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable FPC (tested on 3.0.4, 3.2.0, 3.2.2).
 
 **For 64-bit Android CPU (a 64-bit version of ARM, called `aarch64`):**
 
