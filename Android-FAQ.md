@@ -224,11 +224,9 @@ Our engine includes and correctly initializes manager from CastleAndroidCWString
 
 # Notes about compiling with hard floats (-CfVFPV3)
 
-The compiler flag -CfVFPV3 is necessary to enable hardware floats, this way the engine works much faster. Our [build Tool](Build Tool) automatically uses it when compiling your project. You should also have FPC standard units compiled with this option (following our [Android](Android) wiki page).
+The compiler flag `-CfVFPV3` is necessary to enable hardware floats, this way the engine works much faster. Our [[build tool|Build Tool]] automatically uses it when compiling your project. You should also have FPC standard units compiled with this option (following our [Android](Android) wiki page).
 
-It is possible to compile and use our engine without -CfVFPV3 (in which case make sure you use FPC standard units also compiled without -CfVFPV3), things will work, they will just be much slower. E.g. in [Darkest Before the Dawn](https://castle-engine.io/darkest_before_dawn.php) loading time drops from 6 (hard floats) to 36 (no hard floats) seconds, and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
-
-To summarize: you don't *have* to, but we really strongly advice using hard floats (-CfVFPV3). Be sure to compile both FPC standard units and engine units with -CfVFPV3 turned on.
+Note: In theory it is possible to compile and use our engine without `-CfVFPV3` (in which case make sure you use FPC standard units also compiled without `-CfVFPV3`), things will work, but they will be **much slower**. E.g. in [Darkest Before the Dawn](https://castle-engine.io/darkest_before_dawn.php) loading time drops from 6 (hard floats) to 36 (no hard floats) seconds, and frames per second during game drop from 40 (hard floats) to 10 (no hard floats).
 
 Note that **every unit has to be compiled with -CfVFPV3** (hard floats). It is especially important to remember it when compiling packages from Lazarus, since they also depend on standard Lazarus "fcllaz" package, which does not by default get compiled with -CfVFPV3.
 
