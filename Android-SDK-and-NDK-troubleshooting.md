@@ -25,6 +25,8 @@ This indicates you compiled FPC standard units without `-CfVFPV3`. This would re
 
 * If you compile FPC cross-compiler by [[fpcupdeluxe]], go to the "Setup+" options and for Android/Arm add `-CfVFPV3` option. 
 
+![FpcUpDeluxe cross-compiler options](https://castle-engine.io/images/original_size/fpcupdeluxe-hard-floats.png)
+
 # libz errors, "exception in thread png-cruncher" errors
 
 In case of errors about <code>libz.so.1</code> (resulting in later errors about *Exception in thread "png-cruncher...*) on Linux 64-bit, see here: http://stackoverflow.com/questions/29241640/error-unable-to-run-mksdcard-sdk-tool . Install additional libraries as needed.
