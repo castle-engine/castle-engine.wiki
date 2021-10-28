@@ -120,6 +120,8 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 2. Go to the "Setup+" options and for Android/Arm add `-CfVFPV3` option. 
 
+    ![FpcUpDeluxe cross-compiler options](https://castle-engine.io/images/original_size/fpcupdeluxe-hard-floats.png)
+
 3. Click _"Install compiler"_ in the main window.
 
     fpcupdeluxe will download the Android "cross binutils" and Android libraries on the first run. They will be in `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` directories.
