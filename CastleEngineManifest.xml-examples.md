@@ -131,7 +131,7 @@ The above example is a complete `CastleEngineManifest.xml` file, that allows to 
 
     **This is an important attribute to use when making a game portable to both standalone and mobile**. It allows you to avoid writing *any* Android or iOS specific code. And you don't need to maintain the main program / library files. (These are the files typically with `.lpr` extension for FPC / Lazarus or `.dpr` for Delphi.)
 
-* Note: In order to use the [Lazarus IDE](http://www.lazarus-ide.org/), to develop and debug your application, it is often useful anyway to create the main program file for the standalone platform. You can even create and maintain it automatically using `castle-engine generate-program` command, see [the documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool#generate-program).
+* Note: In order to use [Lazarus](http://www.lazarus-ide.org/) or [Delphi](https://www.embarcadero.com/products/Delphi) to develop and debug your application, it is often useful anyway to create the main program file for the standalone platform. You can even create and maintain it automatically using `castle-engine generate-program` command, see [the documentation](https://github.com/castle-engine/castle-engine/wiki/Build-Tool#generate-program).
 
     In this case you should specify the generated `my_cool_game.lpr` file in the `standalone_source` attribute. The other platforms (Android, iOS) can still use an auto-generated library file.
 
@@ -179,7 +179,9 @@ This section documents the complete manifest file, with every possible attribute
   screen_orientation="any"
   fullscreen_immersive="true"
   lazarus_project="my_game.lpi"
+  delphi_project="my_game.dproj"
   build_using_lazbuild="false"
+  compiler="fpc"
 >
 ...
 ~~~~
@@ -206,6 +208,10 @@ The `<project>` attributes:
         * We don't pass location of CGE units to lazbuild (Lazarus projects should use `castle_base` and `castle_window` / `castle_components` packages).
         * We don't pass any compilation syntax options, but this usually doesn't matter (because our `castle_xxx` packages are compiled with proper options, and for your own projects -- the Lazarus defaults are largely similar to CGE defaults, e.g. using ObjFpc mode with AnsiStrings).
         * We do not pass `--mode` (Lazarus supports build modes, but not all projects define Debug/Release modes).
+* `delphi_project` points to the `xxx.dproj` file of the project. By default this is calculated as `standalone_source` with extension changed to `.dprof`. 
+* `compiler` changes the default compiler used to compile this project:
+    * `fpc` (default)
+    * `delphi`
 
 ## Data directory
 
