@@ -24,6 +24,7 @@ Table of Contents
   * [Order of methods](#order-of-methods)
   * [Remember that StrToFloat and friends are locale-dependent. Almost always use StrToFloatDot instead.](#remember-that-strtofloat-and-friends-are-locale-dependent-almost-always-use-strtofloatdot-instead)
   * [Do not use LongInt / LongWord. Use Int32/UInt32, Int64/UInt64, Integer/Cardinal.](#do-not-use-longint--longword-use-int32uint32-int64uint64-integercardinal)
+  * [Do not use Extended. Use Single/Double](#do-not-use-extended-use-singledouble)
 * [Other languages](#other-languages)
 * [Guidelines (how to write good code)](#guidelines-how-to-write-good-code)
   * [Declarative API (classes with independent properties) is simple to use](#declarative-api-classes-with-independent-properties-is-simple-to-use)
@@ -360,6 +361,24 @@ So just don't use these types in CGE code.
 - Use `Integer` / `Cardinal` when you don't care much about the bit size. In practice they are always 32-bit on all platforms (with both FPC / Lazarus), although long time ago they were supposed to be platform-dependent.
 
 - Use `PtrInt` / `PtrUInt` when you want to have integers of guaranteed pointer-size.
+
+## Do not use Extended. Use Single/Double
+
+Traditionally, `Extended` used to be a 10-byte floating-point type available in old Pascal compilers. But it is not that useful anymore, in modern FPC and Delphi.
+
+The size and precision of `Extended` depends now on the platform and compiler:
+
+* FPC: Extended=Double for most of non-i386 architectures. One known exception to the above is Linux on x86-64, that allows to use normal Extended. Use `EXTENDED_EQUALS_DOUBLE` to check for it.
+
+* Delphi: See https://docwiki.embarcadero.com/RADStudio/Sydney/en/Simple_Types_(Delphi) . Similar to FPC, `Extended` is just `Double` (8 bytes) on most platforms except Win32. 
+
+    Moreover, Delphi defines `Extended` to be a new 16-byte floating-point type on some platforms:
+
+    * 64-bit Intel Linux
+    * 32-bit Intel macOS
+    * 32-bit Intel iOS Simulator 
+
+TBH, the end result makes `Extended` not very useful at all, at least for general cross-platform (and cross-compiler) code, due to this uncertainty. And GPUs don't support anything above `Double` anyway.
 
 # Other languages
 
