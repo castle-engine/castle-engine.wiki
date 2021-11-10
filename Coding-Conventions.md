@@ -354,11 +354,13 @@ This is
 
 So just don't use these types in CGE code. 
 
-* Use our `Int32` / `UInt32` when you want to have integers of guaranteed 32-bit size. Our names are consistent with `Int64` / `UInt64`.
+* Use `Int32` / `UInt32` when you want to have integers of guaranteed 32-bit size. The names are consistent with `Int64` / `UInt64`.
 
-* Use standard `Int64` / `UInt64` when you want to have integers of guaranteed 64-bit size. The `QWord` (FPC name for `UInt64`) is also good.
+* Use `Int64` / `UInt64` when you want to have integers of guaranteed 64-bit size. The `QWord` (FPC name for `UInt64`) is also good.
 
 - Use `Integer` / `Cardinal` when you don't care much about the bit size. In practice they are always 32-bit on all platforms (with both FPC / Lazarus), although long time ago they were supposed to be platform-dependent.
+
+- Use `SizeInt` / `SizeUInt` for counts and capacities of lists.
 
 - Use `PtrInt` / `PtrUInt` when you want to have integers of guaranteed pointer-size.
 
