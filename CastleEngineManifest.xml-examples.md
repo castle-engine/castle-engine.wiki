@@ -181,7 +181,7 @@ This section documents the complete manifest file, with every possible attribute
   lazarus_project="my_game.lpi"
   delphi_project="my_game.dproj"
   build_using_lazbuild="false"
-  compiler="fpc"
+  compiler="autodetect"
 >
 ...
 ~~~~
@@ -210,7 +210,8 @@ The `<project>` attributes:
         * We do not pass `--mode` (Lazarus supports build modes, but not all projects define Debug/Release modes).
 * `delphi_project` points to the `xxx.dproj` file of the project. By default this is calculated as `standalone_source` with extension changed to `.dprof`. 
 * `compiler` changes the default compiler used to compile this project:
-    * `fpc` (default)
+    * `autodetect` (default) - use FPC or Delphi, whichever first is found
+    * `fpc` 
     * `delphi`
 
 ## Data directory
@@ -521,9 +522,9 @@ The inclusion and exclusion compare _paths_ of _files_. The directories themselv
 ...
 ~~~~
 
-The `<compiler_options>` element contains optional configuration for the compiler (FPC):
+The `<compiler_options>` element contains optional configuration for the compiler (FPC or Delphi):
 
-* `<search_paths>` define additional locations for the source code (units and include files). These are used to search for units and include files (correspond to `-Fi`, `-Fu` options of FPC). 
+* `<search_paths>` define additional locations for the source code (units and include files). These are used to search for units and include files. 
 
     These should be relative paths, like `code/` or `../../some-shared-code` (it is OK to point to parent directories).
 
@@ -533,7 +534,9 @@ The `<compiler_options>` element contains optional configuration for the compile
     Note that the directory of the main program/library file is automatically searched for units/include files. This means that, if you specify `standalone_source`, then on standalone platform we will automatically search for units/include files in the same directory as the main program, even if it is not listed on .
 -->
 
-* `<custom_options>` are custom compiler options, passed directly to the compiler (FPC).
+* `<custom_options>` are custom compiler options, passed directly to the compiler (FPC or Delphi DCC).
+
+    **TODO: only supported with FPC for now.**
 
     For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
 
@@ -543,8 +546,9 @@ The `<compiler_options>` element contains optional configuration for the compile
 
     The custom compilation options specified here are also placed in auto-generated Lazarus lpi and lpk files. This is used by `castle-engine generate-program` and `castle-engine editor` commands of the [[Build Tool|Build Tool]]. The point is that _your source code is always compiled with these compilation options_.
 
-
 * `<library_paths>` define paths where the linked may found `xxx.o` files. This is typically used to statically link with Pascal units code compiled from other languages. It corresponds to the FPC `-Fl` command-line option.
+
+   **TODO: only supported with FPC for now.**
 
 ## The end
 
