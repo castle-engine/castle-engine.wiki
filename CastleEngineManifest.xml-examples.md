@@ -536,7 +536,7 @@ The `<compiler_options>` element contains optional configuration for the compile
 
 * `<custom_options>` are custom compiler options, passed directly to the compiler (FPC or Delphi DCC).
 
-    **TODO: only supported with FPC for now.**
+    *TODO: only supported with FPC for now.*
 
     For example `-dMY_CUSTOM_SYMBOL` means that the symbol `MY_CUSTOM_SYMBOL` will be defined (and can be queried in your code using <code>{$ifdef MY_CUSTOM_SYMBOL}</code> ). You can use this also to define some symbols recognized by the engine, e.g. <code>-dCASTLE_PNG_DYNAMIC</code> instructs the engine to use dynamic library to load PNG images (which may be much faster, see [castleconf.inc comments](https://github.com/castle-engine/castle-engine/blob/master/src/base/castleconf.inc) ).
 
@@ -548,7 +548,7 @@ The `<compiler_options>` element contains optional configuration for the compile
 
 * `<library_paths>` define paths where the linked may found `xxx.o` files. This is typically used to statically link with Pascal units code compiled from other languages. It corresponds to the FPC `-Fl` command-line option.
 
-   **TODO: only supported with FPC for now.**
+   *TODO: only supported with FPC for now.*
 
 ## The end
 
