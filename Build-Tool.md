@@ -135,9 +135,11 @@ Instead of <code>--os</code> and/or <code>--cpu</code> options, you can also use
 
 Use <code>--mode=debug</code> or <code>--mode=release</code> or <code>--mode=valgrind</code> for a specific compilation mode. By default, it is "release". The "valgrind" mode is for profiling (speed, memory usage) using the excellent [Valgrind tool](http://valgrind.org/).
 
-In all cases, your programs will be compiled with the same FPC options as engine units, which means that we suggest ObjFpc syntax mode, and we turn the same optimizations as for the engine core.
+In all cases, your programs will be compiled with the same options as engine units. We turn the same optimizations as for the engine core. In FPC it which means that we use ObjFpc syntax mode by default.
 
-You can customize what options we pass to FPC by:
+By default we auto-detect the compiler: using the compiler indicated in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]] by `compiler="xxx"` option, otherwise using FPC or Delphi (whichever first is found). You can use `--compiler` command-line option to override the compiler choice, like `--compiler=fpc` or `--compiler=delphi`.
+
+You can customize what options we pass to the compiler by:
 
 1. Adding options to the `<custom_options>` in [[CastleEngineManifest.xml|CastleEngineManifest.xml examples]]. This is the good place to define options specific to your project (that should be used by all developers working with this project).
 
@@ -158,7 +160,7 @@ Create an installable package with your application.
 
 Alternatively, on some platforms (iOS), this instead creates _"something as close to the installable package as possible"_, which in case of iOS means that it creates an _Xcode project_.
 
-Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform). When target is `iOS` you can also use `--ios-simulator` option to include iOS simulator support (see [[iOS|iOS]]).
+Use <code>--cpu</code>, <code>--os</code> or <code>--target</code> options to specify target operating system/processor (by default, we package for current standalone platform). When target is `iOS` you can also use `--ios-simulator` option to include iOS simulator support (see [[iOS|iOS]]). Use `--compiler` to override compiler for building, just as for `compile` command.
 
 What exactly is produced by this command depends on the target platform and the `--package-format` option used. 
 
