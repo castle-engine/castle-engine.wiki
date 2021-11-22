@@ -122,7 +122,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
     fpcupdeluxe will download the Android "cross binutils" and Android libraries on the first run. They will be in `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` directories.
 
-3. _(Optional but advised step)_ Afterwards, I advise adjusting the Android "cross binutils" and Android libraries, to use the latest from Android NDK, and use the libraries version advised in our [[Android]] docs. This way your applications are guaranteed to work on all Android versions supported by CGE.
+3. _(This step is completely optional -- as the "cross binutils" and libraries automatically downloaded by FpcUpDeluxe are also good.)_ You can adjust the Android "cross binutils" and Android libraries, to use the latest from Android NDK.
 
     1. You can copy them from your Android NDK:
 
@@ -142,7 +142,7 @@ The workflow is analogous:
 
 1. In fpcupdeluxe, in the "Cross" tab, select CPU as `aarch64`, OS as `android`, and click _"Install compiler"_.
 
-2. _(Optional but advised step)_ 
+2. _(This step is completely optional -- as the "cross binutils" and libraries automatically downloaded by FpcUpDeluxe are also good.)_ 
 
     1. Override the fpcupdeluxe files:
 
