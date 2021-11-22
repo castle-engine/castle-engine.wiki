@@ -28,8 +28,10 @@ Any Android >= 4.1 (platform android-16). Reasons:
 
 **Simple answer:**
 
-1. When developing a game, put all your game  data under the "data/" subdirectory. 
-2. Then load it wrapping in `ApplicationData`, for example use `LoadImage(ApplicationData('gui/blabla.png'))` to load an image stored under `data/gui/blabla.png`.
+Follow https://castle-engine.io/manual_data_directory.php . This means:
+
+1. When developing a game, put all your game data under the "data/" subdirectory. 
+2. Then load it using `castle-data:/xxx` URLs, for example use `LoadImage('castle-data:/gui/blabla.png')` to load an image stored under `data/gui/blabla.png`.
 
 The above approach makes your code 100% working on both Android and standalone platforms. Our [[build tool|Build tool]] will automatically package the `data/` subdirectory correctly.
 
@@ -38,10 +40,10 @@ The above approach makes your code 100% working on both Android and standalone p
 In an Android application, you *can* read files on a normal filesystem, just like on any other Unix. Like `file:///sdcard/my_texture.png`. However, it's not a proper way to distribute your game read-only data. The game data should be placed as the "assets" inside the apk file, and opened using special Android functions. We support it seamlessly in the Castle Game Engine:
 
 * Our build tool automatically packs files inside the `data/` subdirectory as Android "assets".
-* Our file-reading routines (the `Download` function, and [everything opening files/URLs built on top of it](https://castle-engine.io/manual_network.php)) support a special protocol `assets:/` to access Android assets. So you can open URL like `assets:/my_texture.png`. Usage of `assets:/` protocol in URL to mark Android assets is [consistent at least with Qt](http://qt-project.org/doc/qt-5.1/qtdoc/platform-notes-android.html#assets-file-system).
-* Finally, the `ApplicationData` function returns a path under `assets:/` on Android.
+* Our file-reading routines (the `Download` function, and [everything opening files/URLs built on top of it](https://castle-engine.io/manual_network.php)) support a special protocol `castle-android-assets:/` to access Android assets. So you can open URL like `castle-android-assets:/my_texture.png`. 
+* Finally, the `castle-data:/xxx` URL is resolved into `castle-android-assets:/xxx` on Android by default (assuming you didn't set `ApplicationDataOverride`).
 
-In effect, when you use the build tool and the `ApplicationData` on Android, you seamlessly read data from your apk "assets".
+In effect, when you use the build tool and the `castle-data:/xxx` on Android, you seamlessly read data from your APK "assets".
 
 # Saving user preferences and savegames
 
