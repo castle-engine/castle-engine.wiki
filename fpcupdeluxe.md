@@ -118,15 +118,11 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
 1. In fpcupdeluxe, in the "Cross" tab, select CPU as `arm`, OS as `android`.
 
-2. Go to the "Setup+" options and for Android/Arm add `-CfVFPV3` option. 
-
-    ![FpcUpDeluxe cross-compiler options](https://castle-engine.io/images/original_size/fpcupdeluxe-hard-floats.png)
-
-3. Click _"Install compiler"_ in the main window.
+2. Click _"Install compiler"_ in the main window.
 
     fpcupdeluxe will download the Android "cross binutils" and Android libraries on the first run. They will be in `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` directories.
 
-4. _(Optional but advised step)_ Afterwards, I advise adjusting the Android "cross binutils" and Android libraries, to use the latest from Android NDK, and use the libraries version advised in our [[Android]] docs. This way your applications are guaranteed to work on all Android versions supported by CGE.
+3. _(Optional but advised step)_ Afterwards, I advise adjusting the Android "cross binutils" and Android libraries, to use the latest from Android NDK, and use the libraries version advised in our [[Android]] docs. This way your applications are guaranteed to work on all Android versions supported by CGE.
 
     1. You can copy them from your Android NDK:
 
@@ -136,7 +132,7 @@ To create a cross-compiler for Android, suitable for Castle Game Engine:
 
     2. Alternatively, you can rename `<fpcupdeluxe>/cross/bin/arm-android` and `<fpcupdeluxe>/cross/lib/arm-android` to something like `<fpcupdeluxe>/cross/bin/arm-android-unused` and `<fpcupdeluxe>/cross/lib/arm-android-unused`. Then add to your $PATH the path to the necessary Android NDK tools, and manually add to your fpc.cfg the paths (`-Fl...`) to the Android libraries from `android-16` platform. This is described in our [[Android]] docs.
 
-3. Now you can use `castle-engine package --os=android --cpu=arm` in your projects. Or just use `castle-engine package --target=android` to build for both Android architectures.
+4. Now you can use `castle-engine package --os=android --cpu=arm` in your projects. Or just use `castle-engine package --target=android` to build for both Android architectures.
 
 That's it. It's almost too easy (again, much respect to the fpcup and fpcupdeluxe!). It works with FPC trunk as well as stable FPC (tested on 3.0.4, 3.2.0, 3.2.2).
 
