@@ -25,6 +25,7 @@ Table of Contents
   * [Remember that StrToFloat and friends are locale-dependent. Almost always use StrToFloatDot instead.](#remember-that-strtofloat-and-friends-are-locale-dependent-almost-always-use-strtofloatdot-instead)
   * [Do not use LongInt / LongWord. Use Int32/UInt32, Int64/UInt64, Integer/Cardinal.](#do-not-use-longint--longword-use-int32uint32-int64uint64-integercardinal)
   * [Do not use Extended. Use Single/Double](#do-not-use-extended-use-singledouble)
+  * [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi. If writing to stream, use 8-bit AnsiString.]
 * [Other languages](#other-languages)
 * [Guidelines (how to write good code)](#guidelines-how-to-write-good-code)
   * [Declarative API (classes with independent properties) is simple to use](#declarative-api-classes-with-independent-properties-is-simple-to-use)
@@ -381,6 +382,40 @@ The size and precision of `Extended` depends now on the platform and compiler:
     * 32-bit Intel iOS Simulator 
 
 TBH, the end result makes `Extended` not very useful at all, at least for general cross-platform (and cross-compiler) code, due to this uncertainty. And GPUs don't support anything above `Double` anyway.
+
+## Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi. If writing to stream, use 8-bit AnsiString.
+
+On FPC, we follow the same approach to `String` as in Lazarus: `String` is an alias to `AnsiString`, and it should always contain UTF-8 data. We use necessary compiler switches to make `String = AnsiString`, and the `CastleUtils` has necessary initialization to make sure that strings can just carry UTF-8 on all platforms.
+
+See FPC docs: 
+
+* https://wiki.freepascal.org/FPC_Unicode_support
+* https://wiki.freepascal.org/Unicode_Support_in_Lazarus
+* https://wiki.freepascal.org/Character_and_string_types
+
+On Delphi, we follow the standard approach of modern Delphi: `String` is an alias to `UnicodeString`, and it contains UTF-16 encoded data. 
+
+See Delphi docs:
+* https://docwiki.embarcadero.com/Libraries/Sydney/en/System.UnicodeString
+* https://docwiki.embarcadero.com/RADStudio/Sydney/en/Unicode_in_RAD_Studio
+* https://docwiki.embarcadero.com/RADStudio/Sydney/en/String_Types_(Delphi)
+
+Correspondingly, `Char` is 8-bit with FPC, and 16-bit with Delphi. And `PChar` points to 8-bit characters on FPC, 16-bit on Delphi.
+
+With both compilers, you can explicitly use `AnsiString` to request 8-bit string. And `AnsiChar` for 8-bit character, `PAnsiChar` to have a pointer to them.
+
+What to do?
+
+- In most CGE code, just use `String` and `Char` and most of the time is just does what you want. You can often ignore the fact that FPC will do this using 8-bit chars and Delphi will do this using 16-bit chars.
+
+- Exceptions:
+
+    - When we read/write to streams, like using various `CastleClassUtils` routines, we use 8-bit strings. Since UTF-8 is the file format that most software expects, it is a superset of ASCII (that is: simplest text files) etc. So `CastleClassUtils` routines dealing with streams + strings just declare `AnsiString` as input/output type.
+
+        There are exceptions marked with `DefaultString` in the name, right now only `MemoryStreamLoadFromDefaultString`. This routine writes 8-bit on FPC, and 16-bit on Delphi.
+
+
+    - When interacting with external libraries, you will most often use `PAnsiChar` (not `PChar`) as most of them expect 8-bit UTF-8 (or just ASCII) text.
 
 # Other languages
 
