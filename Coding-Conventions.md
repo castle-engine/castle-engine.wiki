@@ -360,7 +360,7 @@ So just don't use these types in CGE code.
 
 - Use `Integer` / `Cardinal` when you don't care much about the bit size. In practice they are always 32-bit on all platforms (with both FPC / Lazarus), although long time ago they were supposed to be platform-dependent.
 
-- Use `TListSize` for counts and capacities of lists.
+- Use `TListSize` for counts and capacities of lists. (It is signed, to not cause overflows with frequent constructions like `for I := 0 to List.Count - 1 do...`)
 
 - Use `PtrInt` / `PtrUInt` when you want to have integers of guaranteed pointer-size.
 
