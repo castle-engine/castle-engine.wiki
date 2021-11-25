@@ -25,7 +25,7 @@ Table of Contents
   * [Remember that StrToFloat and friends are locale-dependent. Almost always use StrToFloatDot instead.](#remember-that-strtofloat-and-friends-are-locale-dependent-almost-always-use-strtofloatdot-instead)
   * [Do not use LongInt / LongWord. Use Int32/UInt32, Int64/UInt64, Integer/Cardinal.](#do-not-use-longint--longword-use-int32uint32-int64uint64-integercardinal)
   * [Do not use Extended. Use Single/Double](#do-not-use-extended-use-singledouble)
-  * [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi. If writing to stream, use 8-bit AnsiString.]
+  * [Most code should use just String, and be prepared that it is 8-bit on FPC and 16-bit on Delphi. If writing to stream, use 8-bit AnsiString.](#most-code-should-use-just-string-and-be-prepared-that-it-is-8-bit-on-fpc-and-16-bit-on-delphi-if-writing-to-stream-use-8-bit-ansistring)
 * [Other languages](#other-languages)
 * [Guidelines (how to write good code)](#guidelines-how-to-write-good-code)
   * [Declarative API (classes with independent properties) is simple to use](#declarative-api-classes-with-independent-properties-is-simple-to-use)
