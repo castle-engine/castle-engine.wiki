@@ -1,6 +1,6 @@
 # When to use this approach
 
-For most games, using the [[build tool]] to compile and package your game for iOS is best. It allows you to code your game completely in Pascal, and even [[integrate with a number of services like Apple Game Center|iOS Services]]. The build tool will take care of the rest -- generating the necessary XCode project to actually release your app for iOS.
+For most games, using the [[Build Tool]] to compile and package your game for iOS is best. It allows you to code your game completely in Pascal, and even [[integrate with a number of services like Apple Game Center|iOS Services]]. The build tool will take care of the rest -- generating the necessary XCode project to actually release your app for iOS.
 
 However, there is another way to use the engine. You can compile the library defined in the `src/library` engine code to a static library (.a). Then you can add this library to your custom Xcode project.
 
