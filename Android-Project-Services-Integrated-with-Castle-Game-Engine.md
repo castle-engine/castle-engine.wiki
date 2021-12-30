@@ -1,1 +1,1 @@
-This page has moved to [[Android Services]].
+Moved to https://castle-engine.io/android_services

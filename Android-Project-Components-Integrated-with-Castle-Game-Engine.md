@@ -1,1 +1,1 @@
-This page was moved to [[Android-Project-Services-Integrated-with-Castle-Game-Engine]]
+Moved to https://castle-engine.io/android_services
