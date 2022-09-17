@@ -1,3 +1,4 @@
+```
 cameras
   design-time nav, right click in 2d 3d
   viewport menu commands
@@ -52,3 +53,4 @@ maybe:
 https://gic.gd/ - october 7-9
 
 maybe salamanca next year :)
+```
